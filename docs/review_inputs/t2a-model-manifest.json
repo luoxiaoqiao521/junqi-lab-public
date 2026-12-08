@@ -1,0 +1,177 @@
+{
+  "model_sha256": "172873f72dc159ac75a149a5dc80b9f71134074f8957614820876de8b2777a65",
+  "bytes": 402124,
+  "encoding": "JQPV0005",
+  "epochs": [
+    {
+      "epoch": 1,
+      "labels": 77351,
+      "seconds": 16.3065,
+      "msvc": 194033811
+    },
+    {
+      "epoch": 2,
+      "labels": 77351,
+      "seconds": 15.4808,
+      "msvc": 194033811
+    },
+    {
+      "epoch": 3,
+      "labels": 77351,
+      "seconds": 15.5445,
+      "msvc": 194033811
+    },
+    {
+      "epoch": 4,
+      "labels": 77351,
+      "seconds": 15.6547,
+      "msvc": 194033811
+    }
+  ],
+  "training": {
+    "data": {
+      "digests": {
+        "train": "9b60c5c89206cbc15716c3df72d7bc20f174e201eacc4b384323f522e9070fc9",
+        "validation": "c7acb58a8cb546b5181d852abd7c6e59a241d5a3b0b8301446ba4c6b6a15c5ae"
+      },
+      "counts": {
+        "train": {
+          "init": 1728,
+          "turn": 77351,
+          "match_end": 1728
+        },
+        "validation": {
+          "init": 1728,
+          "turn": 80477,
+          "match_end": 1728
+        }
+      }
+    },
+    "prior": "98fa59622f21b7a6d180aa8b6e7df07aad535c8b0e9b87ee254527cb0aa8ffbf",
+    "rules": [
+      "5f96df47c6e6517f79c40162129387cb449ddf65f77f834a73f62c4764c8f1ca",
+      "022839f7c8125fc3a97f9fbb1528e43abc95cf4a961b84065feb302bbb750e01"
+    ],
+    "seed": 190250505,
+    "rates": [
+      0.006,
+      0.004,
+      0.002,
+      0.001
+    ],
+    "exe": "b122fdf61b6359b2c6a2bb0d8d1921771f49936ea5ac2699d332f5888e1dde04",
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+    "external_dependencies": []
+  },
+  "trainer_python_sha256": "42ac541168e97dedb9aabd8be335539fc41c682e414b9e8d137b164fb68683b0",
+  "regeneration": {
+    "summary": {
+      "verified": {
+        "games": 1152,
+        "init": 3456,
+        "turn": 157828,
+        "match_end": 3456
+      },
+      "seconds": 3201.3077582999995
+    },
+    "command": {
+      "code": 0,
+      "ended_utc": "2026-12-07T04:55:01.6857627Z",
+      "seconds": 3201.9486718
+    },
+    "referee": {
+      "teacher": "3a6bf2501f8f0021affb2b008440924b65286c506c6c3d1c69b8504a39599aad",
+      "prior": "98fa59622f21b7a6d180aa8b6e7df07aad535c8b0e9b87ee254527cb0aa8ffbf",
+      "rules": {
+        "dark": "5f96df47c6e6517f79c40162129387cb449ddf65f77f834a73f62c4764c8f1ca",
+        "reveal": "022839f7c8125fc3a97f9fbb1528e43abc95cf4a961b84065feb302bbb750e01"
+      },
+      "sources": [
+        [
+          "train",
+          "a230bfc",
+          "p0-3c-certified-paired",
+          "66f945edf4598faeabce6ff7d41242546ddbec6efeefc5e73fcc4e70b4bbc148",
+          [
+            12062000,
+            12062001,
+            12062002,
+            12062003,
+            12062004,
+            12062005,
+            12062006,
+            12062007,
+            12062008,
+            12062009,
+            12062010,
+            12062011,
+            12062012,
+            12062013,
+            12062014,
+            12062015,
+            12062016,
+            12062017,
+            12062018,
+            12062019,
+            12062020,
+            12062021,
+            12062022,
+            12062023
+          ]
+        ],
+        [
+          "validation",
+          "fdfbd79",
+          "m1-new-panel",
+          "0269c1c274978b41080a1fb2ebc0c96c12340e4e079f6a748351dc2603a2c739",
+          [
+            12062100,
+            12062101,
+            12062102,
+            12062103,
+            12062104,
+            12062105,
+            12062106,
+            12062107,
+            12062108,
+            12062109,
+            12062110,
+            12062111,
+            12062112,
+            12062113,
+            12062114,
+            12062115,
+            12062116,
+            12062117,
+            12062118,
+            12062119,
+            12062120,
+            12062121,
+            12062122,
+            12062123
+          ]
+        ]
+      ],
+      "binary": "39c46f6aec2c61eed409a63a2d9c59b12e11072befa2931fb15b800c73c4ec26"
+    }
+  },
+  "fit_command": {
+    "code": 0,
+    "ended_utc": "2026-12-07T04:56:12.3421931Z",
+    "seconds": 70.5698603
+  },
+  "checkpoints": {
+    "1": "254b3526f15e74315139c1125a778b9800e33137fe663eecdf96f21770a89136",
+    "2": "8456445728728493d614a7a8b641d5abc5fa66becacd96e8ea6b19d2c500cd9c",
+    "3": "13bf23548b44dfb9c5f88bc7d47918418aa91d25bb54e4318a7e96062171d439",
+    "4": "172873f72dc159ac75a149a5dc80b9f71134074f8957614820876de8b2777a65"
+  },
+  "trainer_memory": {
+    "sample_utc": "2026-12-07T04:55:48.2480023Z",
+    "peak_bytes": 7081984
+  },
+  "repeat_fit": {
+    "identical_checkpoints": 4,
+    "planned": 4
+  }
+}

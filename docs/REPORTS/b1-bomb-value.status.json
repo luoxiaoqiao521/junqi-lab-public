@@ -1,0 +1,44 @@
+{
+  "artifacts": {
+    "build/b1-bomb-value/fit.json": "56fea6a17c6aa709f68093bc9156a89e8aa475e643334723a921b2e648d442bb",
+    "build/b1-bomb-value/full-check.log": "1cecdd4a631c46f4b5efb1e8813e68d0c43f511b65cb679c8f6865b8a853e318",
+    "build/b1-bomb-value/panel/plan.json": "4fde959488312caf1792018835d5a1401f932db145b1be62605bcac98040e801",
+    "build/b1-bomb-value/panel/scorecard.json": "1c2d193f899f31198571820bd27711541de070740d89bae8a8b7c95d5221b00a",
+    "build/b1-bomb-value/panel/verify.json": "9e11de7ca2b799bae0acc4df365521d0955a59a987076628b745ce1b744648af",
+    "build/b1-bomb-value/preflight.json": "aff33ab73faf7902069cf21748f343450604cabcd4b36a81968faa5da482d6d7"
+  },
+  "checkpoint": "stage2_verified",
+  "date": "2026-12-07",
+  "inputs_sha256": {
+    "frozen_v3": "3a6bf2501f8f0021affb2b008440924b65286c506c6c3d1c69b8504a39599aad",
+    "opening_prior": "98fa59622f21b7a6d180aa8b6e7df07aad535c8b0e9b87ee254527cb0aa8ffbf",
+    "paired_baseline": "2af6200b70e0f2e4ce65c35a10d763b23ee0d783241b91afeeda985c2bea49b3",
+    "rules": {
+      "dark": "5f96df47c6e6517f79c40162129387cb449ddf65f77f834a73f62c4764c8f1ca",
+      "reveal": "022839f7c8125fc3a97f9fbb1528e43abc95cf4a961b84065feb302bbb750e01"
+    },
+    "sealed_archive": "2911f0f6adef900b8f9b85567c718534eae5749a947bb4b8316835f7a3774a6c",
+    "ticket": "3599b6216849e0bae2567d9a6e6897695870e7050c2cea082b5f6ea50b780a84"
+  },
+  "machine_complete": true,
+  "new_evaluation_games": 632,
+  "preregistration_commit": "92a9e61",
+  "promotion": false,
+  "promotion_games": 0,
+  "stage1_commit": "2f812c0",
+  "stage1_original_criterion": false,
+  "stage2_checks": {
+    "exact_scorecard": true,
+    "frozen": true,
+    "full_pairing": true,
+    "isolation": true,
+    "root_signal": true
+  },
+  "stage2_mechanism": {
+    "choice_rate_falls": true,
+    "target_tilt_reverses": false
+  },
+  "stage2_verify_exit": 1,
+  "status": "experiment_complete_mechanism_gate_failed",
+  "task": "b1-bomb-value"
+}

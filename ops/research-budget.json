@@ -1,0 +1,1310 @@
+{
+  "replay-phase-coverage-20261122": {
+    "hard_seconds": 1100,
+    "allocated_seconds": {
+      "intake-new-replay-families": 620,
+      "compare-student-error-coverage-by-phase": 400,
+      "replay-reversal-prefix-witness": 80
+    }
+  },
+  "visible-learning-20261122": {
+    "hard_seconds": 350,
+    "allocated_seconds": {
+      "audit-visible-learning-boundary": 335
+    }
+  },
+  "dynamic-capture-evidence-20261122": {
+    "hard_seconds": 525,
+    "allocated_seconds": {
+      "capture-stock-intervals": 95,
+      "capture-ledger-archive": 400
+    }
+  },
+  "capture-joint-consistency-20261122": {
+    "hard_seconds": 485,
+    "allocated_seconds": {
+      "capture-joint-world-proof": 420
+    }
+  },
+  "conditional-capture-replies-20261123": {
+    "hard_seconds": 385,
+    "allocated_seconds": {
+      "audit-conditional-capture-replies": 385
+    }
+  },
+  "student-anchored-capture-20261123": {
+    "hard_seconds": 480,
+    "allocated_seconds": {
+      "compare-visible-student-learning": 480
+    }
+  },
+  "joint-opening-witness-coverage-20261123": {
+    "hard_seconds": 470,
+    "allocated_seconds": {
+      "audit-student-capture-world-coverage": 470
+    }
+  },
+  "targeted-historical-capture-coverage-20261123": {
+    "hard_seconds": 445,
+    "allocated_seconds": {
+      "audit-directed-capture-branch-coverage": 445
+    }
+  },
+  "shared-referee-full-mode-20261123": {
+    "hard_seconds": 450,
+    "allocated_seconds": {
+      "audit-full-mode-baseline": 450
+    }
+  },
+  "full-mode-dual-pressure-20261123": {
+    "hard_seconds": 445,
+    "allocated_seconds": {
+      "audit-full-mode-dual-pressure": 445
+    }
+  },
+  "full-mode-replay-validity-20261123": {
+    "hard_seconds": 180,
+    "allocated_seconds": {
+      "audit-full-mode-route-replies": 180
+    }
+  },
+  "full-mode-formation-interactions-20261123": {
+    "hard_seconds": 510,
+    "allocated_seconds": {
+      "audit-full-mode-formation-interactions": 510
+    }
+  },
+  "full-mode-route-value-20261123": {
+    "hard_seconds": 470,
+    "allocated_seconds": {
+      "audit-full-mode-defense-team-value": 470
+    }
+  },
+  "full-mode-mine-resource-routes-20261124": {
+    "hard_seconds": 150,
+    "allocated_seconds": {
+      "audit-full-mode-mine-resource-routes": 150
+    }
+  },
+  "full-mode-natural-route-replanning-20261124": {
+    "hard_seconds": 470,
+    "allocated_seconds": {
+      "audit-full-mode-natural-route-replanning": 470
+    }
+  },
+  "full-mode-team-relay-20261124": {
+    "hard_seconds": 145,
+    "allocated_seconds": {
+      "audit-full-mode-team-relay": 145
+    }
+  },
+  "heuristic-collision-semantics-20261124": {
+    "hard_seconds": 465,
+    "allocated_seconds": {
+      "audit-heuristic-collision-semantics": 465
+    }
+  },
+  "visible-team-settlement-20261124": {
+    "hard_seconds": 465,
+    "allocated_seconds": {
+      "audit-full-mode-visible-terminal-priority": 465
+    }
+  },
+  "natural-visible-team-relay-20261124": {
+    "hard_seconds": 210,
+    "allocated_seconds": {
+      "audit-full-mode-relay-setup-and-conversion": 210
+    }
+  },
+  "full-mode-computation-value-20261124": {
+    "hard_seconds": 515,
+    "allocated_seconds": {
+      "audit-full-mode-reply-budget-allocation": 515
+    }
+  },
+  "full-mode-relay-factorial-20261124": {
+    "hard_seconds": 200,
+    "allocated_seconds": {
+      "audit-relay-opening-and-adaptive-continuation": 200
+    }
+  },
+  "full-mode-counterreply-retention-20261124": {
+    "hard_seconds": 465,
+    "allocated_seconds": {
+      "audit-wide-candidate-counterreply-and-retention": 465
+    }
+  },
+  "full-mode-reply-window-student-20261124": {
+    "hard_seconds": 220,
+    "allocated_seconds": {
+      "audit-action-conditioned-reply-learning": 220
+    }
+  },
+  "full-mode-dynamic-reply-takeover-20261124": {
+    "hard_seconds": 220,
+    "allocated_seconds": {
+      "iterate-reply-window-student-on-actual-errors": 220
+    }
+  },
+  "full-mode-student-candidate-coverage-20261124": {
+    "hard_seconds": 200,
+    "allocated_seconds": {
+      "compare-bounded-student-candidate-coverage": 200
+    }
+  },
+  "full-mode-ordinary-evolution-20261124": {
+    "hard_seconds": 220,
+    "allocated_seconds": {
+      "learn-from-matched-student-rank-disagreements": 220
+    }
+  },
+  "full-mode-engineer-formation-20261124": {
+    "hard_seconds": 210,
+    "allocated_seconds": {
+      "compare-engineer-deployment-student-interaction": 210
+    }
+  },
+  "full-mode-quiet-options-20261124": {
+    "hard_seconds": 220,
+    "allocated_seconds": {
+      "compare-quiet-options-with-local-search": 220
+    }
+  },
+  "full-mode-visited-reply-value-20261124": {
+    "hard_seconds": 230,
+    "allocated_seconds": {
+      "audit-student-visited-full-mode-reply-value": 230
+    }
+  },
+  "full-mode-progress-telemetry-20261124": {
+    "hard_seconds": 230,
+    "allocated_seconds": {
+      "replay-full-mode-progress-telemetry": 230
+    }
+  },
+  "full-mode-local-lesson-cycle-20261124": {
+    "hard_seconds": 240,
+    "allocated_seconds": {
+      "screen-and-replay-local-full-mode-lessons": 240
+    }
+  },
+  "full-mode-student-lesson-credit-20261124": {
+    "hard_seconds": 230,
+    "allocated_seconds": {
+      "isolate-full-mode-student-lesson-credit": 230
+    }
+  },
+  "full-mode-paired-preference-retention-20261124": {
+    "hard_seconds": 240,
+    "allocated_seconds": {
+      "match-preference-learning-with-policy-retention": 240
+    }
+  },
+  "full-mode-learned-leaf-value-20261124": {
+    "hard_seconds": 310,
+    "allocated_seconds": {
+      "train-and-calibrate-full-mode-leaf-value": 310
+    }
+  },
+  "full-mode-local-experience-reanalysis-20261124": {
+    "hard_seconds": 320,
+    "allocated_seconds": {
+      "reanalyse-versioned-full-mode-teacher-lessons": 320
+    }
+  },
+  "full-mode-reply-diversity-factorial-20261124": {
+    "hard_seconds": 280,
+    "allocated_seconds": {
+      "cross-reply-diversity-with-extension": 280
+    }
+  },
+  "full-mode-residual-20261124": {
+    "hard_seconds": 300,
+    "allocated_seconds": {
+      "calibrate-regularized-leaf-residual-across-policy-tables": 300
+    }
+  },
+  "full-mode-residual-recovery-20261124": {
+    "hard_seconds": 300,
+    "allocated_seconds": {
+      "verify-repaired-leaf-residual-and-three-case-probe": 300
+    }
+  },
+  "full-mode-active-runtime-20261124": {
+    "hard_seconds": 400,
+    "allocated_seconds": {
+      "prove-isolated-active-full-mode-runtime": 400
+    }
+  },
+  "full-mode-active-runtime-recovery-20261124": {
+    "hard_seconds": 400,
+    "allocated_seconds": {
+      "verify-isolated-active-runtime-with-windows-build": 400
+    }
+  },
+  "full-mode-checkpoint-replay-20261124": {
+    "hard_seconds": 450,
+    "allocated_seconds": {
+      "resume-isolated-full-mode-training-checkpoint": 450
+    }
+  },
+  "portable-product-shadow-parity": {
+    "hard_seconds": 450,
+    "allocated_seconds": {
+      "validate-product-shadow-after-startup-fix": 450
+    }
+  },
+  "shared-student-preference-saturation": {
+    "hard_seconds": 190,
+    "allocated_seconds": {
+      "audit-logit-preference-score-saturation": 190
+    }
+  },
+  "full-mode-research-student-inheritance": {
+    "hard_seconds": 350,
+    "allocated_seconds": {
+      "verify-inheritance-with-matched-frozen-controls": 350
+    }
+  },
+  "full-mode-frozen-third-student-confirmation": {
+    "hard_seconds": 220,
+    "allocated_seconds": {
+      "confirm-third-inherited-student-on-fresh-full-openings": 220
+    }
+  },
+  "full-mode-ranking-attribution-and-reference": {
+    "hard_seconds": 1450,
+    "allocated_seconds": {
+      "locate-third-table-inherited-student-regressions": 380,
+      "verify-third-table-scoring-and-reference": 380,
+      "complete-third-table-scoring-and-reference": 360,
+      "confirm-actual-scoring-splits-and-reference-search": 330
+    }
+  },
+  "full-mode-preference-at-matched-step-size": {
+    "hard_seconds": 170,
+    "allocated_seconds": {
+      "compare-matched-preference-objective-updates": 170
+    }
+  },
+  "six-ply-teacher-score-term-contrast": {
+    "hard_seconds": 660,
+    "allocated_seconds": {
+      "isolate-six-ply-teacher-terms-and-test-active-replies": 330,
+      "verify-six-ply-teacher-terms-and-active-responses": 330
+    }
+  },
+  "full-mode-multi-candidate-and-terminal-value-learning": {
+    "hard_seconds": 270,
+    "allocated_seconds": {
+      "compare-terminal-value-and-multi-candidate-lesson-training": 270
+    }
+  },
+  "matched-coverage-and-depth-after-score-review": {
+    "hard_seconds": 290,
+    "allocated_seconds": {
+      "compare-matched-search-budget-and-conditional-label-coverage": 290
+    }
+  },
+  "four-dark-information-consumption-and-leakage": {
+    "hard_seconds": 700,
+    "allocated_seconds": {
+      "audit-dark-observation-history-and-joint-world-policy": 350,
+      "verify-four-dark-information-and-all-actor-controls": 350
+    }
+  },
+  "four-dark-bomb-conditional-calibration": {
+    "hard_seconds": 350,
+    "allocated_seconds": {
+      "calibrate-decision-relevant-dark-bomb-branches": 350
+    }
+  },
+  "dark-search-world-reply-and-depth-budget": {
+    "hard_seconds": 350,
+    "allocated_seconds": {
+      "compare-dark-search-budget-on-action-sensitive-roots": 350
+    }
+  },
+  "dark-formation-matching-and-allocation-cross": {
+    "hard_seconds": 350,
+    "allocated_seconds": {
+      "audit-dark-formation-library-and-search-cross": 350
+    }
+  },
+  "dark-conditional-world-source": {
+    "hard_seconds": 350,
+    "allocated_seconds": {
+      "compare-dark-formation-world-sources": 350
+    }
+  },
+  "dark-reply-checkpoint-factorial": {
+    "hard_seconds": 530,
+    "allocated_seconds": {
+      "audit-dark-response-versus-leaf-value": 290,
+      "audit-dark-response-versus-leaf-value-rescreen": 240
+    }
+  },
+  "dark-opening-one-intervention": {
+    "hard_seconds": 290,
+    "allocated_seconds": {
+      "audit-dark-opening-reply-value-reach": 290
+    }
+  },
+  "dark-ordinary-trigger-window": {
+    "hard_seconds": 290,
+    "allocated_seconds": {
+      "compare-dark-reply-opening-windows": 290
+    }
+  },
+  "dark-strict-witness-first-failure": {
+    "hard_seconds": 240,
+    "allocated_seconds": {
+      "audit-dark-midgame-strict-witness-loss": 240
+    }
+  },
+  "four-dark-ordinary-outcome-cycle": {
+    "hard_seconds": 290,
+    "allocated_seconds": {
+      "restore-four-dark-ordinary-learning": 290
+    }
+  },
+  "dark-archive-public-flag-replay-gap": {
+    "hard_seconds": 240,
+    "allocated_seconds": {
+      "repair-dark-flag-retirement-evidence": 240
+    }
+  },
+  "dark-ordinary-inherited-versus-reset": {
+    "hard_seconds": 250,
+    "allocated_seconds": {
+      "compare-dark-ordinary-inheritance": 250
+    }
+  },
+  "dark-first-loss-move-versus-policy": {
+    "hard_seconds": 290,
+    "allocated_seconds": {
+      "audit-dark-ordinary-student-first-loss": 290
+    }
+  },
+  "dark-active-training-data-checks": {
+    "hard_seconds": 200,
+    "allocated_seconds": {
+      "detect-four-dark-learning-data-regressions": 200
+    }
+  },
+  "dark-ordinary-versus-teacher-increment": {
+    "hard_seconds": 380,
+    "allocated_seconds": {
+      "compare-four-dark-teacher-increments": 380
+    }
+  },
+  "dark-ordinary-learning-phase-coverage": {
+    "hard_seconds": 360,
+    "allocated_seconds": {
+      "compare-four-dark-ordinary-phase-coverage": 360
+    }
+  },
+  "dark-ordinary-historical-peer-transfer": {
+    "hard_seconds": 380,
+    "allocated_seconds": {
+      "check-four-dark-frozen-historical-peer-transfer": 380
+    }
+  },
+  "dark-mixed-partner-course": {
+    "hard_seconds": 340,
+    "allocated_seconds": {
+      "compare-four-dark-mixed-partner-experience": 340
+    }
+  },
+  "dark-partner-support-causal": {
+    "hard_seconds": 360,
+    "allocated_seconds": {
+      "audit-four-dark-partner-support-decisions": 360
+    }
+  },
+  "dark-public-support-conditions": {
+    "hard_seconds": 360,
+    "allocated_seconds": {
+      "validate-four-dark-public-recapture-conditions": 360
+    }
+  },
+  "dark-post-reply-factorial": {
+    "hard_seconds": 400,
+    "allocated_seconds": {
+      "audit-four-dark-post-reply-replanning": 400
+    }
+  },
+  "dark-post-reply-matched-work": {
+    "hard_seconds": 420,
+    "allocated_seconds": {
+      "compare-four-dark-matched-replanning-budget": 420
+    }
+  },
+  "dark-post-reply-preference-qualification": {
+    "hard_seconds": 460,
+    "allocated_seconds": {
+      "qualify-four-dark-post-reply-training": 460
+    }
+  },
+  "dark-rollout-resource-distribution": {
+    "hard_seconds": 410,
+    "allocated_seconds": {
+      "audit-four-dark-rollout-response-distribution": 410
+    }
+  },
+  "dark-seat-window-nomination": {
+    "hard_seconds": 410,
+    "allocated_seconds": {
+      "audit-four-dark-seat-aware-candidates": 410
+    }
+  },
+  "dark-relative-value-versus-ranking": {
+    "hard_seconds": 410,
+    "allocated_seconds": {
+      "compare-four-dark-counterfactual-value-learning": 410
+    }
+  },
+  "dark-rollout-reference-repeatability": {
+    "hard_seconds": 200,
+    "allocated_seconds": {
+      "audit-four-dark-reference-repeatability": 200
+    }
+  },
+  "dark-information-stratification": {
+    "hard_seconds": 400,
+    "allocated_seconds": {
+      "audit-four-dark-stratified-teacher-reference": 400
+    }
+  },
+  "dark-decision-pair-coverage": {
+    "hard_seconds": 420,
+    "allocated_seconds": {
+      "compare-four-dark-broad-and-deep-paired-learning": 420
+    }
+  },
+  "dark-effective-route-interception": {
+    "hard_seconds": 380,
+    "allocated_seconds": {
+      "audit-four-dark-effective-gate-timing": 380
+    }
+  },
+  "dark-effective-route-window-contract": {
+    "hard_seconds": 760,
+    "allocated_seconds": {
+      "verify-four-dark-gate-timing-boundaries": 380,
+      "verify-four-dark-gate-timing-boundaries-normalized": 380
+    }
+  },
+  "dark-partner-resource-consumption": {
+    "hard_seconds": 960,
+    "allocated_seconds": {
+      "audit-four-dark-partner-resource-consumption": 420,
+      "audit-four-dark-partner-resource-consumption-verified": 420
+    }
+  },
+  "dark-bounded-ordinary-exploration": {
+    "hard_seconds": 960,
+    "allocated_seconds": {
+      "compare-four-dark-bounded-ordinary-exploration": 420
+    }
+  },
+  "dark-historical-asset-inheritance": {
+    "hard_seconds": 1260,
+    "allocated_seconds": {
+      "verify-four-dark-historical-inheritance": 420
+    }
+  },
+  "dark-historical-nomination-reuse": {
+    "hard_seconds": 840,
+    "allocated_seconds": {
+      "test-four-dark-historical-nominations": 420,
+      "verify-four-dark-action-level-nomination": 420
+    }
+  },
+  "dark-historical-omitted-contact-outcomes": {
+    "hard_seconds": 300,
+    "allocated_seconds": {
+      "compare-four-dark-omitted-capture-outcomes": 300
+    }
+  },
+  "dark-exploration-first-loss-causality": {
+    "hard_seconds": 300,
+    "allocated_seconds": {
+      "audit-four-dark-exploration-first-losses": 300
+    }
+  },
+  "dark-historical-action-tapes": {
+    "hard_seconds": 300,
+    "allocated_seconds": {
+      "replay-four-dark-archived-action-tapes": 300
+    }
+  },
+  "dark-audited-history-reuse": {
+    "hard_seconds": 300,
+    "allocated_seconds": {
+      "train-four-dark-on-audited-historical-courses": 300
+    }
+  },
+  "dark-coverage-origin-factorial": {
+    "hard_seconds": 300,
+    "allocated_seconds": {
+      "test-four-dark-history-coverage-vs-return-shift": 300
+    }
+  },
+  "dark-feature-correction-lineage": {
+    "hard_seconds": 300,
+    "allocated_seconds": {
+      "trace-four-dark-reencoded-sample-impact": 300
+    }
+  },
+  "dark-ability-retention-baseline": {
+    "hard_seconds": 300,
+    "allocated_seconds": {
+      "audit-four-dark-ability-retention-on-fixed-roots": 300
+    }
+  },
+  "cooperation-credit-20261125": {
+    "hard_seconds": 580,
+    "allocated_seconds": {
+      "verify-four-dark-proof-decision-team-transfer": 580
+    }
+  },
+  "practice-flag-save-window-20261125": {
+    "hard_seconds": 230,
+    "allocated_seconds": {
+      "audit-four-dark-practice-flag-save-window": 230
+    }
+  },
+  "public-defense-script-20261125": {
+    "hard_seconds": 580,
+    "allocated_seconds": {
+      "audit-public-flag-defense-witness-discrimination": 580
+    }
+  },
+  "terminal-defense-script-20261125": {
+    "hard_seconds": 570,
+    "allocated_seconds": {
+      "compare-public-defense-script-order-to-terminal": 570
+    }
+  },
+  "public-flag-reply-nomination-20261126": {
+    "hard_seconds": 900,
+    "allocated_seconds": {
+      "test-publicly-verifiable-flag-defense-nomination": 655
+    }
+  },
+  "flag-pressure-attribution-20261126": {
+    "hard_seconds": 650,
+    "allocated_seconds": {
+      "attribute-public-flag-reply-and-offensive-pressure": 570
+    }
+  },
+  "trusted-arena-counterplay-20261129": {
+    "hard_seconds": 585,
+    "allocated_seconds": {
+      "locate-earliest-actionable-counterplay-under-tactical-pressure": 585
+    }
+  },
+  "trusted-arena-feedback-20261129": {
+    "hard_seconds": 440,
+    "allocated_seconds": {
+      "verify-trusted-development-feedback-turn-boundary": 440
+    }
+  },
+  "early-quiet-adaptive-replies": {
+    "hard_seconds": 210,
+    "allocated_seconds": {
+      "verify-earlier-public-quiet-counterplay-under-adaptive-replies": 210
+    }
+  },
+  "grandmaster-real-formation-v4": {
+    "hard_seconds": 270,
+    "allocated_seconds": {
+      "compare-grandmaster-v4-on-frozen-real-formations": 270
+    }
+  },
+  "jq-public-policy-generation-first-loop": {
+    "hard_seconds": 530,
+    "allocated_seconds": {
+      "verify-first-native-public-policy-generation": 530
+    }
+  },
+  "compare-public-teacher-root-triggers": {
+    "hard_seconds": 160,
+    "allocated_seconds": {
+      "compare-public-triggered-teacher-root-selection": 160
+    }
+  },
+  "public-paired-teacher-compatibility": {
+    "hard_seconds": 165,
+    "allocated_seconds": {
+      "audit-teacher-preferences-across-compatible-worlds": 165
+    }
+  },
+  "public-teacher-counterplay-support": {
+    "hard_seconds": 165,
+    "allocated_seconds": {
+      "audit-public-teacher-counterplay-support": 165
+    }
+  },
+  "public-teacher-first-reply-conversion": {
+    "hard_seconds": 165,
+    "allocated_seconds": {
+      "audit-public-teacher-first-reply-conversion": 165
+    }
+  },
+  "single-world-policy-label-quarantine": {
+    "hard_seconds": 455,
+    "allocated_seconds": {
+      "quarantine-single-world-teacher-policy-labels": 455
+    }
+  },
+  "single-world-quarantine-gate-recovery": {
+    "hard_seconds": 30,
+    "allocated_seconds": {
+      "verify-quarantine-gate-receipts": 30
+    }
+  },
+  "isolate-public-value-fit": {
+    "hard_seconds": 455,
+    "allocated_seconds": {
+      "isolate-value-fit-from-public-policy": 455
+    }
+  },
+  "compare-game-balanced-public-value-calibration": {
+    "hard_seconds": 150,
+    "allocated_seconds": {
+      "compare-game-balanced-public-value-calibration": 150
+    }
+  },
+  "compare-full-public-v3-continuation": {
+    "hard_seconds": 245,
+    "allocated_seconds": {
+      "compare-full-public-v3-continuation": 245
+    }
+  },
+  "compare-matched-v3-partner-continuation": {
+    "hard_seconds": 535,
+    "allocated_seconds": {
+      "compare-matched-v3-partner-continuation": 535
+    }
+  },
+  "audit-short-horizon-public-teacher-discrimination": {
+    "hard_seconds": 160,
+    "allocated_seconds": {
+      "audit-short-horizon-public-teacher-discrimination": 160
+    }
+  },
+  "isolate-focal-policy-in-frozen-v3-continuation": {
+    "hard_seconds": 245,
+    "allocated_seconds": {
+      "isolate-focal-policy-in-frozen-v3-continuation": 245
+    }
+  },
+  "probe-public-v3-policy-imitation": {
+    "hard_seconds": 520,
+    "allocated_seconds": {
+      "probe-public-v3-policy-imitation": 520
+    }
+  },
+  "audit-public-imitation-on-student-trajectories": {
+    "hard_seconds": 190,
+    "allocated_seconds": {
+      "audit-public-imitation-on-student-trajectories": 190
+    }
+  },
+  "verify-public-target-action-context": {
+    "hard_seconds": 450,
+    "allocated_seconds": {
+      "verify-public-target-action-context": 450
+    }
+  },
+  "ablate-public-target-context-on-shared-teacher-data": {
+    "hard_seconds": 245,
+    "allocated_seconds": {
+      "ablate-public-target-context-on-shared-teacher-data": 245
+    }
+  },
+  "audit-public-early-pressure-counterplay": {
+    "hard_seconds": 240,
+    "allocated_seconds": {
+      "audit-public-early-pressure-counterplay": 240
+    }
+  },
+  "run-isolated-m1-combination-prototype": {
+    "hard_seconds": 1500,
+    "allocated_seconds": {
+      "run-isolated-m1-combination-prototype": 1500
+    }
+  },
+  "review-m1-policy-value-split": {
+    "hard_seconds": 90,
+    "allocated_seconds": {
+      "review-m1-policy-value-split": 90
+    }
+  },
+  "fit-compact-public-value-wave1": {
+    "hard_seconds": 1500,
+    "allocated_seconds": {
+      "fit-compact-public-value-wave1": 1500
+    }
+  },
+  "wave1-policy-kernel-ablation": {
+    "hard_seconds": 1200,
+    "allocated_seconds": {
+      "wave1-policy-kernel-ablation": 1200
+    }
+  },
+  "wave1-policy-training-layout-ablation": {
+    "hard_seconds": 1200,
+    "allocated_seconds": {
+      "wave1-policy-training-layout-ablation": 1200
+    }
+  },
+  "wave1-policy-context-generalization": {
+    "hard_seconds": 1200,
+    "allocated_seconds": {
+      "wave1-policy-context-generalization": 1200
+    }
+  },
+  "wave2-frozen-value-gate": {
+    "hard_seconds": 1200,
+    "allocated_seconds": {
+      "review-wave1-value-gate": 1200
+    }
+  },
+  "fit-wave2-public-belief": {
+    "hard_seconds": 1500,
+    "allocated_seconds": {
+      "fit-wave2-public-belief": 1500
+    }
+  },
+  "resume-wave2-belief-held-score": {
+    "hard_seconds": 300,
+    "allocated_seconds": {
+      "resume-wave2-belief-held-score": 300
+    }
+  },
+  "fit-wave2-dual-profile-policy": {
+    "hard_seconds": 1500,
+    "allocated_seconds": {
+      "fit-wave2-dual-profile-policy": 1500
+    }
+  },
+  "evaluate-wave2-dual-profile-policy": {
+    "hard_seconds": 1500,
+    "allocated_seconds": {
+      "evaluate-wave2-dual-profile-policy": 1500
+    }
+  },
+  "wave3-frozen-value-leaf-search": {
+    "hard_seconds": 1500,
+    "allocated_seconds": {
+      "review-wave2-strong-baseline": 1500
+    }
+  },
+  "fit-wave3-v3-residual-spsa": {
+    "hard_seconds": 1200,
+    "allocated_seconds": {
+      "fit-wave3-v3-residual-spsa": 1200
+    }
+  },
+  "resume-wave3-v3-residual-spsa": {
+    "hard_seconds": 1200,
+    "allocated_seconds": {
+      "resume-wave3-v3-residual-spsa": 1200
+    }
+  },
+  "select-wave3-v3-residual": {
+    "hard_seconds": 1200,
+    "allocated_seconds": {
+      "select-wave3-v3-residual": 1200
+    }
+  },
+  "evaluate-wave3-residual-reference": {
+    "hard_seconds": 1200,
+    "allocated_seconds": {
+      "evaluate-wave3-residual-reference": 1200
+    }
+  },
+  "evaluate-wave3-residual-partners": {
+    "hard_seconds": 1200,
+    "allocated_seconds": {
+      "evaluate-wave3-residual-partners": 1200
+    }
+  },
+  "wave4-v5-gate": {
+    "hard_seconds": 580,
+    "allocated_seconds": {
+      "wave4-v5-gate": 580
+    }
+  },
+  "wave4-v5-dark-dev": {
+    "hard_seconds": 1035,
+    "allocated_seconds": {
+      "wave4-v5-dark-dev": 1035
+    }
+  },
+  "wave4-v5-dark-new": {
+    "hard_seconds": 945,
+    "allocated_seconds": {
+      "wave4-v5-dark-new": 945
+    }
+  },
+  "wave4-v5-reveal-dev": {
+    "hard_seconds": 945,
+    "allocated_seconds": {
+      "wave4-v5-reveal-dev": 945
+    }
+  },
+  "wave4-v5-reveal-new": {
+    "hard_seconds": 945,
+    "allocated_seconds": {
+      "wave4-v5-reveal-new": 945
+    }
+  },
+  "wave4-v5-scorecard": {
+    "hard_seconds": 415,
+    "allocated_seconds": {
+      "wave4-v5-scorecard": 415
+    }
+  },
+  "wave4-v5-regression-recheck": {
+    "hard_seconds": 325,
+    "allocated_seconds": {
+      "wave4-v5-regression-recheck": 325
+    }
+  },
+  "wave5-ablate-dark-dev-single": {
+    "hard_seconds": 1160,
+    "allocated_seconds": {
+      "wave5-ablate-dark-dev-single": 1160
+    }
+  },
+  "wave5-ablate-dark-dev-mirror": {
+    "hard_seconds": 580,
+    "allocated_seconds": {
+      "wave5-ablate-dark-dev-mirror": 580
+    }
+  },
+  "wave5-ablate-reveal-dev-mirror": {
+    "hard_seconds": 580,
+    "allocated_seconds": {
+      "wave5-ablate-reveal-dev-mirror": 580
+    }
+  },
+  "wave5-ablate-dark-new-single": {
+    "hard_seconds": 870,
+    "allocated_seconds": {
+      "wave5-ablate-dark-new-single": 870
+    }
+  },
+  "wave5-ablation-score": {
+    "hard_seconds": 100,
+    "allocated_seconds": {
+      "wave5-ablation-score": 100
+    }
+  },
+  "wave5-gate": {
+    "hard_seconds": 590,
+    "allocated_seconds": {
+      "wave5-gate": 590
+    }
+  },
+  "wave5-expanded-roots": {
+    "hard_seconds": 280,
+    "allocated_seconds": {
+      "wave5-expanded-roots": 280
+    }
+  },
+  "wave5-confirm-dev-dark": {
+    "hard_seconds": 930,
+    "allocated_seconds": {
+      "wave5-confirm-dev-dark": 930
+    }
+  },
+  "wave5-confirm-dev-reveal": {
+    "hard_seconds": 930,
+    "allocated_seconds": {
+      "wave5-confirm-dev-reveal": 930
+    }
+  },
+  "wave5-confirm-fresh-dark-0": {
+    "hard_seconds": 1240,
+    "allocated_seconds": {
+      "wave5-confirm-fresh-dark-0": 1240
+    }
+  },
+  "wave5-confirm-fresh-dark-1": {
+    "hard_seconds": 1240,
+    "allocated_seconds": {
+      "wave5-confirm-fresh-dark-1": 1240
+    }
+  },
+  "wave5-confirm-fresh-reveal-0": {
+    "hard_seconds": 1240,
+    "allocated_seconds": {
+      "wave5-confirm-fresh-reveal-0": 1240
+    }
+  },
+  "wave5-confirm-fresh-reveal-1": {
+    "hard_seconds": 1240,
+    "allocated_seconds": {
+      "wave5-confirm-fresh-reveal-1": 1240
+    }
+  },
+  "wave5-scorecard": {
+    "hard_seconds": 445,
+    "allocated_seconds": {
+      "wave5-scorecard": 445
+    }
+  },
+  "wave6-technical-gate": {
+    "hard_seconds": 315,
+    "allocated_seconds": {
+      "wave6-technical-gate": 315
+    }
+  },
+  "wave6-nomination-gate": {
+    "hard_seconds": 315,
+    "allocated_seconds": {
+      "wave6-nomination-gate": 315
+    }
+  },
+  "wave6-arena-dark-dev": {
+    "hard_seconds": 930,
+    "allocated_seconds": {
+      "wave6-arena-dark-dev": 930
+    }
+  },
+  "wave6-arena-reveal-dev": {
+    "hard_seconds": 930,
+    "allocated_seconds": {
+      "wave6-arena-reveal-dev": 930
+    }
+  },
+  "wave6-arena-dark-fresh-a": {
+    "hard_seconds": 1240,
+    "allocated_seconds": {
+      "wave6-arena-dark-fresh-a": 1240
+    }
+  },
+  "wave6-arena-dark-fresh-b": {
+    "hard_seconds": 1240,
+    "allocated_seconds": {
+      "wave6-arena-dark-fresh-b": 1240
+    }
+  },
+  "wave6-arena-reveal-fresh-a": {
+    "hard_seconds": 1240,
+    "allocated_seconds": {
+      "wave6-arena-reveal-fresh-a": 1240
+    }
+  },
+  "wave6-arena-reveal-fresh-b": {
+    "hard_seconds": 1240,
+    "allocated_seconds": {
+      "wave6-arena-reveal-fresh-b": 1240
+    }
+  },
+  "wave6-scorecard": {
+    "hard_seconds": 425,
+    "allocated_seconds": {
+      "wave6-scorecard": 425
+    }
+  },
+  "wave7-gate": {
+    "hard_seconds": 330,
+    "allocated_seconds": {
+      "wave7-gate": 330
+    }
+  },
+  "wave7-matches-one": {
+    "hard_seconds": 1650,
+    "allocated_seconds": {
+      "wave7-matches-one": 1650
+    }
+  },
+  "wave7-native-archive": {
+    "hard_seconds": 1320,
+    "allocated_seconds": {
+      "wave7-native-archive": 1320
+    }
+  },
+  "wave7-panel-1": {
+    "hard_seconds": 1650,
+    "allocated_seconds": {
+      "wave7-panel-1": 1650
+    }
+  },
+  "wave7-panel-2": {
+    "hard_seconds": 1650,
+    "allocated_seconds": {
+      "wave7-panel-2": 1650
+    }
+  },
+  "wave7-panel-3": {
+    "hard_seconds": 1650,
+    "allocated_seconds": {
+      "wave7-panel-3": 1650
+    }
+  },
+  "wave7-panel-4": {
+    "hard_seconds": 1650,
+    "allocated_seconds": {
+      "wave7-panel-4": 1650
+    }
+  },
+  "wave7-panel-5": {
+    "hard_seconds": 330,
+    "allocated_seconds": {
+      "wave7-panel-5": 330
+    }
+  },
+  "wave7-mechanisms-and-score": {
+    "hard_seconds": 990,
+    "allocated_seconds": {
+      "wave7-mechanisms-and-score": 990
+    }
+  },
+  "wave7-full-check": {
+    "hard_seconds": 330,
+    "allocated_seconds": {
+      "wave7-full-check": 330
+    }
+  },
+  "wave8-root-gates": {
+    "hard_seconds": 705,
+    "allocated_seconds": {
+      "wave8-root-gates": 705
+    }
+  },
+  "wave8-archive": {
+    "hard_seconds": 1600,
+    "allocated_seconds": {
+      "wave8-archive": 1600
+    }
+  },
+  "wave8-native-review": {
+    "hard_seconds": 1135,
+    "allocated_seconds": {
+      "wave8-native-review": 1135
+    }
+  },
+  "wave8-decision-trace": {
+    "hard_seconds": 250,
+    "allocated_seconds": {
+      "wave8-decision-trace": 250
+    }
+  },
+  "wave8-case-replay": {
+    "hard_seconds": 120,
+    "allocated_seconds": {
+      "wave8-case-replay": 120
+    }
+  },
+  "wave8-full-check": {
+    "hard_seconds": 330,
+    "allocated_seconds": {
+      "wave8-full-check": 330
+    }
+  },
+  "wave9-root-gates": {
+    "hard_seconds": 660,
+    "allocated_seconds": {
+      "wave9-root-gates": 660
+    }
+  },
+  "wave9-decisions": {
+    "hard_seconds": 730,
+    "allocated_seconds": {
+      "wave9-decisions": 730
+    }
+  },
+  "wave9-challenger-pairs": {
+    "hard_seconds": 1650,
+    "allocated_seconds": {
+      "wave9-challenger-pairs": 1650
+    }
+  },
+  "wave9-validation": {
+    "hard_seconds": 940,
+    "allocated_seconds": {
+      "wave9-validation": 940
+    }
+  },
+  "wave9-close-audits": {
+    "hard_seconds": 520,
+    "allocated_seconds": {
+      "wave9-close-audits": 520
+    }
+  },
+  "wave9-joint-outcomes": {
+    "hard_seconds": 310,
+    "allocated_seconds": {
+      "wave9-joint-outcomes": 310
+    }
+  },
+  "wave9-witnessed-replays": {
+    "hard_seconds": 215,
+    "allocated_seconds": {
+      "wave9-witnessed-replays": 215
+    }
+  },
+  "wave9-final-check": {
+    "hard_seconds": 330,
+    "allocated_seconds": {
+      "wave9-final-check": 330
+    }
+  },
+  "wave10-qualification": {
+    "hard_seconds": 180,
+    "allocated_seconds": {
+      "wave10-qualification": 180
+    }
+  },
+  "wave10-packed-gate": {
+    "hard_seconds": 180,
+    "allocated_seconds": {
+      "wave10-packed-gate": 180
+    }
+  },
+  "wave10-arena-v3-dark": {
+    "hard_seconds": 960,
+    "allocated_seconds": {
+      "wave10-arena-v3-dark": 960
+    }
+  },
+  "wave10-arena-v3-reveal": {
+    "hard_seconds": 960,
+    "allocated_seconds": {
+      "wave10-arena-v3-reveal": 960
+    }
+  },
+  "wave10-arena-v7-dark": {
+    "hard_seconds": 960,
+    "allocated_seconds": {
+      "wave10-arena-v7-dark": 960
+    }
+  },
+  "wave10-arena-v7-reveal": {
+    "hard_seconds": 960,
+    "allocated_seconds": {
+      "wave10-arena-v7-reveal": 960
+    }
+  },
+  "wave10-diagnosis": {
+    "hard_seconds": 560,
+    "allocated_seconds": {
+      "wave10-diagnosis": 560
+    }
+  },
+  "wave10-full-check": {
+    "hard_seconds": 330,
+    "allocated_seconds": {
+      "wave10-full-check": 330
+    }
+  },
+  "design-wave11-offline-belief-and-policy-value-pilot": {
+    "hard_seconds": 135,
+    "allocated_seconds": {
+      "design-wave11-offline-belief-and-policy-value-pilot": 135
+    }
+  },
+  "wave11a-dual-rule-search-pilot": {
+    "hard_seconds": 350,
+    "allocated_seconds": {
+      "wave11a-dual-rule-search-pilot": 350
+    }
+  },
+  "wave11a-frozen-research-generations": {
+    "hard_seconds": 260,
+    "allocated_seconds": {
+      "wave11a-frozen-research-generations": 260
+    }
+  },
+  "wave11a-native-worker-throughput": {
+    "hard_seconds": 135,
+    "allocated_seconds": {
+      "wave11a-native-worker-throughput": 135
+    }
+  },
+  "wave11a-instrumented-generation-ledger": {
+    "hard_seconds": 150,
+    "allocated_seconds": {
+      "wave11a-instrumented-generation-ledger": 150
+    }
+  },
+  "wave11a-replay-and-accepted-parent": {
+    "hard_seconds": 160,
+    "allocated_seconds": {
+      "wave11a-replay-and-accepted-parent": 160
+    }
+  },
+  "wave11a-full-regression": {
+    "hard_seconds": 320,
+    "allocated_seconds": {
+      "wave11a-full-regression": 320
+    }
+  },
+  "wave11a-scoped-integration-check": {
+    "hard_seconds": 320,
+    "allocated_seconds": {
+      "wave11a-scoped-integration-check": 320
+    }
+  },
+  "audit-wave11a-draw-root-under-independent-continuations": {
+    "hard_seconds": 1210,
+    "allocated_seconds": {
+      "audit-wave11a-draw-root-under-independent-continuations": 1210
+    }
+  },
+  "stepa-frozen-v3-strength-baseline": {
+    "hard_seconds": 1000,
+    "allocated_seconds": {
+      "stepa-frozen-v3-strength-baseline": 1000
+    }
+  },
+  "stepa-opaque-anchor-verification": {
+    "hard_seconds": 1090,
+    "allocated_seconds": {
+      "stepa-opaque-anchor-verification": 1090
+    }
+  },
+  "stepa-compare-roots-and-anchor-results": {
+    "hard_seconds": 80,
+    "allocated_seconds": {
+      "stepa-compare-roots-and-anchor-results": 80
+    }
+  },
+  "stepa-full-repository-check": {
+    "hard_seconds": 320,
+    "allocated_seconds": {
+      "stepa-full-repository-check": 320
+    }
+  },
+  "b0-verify-m1-input-and-measure-v3": {
+    "hard_seconds": 510,
+    "allocated_seconds": {
+      "b0-verify-m1-input-and-measure-v3": 510
+    }
+  },
+  "b0-frozen-policy-parity-and-paired-arena": {
+    "hard_seconds": 510,
+    "allocated_seconds": {
+      "b0-frozen-policy-parity-and-paired-arena": 510
+    }
+  },
+  "b0-audit-score-actions-and-archive": {
+    "hard_seconds": 90,
+    "allocated_seconds": {
+      "b0-audit-score-actions-and-archive": 90
+    }
+  },
+  "b0-full-repository-verification": {
+    "hard_seconds": 320,
+    "allocated_seconds": {
+      "b0-full-repository-verification": 320
+    }
+  }
+}

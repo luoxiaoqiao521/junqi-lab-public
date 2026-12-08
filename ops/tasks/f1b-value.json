@@ -1,0 +1,20 @@
+{
+  "id": "f1b-value",
+  "baseline": "482ac2d",
+  "allowed": [
+    "docs/REPORTS/f1b-value.md",
+    "docs/TICKET_F1B.md",
+    "experiments/f1",
+    "ops/tasks/f1b-value.json",
+    "sim/f1_value.h",
+    "tests/f1b",
+    "tools/build_targets/f1b_value.target"
+  ],
+  "promotion_allowed": false,
+  "complexity_allowance": {"product_lines": 92},
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

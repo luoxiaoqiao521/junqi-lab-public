@@ -1,0 +1,26 @@
+{
+  "id": "w1b-no-handed-win",
+  "baseline": "798ec2eaaa7707d9db93b57c64235a6f999fc709",
+  "allowed": [
+    "docs/REPORTS/w1b-no-handed-win.md",
+    "docs/TICKET_W1B.md",
+    "ops/tasks/w1b-no-handed-win.json",
+    "sim/decision.h",
+    "sim/immediate_win.h",
+    "sim/ladder.h",
+    "tests/bl/library.cpp",
+    "tests/bl/run.py",
+    "tests/w1b",
+    "tools/build_targets/w1b_no_handed_win.target"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 150
+  },
+  "complexity_reason": "level-2 referee check: avoid moves that hand the next enemy seat an immediate team win (full information)"
+}

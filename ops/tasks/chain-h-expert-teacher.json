@@ -1,0 +1,20 @@
+{
+  "id": "chain-h-expert-teacher",
+  "baseline": "141b91c",
+  "allowed": [
+    ".coreflow",
+    "tools",
+    "tests",
+    "strategy",
+    "sim",
+    "docs/TICKET_CHAIN_H.md",
+    "docs/REPORTS",
+    "ops/tasks/chain-h-expert-teacher.json"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

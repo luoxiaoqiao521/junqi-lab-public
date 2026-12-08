@@ -1,0 +1,8 @@
+{
+  "task": "MVP-M1",
+  "checkpoint": "core_simulation_tests_pass",
+  "machine_complete": false,
+  "tests_passed": true,
+  "full_check": "pending M3",
+  "next": "M2"
+}

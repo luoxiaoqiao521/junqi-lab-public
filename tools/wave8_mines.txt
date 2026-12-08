@@ -1,0 +1,83 @@
+from functools import lru_cache
+from itertools import combinations
+
+REAR=tuple(range(20,30))
+SHAPES=tuple((h,m) for h in (26,28) for m in combinations([n for n in REAR if n!=h],3))
+# The builder substitutes only aggregate counts from the fit split.
+MINE_PRIOR=__FIT_PRIOR__
+MINE_COUNTS=dict(zip(MINE_PRIOR["nodes"],MINE_PRIOR["counts"]))
+NON_SPECIAL=ALL_RANKS & ~3
+
+
+@lru_cache(maxsize=1024)
+def supported_assignment(non_special):
+    return _gcc_arc_consistent_masks((1,2,2,2)+non_special) is not None
+
+
+def formation_posterior(domains):
+    ordinary={}
+    for n,mask in zip(MINE_PRIOR["nodes"],domains):
+        counts=MINE_COUNTS[n]
+        # Conditional frequencies inside the ordinary (non-flag, non-mine) class.
+        weights=[counts[r]+.5 for r in range(2,12)]
+        ordinary[n]=sum(w for r,w in enumerate(weights,2) if mask&(1<<r))/sum(weights)
+    masks=dict(zip(MINE_PRIOR["nodes"],domains))
+    total=0.
+    prob={n:[0.,0.] for n in REAR}
+    for (h,m),frequency in zip(SHAPES,MINE_PRIOR["shape_counts"]):
+        if not masks[h]&1 or any(not masks[k]&2 for k in m):continue
+        others=[n for n in masks if n!=h and n not in m]
+        if any(not masks[n]&NON_SPECIAL for n in others):continue
+        support=tuple(sorted(masks[n]&NON_SPECIAL for n in others))
+        if not supported_assignment(support):continue
+        w=(frequency+.5)*math.prod(ordinary[n] for n in others)
+        total+=w
+        prob[h][0]+=w
+        for n in m:prob[n][1]+=w
+    if not total:return {}
+    return {n:(p[0]/total,p[1]/total) for n,p in prob.items()}
+
+
+class MinePlayer(GrandmasterV5):
+    def __init__(self,init,config=None):
+        super().__init__(init,config)
+        self.mine_contacts=set()
+        self.mine_cache={}
+
+    def observe_event(self,event):
+        ply,actor,a,b,out,*_=event
+        if not self.sync_broken and ply==self.cursor+1 and out==2 and b<120:
+            t=self.board[b]
+            if t==b and b%30>=20 and not self.moved[t]:
+                self.mine_contacts.add(t)
+        super().observe_event(event)
+
+    def posterior_contact(self,a,b,target,old,own_counts):
+        if target<0 or target!=b or self.moved[target] or b>=120 or b%30<20:return old
+        seat=b//30
+        if seat not in self.enemies or self.dom[target]&(self.dom[target]-1)==0:return old
+        probe=False
+        if self.dom[self.board[a]]==1<<PLATOON and own_counts[ENGINEER]<=1 and b%30 in (26,28):
+            other=30*seat+54-b%30
+            # The possible true HQ opposite the probe must still belong to this enemy.
+            mouths=self.hq_mouths[other]
+            probe=(self.board[other]==other and bool(self.dom[other]&1) and
+                   sum(self.board[n]>=0 and tok_owner(self.board[n])==seat and
+                       self.dom[self.board[n]].bit_count()>1 for n in mouths)>=2)
+        if not probe and target not in self.mine_contacts:return old
+        key=tuple(self.dom[30*seat+n] for n in MINE_PRIOR["nodes"])
+        if self.mine_cache.get(seat,(None,))[0]!=key:
+            self.mine_cache[seat]=(key,formation_posterior(key))
+        posterior=self.mine_cache[seat][1]
+        if not posterior:return old
+        pf,pm=posterior[b%30]
+        ordinary=[(r,p) for r,p in old if r>=2]
+        if b%30 in (26,28):
+            ordinary=[(r,MINE_COUNTS[b%30][r]+.5) for r,p in ordinary]
+        denom=sum(p for _,p in ordinary)
+        resid=max(0.,1.-pf-pm)
+        if resid>1e-8 and not denom:return old
+        dist=[(r,p/denom*resid) for r,p in ordinary if denom and resid]
+        dist.extend((r,p) for r,p in ((FLAG,pf),(MINE,pm)) if p>0)
+        self.diagnostics["mine168-probe" if probe else "mine168-repeat"]+=1
+        return dist or old

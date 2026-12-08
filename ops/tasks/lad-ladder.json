@@ -1,0 +1,23 @@
+{
+  "id": "lad-ladder",
+  "baseline": "a427624",
+  "allowed": [
+    "docs/REPORTS/lad-ladder.md",
+    "docs/TICKET_LAD.md",
+    "ops/tasks/lad-ladder.json",
+    "sim/ladder.h",
+    "sim/main.cpp",
+    "tests/lad",
+    "tools/build_targets/lad_ladder.target"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 200
+  },
+  "complexity_reason": "practice-engine ladder command: generator, referee check, minimal counterexample"
+}

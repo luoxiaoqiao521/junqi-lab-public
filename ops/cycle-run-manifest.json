@@ -1,0 +1,358 @@
+{
+  "schema": 1,
+  "run": {
+    "ticket": "audit-cycle-scoring-model-compatibility",
+    "dispatch_head": "ec2fdf876c117247b8e9029573ad2f6c32e7ad37",
+    "source_commit": "fe8529e7d1fab60ff6d816e49d217bfc1677f474",
+    "dispatch_branch": "codex/junqi-cycle-audit-dispatch-20261120",
+    "cwd": "D:/junqi-lab",
+    "worker": "desktop-ipi07n9",
+    "rule": "junqi-serial",
+    "trigger": [
+      "C:/Users/Admin/.agent-autoloop/app/bin/agent-autoloop.cmd",
+      "run",
+      "junqi-serial"
+    ],
+    "successor": {
+      "source": "junqi-local",
+      "type": "junqi.serial.advance",
+      "subject": "junqi-serial"
+    },
+    "known_untracked": [
+      "docs/REPORTS/l2a-run9-blocked.md",
+      "ops/claude-login.ps1",
+      "ops/claude-review.rules.draft.json"
+    ],
+    "receipt_dir": "build/serial/audit-cycle-scoring-model-compatibility-45472c96d3071cab796b"
+  },
+  "environment": {
+    "python": {
+      "exe": "C:/Users/Admin/AppData/Local/Programs/Python/Python312/python.exe",
+      "version": "3.12.0",
+      "numpy": "2.0.0"
+    },
+    "pwsh": {
+      "exe": "C:/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe",
+      "version": "7.6.9"
+    },
+    "node": "24.14.1",
+    "toolchain": {
+      "vcvars64": "C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Auxiliary/Build/vcvars64.bat",
+      "directory_version": "14.40.33807",
+      "flags": [
+        "/std:c++17",
+        "/EHsc",
+        "/W4",
+        "/WX",
+        "/O2",
+        "/MT",
+        "/utf-8"
+      ]
+    },
+    "worker_overrides": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "python_utf8": true
+    }
+  },
+  "strategy": {
+    "encoding": "short-v1",
+    "artifact": "model",
+    "weights": 5,
+    "inactive_probe_slot": 0.0,
+    "parent_sha256": null,
+    "runtime_rosters": [
+      {
+        "variant": 0,
+        "actor": "short-v1",
+        "partner": "random",
+        "enemies": "random/random"
+      },
+      {
+        "variant": 2,
+        "actor": "short-v1",
+        "partner": "random",
+        "enemies": "heuristic-1/heuristic-1; collision-pairs replaces only these scores"
+      }
+    ]
+  },
+  "runtime_rules": {
+    "profile": "embedded archive probe",
+    "seat_order": "per record",
+    "static_steps": 71,
+    "cap": 3000,
+    "reveal_flag_on_marshal_loss": true,
+    "involved_no_move": true,
+    "visibility": "own and public for each seat",
+    "source": [
+      "tests/archive_cycle_exit_options.cpp",
+      "core/rules.h"
+    ],
+    "frozen_model_rules_role": "model_rules"
+  },
+  "pairing": {
+    "mode": [
+      "pairs",
+      "collision-pairs"
+    ],
+    "layout_families": 64,
+    "arms": [
+      "historical quiet exit",
+      "legal quiet return"
+    ],
+    "selection_seeds": [
+      88401,
+      88402
+    ],
+    "continuation_seed": "mix_seed(886101 + ordinal, sample)",
+    "seat_streams": "mix_seed(continuation_seed, 10 + seat)",
+    "samples_per_variant": 12,
+    "ordered_source_keys": [
+      "e25a952b2ebc90210b5e9624b030464687f6963e771e5ddbbb807c92613cfb8f",
+      "faea43fb670b6d0fb4753cf25a255a9bb9d5bc426658bc59745c45998f20b090",
+      "6831f2eb5ccc9cf640b5898048a26ad17abe270678ae7c4b875981cddecb5416",
+      "12b944324baadf9639d4ce913082e86bc8631cb8754ad35f03ff178550dc790a",
+      "ae5a3f351cd424149bd98830b7738e215a466abb7732c75158e7b80e1f0159c9",
+      "07e64d2edbc2698f3543a3f4c351f5a41d277ce6a7d330a08f20814d1ad99394",
+      "6dbf1c08dce7e082f12fa1bceca3c45537cc591e8e46730d69288fb370c9b1a6",
+      "c36ec6cefe97ec5ba45e6bcdf23cec1ebf51fda5698b7e1a7ae86445e0ba0cd3",
+      "e6cbb93b15c9c144b3ec5b31b9d3418128737b418399efb5a35ddf27c588daa7",
+      "e6fc60c803d8df9c70f75b3dd4394058675cf442f1129fda58b02f443a1f8d69",
+      "511f20b42f79803c4a8f7ecf492bc31c0c4f6b1e05b2263e62fbd43ad8f94a35",
+      "5fa90634f273f949e8c91b5b083dcac10d0f3e956821e62733d35c02f3882fa9",
+      "91e637a99590a7b1f3e5e0f80237b378d8049d175a7eee1b9da670dfe72f10e0",
+      "c147d625c19c3c9c1ea7ceb4b713a89fec85546cfc34e187c23e867fb4689d5f",
+      "9cb82ded36d8129131edde963219c8899613c7f226eef688b37f5d8431ad65b4",
+      "aebbfc746b82419e51556522387867d1ee1620e999bfe9de122451fd425239f7",
+      "ccef5ab9b5c9938badea9448521b19624afef4cef6f32ef9db69d786b2b6867f",
+      "4d6f2367d29014a7e102fab3e7e2948082798831a9ef3d5e7b0cd313aeca7482",
+      "1af8e6a5ffbf3c409f0a5a99e4d501ec8d0774179f93cfff8841f0c82116e6d3",
+      "b7776e717b0c2dccbaa7c61a163fcaa6f28e3674cd0d9e587716bee8aa59eaa3",
+      "a031b524c43d04dc8f4a752fae31b7457c1364b48ee6e7eada636c121e88892a",
+      "f40ac242f1bde6afdf07affed5027e7c1e2c8ad76c32fc6d398abc3ea276056d",
+      "0c1b59644f586ec1154e947afbdd929d529bdb84412b6fff0ae61517e29dfa40",
+      "b41af564148db820b551106daea57bbd26c291d88c42ed55683e7551a29169c6",
+      "e3c61d6304c4d8ebefe8ceced51ba4e9eff7ba0f395d41ff6c2f929d8abe59ac",
+      "ba844075e681ccc1d1b670053a29a1486059173044245d90902d0b73be06d3e3",
+      "4645b57b1a9aedb2ab4906bdb89dc3da75d211ca3de068a358f1a29ac9b4a37b",
+      "abdb1a5deb1edce953d3dc59eff08ab01138f8effc829bb52098cabb7cd1e14c",
+      "8e000b1dc70b272fef62639ac8b58b9fe2c0866462cf28496f12a878571ee9b9",
+      "6dc5f36c76c4eff6fefeb4e6ed8f27505b41949607ef55179a2aa87d629e0fa2",
+      "7935810688afbde71d420cc81560abf17fa086fa9bd4d74f8ab569214e5c684b",
+      "523bfed2160c8ab262a6844e75f9b07663911cd04ada0130ba5e886a47b2c54d",
+      "28d56f390e110b3a6004fbd83b7931098231d95f463e63b8973c928159677997",
+      "67f5464679bfba6932120028145127e3c9a723fccec5218fda2d902f3b187b4a",
+      "60eff71a967c6c5fdafb5dc9aeade5042720f7c8025ea8742f58722423bf172b",
+      "dd321f6298fe588bbf3ff3e64ecd7d06a46f07baacb7b1c3919ebe4e852da7fa",
+      "b25da12ea9bc9c1cd0c6ec85310f35349e42032d81eaded42abae5888187408a",
+      "887aa2aebb0f70803d532954a9e57fa9ab0fd70a36b11c920bee1b46b49244ec",
+      "741e92b4581fc49fa415d8933ee8b944b9df35eb85b2a93bb42fae6424c09a6b",
+      "6a6e602d13b6ec84f12a96d28ea37f627b08bd3ee9e95e86a2e765b41bc826b2",
+      "f50f06af06b590bab9bd28070a53b5fe471bfe684c4c1c7176f04b6e1d84e52a",
+      "c25d0f387a7482d21d991a1ebbdf22c27781347e79b11ed250603f3d709d82bd",
+      "358b6dff7e267c4de4e0d049ba5d9b05b0aab46b962af997de18b4468a14c3b5",
+      "48452961975509c47a73330024e7162e447fe83545f998693c848da440cdd191",
+      "1e87744e60c67e1cabef24cef71bf81f55448344aab76eb472bf17a1e09ed0e8",
+      "1b1870ef1ecc4e040f2cb1ef7a5a140ba1eb490cef98edc5912a65a5c4b1956b",
+      "f6ad5af372c8ff620c2314a8ec0b6f20465bf99c3b810e3341f853fd0af699f5",
+      "db2e5dfffb460940d43adbdcd7b65ea23423599f17d6a2364926306a5cef5652",
+      "09c9f07bb3f5cfd8b016a55869fade71e4a1357d87d583c03707bffaee1196e7",
+      "e698bad716663487094bde72125a98141d3ba226560d72bae57faa768814eef9",
+      "8d8fd5d0436dd70beef1554c981aba80e7b674323e26d4238bfd1e0751dc3f19",
+      "facf278184a0218e4c1fe36a863e8a210b3338b87e0cf0c2f72c9dbeff841cc3",
+      "14e20c9cd064256a7fa6838a2c7fff8d66bf09cf1f5bb1fc551c9246c694d75e",
+      "dfca70fe05507f370c74a5f8067a3a0f1c9c9a32bb2c76c432bec532346f7b9f",
+      "f9a73c50d6d4c382e9541cff0f9844dead945e5c5a7285a905d361300d3d3b6a",
+      "1adf9e774efea039eb611c6a786df608961d889a7ca89630cf4a70f68c8efe47",
+      "eb582f600c13d47a0e7a5c3439df96777c4fee3ac6a58b234db6f700f25a89ee",
+      "0a36a77b379561d7eb2187db82969ccf6a529a43c295c8d6397f5fe2893a732e",
+      "785940bbe8f0117c7debefc0f76f5845f0eca67d46853cd2018e2696a5674991",
+      "584fd91ae58842abddfd33abe75d12bd1ca24985ede3208601a78d8f22a86525",
+      "081241cd34aa4d0297d71f5701f64da754724796cc07b77860a9cf3ab9daa1a8",
+      "68417a48a851334b03434913895e11bf3a269c58f8ee531fe0f963e51f4c6ac1",
+      "d0fccd40e49f9785d38b4d81897d6ade8413d07698b830b66590e46ae37c7e30",
+      "6a8b3ea7f76f3f752d6fc0e4151ae8e7dedb6bb3c8d2de6ba652b3722b0aede7"
+    ],
+    "cutoff": "unknown team result",
+    "interval": "layout-block bootstrap; Random(88457), 2000 resamples"
+  },
+  "stages": [
+    {
+      "index": 0,
+      "autoloop_run": 307,
+      "argv": [
+        "C:/Users/Admin/AppData/Local/Programs/Python/Python312/python.exe",
+        "-X",
+        "utf8",
+        "tools/audit_cycle_scoring_model.py"
+      ],
+      "receipt": "build/serial/audit-cycle-scoring-model-compatibility-45472c96d3071cab796b/0.json",
+      "log": "build/serial/audit-cycle-scoring-model-compatibility-45472c96d3071cab796b/0.log",
+      "kind": "python",
+      "seconds": 240,
+      "name": "review-frozen-inputs-and-measure-collision-sensitivity",
+      "script": "tools/audit_cycle_scoring_model.py"
+    },
+    {
+      "index": 1,
+      "autoloop_run": 308,
+      "argv": [
+        "C:/Users/Admin/AppData/Local/Programs/Python/Python312/python.exe",
+        "-X",
+        "utf8",
+        "tools/audit_cycle_scoring_model.py",
+        "audit"
+      ],
+      "receipt": "build/serial/audit-cycle-scoring-model-compatibility-45472c96d3071cab796b/1.json",
+      "log": "build/serial/audit-cycle-scoring-model-compatibility-45472c96d3071cab796b/1.log",
+      "kind": "python",
+      "seconds": 90,
+      "name": "inspect-frozen-inputs-paired-outputs-and-rejected-models",
+      "args": [
+        "audit"
+      ],
+      "script": "tools/audit_cycle_scoring_model.py"
+    },
+    {
+      "index": 2,
+      "autoloop_run": 309,
+      "argv": [
+        "C:/Users/Admin/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe",
+        "-NoProfile",
+        "-File",
+        "tools/check.ps1"
+      ],
+      "receipt": "build/serial/audit-cycle-scoring-model-compatibility-45472c96d3071cab796b/2.json",
+      "log": "build/serial/audit-cycle-scoring-model-compatibility-45472c96d3071cab796b/2.log",
+      "kind": "check",
+      "seconds": 265,
+      "name": "check-goldens-and-task-scope"
+    }
+  ],
+  "assets": [
+    {
+      "role": "source_locator",
+      "sha256": "be4c6cfdbecfc978bdd7d4282086f2d825d057fa31758d813f3208f46e450991",
+      "recover": "restore the local input locator from the archived lab artifacts",
+      "path": "build/jgs-evidence-input.json"
+    },
+    {
+      "role": "public_corpus",
+      "sha256": "78110a6d14bdd0d7b084b898bf6927d3ca37203316f4311b900f8ce19e1cca9e",
+      "recover": "resolve the preserved public corpus through the local locator",
+      "locator": {
+        "path": "build/jgs-evidence-input.json",
+        "key": "corpus"
+      }
+    },
+    {
+      "role": "model",
+      "sha256": "173cecad16cbd7cce8b74c092c78333789778e25a23e1cf641a488ec53ae5eb5",
+      "recover": "restore the original candidate-150000.json under build/tuned-policy-confirmation-20261118",
+      "path": "build/tuned-policy-confirmation-20261118/candidate-150000.json"
+    },
+    {
+      "role": "model_engine",
+      "sha256": "b3446a10ec19fda4767403165cb1c677d083af47bf7dd1b838c11cb8c5b41e5c",
+      "recover": "restore the original junqi.exe under build/tuned-policy-confirmation-20261118",
+      "path": "build/tuned-policy-confirmation-20261118/junqi.exe"
+    },
+    {
+      "role": "model_rules",
+      "sha256": "4c056b7997a3255702b613a6ce54ba62ab8496e5b009294b33f392b568887d70",
+      "recover": "restore the original ruleset.json under build/tuned-policy-confirmation-20261118",
+      "path": "build/tuned-policy-confirmation-20261118/ruleset.json"
+    },
+    {
+      "role": "roster_independent",
+      "sha256": "acb38ea9384cfefeca36bafcc365502831bd87430399cb4b8a69f0a958d77513",
+      "recover": "restore the original candidate-156000.json under build/tuned-policy-confirmation-20261118",
+      "path": "build/tuned-policy-confirmation-20261118/candidate-156000.json"
+    },
+    {
+      "role": "roster_historical",
+      "sha256": "4baf830969cab445e261c89cbbf8a6d2e6a16ee3d945f9eb5af6d203151f7a4f",
+      "recover": "restore the original default-162000.json under build/tuned-policy-confirmation-20261118",
+      "path": "build/tuned-policy-confirmation-20261118/default-162000.json"
+    },
+    {
+      "role": "roster_enemy",
+      "sha256": "4fb787c7821a33e06a0e976449c98879c3cf394f366338ed452b34084e50d1fe",
+      "recover": "restore the original candidate-168000.json under build/tuned-policy-confirmation-20261118",
+      "path": "build/tuned-policy-confirmation-20261118/candidate-168000.json"
+    },
+    {
+      "role": "historical_options",
+      "sha256": "43bb07a8f5def1830f936a4e4c7a5b9fca854dce99bc7c897f1f4e3652e8f872",
+      "recover": "restore the preserved strict-prefix option scan",
+      "path": "build/selfplay-evaluation-signal/archive-cycle-exit-options.json"
+    },
+    {
+      "role": "historical_pairs",
+      "sha256": "42dcf25215aa5ca997e39edcfe085326d303c6023b09f5a79ddc4593c2145ba6",
+      "recover": "restore the preserved 304-306 archived comparison",
+      "path": "build/selfplay-evaluation-signal/archive-cycle-exit-values.json"
+    },
+    {
+      "role": "measured_probe",
+      "sha256": "d342ac91cf90080c1d75e7f05c4ea8bb9b2bae8abef350f1ccf0174ceab87ca3",
+      "recover": "restore the measured 307-309 probe from build/cycle-scoring-model-audit",
+      "path": "build/cycle-scoring-model-audit/archive-collision-audit.exe"
+    },
+    {
+      "role": "measured_result",
+      "sha256": "e457ff17d6c21a7c439295b65e0e4cf475d83e824123f5781dfd9c1dced2a07e",
+      "recover": "restore the measured 307-309 results from build/cycle-scoring-model-audit",
+      "path": "build/cycle-scoring-model-audit/result.json"
+    },
+    {
+      "role": "stage_0_receipt",
+      "sha256": "ca3260b1751973c23c9ae3f8f6d2dc16ed143ecfc2d9112832327d6230a64695",
+      "recover": "restore the completed serial receipt directory",
+      "path": "build/serial/audit-cycle-scoring-model-compatibility-45472c96d3071cab796b/0.json"
+    },
+    {
+      "role": "stage_0_log",
+      "sha256": "b662c261e18613bbea08c049172d087a1bb7e65337c77c4ff68516ac3816e259",
+      "recover": "restore the completed serial log directory",
+      "path": "build/serial/audit-cycle-scoring-model-compatibility-45472c96d3071cab796b/0.log"
+    },
+    {
+      "role": "stage_1_receipt",
+      "sha256": "678ac7586a06a17efaa92080412c25233920ec85c73c96c3dafa887a0fa4b18a",
+      "recover": "restore the completed serial receipt directory",
+      "path": "build/serial/audit-cycle-scoring-model-compatibility-45472c96d3071cab796b/1.json"
+    },
+    {
+      "role": "stage_1_log",
+      "sha256": "e9c6a934ce54cbbe6b2e7bb617c56d905cc3c54f747425fb3fae8483090c01c3",
+      "recover": "restore the completed serial log directory",
+      "path": "build/serial/audit-cycle-scoring-model-compatibility-45472c96d3071cab796b/1.log"
+    },
+    {
+      "role": "stage_2_receipt",
+      "sha256": "6df7bb092f5e3babaa271eace3e6da0afd092b4c78d91035000c49525eba0ed6",
+      "recover": "restore the completed serial receipt directory",
+      "path": "build/serial/audit-cycle-scoring-model-compatibility-45472c96d3071cab796b/2.json"
+    },
+    {
+      "role": "stage_2_log",
+      "sha256": "12b71bd80a191e078d70555ee8c186326f0b3699e2c5c1ce576af776d7bafd65",
+      "recover": "restore the completed serial log directory",
+      "path": "build/serial/audit-cycle-scoring-model-compatibility-45472c96d3071cab796b/2.log"
+    }
+  ],
+  "replay": {
+    "argv": [
+      "C:/Users/Admin/AppData/Local/Programs/Python/Python312/python.exe",
+      "-X",
+      "utf8",
+      "tools/verify_cycle_run_handoff.py"
+    ],
+    "outputs": "stdout; no overwrite of frozen assets or prior receipts",
+    "acceptance": "the first ordered source block matches both modes; missing model and wrong rules fail with recovery location"
+  },
+  "evidence_limits": [
+    "historical 304-306 probe SHA256 was not recorded",
+    "peak memory was not measured"
+  ]
+}

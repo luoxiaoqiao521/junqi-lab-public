@@ -1,0 +1,21 @@
+{
+  "id": "inv-invariants",
+  "baseline": "7551c63",
+  "allowed": [
+    "docs/REPORTS/inv-invariants.md",
+    "docs/TICKET_INV.md",
+    "ops/tasks/inv-invariants.json",
+    "tests/inv",
+    "tools/build_targets/inv_invariants.target",
+    "tools/check.ps1"
+  ],
+  "promotion_allowed": false,
+  "complexity_allowance": {
+    "tools_lines": 1
+  },
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

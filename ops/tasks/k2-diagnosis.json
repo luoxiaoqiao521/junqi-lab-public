@@ -1,0 +1,15 @@
+{
+  "id": "k2-diagnosis",
+  "baseline": "f1203c8",
+  "allowed": [
+    "docs/REPORTS",
+    "ops/tasks/k2-diagnosis.json",
+    "tests"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

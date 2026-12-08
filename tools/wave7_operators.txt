@@ -1,0 +1,74 @@
+from collections import Counter
+
+
+class GrandmasterV5(GrandmasterV3):
+    def __init__(self, init, config=None):
+        super().__init__(init, config)
+        opts = config or {}
+        self.omission = opts.get("use_omission_ledger", True)
+        self.stock_proof = opts.get("use_extinction", True)
+        self.cycle = opts.get("use_cycle", True)
+        self.diagnostics = Counter()
+        self.v5_negative, self.v5_staging, self.v5_island = set(), set(), set()
+        self.v5_open_windows = Counter()
+        self.v5_flag_last = {}
+        self.excursions = []
+        self.positions = {}
+
+    def position(self, actor):
+        return (actor, tuple(self.board), self.retired_seats, self.revealed_flags)
+
+    def observe_event(self, event):
+        ply, actor, a, b, outcome, reveal, retired, skipped = event
+        if not self.sync_broken and ply == self.cursor + 1:
+            if self.omission:
+                self.observe_omissions(event)
+            if self.cycle:
+                if outcome or retired or reveal:
+                    self.excursions.clear()
+                    self.positions.clear()
+                else:
+                    key = self.position(actor)
+                    self.positions.setdefault(key, deque(maxlen=2)).append(len(self.excursions))
+                    self.excursions.append((actor, a, b, skipped))
+        super().observe_event(event)
+
+    def atomic_context(self):
+        extinct = {}
+        if self.stock_proof:
+            for seat in self.enemies:
+                tokens = self.seat_tokens[seat]
+                # Exact supported ranks cover all 25 initial entities, including casualties.
+                masks = _gcc_arc_consistent_masks([self.dom[t] for t in tokens])
+                if masks is None:
+                    continue
+                live = set(self.board)
+                support = 0
+                for t, mask in zip(tokens, masks):
+                    if t in live:
+                        support |= mask
+                extinct[seat] = {r for r in (ENGINEER,BOMB) if not support & RANK_BITS[r]}
+        repeat = None
+        if self.cycle:
+            seen = self.positions.get(self.position(self.seat), ())
+            if len(seen) == 2:
+                a,b = seen
+                end = len(self.excursions)
+                if end-b == b-a and end>b and self.excursions[a:b] == self.excursions[b:]:
+                    repeat = self.excursions[b][1:3]
+        return repeat, extinct
+
+    def atomic_delta(self, a, b, rank, target, repeat, advantage):
+        if self.omission and rank == BOMB and target in self.v5_staging:
+            flag_blow = dict(self.belief.get(target, ())).get(FLAG, 0.) >= .50
+            revealed_race = bool(self.rules["marshal_death.reveal_flag"] and self.revealed_flags)
+            if not flag_blow and not revealed_race:
+                self.diagnostics["avoid-staged-bomb"] += 1
+                return -2.9
+        if repeat == (a,b):
+            self.diagnostics["cycle_repeat"] += 1
+            if advantage > 3.0:
+                return -1.8
+            if advantage < -3.5:
+                return 1.6
+        return 0.

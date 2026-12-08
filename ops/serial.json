@@ -1,0 +1,42 @@
+{
+  "ticket": "b0-full-repository-verification",
+  "baseline": "d599557427e8ada8b1a8099ec0e2b9e30f16f7d8",
+  "inputs": {
+    "ops/research-plans/b0-frozen-m1-v3.md": "6521b13d30f799fc38f17cf796628bc70e34cb0a8646e3d0e1a041a0940fc6a9",
+    "tests/b0_m1_anchor.cpp": "cd312c661c5aa131463e3b7e6584d09447bc0392922276e0c2bfce4279c63cbe",
+    "build/m1-combination/run-isolated-m1-combination-prototype-9c88d0a6377acd6e0059/candidate.bin": "5ce8838dedb61436a3bb9ebb5222c6464cda4d6b5675e44cab36538a611db2a8",
+    "build/private/grandmaster_v3.py": "3a6bf2501f8f0021affb2b008440924b65286c506c6c3d1c69b8504a39599aad",
+    "build/stepa-draw-v3/evidence.json": "22776d1f381ae22dc65db0841e2f0b7b7fc9f0d301c5af9002242f378f2c4ff5",
+    "config/ruleset-selfplay.json": "5f96df47c6e6517f79c40162129387cb449ddf65f77f834a73f62c4764c8f1ca",
+    "config/ruleset-selfplay-reveal.json": "022839f7c8125fc3a97f9fbb1528e43abc95cf4a961b84065feb302bbb750e01",
+    "config/observation.json": "b36f45e8cef4264600aff0402a134a1a946cc482f2f5cc7ad2708e308f08395b",
+    "config/observation-reveal.json": "e3f3020a745280bf7f630329c40ef24cb1f5861dea15ae56c311b0b5c917eab0",
+    "tools/serial_b0_anchor.py": "17f8d7e9385b534b23a6b9a17b9bccd09c09f658f47c9e46b035571e044bcbbb",
+    "tools/b0_scorecard.py": "f6d221d8b28b2493c1af471f649f2b59bf5e4eefdc837f707aac4fe3204d4f2a",
+    "ops/research-budget.json": "b8968a1af944c0ade39671228caae17d51c5fe9f4a6c8e168a7c0bed7b2bc7ad"
+  },
+  "research": {
+    "study": "b0-full-repository-verification",
+    "question": "Does the frozen bare M1 policy improve on Gen0 against v3 under both profiles?",
+    "competing_explanation": "Seat or family skew, draw cycles or mismatched private inputs can change the result.",
+    "single_change": "Swap the two focal Gen0 seats for frozen M1; reuse the Step A controls.",
+    "refuter": "Input parity or isolation fails, or family-paired results do not support an improvement.",
+    "routes": {
+      "supported": "Record result and stop at B0 for separate review.",
+      "refuted": "Record result and stop at B0 for separate review.",
+      "inconclusive": "Record result and stop at B0 for separate review.",
+      "blocked": "Record result and stop at B0 for separate review."
+    }
+  },
+  "steps": [
+    {
+      "name": "regression",
+      "round": "b0-full-repository-verification-regression",
+      "kind": "python",
+      "script": "tools/serial_b0_anchor.py",
+      "args": [],
+      "seconds": 320,
+      "verdict": true
+    }
+  ]
+}

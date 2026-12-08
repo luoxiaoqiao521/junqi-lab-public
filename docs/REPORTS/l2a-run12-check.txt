@@ -1,0 +1,6 @@
+Get-Command : �޷�����node����ʶ��Ϊ cmdlet���������ű��ļ�������г�������ơ��������Ƶ�ƴд���������·������ȷ��·����ȷ��Ȼ������һ�Ρ�
+����λ�� D:\junqi-lab\tools\check.ps1:4 �ַ�: 8
++ $node=(Get-Command node -ErrorAction Stop).Source
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (node:String) [Get-Command], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException,Microsoft.PowerShell.Commands.GetCommandCommand

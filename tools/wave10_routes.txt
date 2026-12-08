@@ -1,0 +1,84 @@
+class LiveRoutes:
+    """Exact reverse BFS under fixed occupancy; cache geometry by its actual blockers."""
+    def __init__(self,geom):
+        self.g=geom
+        self.lines=tuple(sum(1<<k for k in {x for ray in rays for x in ray}) for rays in geom.rays)
+        self.rail=sum(1<<n for n,adj in enumerate(geom.rail) if adj)
+        self.hq=sum(1<<n for n,k in enumerate(geom.kind) if k==HQ)
+
+    @lru_cache(maxsize=8192)
+    def straight(self,n,block):
+        out=self.g.roadmask[n]
+        for ray in self.g.rays[n]:
+            for k in ray:
+                bit=1<<k
+                out|=bit
+                if bit&block:break
+        return out
+
+    @lru_cache(maxsize=8192)
+    def eng(self,n,railblock):
+        return self.g.flood(n,railblock)
+
+    def layers(self,field,goals,engineer):
+        mask=field.mask
+        front=goals&~(field.teams[self.team]|self.g.campmask&mask)
+        seen=goals
+        layers=[goals]
+        railblock=mask&self.rail
+        while front and len(layers)<24:
+            out=0
+            while front:
+                bit=front&-front
+                front^=bit
+                n=bit.bit_length()-1
+                out|=self.straight(n,mask&self.lines[n])
+                if engineer and self.g.rail[n]:out|=self.eng(n,railblock)
+            layer=out&~(seen|self.hq)
+            if not layer:break
+            layers.append(layer)
+            seen|=layer
+            front=layer&~mask
+        return tuple(layers)
+
+    @staticmethod
+    def at(layers,n):
+        bit=1<<n
+        return next((d for d,layer in enumerate(layers) if layer&bit),24)
+
+    @staticmethod
+    def progress(layers,units):
+        return sum((24-d)*(layer&units).bit_count() for d,layer in enumerate(layers))
+
+    def begin(self,player):
+        self.team=player.team
+        self.goals=sum(1<<n for n in player.targets)
+        self.cache={}
+        self.units=[0,0]
+        for seat in (player.seat,player.ally):
+            for n in player.field.places[seat]:
+                if self.g.kind[n]==HQ:continue
+                u=player.field.occ[n]
+                row=(player.self_belief if seat==player.seat else player.public_belief)[u]
+                if row.get(ENG,0.)>.50:self.units[1]|=1<<n
+                elif seat==player.ally and sum(row.get(r,0.) for r in range(2,12))>.50 or sum(row.get(r,0.) for r in (BOMB,DIV,CORPS,MAR))>.50:
+                    self.units[0]|=1<<n
+        self.root=self.get(player.field)
+
+    def get(self,field):
+        key=(field.mask,self.goals&field.teams[self.team])
+        cached=self.cache.get(key)
+        if cached is None:
+            cached=tuple(self.layers(field,self.goals,e) for e in (False,True))
+            self.cache[key]=cached
+        return cached
+
+    def change(self,field,src,dst,rank,landed):
+        after=self.get(field)
+        rank_group=int(rank==ENG)
+        travel=self.at(self.root[rank_group],src)-self.at(after[rank_group],dst) if landed else 0
+        team=0
+        for k,group in enumerate(self.units):
+            others=group&field.teams[self.team]&~(1<<src|1<<dst)
+            team+=self.progress(after[k],others)-self.progress(self.root[k],others)
+        return travel,team

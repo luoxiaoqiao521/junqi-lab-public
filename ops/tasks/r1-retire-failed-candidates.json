@@ -1,0 +1,20 @@
+{
+  "id": "r1-retire-failed-candidates",
+  "baseline": "1befaed",
+  "allowed": [
+    "docs/REPORTS",
+    "docs/TICKET_R1.md",
+    "docs/review_inputs/t2a-model.bin",
+    "ops/tasks/r1-retire-failed-candidates.json",
+    "sim",
+    "strategy",
+    "tests",
+    "tools"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

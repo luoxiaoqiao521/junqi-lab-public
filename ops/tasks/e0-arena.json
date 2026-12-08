@@ -1,0 +1,22 @@
+{
+  "id": "e0-arena",
+  "baseline": "f1a63ea",
+  "allowed": [
+    "docs/REPORTS",
+    "docs/TICKET_E0.md",
+    "ops/tasks/e0-arena.json",
+    "sim",
+    "tests",
+    "tools/build_targets"
+  ],
+  "promotion_allowed": false,
+  "complexity_allowance": {
+    "product_lines": 700
+  },
+  "complexity_reason": "E0 selfplay arena is the learning-system foundation (user-authorized 2026-12-07); no new policy names or flags.",
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

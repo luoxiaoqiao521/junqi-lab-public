@@ -1,0 +1,34 @@
+{
+  "id": "integrate-f1",
+  "baseline": "f4ad908",
+  "allowed": [
+    "docs/PLAN_CURRICULUM.md",
+    "docs/REPORTS",
+    "docs/TICKET_D1.md",
+    "docs/TICKET_F1A.md",
+    "docs/TICKET_F1B.md",
+    "docs/TICKET_F1C.md",
+    "docs/TICKET_R2.md",
+    "experiments/f1",
+    "ops/complexity.json",
+    "ops/tasks",
+    "sim/f1_features.h",
+    "sim/f1_symmetry.h",
+    "sim/f1_value.h",
+    "sim/selfplay_arena.h",
+    "tests/f1a",
+    "tests/f1b",
+    "tools/build_targets/f1a_positions.target",
+    "tools/build_targets/f1b_value.target"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 287
+  },
+  "complexity_reason": "F1a +195 and F1b +92 product lines, each declared in its own ticket"
+}

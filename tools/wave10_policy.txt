@@ -1,0 +1,59 @@
+    @staticmethod
+    def nominate(scored,danger,limit):
+        pool={}
+        def add(group,number):
+            for row in group[:number]:
+                if len(pool)<limit:pool[row[1]]=row
+        add(scored,3)
+        if danger>0:add(sorted((r for r in scored if r[2]>0),key=lambda r:(-r[2],-r[0],r[1])),3)
+        for category in ("tempo","contact"):
+            add([r for r in scored if category in r[3]],2)
+        add(scored,limit)
+        return tuple(pool.values())
+
+    def staging_cost(self,rank,target,relief):
+        if rank!=BOMB or target not in self.hist.ledger.staging or relief>0:return 0.
+        row=self.self_belief[target]
+        low=sum(p for r,p in row.items() if PLAT<=r<=REG)
+        return .5*self.eff_val[BOMB]*low if len(row)>1 else 0.
+
+    def candidate(self,move,quiet,ply,danger):
+        a,b=move
+        u,v=self.field.occ[a],self.field.occ[b]
+        rank=self.hist.known[u]
+        edges=self.edges[move]
+        detail=dict.fromkeys(("terminal","material","position","clearance","camp","defense","retirement","reply_risk","intent","clock"),0.)
+        survival=gain=tempo=impact=0.
+        for edge in edges:
+            w,f=edge.weight,edge.field
+            landed=f.occ[b]==u
+            survival+=w*landed
+            if edge.terminal:
+                detail["terminal"]+=w*self.team_terminal(edge.terminal)
+                continue
+            relief=danger-self.corridor(f,edge.patch,self.team)
+            gain+=w*relief
+            steps,opened=self.routes.change(f,a,b,rank,landed)
+            uses=self.future_uses(b,f,rank)-self.home_uses[a] if landed else 0.
+            activity=max(-3,min(3,steps)) if landed else 0.
+            projected=.65*activity+.18*uses
+            tempo+=w*projected
+            impact+=w*opened
+            detail["position"]+=w*(projected-self.eff_val[rank]*(landed and self.map.kind[b]==HQ))
+            detail["clearance"]+=w*.65*max(-4,min(4,opened))
+            detail["camp"]+=w*(self.camp_capacity(a,f)+self.camp_capacity(b,f)-self.before_camp.get(a,0.)-self.before_camp.get(b,0.))
+            detail["material"]+=w*edge.material
+            detail["defense"]+=w*relief*(1.1 if relief>0 and self.two_wings else 1.)
+            availability=self.model.active(self.seat,f,edge.patch)[0]
+            detail["retirement"]-=w*(98. if edge.retired&(1<<self.seat) else 45. if availability==CERTAIN_SKIP else 0.)
+            if landed:
+                risk=max((self.value_attack(f.occ[n],u,t,edge.patch) for n,t in self.map.attackers(b,f,1-self.team)),default=0.)
+                detail["reply_risk"]-=w*.72*risk
+                detail["intent"]+=w*min(.50,self.intentions(a,b,relief))
+            detail["intent"]-=w*self.staging_cost(rank,v,relief)
+            if self.team_material>0 and v<0 and quiet>0 and projected<=0 and opened<=0 and relief<=0:
+                detail["clock"]-=w*min(1.,quiet/max(1,self.map.rules["draw.no_progress.limit"]))*min(1.,self.team_material/5)
+        roles=tuple(tag for tag,take in (("tempo",self.map.kind[b]!=CAMP and (tempo>0 or impact>0 or v>=0)),("contact",v>=0 or impact>0)) if take)
+        forced=bool(edges) and all(e.terminal==self.team+1 for e in edges)
+        if self.inspect:self.parts[move]=dict(components=detail,survival=survival,roles=list(roles))
+        return (float("inf") if forced else sum(detail.values())),move,gain,roles,edges

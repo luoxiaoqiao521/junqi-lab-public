@@ -1,0 +1,63 @@
+{
+  "seed_start": 1000,
+  "blocks": 32,
+  "planned_games": 160,
+  "elapsed_seconds": 57.93231679999735,
+  "exe_sha256": "6353b75c9143c33d8e61aaa4845da4f80ec1ed6b9c56973a5f0ecfb745cd24f7",
+  "groups": {
+    "heuristic-ns+heuristic-ew": {
+      "results_by_enum": [
+        0,
+        0,
+        0,
+        64,
+        0
+      ],
+      "paired_gain": 0.0,
+      "block_bootstrap_95_percent": [
+        0.0,
+        0.0
+      ],
+      "note": "fixed-size approximate block bootstrap; only synthetic layout distribution; no tuning; no inference if truncated blocks"
+    },
+    "heuristic-south+heuristic-east": {
+      "results_by_enum": [
+        0,
+        3,
+        4,
+        57,
+        0
+      ],
+      "paired_gain": 0.0078125,
+      "block_bootstrap_95_percent": [
+        -0.03125,
+        0.046875
+      ],
+      "note": "fixed-size approximate block bootstrap; only synthetic layout distribution; no tuning; no inference if truncated blocks"
+    }
+  },
+  "peak_memory": "unmeasured",
+  "timing_scope": "whole CLI including JSONL disk IO, not pure decision latency",
+  "timing": {
+    "random": {
+      "median_seconds": 0.21499274999951012,
+      "p95_seconds": 0.2633658999984618
+    },
+    "heuristic-ns": {
+      "median_seconds": 0.30121204999886686,
+      "p95_seconds": 0.48542349999479484
+    },
+    "heuristic-ew": {
+      "median_seconds": 0.2650020500004757,
+      "p95_seconds": 0.4014535000023898
+    },
+    "heuristic-south": {
+      "median_seconds": 0.47341625000262866,
+      "p95_seconds": 0.6494448000012198
+    },
+    "heuristic-east": {
+      "median_seconds": 0.43706665000354405,
+      "p95_seconds": 0.5982075000065379
+    }
+  }
+}

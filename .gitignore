@@ -1,0 +1,39 @@
+data/
+third_party/
+build/
+*.obj
+*.exe
+*.pdb
+__pycache__/
+dist/
+
+# Local archives and generated research artifacts
+*.jgs
+*.jqh
+*.jqr
+*.jqm
+*.jqs
+*.jql
+*.jqg
+*.jsonl
+*.pthm
+*.pth
+*.pt
+.env
+.env.*
+/web/replays/
+
+# Local human archive folders (non-.jgs material included)
+/QIPAN/
+/新建文件夹/
+/Layout library/
+
+# AICodeCoreWorkflow local task ledger
+/.coreflow/
+
+# Local human archive and reference material (renamed from 新建文件夹 on 2026-12-07)
+/junq/
+/NAME-010.jpg
+/NAME-011.doc
+/四国军棋电子书教程/
+/四暗系统教程/

@@ -1,0 +1,20 @@
+{
+  "id": "efficiency-plan",
+  "baseline": "453a6f1",
+  "allowed": [
+    "docs/PLAN_EFFICIENCY.md",
+    "docs/REPORTS",
+    "ops/complexity.json",
+    "ops/tasks/efficiency-plan.json",
+    "tests",
+    "tools/cpu_lock.py",
+    "tools/sprt.py"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [],
+  "complexity_allowance": {
+    "tools_files": 1,
+    "tools_lines": 123
+  },
+  "complexity_reason": "sequential testing tool; replay shows the same verdicts with about half the panel blocks; cpu_lock first-come-first-served queue (a check starved 52 min behind other sessions)"
+}

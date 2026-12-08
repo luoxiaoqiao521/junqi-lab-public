@@ -1,0 +1,20 @@
+{
+  "id": "s0-tactical-search",
+  "baseline": "621d6cc",
+  "allowed": [
+    "docs/REPORTS",
+    "docs/TICKET_S0.md",
+    "ops/tasks/s0-tactical-search.json",
+    "sim",
+    "tests",
+    "tools/build_targets"
+  ],
+  "promotion_allowed": false,
+  "complexity_allowance": {"product_lines": 241, "tools_files": 1, "tools_lines": 52},
+  "complexity_reason": "c203d44 共享 CPU 锁的既有增量，主控登记",
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

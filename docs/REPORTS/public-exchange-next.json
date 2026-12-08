@@ -1,0 +1,9 @@
+{
+  "report_sha256": "2695dcd174990e343d4df687bd3655cf99e6585f801c956203dc271a0d8bfb90",
+  "decision": {
+    "next": "sample-exchange-counterexamples",
+    "reason": "too few independently sourced stable attack and guard contrasts",
+    "confirmation_eligible": false,
+    "revisit_independent_layouts": 0
+  }
+}

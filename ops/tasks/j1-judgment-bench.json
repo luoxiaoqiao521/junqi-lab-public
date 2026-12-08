@@ -1,0 +1,19 @@
+{
+  "id": "j1-judgment-bench",
+  "baseline": "a159d59",
+  "allowed": [
+    "docs/REPORTS",
+    "docs/TICKET_J1.md",
+    "ops/complexity.json",
+    "ops/tasks/j1-judgment-bench.json",
+    "tests",
+    "tools/build_targets",
+    "tools/run_job.py"
+  ],
+  "promotion_allowed": false,
+  "complexity_allowance": {
+    "tools_files": 1,
+    "tools_lines": 400
+  },
+  "preexisting_untracked": []
+}

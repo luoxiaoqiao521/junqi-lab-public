@@ -1,0 +1,20 @@
+{
+  "id": "pb-practice-board",
+  "baseline": "17fae4e",
+  "allowed": [
+    "Start-MVP.cmd",
+    "docs/REPORTS/pb-practice-board.md",
+    "docs/TICKET_PB.md",
+    "ops/tasks/pb-practice-board.json",
+    "start-mvp.ps1",
+    "tests/web_logic.cjs",
+    "web/app.js",
+    "web/index.html"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

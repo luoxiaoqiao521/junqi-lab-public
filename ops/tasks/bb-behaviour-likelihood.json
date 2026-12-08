@@ -1,0 +1,24 @@
+{
+  "id": "bb-behaviour-likelihood",
+  "baseline": "621d6cc",
+  "allowed": [
+    "belief",
+    "docs/REPORTS",
+    "docs/TICKET_BB.md",
+    "ops/tasks/bb-behaviour-likelihood.json",
+    "tests",
+    "tools/build_targets"
+  ],
+  "promotion_allowed": false,
+  "complexity_allowance": {
+    "tools_files": 1,
+    "tools_lines": 52,
+    "product_lines": 64
+  },
+  "complexity_reason": "c203d44 共享 CPU 锁的既有增量，主控登记；BB 公开行为特征及可选似然加权入口新增 64 行。",
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

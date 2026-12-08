@@ -1,0 +1,15 @@
+{
+  "id": "cleanup-c0",
+  "baseline": "c37e989",
+  "allowed": [
+    "AGENTS.md",
+    "docs/COMPLEXITY_RULES.md",
+    "docs/REPORTS",
+    "ops/complexity.json",
+    "ops/tasks/cleanup-c0.json",
+    "ops/tasks/k1-seat-posterior.json",
+    "tools"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": []
+}

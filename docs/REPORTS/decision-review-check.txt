@@ -1,0 +1,74 @@
+board.cpp
+rules.cpp
+state.cpp
+layout.cpp
+core_smoke.cpp
+正在生成代码...
+board.cpp
+rules.cpp
+state.cpp
+layout.cpp
+mvp_core.cpp
+正在生成代码...
+board.cpp
+rules.cpp
+state.cpp
+layout.cpp
+main.cpp
+正在生成代码...
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+PASS layouts: 10000 seeds; topology invariants; collision survivor
+PASS single-seat contract: elimination, team score, truncation, hidden-layout invariance
+PASS config, moves, combat, isolation, invalid, undo; 100 seeds x2; plies=67059 results=0,30,29,41,0, seconds=3.03248
+REPLAY PASS plies=599 result=3
+PASS heuristic deterministic/legal replay and tampered explanation rejection
+PASS deterministic JSONL, overwrite rejection, 9 corruption/incomplete/version cases
+golden_seed42_sha256=cb9ae7c4400fff3eed6baaa83fc45486b2628d2a91878c04b292aa043e07bc7d
+integration_seconds=4.168
+PASS web logic: 4 hidden views / omniscient / play-pause / steps / timeline / rejected input; NOT a browser test
+Package bytes=1944702; hard limit=100000000; remaining=98055298
+PASS dependency/include closure, file line budget, package whitelist; files=63 lines=4957 bytes=1944702
+Function <=60 lines: manual review of new functions; lexical scan not a proof. Task additions tracked by M1/M2/M3 source scripts. Runtime isolation separately tested.
+PASS nested forbidden-include rejection
+warning: in the working copy of 'ops/CONTINUE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sim/main.cpp', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'strategy/short_policy.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/distribution_learning.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/update_screen.py', LF will be replaced by CRLF the next time Git touches it
+PASS task scope offline-decision-review; changed paths=9
+CHECK PASS elapsed_seconds=53.6202398
+UNVERIFIED: actual browser visual acceptance, QQ compatibility, independent topology. No inference/search/playing-strength claims.
+PASS 24 update configurations, declared budgets and raw comparisons
+PASS 24 typed models, frozen populations and raw paired comparisons
+PASS 24 update configurations, declared budgets and raw comparisons
+PASS 24 typed models, frozen populations and raw paired comparisons
+PASS omitted and duplicate contexts rejected in both archived studies
+PASS archived paired transitions and offline decision summaries
+{"0": {"layout_count": 6, "decision_count": 24, "source_games": {"1": 8, "2": 4}, "supported_better": 0, "supported_worse": 0, "unresolved": 24, "continuation_sign_reversals": 25, "decision_samples_with_alternate_world": 24, "rollout_pairs": 3456, "mean_tv": 0.9513076920201132}, "1": {"layout_count": 6, "decision_count": 24, "source_games": {"1": 11, "2": 1}, "supported_better": 0, "supported_worse": 0, "unresolved": 24, "continuation_sign_reversals": 4, "decision_samples_with_alternate_world": 24, "rollout_pairs": 3456, "mean_tv": 0.9720818971702377}, "2": {"layout_count": 6, "decision_count": 24, "source_games": {"1": 12}, "supported_better": 0, "supported_worse": 0, "unresolved": 24, "continuation_sign_reversals": 25, "decision_samples_with_alternate_world": 24, "rollout_pairs": 3456, "mean_tv": 0.9147910543068788}}
+PASS archived paired transitions and offline decision summaries
+{"0": {"layout_count": 12, "decision_count": 48, "source_games": {"0": 4, "2": 7, "1": 13}, "supported_better": 0, "supported_worse": 0, "unresolved": 48, "continuation_sign_reversals": 48, "decisions_with_continuation_reversal": 30, "decision_samples_with_alternate_world": 48, "rollout_pairs": 6912, "mean_tv": 0.9610903411495364}, "1": {"layout_count": 7, "decision_count": 28, "source_games": {"0": 1, "1": 11, "2": 2}, "supported_better": 0, "supported_worse": 0, "unresolved": 28, "continuation_sign_reversals": 8, "decisions_with_continuation_reversal": 6, "decision_samples_with_alternate_world": 28, "rollout_pairs": 4032, "mean_tv": 0.9586564779754612}, "2": {"layout_count": 4, "decision_count": 16, "source_games": {"1": 8}, "supported_better": 0, "supported_worse": 0, "unresolved": 16, "continuation_sign_reversals": 13, "decisions_with_continuation_reversal": 10, "decision_samples_with_alternate_world": 16, "rollout_pairs": 2304, "mean_tv": 0.9264765287557608}}
+PASS archived paired transitions and offline decision summaries
+PASS archived and rebuilt sampler agree with 24 frozen confirmation rows

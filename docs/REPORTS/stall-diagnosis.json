@@ -1,0 +1,3109 @@
+{
+  "exe_sha256": "7f5991f027370a011c920948aae8df31dea42191f384f9a46e9879bef0532b34",
+  "scope": "Existing frozen seeds: descriptive diagnosis, not new strength validation",
+  "definitions": {
+    "reverse": "same seat reverses its previous move; not piece identity proof",
+    "repeated": "same seat directed edge previously used in game",
+    "quiet_targets": "destination counts on non-resetting plies; node IDs"
+  },
+  "groups": {
+    "random": {
+      "games": 32,
+      "plies": 21741,
+      "draws": 16,
+      "combat_rate": 0.08697851984729313,
+      "reverse_rate": 0.030679361574904557,
+      "repeated_rate": 0.1589623292396854
+    },
+    "heuristic-ns": {
+      "games": 32,
+      "plies": 12935,
+      "draws": 32,
+      "combat_rate": 0.12500966370313105,
+      "reverse_rate": 0.15979899497487438,
+      "repeated_rate": 0.24112872052570544
+    },
+    "heuristic-ew": {
+      "games": 32,
+      "plies": 11849,
+      "draws": 32,
+      "combat_rate": 0.1362140265001266,
+      "reverse_rate": 0.13511688750105494,
+      "repeated_rate": 0.2152924297409064
+    }
+  },
+  "records": [
+    {
+      "seed": 1000,
+      "policy": "random",
+      "plies": 708,
+      "result": 3,
+      "combat": 63,
+      "reverse": 19,
+      "repeated": 103,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          0,
+          16
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          122,
+          12
+        ],
+        [
+          126,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1000,
+      "policy": "heuristic-ns",
+      "plies": 348,
+      "result": 3,
+      "combat": 47,
+      "reverse": 45,
+      "repeated": 63,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          48,
+          15
+        ],
+        [
+          53,
+          15
+        ],
+        [
+          96,
+          12
+        ],
+        [
+          114,
+          11
+        ],
+        [
+          52,
+          11
+        ]
+      ]
+    },
+    {
+      "seed": 1000,
+      "policy": "heuristic-ew",
+      "plies": 565,
+      "result": 3,
+      "combat": 57,
+      "reverse": 91,
+      "repeated": 156,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          18,
+          29
+        ],
+        [
+          23,
+          24
+        ],
+        [
+          76,
+          23
+        ],
+        [
+          80,
+          22
+        ],
+        [
+          81,
+          17
+        ]
+      ]
+    },
+    {
+      "seed": 1001,
+      "policy": "random",
+      "plies": 584,
+      "result": 3,
+      "combat": 60,
+      "reverse": 18,
+      "repeated": 76,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          90,
+          15
+        ],
+        [
+          40,
+          12
+        ],
+        [
+          120,
+          10
+        ],
+        [
+          34,
+          10
+        ],
+        [
+          74,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1001,
+      "policy": "heuristic-ns",
+      "plies": 616,
+      "result": 3,
+      "combat": 58,
+      "reverse": 86,
+      "repeated": 186,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          46,
+          41
+        ],
+        [
+          51,
+          37
+        ],
+        [
+          48,
+          30
+        ],
+        [
+          53,
+          30
+        ],
+        [
+          122,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1001,
+      "policy": "heuristic-ew",
+      "plies": 264,
+      "result": 3,
+      "combat": 48,
+      "reverse": 26,
+      "repeated": 32,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          18,
+          11
+        ],
+        [
+          22,
+          10
+        ],
+        [
+          23,
+          9
+        ],
+        [
+          72,
+          8
+        ],
+        [
+          16,
+          6
+        ]
+      ]
+    },
+    {
+      "seed": 1002,
+      "policy": "random",
+      "plies": 710,
+      "result": 1,
+      "combat": 65,
+      "reverse": 35,
+      "repeated": 84,
+      "terminal_no_progress": 57,
+      "quiet_targets": [
+        [
+          98,
+          13
+        ],
+        [
+          30,
+          12
+        ],
+        [
+          70,
+          12
+        ],
+        [
+          62,
+          12
+        ],
+        [
+          74,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1002,
+      "policy": "heuristic-ns",
+      "plies": 529,
+      "result": 3,
+      "combat": 59,
+      "reverse": 104,
+      "repeated": 138,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          108,
+          31
+        ],
+        [
+          53,
+          20
+        ],
+        [
+          42,
+          16
+        ],
+        [
+          113,
+          15
+        ],
+        [
+          48,
+          14
+        ]
+      ]
+    },
+    {
+      "seed": 1002,
+      "policy": "heuristic-ew",
+      "plies": 266,
+      "result": 3,
+      "combat": 53,
+      "reverse": 21,
+      "repeated": 31,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          78,
+          10
+        ],
+        [
+          83,
+          9
+        ],
+        [
+          76,
+          7
+        ],
+        [
+          126,
+          6
+        ],
+        [
+          68,
+          6
+        ]
+      ]
+    },
+    {
+      "seed": 1003,
+      "policy": "random",
+      "plies": 839,
+      "result": 3,
+      "combat": 62,
+      "reverse": 34,
+      "repeated": 172,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          120,
+          17
+        ],
+        [
+          94,
+          17
+        ],
+        [
+          74,
+          17
+        ],
+        [
+          64,
+          16
+        ],
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    {
+      "seed": 1003,
+      "policy": "heuristic-ns",
+      "plies": 396,
+      "result": 3,
+      "combat": 50,
+      "reverse": 74,
+      "repeated": 93,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          50,
+          25
+        ],
+        [
+          106,
+          21
+        ],
+        [
+          55,
+          19
+        ],
+        [
+          111,
+          18
+        ],
+        [
+          42,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1003,
+      "policy": "heuristic-ew",
+      "plies": 400,
+      "result": 3,
+      "combat": 55,
+      "reverse": 64,
+      "repeated": 104,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          78,
+          20
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          84,
+          14
+        ],
+        [
+          20,
+          13
+        ],
+        [
+          18,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1004,
+      "policy": "random",
+      "plies": 451,
+      "result": 3,
+      "combat": 43,
+      "reverse": 9,
+      "repeated": 54,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          106,
+          8
+        ],
+        [
+          76,
+          8
+        ],
+        [
+          92,
+          8
+        ],
+        [
+          62,
+          8
+        ],
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    {
+      "seed": 1004,
+      "policy": "heuristic-ns",
+      "plies": 795,
+      "result": 3,
+      "combat": 60,
+      "reverse": 159,
+      "repeated": 295,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          53,
+          52
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          48,
+          39
+        ],
+        [
+          46,
+          37
+        ],
+        [
+          50,
+          22
+        ]
+      ]
+    },
+    {
+      "seed": 1004,
+      "policy": "heuristic-ew",
+      "plies": 319,
+      "result": 3,
+      "combat": 53,
+      "reverse": 34,
+      "repeated": 46,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          18,
+          9
+        ],
+        [
+          76,
+          9
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "seed": 1005,
+      "policy": "random",
+      "plies": 592,
+      "result": 1,
+      "combat": 61,
+      "reverse": 19,
+      "repeated": 91,
+      "terminal_no_progress": 2,
+      "quiet_targets": [
+        [
+          90,
+          15
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          30,
+          12
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          122,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1005,
+      "policy": "heuristic-ns",
+      "plies": 400,
+      "result": 3,
+      "combat": 53,
+      "reverse": 58,
+      "repeated": 82,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          108,
+          27
+        ],
+        [
+          113,
+          24
+        ],
+        [
+          114,
+          12
+        ],
+        [
+          42,
+          8
+        ],
+        [
+          94,
+          8
+        ]
+      ]
+    },
+    {
+      "seed": 1005,
+      "policy": "heuristic-ew",
+      "plies": 694,
+      "result": 3,
+      "combat": 60,
+      "reverse": 123,
+      "repeated": 231,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          83,
+          44
+        ],
+        [
+          84,
+          39
+        ],
+        [
+          78,
+          34
+        ],
+        [
+          82,
+          31
+        ],
+        [
+          76,
+          21
+        ]
+      ]
+    },
+    {
+      "seed": 1006,
+      "policy": "random",
+      "plies": 843,
+      "result": 1,
+      "combat": 61,
+      "reverse": 19,
+      "repeated": 159,
+      "terminal_no_progress": 2,
+      "quiet_targets": [
+        [
+          90,
+          19
+        ],
+        [
+          44,
+          17
+        ],
+        [
+          122,
+          15
+        ],
+        [
+          128,
+          15
+        ],
+        [
+          38,
+          15
+        ]
+      ]
+    },
+    {
+      "seed": 1006,
+      "policy": "heuristic-ns",
+      "plies": 315,
+      "result": 3,
+      "combat": 46,
+      "reverse": 37,
+      "repeated": 56,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          106,
+          13
+        ],
+        [
+          48,
+          11
+        ],
+        [
+          53,
+          11
+        ],
+        [
+          46,
+          10
+        ],
+        [
+          111,
+          9
+        ]
+      ]
+    },
+    {
+      "seed": 1006,
+      "policy": "heuristic-ew",
+      "plies": 282,
+      "result": 3,
+      "combat": 47,
+      "reverse": 34,
+      "repeated": 40,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          18,
+          21
+        ],
+        [
+          23,
+          19
+        ],
+        [
+          60,
+          6
+        ],
+        [
+          68,
+          5
+        ],
+        [
+          100,
+          5
+        ]
+      ]
+    },
+    {
+      "seed": 1007,
+      "policy": "random",
+      "plies": 658,
+      "result": 1,
+      "combat": 61,
+      "reverse": 19,
+      "repeated": 93,
+      "terminal_no_progress": 2,
+      "quiet_targets": [
+        [
+          30,
+          14
+        ],
+        [
+          123,
+          13
+        ],
+        [
+          122,
+          12
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          125,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1007,
+      "policy": "heuristic-ns",
+      "plies": 272,
+      "result": 3,
+      "combat": 43,
+      "reverse": 20,
+      "repeated": 38,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          102,
+          12
+        ],
+        [
+          42,
+          9
+        ],
+        [
+          106,
+          9
+        ],
+        [
+          100,
+          9
+        ],
+        [
+          54,
+          8
+        ]
+      ]
+    },
+    {
+      "seed": 1007,
+      "policy": "heuristic-ew",
+      "plies": 306,
+      "result": 3,
+      "combat": 48,
+      "reverse": 34,
+      "repeated": 49,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          76,
+          12
+        ],
+        [
+          81,
+          10
+        ],
+        [
+          16,
+          8
+        ],
+        [
+          79,
+          8
+        ],
+        [
+          0,
+          7
+        ]
+      ]
+    },
+    {
+      "seed": 1008,
+      "policy": "random",
+      "plies": 872,
+      "result": 3,
+      "combat": 65,
+      "reverse": 33,
+      "repeated": 147,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          128,
+          17
+        ],
+        [
+          60,
+          17
+        ],
+        [
+          76,
+          16
+        ],
+        [
+          120,
+          14
+        ],
+        [
+          44,
+          14
+        ]
+      ]
+    },
+    {
+      "seed": 1008,
+      "policy": "heuristic-ns",
+      "plies": 407,
+      "result": 3,
+      "combat": 52,
+      "reverse": 54,
+      "repeated": 105,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          96,
+          27
+        ],
+        [
+          101,
+          27
+        ],
+        [
+          102,
+          19
+        ],
+        [
+          98,
+          14
+        ],
+        [
+          103,
+          11
+        ]
+      ]
+    },
+    {
+      "seed": 1008,
+      "policy": "heuristic-ew",
+      "plies": 336,
+      "result": 3,
+      "combat": 51,
+      "reverse": 41,
+      "repeated": 64,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          82,
+          15
+        ],
+        [
+          76,
+          12
+        ],
+        [
+          78,
+          12
+        ],
+        [
+          80,
+          12
+        ],
+        [
+          20,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1009,
+      "policy": "random",
+      "plies": 827,
+      "result": 2,
+      "combat": 67,
+      "reverse": 35,
+      "repeated": 124,
+      "terminal_no_progress": 2,
+      "quiet_targets": [
+        [
+          126,
+          17
+        ],
+        [
+          120,
+          16
+        ],
+        [
+          100,
+          15
+        ],
+        [
+          30,
+          14
+        ],
+        [
+          4,
+          14
+        ]
+      ]
+    },
+    {
+      "seed": 1009,
+      "policy": "heuristic-ns",
+      "plies": 376,
+      "result": 3,
+      "combat": 49,
+      "reverse": 62,
+      "repeated": 80,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          46,
+          20
+        ],
+        [
+          51,
+          19
+        ],
+        [
+          42,
+          12
+        ],
+        [
+          36,
+          10
+        ],
+        [
+          41,
+          9
+        ]
+      ]
+    },
+    {
+      "seed": 1009,
+      "policy": "heuristic-ew",
+      "plies": 247,
+      "result": 3,
+      "combat": 43,
+      "reverse": 12,
+      "repeated": 34,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          12,
+          16
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          6,
+          9
+        ]
+      ]
+    },
+    {
+      "seed": 1010,
+      "policy": "random",
+      "plies": 606,
+      "result": 1,
+      "combat": 58,
+      "reverse": 18,
+      "repeated": 71,
+      "terminal_no_progress": 2,
+      "quiet_targets": [
+        [
+          14,
+          13
+        ],
+        [
+          46,
+          11
+        ],
+        [
+          125,
+          11
+        ],
+        [
+          94,
+          11
+        ],
+        [
+          64,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1010,
+      "policy": "heuristic-ns",
+      "plies": 343,
+      "result": 3,
+      "combat": 52,
+      "reverse": 47,
+      "repeated": 82,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          102,
+          21
+        ],
+        [
+          46,
+          21
+        ],
+        [
+          51,
+          18
+        ],
+        [
+          96,
+          10
+        ],
+        [
+          98,
+          9
+        ]
+      ]
+    },
+    {
+      "seed": 1010,
+      "policy": "heuristic-ew",
+      "plies": 513,
+      "result": 3,
+      "combat": 54,
+      "reverse": 81,
+      "repeated": 123,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          78,
+          29
+        ],
+        [
+          83,
+          25
+        ],
+        [
+          22,
+          15
+        ],
+        [
+          82,
+          15
+        ],
+        [
+          18,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1011,
+      "policy": "random",
+      "plies": 617,
+      "result": 3,
+      "combat": 54,
+      "reverse": 17,
+      "repeated": 122,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          108,
+          12
+        ],
+        [
+          128,
+          11
+        ],
+        [
+          90,
+          11
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          8,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1011,
+      "policy": "heuristic-ns",
+      "plies": 467,
+      "result": 3,
+      "combat": 58,
+      "reverse": 62,
+      "repeated": 125,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          50,
+          19
+        ],
+        [
+          51,
+          18
+        ],
+        [
+          53,
+          18
+        ],
+        [
+          46,
+          17
+        ],
+        [
+          102,
+          15
+        ]
+      ]
+    },
+    {
+      "seed": 1011,
+      "policy": "heuristic-ew",
+      "plies": 266,
+      "result": 3,
+      "combat": 45,
+      "reverse": 22,
+      "repeated": 32,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          76,
+          10
+        ],
+        [
+          80,
+          10
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          81,
+          8
+        ],
+        [
+          12,
+          6
+        ]
+      ]
+    },
+    {
+      "seed": 1012,
+      "policy": "random",
+      "plies": 712,
+      "result": 3,
+      "combat": 65,
+      "reverse": 22,
+      "repeated": 106,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          44,
+          15
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          122,
+          13
+        ],
+        [
+          66,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1012,
+      "policy": "heuristic-ns",
+      "plies": 218,
+      "result": 3,
+      "combat": 41,
+      "reverse": 19,
+      "repeated": 26,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          54,
+          10
+        ],
+        [
+          48,
+          8
+        ],
+        [
+          53,
+          8
+        ],
+        [
+          36,
+          7
+        ],
+        [
+          102,
+          6
+        ]
+      ]
+    },
+    {
+      "seed": 1012,
+      "policy": "heuristic-ew",
+      "plies": 304,
+      "result": 3,
+      "combat": 54,
+      "reverse": 21,
+      "repeated": 42,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          16,
+          12
+        ],
+        [
+          20,
+          12
+        ],
+        [
+          60,
+          11
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          21,
+          8
+        ]
+      ]
+    },
+    {
+      "seed": 1013,
+      "policy": "random",
+      "plies": 713,
+      "result": 2,
+      "combat": 64,
+      "reverse": 22,
+      "repeated": 113,
+      "terminal_no_progress": 1,
+      "quiet_targets": [
+        [
+          128,
+          17
+        ],
+        [
+          104,
+          13
+        ],
+        [
+          94,
+          13
+        ],
+        [
+          30,
+          12
+        ],
+        [
+          2,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1013,
+      "policy": "heuristic-ns",
+      "plies": 319,
+      "result": 3,
+      "combat": 46,
+      "reverse": 31,
+      "repeated": 62,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          114,
+          17
+        ],
+        [
+          50,
+          10
+        ],
+        [
+          48,
+          9
+        ],
+        [
+          108,
+          9
+        ],
+        [
+          34,
+          8
+        ]
+      ]
+    },
+    {
+      "seed": 1013,
+      "policy": "heuristic-ew",
+      "plies": 439,
+      "result": 3,
+      "combat": 49,
+      "reverse": 95,
+      "repeated": 121,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          12,
+          18
+        ],
+        [
+          78,
+          18
+        ],
+        [
+          84,
+          15
+        ],
+        [
+          76,
+          14
+        ],
+        [
+          19,
+          13
+        ]
+      ]
+    },
+    {
+      "seed": 1014,
+      "policy": "random",
+      "plies": 806,
+      "result": 1,
+      "combat": 66,
+      "reverse": 20,
+      "repeated": 143,
+      "terminal_no_progress": 1,
+      "quiet_targets": [
+        [
+          64,
+          20
+        ],
+        [
+          126,
+          17
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          46,
+          14
+        ],
+        [
+          39,
+          14
+        ]
+      ]
+    },
+    {
+      "seed": 1014,
+      "policy": "heuristic-ns",
+      "plies": 329,
+      "result": 3,
+      "combat": 48,
+      "reverse": 22,
+      "repeated": 46,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          108,
+          13
+        ],
+        [
+          113,
+          10
+        ],
+        [
+          114,
+          8
+        ],
+        [
+          111,
+          8
+        ],
+        [
+          42,
+          7
+        ]
+      ]
+    },
+    {
+      "seed": 1014,
+      "policy": "heuristic-ew",
+      "plies": 361,
+      "result": 3,
+      "combat": 50,
+      "reverse": 38,
+      "repeated": 57,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          83,
+          13
+        ],
+        [
+          24,
+          12
+        ],
+        [
+          78,
+          10
+        ],
+        [
+          80,
+          10
+        ],
+        [
+          81,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1015,
+      "policy": "random",
+      "plies": 611,
+      "result": 2,
+      "combat": 60,
+      "reverse": 12,
+      "repeated": 76,
+      "terminal_no_progress": 0,
+      "quiet_targets": [
+        [
+          30,
+          12
+        ],
+        [
+          127,
+          12
+        ],
+        [
+          60,
+          12
+        ],
+        [
+          90,
+          11
+        ],
+        [
+          126,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1015,
+      "policy": "heuristic-ns",
+      "plies": 451,
+      "result": 3,
+      "combat": 51,
+      "reverse": 79,
+      "repeated": 120,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          50,
+          27
+        ],
+        [
+          46,
+          20
+        ],
+        [
+          114,
+          18
+        ],
+        [
+          113,
+          15
+        ],
+        [
+          106,
+          14
+        ]
+      ]
+    },
+    {
+      "seed": 1015,
+      "policy": "heuristic-ew",
+      "plies": 428,
+      "result": 3,
+      "combat": 49,
+      "reverse": 78,
+      "repeated": 129,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          84,
+          31
+        ],
+        [
+          23,
+          22
+        ],
+        [
+          18,
+          19
+        ],
+        [
+          89,
+          18
+        ],
+        [
+          78,
+          14
+        ]
+      ]
+    },
+    {
+      "seed": 1016,
+      "policy": "random",
+      "plies": 673,
+      "result": 1,
+      "combat": 58,
+      "reverse": 23,
+      "repeated": 94,
+      "terminal_no_progress": 0,
+      "quiet_targets": [
+        [
+          120,
+          16
+        ],
+        [
+          34,
+          13
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          64,
+          12
+        ],
+        [
+          123,
+          11
+        ]
+      ]
+    },
+    {
+      "seed": 1016,
+      "policy": "heuristic-ns",
+      "plies": 415,
+      "result": 3,
+      "combat": 49,
+      "reverse": 97,
+      "repeated": 112,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          96,
+          30
+        ],
+        [
+          101,
+          29
+        ],
+        [
+          50,
+          22
+        ],
+        [
+          114,
+          21
+        ],
+        [
+          44,
+          8
+        ]
+      ]
+    },
+    {
+      "seed": 1016,
+      "policy": "heuristic-ew",
+      "plies": 442,
+      "result": 3,
+      "combat": 53,
+      "reverse": 52,
+      "repeated": 102,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          78,
+          19
+        ],
+        [
+          82,
+          18
+        ],
+        [
+          76,
+          15
+        ],
+        [
+          83,
+          14
+        ],
+        [
+          16,
+          13
+        ]
+      ]
+    },
+    {
+      "seed": 1017,
+      "policy": "random",
+      "plies": 552,
+      "result": 3,
+      "combat": 46,
+      "reverse": 15,
+      "repeated": 85,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          42,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          48,
+          10
+        ],
+        [
+          126,
+          10
+        ],
+        [
+          34,
+          9
+        ]
+      ]
+    },
+    {
+      "seed": 1017,
+      "policy": "heuristic-ns",
+      "plies": 554,
+      "result": 3,
+      "combat": 58,
+      "reverse": 107,
+      "repeated": 143,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          52,
+          26
+        ],
+        [
+          108,
+          22
+        ],
+        [
+          110,
+          20
+        ],
+        [
+          113,
+          20
+        ],
+        [
+          48,
+          18
+        ]
+      ]
+    },
+    {
+      "seed": 1017,
+      "policy": "heuristic-ew",
+      "plies": 321,
+      "result": 3,
+      "combat": 51,
+      "reverse": 23,
+      "repeated": 51,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          12,
+          13
+        ],
+        [
+          76,
+          9
+        ],
+        [
+          68,
+          8
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          7
+        ]
+      ]
+    },
+    {
+      "seed": 1018,
+      "policy": "random",
+      "plies": 758,
+      "result": 1,
+      "combat": 60,
+      "reverse": 20,
+      "repeated": 142,
+      "terminal_no_progress": 2,
+      "quiet_targets": [
+        [
+          4,
+          15
+        ],
+        [
+          92,
+          13
+        ],
+        [
+          34,
+          13
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          126,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1018,
+      "policy": "heuristic-ns",
+      "plies": 300,
+      "result": 3,
+      "combat": 47,
+      "reverse": 43,
+      "repeated": 61,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          102,
+          15
+        ],
+        [
+          48,
+          12
+        ],
+        [
+          96,
+          10
+        ],
+        [
+          46,
+          10
+        ],
+        [
+          51,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1018,
+      "policy": "heuristic-ew",
+      "plies": 300,
+      "result": 3,
+      "combat": 50,
+      "reverse": 44,
+      "repeated": 55,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          84,
+          14
+        ],
+        [
+          76,
+          9
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          127,
+          7
+        ],
+        [
+          89,
+          7
+        ]
+      ]
+    },
+    {
+      "seed": 1019,
+      "policy": "random",
+      "plies": 592,
+      "result": 2,
+      "combat": 53,
+      "reverse": 14,
+      "repeated": 78,
+      "terminal_no_progress": 2,
+      "quiet_targets": [
+        [
+          4,
+          13
+        ],
+        [
+          128,
+          13
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          125,
+          12
+        ],
+        [
+          12,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1019,
+      "policy": "heuristic-ns",
+      "plies": 337,
+      "result": 3,
+      "combat": 47,
+      "reverse": 64,
+      "repeated": 78,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          110,
+          19
+        ],
+        [
+          115,
+          14
+        ],
+        [
+          106,
+          11
+        ],
+        [
+          98,
+          10
+        ],
+        [
+          46,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1019,
+      "policy": "heuristic-ew",
+      "plies": 387,
+      "result": 3,
+      "combat": 47,
+      "reverse": 67,
+      "repeated": 95,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          24,
+          21
+        ],
+        [
+          68,
+          16
+        ],
+        [
+          18,
+          13
+        ],
+        [
+          73,
+          13
+        ],
+        [
+          72,
+          11
+        ]
+      ]
+    },
+    {
+      "seed": 1020,
+      "policy": "random",
+      "plies": 685,
+      "result": 2,
+      "combat": 64,
+      "reverse": 21,
+      "repeated": 111,
+      "terminal_no_progress": 1,
+      "quiet_targets": [
+        [
+          30,
+          14
+        ],
+        [
+          70,
+          13
+        ],
+        [
+          121,
+          12
+        ],
+        [
+          60,
+          12
+        ],
+        [
+          108,
+          11
+        ]
+      ]
+    },
+    {
+      "seed": 1020,
+      "policy": "heuristic-ns",
+      "plies": 367,
+      "result": 3,
+      "combat": 48,
+      "reverse": 50,
+      "repeated": 82,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          54,
+          19
+        ],
+        [
+          42,
+          16
+        ],
+        [
+          36,
+          15
+        ],
+        [
+          59,
+          13
+        ],
+        [
+          41,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1020,
+      "policy": "heuristic-ew",
+      "plies": 295,
+      "result": 3,
+      "combat": 45,
+      "reverse": 23,
+      "repeated": 42,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          12,
+          13
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          22,
+          9
+        ],
+        [
+          128,
+          8
+        ]
+      ]
+    },
+    {
+      "seed": 1021,
+      "policy": "random",
+      "plies": 646,
+      "result": 3,
+      "combat": 61,
+      "reverse": 20,
+      "repeated": 114,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          42,
+          12
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          100,
+          12
+        ],
+        [
+          70,
+          12
+        ],
+        [
+          127,
+          11
+        ]
+      ]
+    },
+    {
+      "seed": 1021,
+      "policy": "heuristic-ns",
+      "plies": 421,
+      "result": 3,
+      "combat": 53,
+      "reverse": 81,
+      "repeated": 111,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          113,
+          21
+        ],
+        [
+          106,
+          17
+        ],
+        [
+          108,
+          17
+        ],
+        [
+          111,
+          17
+        ],
+        [
+          52,
+          17
+        ]
+      ]
+    },
+    {
+      "seed": 1021,
+      "policy": "heuristic-ew",
+      "plies": 320,
+      "result": 3,
+      "combat": 48,
+      "reverse": 54,
+      "repeated": 62,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          76,
+          18
+        ],
+        [
+          81,
+          16
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          11,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1022,
+      "policy": "random",
+      "plies": 717,
+      "result": 3,
+      "combat": 59,
+      "reverse": 25,
+      "repeated": 119,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          18,
+          14
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          64,
+          13
+        ],
+        [
+          30,
+          13
+        ],
+        [
+          44,
+          13
+        ]
+      ]
+    },
+    {
+      "seed": 1022,
+      "policy": "heuristic-ns",
+      "plies": 629,
+      "result": 3,
+      "combat": 54,
+      "reverse": 137,
+      "repeated": 194,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          111,
+          33
+        ],
+        [
+          106,
+          30
+        ],
+        [
+          102,
+          23
+        ],
+        [
+          96,
+          21
+        ],
+        [
+          46,
+          21
+        ]
+      ]
+    },
+    {
+      "seed": 1022,
+      "policy": "heuristic-ew",
+      "plies": 320,
+      "result": 3,
+      "combat": 52,
+      "reverse": 35,
+      "repeated": 61,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          21,
+          13
+        ],
+        [
+          16,
+          11
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          23,
+          9
+        ],
+        [
+          84,
+          8
+        ]
+      ]
+    },
+    {
+      "seed": 1023,
+      "policy": "random",
+      "plies": 604,
+      "result": 2,
+      "combat": 61,
+      "reverse": 13,
+      "repeated": 87,
+      "terminal_no_progress": 2,
+      "quiet_targets": [
+        [
+          35,
+          13
+        ],
+        [
+          60,
+          12
+        ],
+        [
+          72,
+          12
+        ],
+        [
+          127,
+          11
+        ],
+        [
+          64,
+          11
+        ]
+      ]
+    },
+    {
+      "seed": 1023,
+      "policy": "heuristic-ns",
+      "plies": 300,
+      "result": 3,
+      "combat": 49,
+      "reverse": 33,
+      "repeated": 49,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          102,
+          15
+        ],
+        [
+          50,
+          13
+        ],
+        [
+          96,
+          10
+        ],
+        [
+          55,
+          9
+        ],
+        [
+          4,
+          7
+        ]
+      ]
+    },
+    {
+      "seed": 1023,
+      "policy": "heuristic-ew",
+      "plies": 282,
+      "result": 3,
+      "combat": 47,
+      "reverse": 38,
+      "repeated": 51,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          21,
+          16
+        ],
+        [
+          23,
+          15
+        ],
+        [
+          16,
+          12
+        ],
+        [
+          18,
+          9
+        ],
+        [
+          12,
+          7
+        ]
+      ]
+    },
+    {
+      "seed": 1024,
+      "policy": "random",
+      "plies": 492,
+      "result": 3,
+      "combat": 51,
+      "reverse": 13,
+      "repeated": 45,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          32,
+          9
+        ],
+        [
+          108,
+          9
+        ],
+        [
+          90,
+          9
+        ],
+        [
+          128,
+          9
+        ],
+        [
+          10,
+          9
+        ]
+      ]
+    },
+    {
+      "seed": 1024,
+      "policy": "heuristic-ns",
+      "plies": 247,
+      "result": 3,
+      "combat": 43,
+      "reverse": 23,
+      "repeated": 31,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          106,
+          14
+        ],
+        [
+          42,
+          10
+        ],
+        [
+          110,
+          10
+        ],
+        [
+          96,
+          7
+        ],
+        [
+          102,
+          7
+        ]
+      ]
+    },
+    {
+      "seed": 1024,
+      "policy": "heuristic-ew",
+      "plies": 505,
+      "result": 3,
+      "combat": 51,
+      "reverse": 104,
+      "repeated": 162,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          12,
+          32
+        ],
+        [
+          76,
+          27
+        ],
+        [
+          81,
+          24
+        ],
+        [
+          8,
+          19
+        ],
+        [
+          13,
+          16
+        ]
+      ]
+    },
+    {
+      "seed": 1025,
+      "policy": "random",
+      "plies": 857,
+      "result": 3,
+      "combat": 60,
+      "reverse": 23,
+      "repeated": 169,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          94,
+          16
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          108,
+          15
+        ],
+        [
+          12,
+          15
+        ],
+        [
+          60,
+          15
+        ]
+      ]
+    },
+    {
+      "seed": 1025,
+      "policy": "heuristic-ns",
+      "plies": 328,
+      "result": 3,
+      "combat": 43,
+      "reverse": 22,
+      "repeated": 52,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          102,
+          16
+        ],
+        [
+          54,
+          13
+        ],
+        [
+          48,
+          12
+        ],
+        [
+          98,
+          12
+        ],
+        [
+          103,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1025,
+      "policy": "heuristic-ew",
+      "plies": 478,
+      "result": 3,
+      "combat": 51,
+      "reverse": 56,
+      "repeated": 123,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          81,
+          25
+        ],
+        [
+          83,
+          19
+        ],
+        [
+          76,
+          18
+        ],
+        [
+          16,
+          18
+        ],
+        [
+          82,
+          17
+        ]
+      ]
+    },
+    {
+      "seed": 1026,
+      "policy": "random",
+      "plies": 593,
+      "result": 3,
+      "combat": 55,
+      "reverse": 25,
+      "repeated": 92,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          4,
+          12
+        ],
+        [
+          92,
+          11
+        ],
+        [
+          36,
+          11
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          90,
+          11
+        ]
+      ]
+    },
+    {
+      "seed": 1026,
+      "policy": "heuristic-ns",
+      "plies": 341,
+      "result": 3,
+      "combat": 52,
+      "reverse": 58,
+      "repeated": 81,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          108,
+          19
+        ],
+        [
+          113,
+          16
+        ],
+        [
+          106,
+          9
+        ],
+        [
+          48,
+          8
+        ],
+        [
+          102,
+          7
+        ]
+      ]
+    },
+    {
+      "seed": 1026,
+      "policy": "heuristic-ew",
+      "plies": 270,
+      "result": 3,
+      "combat": 43,
+      "reverse": 10,
+      "repeated": 38,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          72,
+          14
+        ],
+        [
+          68,
+          14
+        ],
+        [
+          73,
+          13
+        ],
+        [
+          66,
+          7
+        ],
+        [
+          127,
+          7
+        ]
+      ]
+    },
+    {
+      "seed": 1027,
+      "policy": "random",
+      "plies": 694,
+      "result": 3,
+      "combat": 58,
+      "reverse": 20,
+      "repeated": 140,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          42,
+          13
+        ],
+        [
+          120,
+          13
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          64,
+          12
+        ],
+        [
+          122,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1027,
+      "policy": "heuristic-ns",
+      "plies": 472,
+      "result": 3,
+      "combat": 53,
+      "reverse": 102,
+      "repeated": 134,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          106,
+          30
+        ],
+        [
+          108,
+          25
+        ],
+        [
+          111,
+          23
+        ],
+        [
+          112,
+          19
+        ],
+        [
+          114,
+          18
+        ]
+      ]
+    },
+    {
+      "seed": 1027,
+      "policy": "heuristic-ew",
+      "plies": 470,
+      "result": 3,
+      "combat": 53,
+      "reverse": 66,
+      "repeated": 118,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          18,
+          36
+        ],
+        [
+          23,
+          27
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          12,
+          19
+        ],
+        [
+          6,
+          15
+        ]
+      ]
+    },
+    {
+      "seed": 1028,
+      "policy": "random",
+      "plies": 555,
+      "result": 2,
+      "combat": 48,
+      "reverse": 10,
+      "repeated": 75,
+      "terminal_no_progress": 2,
+      "quiet_targets": [
+        [
+          4,
+          13
+        ],
+        [
+          102,
+          11
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          66,
+          9
+        ],
+        [
+          98,
+          9
+        ]
+      ]
+    },
+    {
+      "seed": 1028,
+      "policy": "heuristic-ns",
+      "plies": 419,
+      "result": 3,
+      "combat": 53,
+      "reverse": 55,
+      "repeated": 94,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          106,
+          18
+        ],
+        [
+          46,
+          15
+        ],
+        [
+          110,
+          14
+        ],
+        [
+          111,
+          14
+        ],
+        [
+          113,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1028,
+      "policy": "heuristic-ew",
+      "plies": 338,
+      "result": 3,
+      "combat": 53,
+      "reverse": 35,
+      "repeated": 51,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          72,
+          12
+        ],
+        [
+          18,
+          10
+        ],
+        [
+          21,
+          10
+        ],
+        [
+          16,
+          9
+        ],
+        [
+          19,
+          7
+        ]
+      ]
+    },
+    {
+      "seed": 1029,
+      "policy": "random",
+      "plies": 741,
+      "result": 3,
+      "combat": 60,
+      "reverse": 21,
+      "repeated": 138,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          102,
+          15
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          32,
+          14
+        ],
+        [
+          34,
+          14
+        ],
+        [
+          90,
+          13
+        ]
+      ]
+    },
+    {
+      "seed": 1029,
+      "policy": "heuristic-ns",
+      "plies": 335,
+      "result": 3,
+      "combat": 46,
+      "reverse": 33,
+      "repeated": 52,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          98,
+          17
+        ],
+        [
+          103,
+          14
+        ],
+        [
+          104,
+          12
+        ],
+        [
+          48,
+          11
+        ],
+        [
+          53,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1029,
+      "policy": "heuristic-ew",
+      "plies": 294,
+      "result": 3,
+      "combat": 51,
+      "reverse": 34,
+      "repeated": 55,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          18,
+          16
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          19,
+          9
+        ],
+        [
+          68,
+          7
+        ]
+      ]
+    },
+    {
+      "seed": 1030,
+      "policy": "random",
+      "plies": 762,
+      "result": 1,
+      "combat": 62,
+      "reverse": 36,
+      "repeated": 117,
+      "terminal_no_progress": 1,
+      "quiet_targets": [
+        [
+          40,
+          15
+        ],
+        [
+          128,
+          14
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          123,
+          13
+        ],
+        [
+          34,
+          13
+        ]
+      ]
+    },
+    {
+      "seed": 1030,
+      "policy": "heuristic-ns",
+      "plies": 352,
+      "result": 3,
+      "combat": 51,
+      "reverse": 55,
+      "repeated": 72,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          48,
+          19
+        ],
+        [
+          110,
+          15
+        ],
+        [
+          53,
+          15
+        ],
+        [
+          54,
+          12
+        ],
+        [
+          120,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1030,
+      "policy": "heuristic-ew",
+      "plies": 412,
+      "result": 3,
+      "combat": 49,
+      "reverse": 87,
+      "repeated": 109,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          18,
+          31
+        ],
+        [
+          23,
+          30
+        ],
+        [
+          72,
+          20
+        ],
+        [
+          66,
+          16
+        ],
+        [
+          6,
+          10
+        ]
+      ]
+    },
+    {
+      "seed": 1031,
+      "policy": "random",
+      "plies": 671,
+      "result": 3,
+      "combat": 60,
+      "reverse": 17,
+      "repeated": 116,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          120,
+          16
+        ],
+        [
+          122,
+          15
+        ],
+        [
+          121,
+          13
+        ],
+        [
+          44,
+          12
+        ],
+        [
+          74,
+          12
+        ]
+      ]
+    },
+    {
+      "seed": 1031,
+      "policy": "heuristic-ns",
+      "plies": 537,
+      "result": 3,
+      "combat": 58,
+      "reverse": 148,
+      "repeated": 176,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          46,
+          37
+        ],
+        [
+          51,
+          35
+        ],
+        [
+          110,
+          31
+        ],
+        [
+          54,
+          16
+        ],
+        [
+          105,
+          15
+        ]
+      ]
+    },
+    {
+      "seed": 1031,
+      "policy": "heuristic-ew",
+      "plies": 425,
+      "result": 3,
+      "combat": 54,
+      "reverse": 58,
+      "repeated": 85,
+      "terminal_no_progress": 70,
+      "quiet_targets": [
+        [
+          70,
+          14
+        ],
+        [
+          72,
+          13
+        ],
+        [
+          82,
+          12
+        ],
+        [
+          18,
+          10
+        ],
+        [
+          71,
+          10
+        ]
+      ]
+    }
+  ]
+}

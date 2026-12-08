@@ -1,0 +1,22 @@
+{
+  "id": "publish-update",
+  "baseline": "ff12bdf",
+  "allowed": [
+    "docs/PUBLISHING.md",
+    "docs/REPORTS/publish-update.md",
+    "docs/TICKET_PUB.md",
+    "ops/tasks/publish-update.json",
+    "tests/pub",
+    "tools/publish_export.py"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "tools_lines": 30
+  },
+  "complexity_reason": "explicit book-content exclusion list for the publish export"
+}

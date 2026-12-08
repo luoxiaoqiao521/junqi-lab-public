@@ -1,0 +1,22 @@
+{
+  "id": "publish-export",
+  "baseline": "eda8475",
+  "allowed": [
+    "docs/PUBLISHING.md",
+    "docs/REPORTS",
+    "ops/tasks/publish-export.json",
+    "tools/publish_check.py",
+    "tools/publish_export.py"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "tools_files": 1,
+    "tools_lines": 108
+  },
+  "complexity_reason": "export repo with placeholders replaces any history rewrite; required before a GitHub push (red line 8)"
+}

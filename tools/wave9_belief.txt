@@ -1,0 +1,88 @@
+# Aggregate formation counts are embedded at build time; inference reads no files.
+from itertools import combinations
+FITTED = __FIT_PRIOR__
+SLOTS = tuple(FITTED["nodes"])
+INDEX = {n:i for i,n in enumerate(SLOTS)}
+PATTERNS = tuple((INDEX[h],tuple(INDEX[n] for n in mine))
+                 for h in (26,28) for mine in combinations([n for n in range(20,30) if n!=h],3))
+
+
+@lru_cache(maxsize=2048)
+def joint_mines(masks):
+    if all(m.bit_count()==1 for m in masks):
+        return tuple((float(m==1),float(m==2)) for m in masks)
+    mass=0.
+    flag=[0.]*25
+    mine=[0.]*25
+    # Likelihood of observed ordinary-rank restrictions at a slot given it is ordinary.
+    ordinary=[]
+    for d,counts in zip(masks,FITTED["counts"]):
+        ordinary.append(sum(counts[r]+.5 for r in MASK_RANKS[d&~3])/(sum(counts[2:])+5.))
+    for (h,triple),n in zip(PATTERNS,FITTED["shape_counts"]):
+        if not masks[h]&1 or any(not masks[k]&2 for k in triple):continue
+        rest=[i for i in range(25) if i!=h and i not in triple]
+        if any(not masks[i]&~3 for i in rest):continue
+        key=(1,2,2,2)+tuple(sorted(masks[i]&~3 for i in rest))
+        if assignment(key) is None:continue
+        w=n+.5
+        for i in rest:w*=ordinary[i]
+        mass+=w
+        flag[h]+=w
+        for i in triple:mine[i]+=w
+    if not mass:return ()
+    return tuple((f/mass,m/mass) for f,m in zip(flag,mine))
+
+
+@lru_cache(maxsize=1024)
+def formation_balance(masks,biases,slots):
+    joint=joint_mines(masks)
+    if not joint:return balance(masks,biases,slots)
+    logs=[]
+    for i,(mask,base) in enumerate(zip(masks,biases)):
+        f,m=joint[i]
+        counts=FITTED["counts"][i]
+        den=sum(counts[r]+.5 for r in MASK_RANKS[mask&~3])
+        p=[f,m]+[(1.-f-m)*(counts[r]+.5)/max(.5,den) for r in range(2,12)]
+        logs.append(tuple(x+log(max(1e-14,p[r])) for r,x in enumerate(base)))
+    return balance(masks,tuple(logs),slots)
+
+
+class PurposeLedger(OmissionLedger):
+    def __init__(self):
+        super().__init__()
+        self.signals=set()
+        self.wings=[deque(maxlen=3) for _ in range(4)]
+
+    def signal(self,u,name,ranks,weight):
+        if (u,name) not in self.signals:
+            self.signals.add((u,name))
+            self.amend(u,ranks,weight)
+            self.hits[name]+=1
+
+    def update(self,game,event):
+        super().update(game,event)
+        _,s,a,b,col,*_=event
+        raw=game.board
+        u=raw[a]
+        if u<0:return
+        allies=(s,s^2)
+        if b<120:self.wings[s].append(b//30)
+        # A forced escape or a move back toward the home flag also explains exposure.
+        if game.map.kind[a]==CAMP and game.map.rail[b] and b//30!=s and not col:
+            after=raw.copy()
+            after[a],after[b]=-1,u
+            danger=game.map.attackers(b,Field(after),1-(s&1),False)
+            if danger and len(game.map.piece(a,s,PLAT,raw))>1:
+                self.signal(u,"camp-exposure",(BOMB,DIV,CORPS,MAR),.32)
+        if game.map.rail[a] and b not in game.map.rail[a]:
+            for ray in game.map.rays[a]:
+                if len(ray)<1:continue
+                v=raw[ray[0]]
+                if v>=0 and owner(v) in allies and not game.moved[v] and game.map.kind[ray[0]]!=HQ:
+                    # Verify an additional actual rail destination through the vacated square.
+                    after=raw.copy()
+                    after[a]=-1
+                    after[b]=u if col in (0,1) else (-1 if col==3 else raw[b])
+                    old=set(game.map.piece(ray[0],owner(v),PLAT,raw))
+                    new=set(game.map.piece(ray[0],owner(v),PLAT,after))-old-{a,b}
+                    if new:self.signal(v,"released-rail",(ENG,BOMB,REG,BDE,DIV),.20)

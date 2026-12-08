@@ -1,0 +1,22 @@
+{
+  "id": "k1-seat-posterior",
+  "baseline": "3dda613",
+  "allowed": [
+    "belief",
+    "docs/REPORTS",
+    "docs/TICKET_K1.md",
+    "ops/tasks/k1-seat-posterior.json",
+    "tests",
+    "tools/build_targets"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 268
+  },
+  "complexity_reason": "K1 passed its preregistered gate; K2 builds on belief/seat_posterior.h. Accepted at ratchet introduction."
+}

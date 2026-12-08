@@ -1,0 +1,84 @@
+class BatchRoutes:
+    """One byte lane per candidate occupancy; each BFS layer advances every lane at once."""
+    def __init__(self,geometry):
+        self.g=geometry
+        self.sweeps=tuple(path for line in LINES for path in (line,line[::-1]))
+
+    def rail_pass(self,sources,open_nodes):
+        result=[0]*129
+        for line in self.sweeps:
+            current=0
+            for n in line:
+                result[n]|=current
+                current=sources[n]|(current&open_nodes[n])
+        return result
+
+    def expand(self,front,open_nodes,engineer):
+        rail=self.rail_pass(front,open_nodes)
+        if engineer:
+            active=[r&o for r,o in zip(rail,open_nodes)]
+            while any(active):
+                more=self.rail_pass(active,open_nodes)
+                active=[m&o&~r for m,o,r in zip(more,open_nodes,rail)]
+                rail=[m|r for m,r in zip(more,rail)]
+        for n,incoming in enumerate(front):
+            if incoming:
+                for neighbor in self.g.road[n]:rail[neighbor]|=incoming
+        return rail
+
+    def distances(self,open_nodes,seeds,engineer,size,all_worlds):
+        seen=[all_worlds if n in self.goals else 0 for n in range(129)]
+        front=seeds
+        values=[0]*129
+        for depth in range(1,24):
+            if not any(front):break
+            possible=self.expand(front,open_nodes,engineer)
+            front=[0]*129
+            for n,p in enumerate(possible):
+                fresh=p&~seen[n]
+                if fresh and self.g.kind[n]!=HQ:
+                    values[n]|=depth*fresh
+                    seen[n]|=fresh
+                    front[n]=fresh&open_nodes[n]
+        return tuple((v|24*(all_worlds^hit)).to_bytes(size,"little") for v,hit in zip(values,seen))
+
+    def key(self,field):
+        return field.mask,field.teams[self.team]&self.goal_mask
+
+    def begin(self,player,fields):
+        self.team=player.team
+        self.goals=player.targets
+        self.goal_mask=sum(1<<n for n in self.goals)
+        full=player.field
+        base=self.key(full)
+        self.ids={base:0}
+        for field in fields:self.ids.setdefault(self.key(field),len(self.ids))
+        size=len(self.ids)
+        universe=int.from_bytes(bytes([1])*size,"little")
+        open_nodes=[0 if t>=0 else universe for t in full.occ]
+        seeds=[0]*129
+        for (mask,blocked),index in self.ids.items():
+            lane=1<<(8*index)
+            for n in bits(mask^full.mask):open_nodes[n]^=lane
+            for n in self.goals:
+                if not (1<<n)&(blocked|mask&self.g.campmask):seeds[n]|=lane
+        self.dist=tuple(self.distances(open_nodes,seeds,eng,size,universe) for eng in (False,True))
+        self.units=[]
+        for seat in (player.seat,player.ally):
+            for n in full.places[seat]:
+                if self.g.kind[n]==HQ:continue
+                t=full.occ[n]
+                row=(player.self_belief if seat==player.seat else player.public_belief)[t]
+                if row.get(ENG,0.)>.5:k=1
+                elif ((seat==player.ally and sum(row.get(r,0.) for r in range(2,12))>.5)
+                      or sum(row.get(r,0.) for r in (BOMB,DIV,CORPS,MAR))>.5):k=0
+                else:continue
+                self.units.append((n,1<<n,self.dist[k][n]))
+
+    def change(self,field,src,dst,rank,landed):
+        i=self.ids[self.key(field)]
+        d=self.dist[int(rank==ENG)]
+        travel=d[src][0]-d[dst][i] if landed else 0
+        other=field.teams[self.team]&~(1<<src|1<<dst)
+        clearance=sum(ds[0]-ds[i] for n,bit,ds in self.units if bit&other)
+        return travel,clearance

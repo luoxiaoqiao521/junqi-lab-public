@@ -1,0 +1,8 @@
+{
+  "task": "MVP-M2",
+  "checkpoint": "replay_pass_ui_source_ready",
+  "machine_complete": false,
+  "replay_passed": true,
+  "browser_visual": "blocked_file_protocol",
+  "next": "M3 package and logic checks"
+}

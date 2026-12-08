@@ -1,0 +1,25 @@
+{
+  "id": "r2-repetition",
+  "baseline": "a8551c7",
+  "allowed": [
+    "belief/repetition.h",
+    "docs/DIFFS.md",
+    "docs/REPORTS/r2-repetition.md",
+    "docs/TICKET_R2.md",
+    "ops/tasks/r2-repetition.json",
+    "tests/r2",
+    "tools/build_targets/r2_repetition.target"
+  ],
+  "complexity_allowance": {
+    "product_lines": 41
+  },
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "blocked_until": {
+    "sim/decision.h": "R2b starts only after J2 (same file) and D1 (preregistered thresholds) are merged; controller re-adds it"
+  }
+}

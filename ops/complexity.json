@@ -1,0 +1,211 @@
+{
+  "note": "Ratchet; only tools/complexity.py --accept <ticket> (controller) rewrites this. See docs/COMPLEXITY_RULES.md.",
+  "metrics": {
+    "product_lines": 11303,
+    "tools_files": 120,
+    "tools_lines": 17545,
+    "policy_names": 10,
+    "policy_flags": 6,
+    "shortcut_without_trigger": 0
+  },
+  "history": [
+    {
+      "ticket": "cleanup-c0",
+      "metrics": {
+        "product_lines": 9671,
+        "tools_files": 113,
+        "tools_lines": 16280,
+        "policy_names": 11,
+        "policy_flags": 8,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "k1-seat-posterior",
+      "metrics": {
+        "product_lines": 9939,
+        "tools_files": 113,
+        "tools_lines": 16280,
+        "policy_names": 11,
+        "policy_flags": 8,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "r1-retire-failed-candidates",
+      "metrics": {
+        "product_lines": 9728,
+        "tools_files": 113,
+        "tools_lines": 16280,
+        "policy_names": 9,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "d2-agent-text-audit",
+      "metrics": {
+        "product_lines": 9728,
+        "tools_files": 115,
+        "tools_lines": 16568,
+        "policy_names": 9,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "publish-guard",
+      "metrics": {
+        "product_lines": 9728,
+        "tools_files": 116,
+        "tools_lines": 16672,
+        "policy_names": 9,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "e0-arena",
+      "metrics": {
+        "product_lines": 10059,
+        "tools_files": 116,
+        "tools_lines": 16672,
+        "policy_names": 9,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "integrate-bb-s0",
+      "metrics": {
+        "product_lines": 10364,
+        "tools_files": 116,
+        "tools_lines": 16672,
+        "policy_names": 9,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "arena-prior-guard",
+      "metrics": {
+        "product_lines": 10371,
+        "tools_files": 116,
+        "tools_lines": 16672,
+        "policy_names": 9,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "publish-export",
+      "metrics": {
+        "product_lines": 10371,
+        "tools_files": 117,
+        "tools_lines": 16780,
+        "policy_names": 9,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "efficiency-plan",
+      "metrics": {
+        "product_lines": 10371,
+        "tools_files": 118,
+        "tools_lines": 16903,
+        "policy_names": 9,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "j1-judgment-bench",
+      "metrics": {
+        "product_lines": 10371,
+        "tools_files": 119,
+        "tools_lines": 17289,
+        "policy_names": 9,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "integrate-f1",
+      "metrics": {
+        "product_lines": 10655,
+        "tools_files": 119,
+        "tools_lines": 17289,
+        "policy_names": 9,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "integrate-d1r2f1b",
+      "metrics": {
+        "product_lines": 10696,
+        "tools_files": 119,
+        "tools_lines": 17289,
+        "policy_names": 9,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "j2-search-player",
+      "metrics": {
+        "product_lines": 10908,
+        "tools_files": 119,
+        "tools_lines": 17289,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "w1-immediate-win",
+      "metrics": {
+        "product_lines": 10991,
+        "tools_files": 119,
+        "tools_lines": 17289,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "lad-ladder",
+      "metrics": {
+        "product_lines": 11191,
+        "tools_files": 119,
+        "tools_lines": 17289,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "fast-check",
+      "metrics": {
+        "product_lines": 11191,
+        "tools_files": 120,
+        "tools_lines": 17545,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "w1b-no-handed-win",
+      "metrics": {
+        "product_lines": 11303,
+        "tools_files": 120,
+        "tools_lines": 17545,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    }
+  ]
+}

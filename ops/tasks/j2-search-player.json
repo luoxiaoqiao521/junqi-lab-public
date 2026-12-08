@@ -1,0 +1,20 @@
+{
+  "id": "j2-search-player",
+  "baseline": "2b403c0",
+  "allowed": [
+    "belief/world_sampler.h",
+    "docs/REPORTS",
+    "docs/TICKET_J2.md",
+    "ops/tasks/j2-search-player.json",
+    "sim/decision.h",
+    "sim/search_player.h",
+    "tests/j2",
+    "tools/build_targets/j2_search_player.target"
+  ],
+  "complexity_allowance": {
+    "product_lines": 270,
+    "policy_names": 1
+  },
+  "promotion_allowed": false,
+  "preexisting_untracked": []
+}

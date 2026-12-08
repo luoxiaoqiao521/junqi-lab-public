@@ -1,0 +1,2348 @@
+{
+  "initial": {
+    "wins": 40,
+    "draws": 53,
+    "losses": 35,
+    "truncated": 0,
+    "opportunities": 123,
+    "decisions": 20428
+  },
+  "trained": {
+    "wins": 34,
+    "draws": 47,
+    "losses": 47,
+    "truncated": 0,
+    "opportunities": 28,
+    "decisions": 18058
+  },
+  "seconds": [
+    1.3280000000086147,
+    1.1089999999967404
+  ],
+  "comparison": {
+    "difference_bounds": [
+      -0.0703125,
+      -0.0703125
+    ],
+    "exploratory_block_interval": [
+      -0.140625,
+      0.00390625
+    ]
+  },
+  "hashes": {
+    "junqi.exe": "a47aa8a448803a042fbbf7343ed41311c1ba60ea57cfa9a3479b158c3afc0c01",
+    "ruleset.json": "4c056b7997a3255702b613a6ce54ba62ab8496e5b009294b33f392b568887d70",
+    "initial.npy": "f7caabe6b9fbc594e0dc431279d21129c38a85327d4c7469c594fb84c2b87fb3",
+    "trained.npy": "db34d20b5977b6f7eeed4e06f07ed2a2def4929ecf056132684c06acde96610e"
+  },
+  "rows": {
+    "initial": [
+      {
+        "seed": 40000,
+        "seat": 0,
+        "first": 3,
+        "plies": 588,
+        "decisions": 156,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40000,
+        "seat": 1,
+        "first": 3,
+        "plies": 526,
+        "decisions": 150,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40000,
+        "seat": 2,
+        "first": 3,
+        "plies": 679,
+        "decisions": 188,
+        "opportunities": 7,
+        "score": 1
+      },
+      {
+        "seed": 40000,
+        "seat": 3,
+        "first": 3,
+        "plies": 608,
+        "decisions": 156,
+        "opportunities": 4,
+        "score": 1
+      },
+      {
+        "seed": 40001,
+        "seat": 0,
+        "first": 3,
+        "plies": 758,
+        "decisions": 190,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40001,
+        "seat": 1,
+        "first": 3,
+        "plies": 687,
+        "decisions": 173,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40001,
+        "seat": 2,
+        "first": 3,
+        "plies": 692,
+        "decisions": 169,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40001,
+        "seat": 3,
+        "first": 3,
+        "plies": 830,
+        "decisions": 246,
+        "opportunities": 2,
+        "score": 1
+      },
+      {
+        "seed": 40002,
+        "seat": 0,
+        "first": 0,
+        "plies": 620,
+        "decisions": 161,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40002,
+        "seat": 1,
+        "first": 0,
+        "plies": 647,
+        "decisions": 174,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40002,
+        "seat": 2,
+        "first": 0,
+        "plies": 754,
+        "decisions": 217,
+        "opportunities": 7,
+        "score": 1
+      },
+      {
+        "seed": 40002,
+        "seat": 3,
+        "first": 0,
+        "plies": 754,
+        "decisions": 194,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40003,
+        "seat": 0,
+        "first": 0,
+        "plies": 665,
+        "decisions": 160,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40003,
+        "seat": 1,
+        "first": 0,
+        "plies": 701,
+        "decisions": 221,
+        "opportunities": 11,
+        "score": 0.5
+      },
+      {
+        "seed": 40003,
+        "seat": 2,
+        "first": 0,
+        "plies": 336,
+        "decisions": 84,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40003,
+        "seat": 3,
+        "first": 0,
+        "plies": 634,
+        "decisions": 119,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40004,
+        "seat": 0,
+        "first": 2,
+        "plies": 803,
+        "decisions": 208,
+        "opportunities": 2,
+        "score": 0.5
+      },
+      {
+        "seed": 40004,
+        "seat": 1,
+        "first": 2,
+        "plies": 663,
+        "decisions": 165,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40004,
+        "seat": 2,
+        "first": 2,
+        "plies": 779,
+        "decisions": 144,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40004,
+        "seat": 3,
+        "first": 2,
+        "plies": 708,
+        "decisions": 199,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40005,
+        "seat": 0,
+        "first": 0,
+        "plies": 641,
+        "decisions": 179,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40005,
+        "seat": 1,
+        "first": 0,
+        "plies": 694,
+        "decisions": 190,
+        "opportunities": 4,
+        "score": 1
+      },
+      {
+        "seed": 40005,
+        "seat": 2,
+        "first": 0,
+        "plies": 656,
+        "decisions": 185,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40005,
+        "seat": 3,
+        "first": 0,
+        "plies": 609,
+        "decisions": 155,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40006,
+        "seat": 0,
+        "first": 1,
+        "plies": 457,
+        "decisions": 116,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40006,
+        "seat": 1,
+        "first": 1,
+        "plies": 589,
+        "decisions": 161,
+        "opportunities": 3,
+        "score": 1
+      },
+      {
+        "seed": 40006,
+        "seat": 2,
+        "first": 1,
+        "plies": 573,
+        "decisions": 143,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40006,
+        "seat": 3,
+        "first": 1,
+        "plies": 640,
+        "decisions": 106,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40007,
+        "seat": 0,
+        "first": 2,
+        "plies": 699,
+        "decisions": 33,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40007,
+        "seat": 1,
+        "first": 2,
+        "plies": 588,
+        "decisions": 165,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40007,
+        "seat": 2,
+        "first": 2,
+        "plies": 672,
+        "decisions": 149,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40007,
+        "seat": 3,
+        "first": 2,
+        "plies": 787,
+        "decisions": 213,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40008,
+        "seat": 0,
+        "first": 1,
+        "plies": 713,
+        "decisions": 196,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40008,
+        "seat": 1,
+        "first": 1,
+        "plies": 532,
+        "decisions": 141,
+        "opportunities": 5,
+        "score": 1
+      },
+      {
+        "seed": 40008,
+        "seat": 2,
+        "first": 1,
+        "plies": 575,
+        "decisions": 115,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40008,
+        "seat": 3,
+        "first": 1,
+        "plies": 742,
+        "decisions": 172,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40009,
+        "seat": 0,
+        "first": 0,
+        "plies": 492,
+        "decisions": 90,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40009,
+        "seat": 1,
+        "first": 0,
+        "plies": 680,
+        "decisions": 170,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40009,
+        "seat": 2,
+        "first": 0,
+        "plies": 476,
+        "decisions": 119,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40009,
+        "seat": 3,
+        "first": 0,
+        "plies": 421,
+        "decisions": 110,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40010,
+        "seat": 0,
+        "first": 1,
+        "plies": 677,
+        "decisions": 171,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40010,
+        "seat": 1,
+        "first": 1,
+        "plies": 686,
+        "decisions": 201,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40010,
+        "seat": 2,
+        "first": 1,
+        "plies": 638,
+        "decisions": 121,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40010,
+        "seat": 3,
+        "first": 1,
+        "plies": 521,
+        "decisions": 77,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40011,
+        "seat": 0,
+        "first": 2,
+        "plies": 742,
+        "decisions": 148,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40011,
+        "seat": 1,
+        "first": 2,
+        "plies": 641,
+        "decisions": 130,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40011,
+        "seat": 2,
+        "first": 2,
+        "plies": 582,
+        "decisions": 155,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40011,
+        "seat": 3,
+        "first": 2,
+        "plies": 733,
+        "decisions": 175,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40012,
+        "seat": 0,
+        "first": 2,
+        "plies": 630,
+        "decisions": 157,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40012,
+        "seat": 1,
+        "first": 2,
+        "plies": 745,
+        "decisions": 194,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40012,
+        "seat": 2,
+        "first": 2,
+        "plies": 733,
+        "decisions": 137,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40012,
+        "seat": 3,
+        "first": 2,
+        "plies": 568,
+        "decisions": 142,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40013,
+        "seat": 0,
+        "first": 1,
+        "plies": 848,
+        "decisions": 230,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40013,
+        "seat": 1,
+        "first": 1,
+        "plies": 917,
+        "decisions": 242,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40013,
+        "seat": 2,
+        "first": 1,
+        "plies": 740,
+        "decisions": 191,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40013,
+        "seat": 3,
+        "first": 1,
+        "plies": 704,
+        "decisions": 112,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40014,
+        "seat": 0,
+        "first": 0,
+        "plies": 469,
+        "decisions": 119,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40014,
+        "seat": 1,
+        "first": 0,
+        "plies": 301,
+        "decisions": 75,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40014,
+        "seat": 2,
+        "first": 0,
+        "plies": 581,
+        "decisions": 145,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40014,
+        "seat": 3,
+        "first": 0,
+        "plies": 655,
+        "decisions": 203,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40015,
+        "seat": 0,
+        "first": 2,
+        "plies": 800,
+        "decisions": 205,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40015,
+        "seat": 1,
+        "first": 2,
+        "plies": 433,
+        "decisions": 115,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40015,
+        "seat": 2,
+        "first": 2,
+        "plies": 624,
+        "decisions": 146,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40015,
+        "seat": 3,
+        "first": 2,
+        "plies": 610,
+        "decisions": 129,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40016,
+        "seat": 0,
+        "first": 3,
+        "plies": 627,
+        "decisions": 181,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40016,
+        "seat": 1,
+        "first": 3,
+        "plies": 667,
+        "decisions": 190,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40016,
+        "seat": 2,
+        "first": 3,
+        "plies": 543,
+        "decisions": 139,
+        "opportunities": 2,
+        "score": 1
+      },
+      {
+        "seed": 40016,
+        "seat": 3,
+        "first": 3,
+        "plies": 621,
+        "decisions": 179,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40017,
+        "seat": 0,
+        "first": 2,
+        "plies": 660,
+        "decisions": 165,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40017,
+        "seat": 1,
+        "first": 2,
+        "plies": 721,
+        "decisions": 180,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40017,
+        "seat": 2,
+        "first": 2,
+        "plies": 579,
+        "decisions": 165,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40017,
+        "seat": 3,
+        "first": 2,
+        "plies": 674,
+        "decisions": 108,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40018,
+        "seat": 0,
+        "first": 3,
+        "plies": 447,
+        "decisions": 112,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40018,
+        "seat": 1,
+        "first": 3,
+        "plies": 632,
+        "decisions": 164,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40018,
+        "seat": 2,
+        "first": 3,
+        "plies": 694,
+        "decisions": 179,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40018,
+        "seat": 3,
+        "first": 3,
+        "plies": 666,
+        "decisions": 174,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40019,
+        "seat": 0,
+        "first": 0,
+        "plies": 613,
+        "decisions": 154,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40019,
+        "seat": 1,
+        "first": 0,
+        "plies": 585,
+        "decisions": 149,
+        "opportunities": 5,
+        "score": 1
+      },
+      {
+        "seed": 40019,
+        "seat": 2,
+        "first": 0,
+        "plies": 637,
+        "decisions": 171,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40019,
+        "seat": 3,
+        "first": 0,
+        "plies": 839,
+        "decisions": 175,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40020,
+        "seat": 0,
+        "first": 3,
+        "plies": 751,
+        "decisions": 193,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40020,
+        "seat": 1,
+        "first": 3,
+        "plies": 473,
+        "decisions": 107,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40020,
+        "seat": 2,
+        "first": 3,
+        "plies": 565,
+        "decisions": 145,
+        "opportunities": 2,
+        "score": 1
+      },
+      {
+        "seed": 40020,
+        "seat": 3,
+        "first": 3,
+        "plies": 678,
+        "decisions": 165,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40021,
+        "seat": 0,
+        "first": 3,
+        "plies": 500,
+        "decisions": 125,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40021,
+        "seat": 1,
+        "first": 3,
+        "plies": 717,
+        "decisions": 192,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40021,
+        "seat": 2,
+        "first": 3,
+        "plies": 792,
+        "decisions": 143,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40021,
+        "seat": 3,
+        "first": 3,
+        "plies": 707,
+        "decisions": 198,
+        "opportunities": 5,
+        "score": 1
+      },
+      {
+        "seed": 40022,
+        "seat": 0,
+        "first": 0,
+        "plies": 610,
+        "decisions": 176,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40022,
+        "seat": 1,
+        "first": 0,
+        "plies": 617,
+        "decisions": 154,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40022,
+        "seat": 2,
+        "first": 0,
+        "plies": 701,
+        "decisions": 186,
+        "opportunities": 3,
+        "score": 1
+      },
+      {
+        "seed": 40022,
+        "seat": 3,
+        "first": 0,
+        "plies": 549,
+        "decisions": 137,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40023,
+        "seat": 0,
+        "first": 2,
+        "plies": 767,
+        "decisions": 216,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40023,
+        "seat": 1,
+        "first": 2,
+        "plies": 512,
+        "decisions": 128,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40023,
+        "seat": 2,
+        "first": 2,
+        "plies": 496,
+        "decisions": 144,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40023,
+        "seat": 3,
+        "first": 2,
+        "plies": 730,
+        "decisions": 121,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40024,
+        "seat": 0,
+        "first": 0,
+        "plies": 603,
+        "decisions": 155,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40024,
+        "seat": 1,
+        "first": 0,
+        "plies": 665,
+        "decisions": 180,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40024,
+        "seat": 2,
+        "first": 0,
+        "plies": 673,
+        "decisions": 177,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40024,
+        "seat": 3,
+        "first": 0,
+        "plies": 560,
+        "decisions": 138,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40025,
+        "seat": 0,
+        "first": 3,
+        "plies": 747,
+        "decisions": 162,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40025,
+        "seat": 1,
+        "first": 3,
+        "plies": 774,
+        "decisions": 213,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40025,
+        "seat": 2,
+        "first": 3,
+        "plies": 618,
+        "decisions": 184,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40025,
+        "seat": 3,
+        "first": 3,
+        "plies": 515,
+        "decisions": 152,
+        "opportunities": 10,
+        "score": 1
+      },
+      {
+        "seed": 40026,
+        "seat": 0,
+        "first": 1,
+        "plies": 640,
+        "decisions": 100,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40026,
+        "seat": 1,
+        "first": 1,
+        "plies": 801,
+        "decisions": 176,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40026,
+        "seat": 2,
+        "first": 1,
+        "plies": 470,
+        "decisions": 93,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40026,
+        "seat": 3,
+        "first": 1,
+        "plies": 657,
+        "decisions": 182,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40027,
+        "seat": 0,
+        "first": 0,
+        "plies": 653,
+        "decisions": 157,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40027,
+        "seat": 1,
+        "first": 0,
+        "plies": 832,
+        "decisions": 229,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40027,
+        "seat": 2,
+        "first": 0,
+        "plies": 868,
+        "decisions": 153,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40027,
+        "seat": 3,
+        "first": 0,
+        "plies": 718,
+        "decisions": 190,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40028,
+        "seat": 0,
+        "first": 1,
+        "plies": 660,
+        "decisions": 178,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40028,
+        "seat": 1,
+        "first": 1,
+        "plies": 637,
+        "decisions": 165,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40028,
+        "seat": 2,
+        "first": 1,
+        "plies": 655,
+        "decisions": 170,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40028,
+        "seat": 3,
+        "first": 1,
+        "plies": 548,
+        "decisions": 161,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40029,
+        "seat": 0,
+        "first": 2,
+        "plies": 387,
+        "decisions": 97,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40029,
+        "seat": 1,
+        "first": 2,
+        "plies": 778,
+        "decisions": 165,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40029,
+        "seat": 2,
+        "first": 2,
+        "plies": 745,
+        "decisions": 190,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40029,
+        "seat": 3,
+        "first": 2,
+        "plies": 709,
+        "decisions": 180,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40030,
+        "seat": 0,
+        "first": 2,
+        "plies": 431,
+        "decisions": 113,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40030,
+        "seat": 1,
+        "first": 2,
+        "plies": 470,
+        "decisions": 125,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40030,
+        "seat": 2,
+        "first": 2,
+        "plies": 668,
+        "decisions": 167,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40030,
+        "seat": 3,
+        "first": 2,
+        "plies": 742,
+        "decisions": 194,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40031,
+        "seat": 0,
+        "first": 2,
+        "plies": 618,
+        "decisions": 123,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40031,
+        "seat": 1,
+        "first": 2,
+        "plies": 802,
+        "decisions": 232,
+        "opportunities": 36,
+        "score": 0.5
+      },
+      {
+        "seed": 40031,
+        "seat": 2,
+        "first": 2,
+        "plies": 610,
+        "decisions": 153,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40031,
+        "seat": 3,
+        "first": 2,
+        "plies": 616,
+        "decisions": 157,
+        "opportunities": 0,
+        "score": 1
+      }
+    ],
+    "trained": [
+      {
+        "seed": 40000,
+        "seat": 0,
+        "first": 3,
+        "plies": 568,
+        "decisions": 142,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40000,
+        "seat": 1,
+        "first": 3,
+        "plies": 606,
+        "decisions": 165,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40000,
+        "seat": 2,
+        "first": 3,
+        "plies": 735,
+        "decisions": 161,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40000,
+        "seat": 3,
+        "first": 3,
+        "plies": 640,
+        "decisions": 156,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40001,
+        "seat": 0,
+        "first": 3,
+        "plies": 655,
+        "decisions": 168,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40001,
+        "seat": 1,
+        "first": 3,
+        "plies": 538,
+        "decisions": 139,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40001,
+        "seat": 2,
+        "first": 3,
+        "plies": 622,
+        "decisions": 157,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40001,
+        "seat": 3,
+        "first": 3,
+        "plies": 591,
+        "decisions": 161,
+        "opportunities": 2,
+        "score": 1
+      },
+      {
+        "seed": 40002,
+        "seat": 0,
+        "first": 0,
+        "plies": 543,
+        "decisions": 68,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40002,
+        "seat": 1,
+        "first": 0,
+        "plies": 527,
+        "decisions": 91,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40002,
+        "seat": 2,
+        "first": 0,
+        "plies": 847,
+        "decisions": 109,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40002,
+        "seat": 3,
+        "first": 0,
+        "plies": 397,
+        "decisions": 99,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40003,
+        "seat": 0,
+        "first": 0,
+        "plies": 760,
+        "decisions": 100,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40003,
+        "seat": 1,
+        "first": 0,
+        "plies": 448,
+        "decisions": 112,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40003,
+        "seat": 2,
+        "first": 0,
+        "plies": 465,
+        "decisions": 125,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40003,
+        "seat": 3,
+        "first": 0,
+        "plies": 617,
+        "decisions": 156,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40004,
+        "seat": 0,
+        "first": 2,
+        "plies": 580,
+        "decisions": 140,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40004,
+        "seat": 1,
+        "first": 2,
+        "plies": 572,
+        "decisions": 147,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40004,
+        "seat": 2,
+        "first": 2,
+        "plies": 514,
+        "decisions": 111,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40004,
+        "seat": 3,
+        "first": 2,
+        "plies": 414,
+        "decisions": 104,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40005,
+        "seat": 0,
+        "first": 0,
+        "plies": 565,
+        "decisions": 143,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40005,
+        "seat": 1,
+        "first": 0,
+        "plies": 725,
+        "decisions": 156,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40005,
+        "seat": 2,
+        "first": 0,
+        "plies": 625,
+        "decisions": 182,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40005,
+        "seat": 3,
+        "first": 0,
+        "plies": 826,
+        "decisions": 204,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40006,
+        "seat": 0,
+        "first": 1,
+        "plies": 662,
+        "decisions": 163,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40006,
+        "seat": 1,
+        "first": 1,
+        "plies": 729,
+        "decisions": 186,
+        "opportunities": 3,
+        "score": 1
+      },
+      {
+        "seed": 40006,
+        "seat": 2,
+        "first": 1,
+        "plies": 615,
+        "decisions": 122,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40006,
+        "seat": 3,
+        "first": 1,
+        "plies": 752,
+        "decisions": 137,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40007,
+        "seat": 0,
+        "first": 2,
+        "plies": 502,
+        "decisions": 128,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40007,
+        "seat": 1,
+        "first": 2,
+        "plies": 824,
+        "decisions": 274,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40007,
+        "seat": 2,
+        "first": 2,
+        "plies": 642,
+        "decisions": 137,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40007,
+        "seat": 3,
+        "first": 2,
+        "plies": 637,
+        "decisions": 128,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40008,
+        "seat": 0,
+        "first": 1,
+        "plies": 654,
+        "decisions": 111,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40008,
+        "seat": 1,
+        "first": 1,
+        "plies": 582,
+        "decisions": 131,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40008,
+        "seat": 2,
+        "first": 1,
+        "plies": 562,
+        "decisions": 117,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40008,
+        "seat": 3,
+        "first": 1,
+        "plies": 531,
+        "decisions": 145,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40009,
+        "seat": 0,
+        "first": 0,
+        "plies": 668,
+        "decisions": 101,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40009,
+        "seat": 1,
+        "first": 0,
+        "plies": 639,
+        "decisions": 162,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40009,
+        "seat": 2,
+        "first": 0,
+        "plies": 554,
+        "decisions": 144,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40009,
+        "seat": 3,
+        "first": 0,
+        "plies": 632,
+        "decisions": 229,
+        "opportunities": 4,
+        "score": 1
+      },
+      {
+        "seed": 40010,
+        "seat": 0,
+        "first": 1,
+        "plies": 576,
+        "decisions": 157,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40010,
+        "seat": 1,
+        "first": 1,
+        "plies": 692,
+        "decisions": 203,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40010,
+        "seat": 2,
+        "first": 1,
+        "plies": 774,
+        "decisions": 246,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40010,
+        "seat": 3,
+        "first": 1,
+        "plies": 414,
+        "decisions": 96,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40011,
+        "seat": 0,
+        "first": 2,
+        "plies": 665,
+        "decisions": 130,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40011,
+        "seat": 1,
+        "first": 2,
+        "plies": 496,
+        "decisions": 132,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40011,
+        "seat": 2,
+        "first": 2,
+        "plies": 494,
+        "decisions": 134,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40011,
+        "seat": 3,
+        "first": 2,
+        "plies": 458,
+        "decisions": 108,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40012,
+        "seat": 0,
+        "first": 2,
+        "plies": 651,
+        "decisions": 133,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40012,
+        "seat": 1,
+        "first": 2,
+        "plies": 733,
+        "decisions": 150,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40012,
+        "seat": 2,
+        "first": 2,
+        "plies": 661,
+        "decisions": 84,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40012,
+        "seat": 3,
+        "first": 2,
+        "plies": 474,
+        "decisions": 140,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40013,
+        "seat": 0,
+        "first": 1,
+        "plies": 645,
+        "decisions": 92,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40013,
+        "seat": 1,
+        "first": 1,
+        "plies": 581,
+        "decisions": 157,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40013,
+        "seat": 2,
+        "first": 1,
+        "plies": 579,
+        "decisions": 145,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40013,
+        "seat": 3,
+        "first": 1,
+        "plies": 710,
+        "decisions": 204,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40014,
+        "seat": 0,
+        "first": 0,
+        "plies": 562,
+        "decisions": 141,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40014,
+        "seat": 1,
+        "first": 0,
+        "plies": 761,
+        "decisions": 149,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40014,
+        "seat": 2,
+        "first": 0,
+        "plies": 829,
+        "decisions": 139,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40014,
+        "seat": 3,
+        "first": 0,
+        "plies": 473,
+        "decisions": 122,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40015,
+        "seat": 0,
+        "first": 2,
+        "plies": 492,
+        "decisions": 117,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40015,
+        "seat": 1,
+        "first": 2,
+        "plies": 640,
+        "decisions": 142,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40015,
+        "seat": 2,
+        "first": 2,
+        "plies": 543,
+        "decisions": 124,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40015,
+        "seat": 3,
+        "first": 2,
+        "plies": 691,
+        "decisions": 119,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40016,
+        "seat": 0,
+        "first": 3,
+        "plies": 603,
+        "decisions": 164,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40016,
+        "seat": 1,
+        "first": 3,
+        "plies": 578,
+        "decisions": 147,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40016,
+        "seat": 2,
+        "first": 3,
+        "plies": 672,
+        "decisions": 180,
+        "opportunities": 3,
+        "score": 0.5
+      },
+      {
+        "seed": 40016,
+        "seat": 3,
+        "first": 3,
+        "plies": 398,
+        "decisions": 85,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40017,
+        "seat": 0,
+        "first": 2,
+        "plies": 683,
+        "decisions": 92,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40017,
+        "seat": 1,
+        "first": 2,
+        "plies": 477,
+        "decisions": 110,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40017,
+        "seat": 2,
+        "first": 2,
+        "plies": 746,
+        "decisions": 156,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40017,
+        "seat": 3,
+        "first": 2,
+        "plies": 580,
+        "decisions": 128,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40018,
+        "seat": 0,
+        "first": 3,
+        "plies": 482,
+        "decisions": 153,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40018,
+        "seat": 1,
+        "first": 3,
+        "plies": 512,
+        "decisions": 129,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40018,
+        "seat": 2,
+        "first": 3,
+        "plies": 678,
+        "decisions": 190,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40018,
+        "seat": 3,
+        "first": 3,
+        "plies": 698,
+        "decisions": 226,
+        "opportunities": 4,
+        "score": 0
+      },
+      {
+        "seed": 40019,
+        "seat": 0,
+        "first": 0,
+        "plies": 587,
+        "decisions": 115,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40019,
+        "seat": 1,
+        "first": 0,
+        "plies": 686,
+        "decisions": 159,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40019,
+        "seat": 2,
+        "first": 0,
+        "plies": 541,
+        "decisions": 118,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40019,
+        "seat": 3,
+        "first": 0,
+        "plies": 653,
+        "decisions": 119,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40020,
+        "seat": 0,
+        "first": 3,
+        "plies": 525,
+        "decisions": 130,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40020,
+        "seat": 1,
+        "first": 3,
+        "plies": 575,
+        "decisions": 131,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40020,
+        "seat": 2,
+        "first": 3,
+        "plies": 454,
+        "decisions": 124,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40020,
+        "seat": 3,
+        "first": 3,
+        "plies": 483,
+        "decisions": 74,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40021,
+        "seat": 0,
+        "first": 3,
+        "plies": 684,
+        "decisions": 157,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40021,
+        "seat": 1,
+        "first": 3,
+        "plies": 579,
+        "decisions": 153,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40021,
+        "seat": 2,
+        "first": 3,
+        "plies": 614,
+        "decisions": 164,
+        "opportunities": 2,
+        "score": 1
+      },
+      {
+        "seed": 40021,
+        "seat": 3,
+        "first": 3,
+        "plies": 570,
+        "decisions": 115,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40022,
+        "seat": 0,
+        "first": 0,
+        "plies": 583,
+        "decisions": 129,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40022,
+        "seat": 1,
+        "first": 0,
+        "plies": 515,
+        "decisions": 136,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40022,
+        "seat": 2,
+        "first": 0,
+        "plies": 541,
+        "decisions": 120,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40022,
+        "seat": 3,
+        "first": 0,
+        "plies": 572,
+        "decisions": 111,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40023,
+        "seat": 0,
+        "first": 2,
+        "plies": 573,
+        "decisions": 147,
+        "opportunities": 3,
+        "score": 1
+      },
+      {
+        "seed": 40023,
+        "seat": 1,
+        "first": 2,
+        "plies": 485,
+        "decisions": 124,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40023,
+        "seat": 2,
+        "first": 2,
+        "plies": 495,
+        "decisions": 107,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40023,
+        "seat": 3,
+        "first": 2,
+        "plies": 550,
+        "decisions": 138,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40024,
+        "seat": 0,
+        "first": 0,
+        "plies": 521,
+        "decisions": 109,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40024,
+        "seat": 1,
+        "first": 0,
+        "plies": 691,
+        "decisions": 92,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40024,
+        "seat": 2,
+        "first": 0,
+        "plies": 543,
+        "decisions": 136,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40024,
+        "seat": 3,
+        "first": 0,
+        "plies": 556,
+        "decisions": 149,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40025,
+        "seat": 0,
+        "first": 3,
+        "plies": 587,
+        "decisions": 123,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40025,
+        "seat": 1,
+        "first": 3,
+        "plies": 774,
+        "decisions": 193,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40025,
+        "seat": 2,
+        "first": 3,
+        "plies": 656,
+        "decisions": 196,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40025,
+        "seat": 3,
+        "first": 3,
+        "plies": 756,
+        "decisions": 152,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40026,
+        "seat": 0,
+        "first": 1,
+        "plies": 507,
+        "decisions": 126,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40026,
+        "seat": 1,
+        "first": 1,
+        "plies": 660,
+        "decisions": 166,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40026,
+        "seat": 2,
+        "first": 1,
+        "plies": 575,
+        "decisions": 124,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40026,
+        "seat": 3,
+        "first": 1,
+        "plies": 558,
+        "decisions": 143,
+        "opportunities": 1,
+        "score": 1
+      },
+      {
+        "seed": 40027,
+        "seat": 0,
+        "first": 0,
+        "plies": 755,
+        "decisions": 128,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40027,
+        "seat": 1,
+        "first": 0,
+        "plies": 551,
+        "decisions": 140,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40027,
+        "seat": 2,
+        "first": 0,
+        "plies": 593,
+        "decisions": 165,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40027,
+        "seat": 3,
+        "first": 0,
+        "plies": 422,
+        "decisions": 105,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40028,
+        "seat": 0,
+        "first": 1,
+        "plies": 578,
+        "decisions": 98,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40028,
+        "seat": 1,
+        "first": 1,
+        "plies": 664,
+        "decisions": 182,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40028,
+        "seat": 2,
+        "first": 1,
+        "plies": 770,
+        "decisions": 167,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40028,
+        "seat": 3,
+        "first": 1,
+        "plies": 511,
+        "decisions": 122,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40029,
+        "seat": 0,
+        "first": 2,
+        "plies": 661,
+        "decisions": 176,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40029,
+        "seat": 1,
+        "first": 2,
+        "plies": 734,
+        "decisions": 131,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40029,
+        "seat": 2,
+        "first": 2,
+        "plies": 624,
+        "decisions": 165,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40029,
+        "seat": 3,
+        "first": 2,
+        "plies": 769,
+        "decisions": 199,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40030,
+        "seat": 0,
+        "first": 2,
+        "plies": 799,
+        "decisions": 205,
+        "opportunities": 0,
+        "score": 0.5
+      },
+      {
+        "seed": 40030,
+        "seat": 1,
+        "first": 2,
+        "plies": 629,
+        "decisions": 193,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40030,
+        "seat": 2,
+        "first": 2,
+        "plies": 426,
+        "decisions": 89,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40030,
+        "seat": 3,
+        "first": 2,
+        "plies": 476,
+        "decisions": 120,
+        "opportunities": 2,
+        "score": 1
+      },
+      {
+        "seed": 40031,
+        "seat": 0,
+        "first": 2,
+        "plies": 632,
+        "decisions": 124,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40031,
+        "seat": 1,
+        "first": 2,
+        "plies": 853,
+        "decisions": 117,
+        "opportunities": 0,
+        "score": 1
+      },
+      {
+        "seed": 40031,
+        "seat": 2,
+        "first": 2,
+        "plies": 656,
+        "decisions": 151,
+        "opportunities": 0,
+        "score": 0
+      },
+      {
+        "seed": 40031,
+        "seat": 3,
+        "first": 2,
+        "plies": 660,
+        "decisions": 166,
+        "opportunities": 1,
+        "score": 1
+      }
+    ]
+  }
+}

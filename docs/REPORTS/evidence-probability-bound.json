@@ -1,0 +1,40 @@
+{
+  "source_sha256": "86e8a1e53d39abb86f5584b905b3d3e7cf3ffa1093396006415f0d0c8c2494d1",
+  "scope": "same visible decision, all other weights fixed",
+  "formula": "tanh(abs(w6)/4)",
+  "rows": [
+    {
+      "seed": 76000,
+      "generation": "parent",
+      "artifact_sha256": "49cc3ab9cfa660e19584f5148898afdd5e45c3b99957e926092f8a01aac07ec5",
+      "coefficient": 0.002952664476946075,
+      "maximum_total_variation": 0.0007381659851636277
+    },
+    {
+      "seed": 76000,
+      "generation": "child",
+      "artifact_sha256": "a5bebdd915b659a0240702854ebbc509896a62672ecce18265c22dafac957248",
+      "coefficient": -0.00024793525878981067,
+      "maximum_total_variation": 6.19838146180722e-05
+    },
+    {
+      "seed": 78000,
+      "generation": "parent",
+      "artifact_sha256": "3a1288094aefc7c17fd351ab3a355b543b7023d741fe03476951ead9af6a3b8e",
+      "coefficient": -0.005884722359950561,
+      "maximum_total_variation": 0.001471179528594373
+    },
+    {
+      "seed": 78000,
+      "generation": "child",
+      "artifact_sha256": "05f3db3e77337eab32df8cc8eaa36204d07e20123119ff6ca3b36074291c9f22",
+      "coefficient": -0.016987326892365883,
+      "maximum_total_variation": 0.004246806191918343
+    }
+  ],
+  "limitations": [
+    "Upper bound, not observed action-change rate",
+    "Does not bound accumulated team-score changes across a game",
+    "Requires the current binary sixth feature and linear softmax"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "arena-prior-guard",
+  "baseline": "b74fdca",
+  "allowed": [
+    "docs/REPORTS",
+    "ops/tasks/arena-prior-guard.json",
+    "sim",
+    "tests"
+  ],
+  "promotion_allowed": false,
+  "complexity_allowance": {
+    "product_lines": 10
+  },
+  "complexity_reason": "Arena refuses prior-capable policies without an explicit prior choice (missing-prior artifact, 2026-12-07).",
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

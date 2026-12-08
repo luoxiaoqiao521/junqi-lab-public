@@ -1,0 +1,1315 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>军棋落子练习</title>
+<style>
+body{margin:2rem auto;padding:0 1rem;max-width:56rem;background:#f8f6ef;color:#1d2a25;font:16px system-ui,sans-serif}
+.board{position:relative;aspect-ratio:1;background:#ede7d5;border-radius:.6rem;min-width:300px;max-width:680px}
+.point,.edge{position:absolute}.edge{height:1px;background:#a59575;transform-origin:left}
+.rail{height:3px;background:#6d6049}.point{display:grid;place-items:center;transform:translate(-50%,-50%);
+background:#f9f7ec;border:1px solid #a59575;border-radius:4px;width:5%;height:4.85%;font-size:clamp(7px,1.8vw,13px);line-height:1}
+.point small{font-size:clamp(6px,1.45vw,10px)}.highlight{outline:2px solid #101f1b}
+.hq{box-shadow:inset 0 0 0 2px #6d6049}
+.seat0{background:#f9d3cb}.seat1{background:#cbdcf9}.seat2{background:#c9e8d9}.seat3{background:#f9e4a7}
+details{padding:1rem 0}li{margin:.2rem 0}
+</style>
+<h1>军棋落子练习</h1><p>深线是铁路，内框是大本营，外框标出候选走法。暗子只标所属方。</p>
+<section><h2>局面 1</h2><p>北席走。候选 126→114 或 115→116。先选一手，并记下什么变化会让你改选。</p>
+<div class="board">
+<i class="edge rail" style="left:39.0%;top:66.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:66.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:66.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:66.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:66.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:66.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:44.5%;top:66.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:66.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:66.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:66.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:66.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:66.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:66.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:55.5%;top:66.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:66.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:66.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:66.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:66.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:72.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:72.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:72.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:72.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:72.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:72.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:72.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:72.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:72.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:72.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:72.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:72.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:72.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:77.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:77.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:77.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:77.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:77.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:77.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:77.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:77.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:77.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:77.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:77.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:77.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:77.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:83.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:83.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:83.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:83.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:83.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:83.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:83.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:83.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:83.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:83.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:83.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:83.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:83.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:88.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:88.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:88.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:44.5%;top:88.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:88.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:88.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:88.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:55.5%;top:88.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:88.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:94.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:94.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:94.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:94.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:61.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:61.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:61.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:61.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:55.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:55.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:50.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:50.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:50.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:50.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:50.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:44.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:44.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:39.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:39.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:39.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:39.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:72.0%;top:61.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:61.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:55.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:55.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:55.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:55.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:50.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:50.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:44.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:44.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:44.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:44.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:72.0%;top:39.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:77.5%;top:61.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:61.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:61.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:55.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:55.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:50.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:50.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:50.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:50.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:44.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:44.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:77.5%;top:39.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:39.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:83.0%;top:61.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:61.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:55.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:55.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:55.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:55.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:50.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:50.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:44.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:44.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:44.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:44.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:83.0%;top:39.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:88.5%;top:61.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:88.5%;top:61.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:88.5%;top:55.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:88.5%;top:55.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:88.5%;top:50.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:88.5%;top:50.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:88.5%;top:44.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:88.5%;top:44.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:88.5%;top:39.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:94.0%;top:61.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:94.0%;top:55.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:94.0%;top:50.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:94.0%;top:44.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:33.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:33.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:33.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:33.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:33.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:55.5%;top:33.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:33.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:33.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:33.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:33.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:33.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:33.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:44.5%;top:33.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:33.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:33.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:33.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:33.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:28.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:28.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:28.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:28.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:28.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:28.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:28.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:28.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:28.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:28.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:28.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:28.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:28.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:22.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:22.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:22.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:22.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:22.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:22.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:22.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:22.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:22.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:22.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:22.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:22.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:22.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:17.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:17.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:17.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:17.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:17.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:17.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:17.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:17.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:17.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:17.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:17.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:17.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:17.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:11.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:11.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:11.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:55.5%;top:11.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:11.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:11.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:11.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:44.5%;top:11.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:11.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:6.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:6.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:6.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:6.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:39.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:39.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:39.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:39.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:44.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:44.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:50.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:50.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:50.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:50.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:50.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:55.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:55.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:61.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:61.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:61.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:28.0%;top:39.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:39.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:44.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:44.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:44.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:44.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:50.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:50.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:55.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:55.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:55.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:55.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:28.0%;top:61.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:22.5%;top:39.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:39.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:39.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:44.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:44.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:50.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:50.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:50.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:50.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:55.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:55.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:22.5%;top:61.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:61.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:17.0%;top:39.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:39.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:44.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:44.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:44.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:44.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:50.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:50.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:55.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:55.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:55.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:55.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:17.0%;top:61.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:11.5%;top:39.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:11.5%;top:39.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:11.5%;top:44.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:11.5%;top:44.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:11.5%;top:50.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:11.5%;top:50.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:11.5%;top:55.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:11.5%;top:55.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:11.5%;top:61.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:6.0%;top:39.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:6.0%;top:44.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:6.0%;top:50.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:6.0%;top:55.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:39.0%;width:11.000%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:39.0%;width:11.000%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:39.0%;width:11.000%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:39.0%;width:11.000%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:39.0%;width:11.000%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:50.0%;width:11.000%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:50.0%;width:11.000%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:50.0%;width:11.000%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:50.0%;width:11.000%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:50.0%;width:11.000%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:61.0%;width:11.000%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:61.0%;width:11.000%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<span class="point seat-1 " style="left:39.0%;top:66.5%" title="0 ·">·<small>0</small></span>
+<span class="point seat-1 " style="left:44.5%;top:66.5%" title="1 ·">·<small>1</small></span>
+<span class="point seat-1 " style="left:50.0%;top:66.5%" title="2 ·">·<small>2</small></span>
+<span class="point seat-1 " style="left:55.5%;top:66.5%" title="3 ·">·<small>3</small></span>
+<span class="point seat-1 " style="left:61.0%;top:66.5%" title="4 ·">·<small>4</small></span>
+<span class="point seat-1 " style="left:39.0%;top:72.0%" title="5 ·">·<small>5</small></span>
+<span class="point seat-1 " style="left:44.5%;top:72.0%" title="6 营">营<small>6</small></span>
+<span class="point seat-1 " style="left:50.0%;top:72.0%" title="7 ·">·<small>7</small></span>
+<span class="point seat-1 " style="left:55.5%;top:72.0%" title="8 营">营<small>8</small></span>
+<span class="point seat-1 " style="left:61.0%;top:72.0%" title="9 ·">·<small>9</small></span>
+<span class="point seat-1 " style="left:39.0%;top:77.5%" title="10 ·">·<small>10</small></span>
+<span class="point seat-1 " style="left:44.5%;top:77.5%" title="11 ·">·<small>11</small></span>
+<span class="point seat-1 " style="left:50.0%;top:77.5%" title="12 营">营<small>12</small></span>
+<span class="point seat-1 " style="left:55.5%;top:77.5%" title="13 ·">·<small>13</small></span>
+<span class="point seat-1 " style="left:61.0%;top:77.5%" title="14 ·">·<small>14</small></span>
+<span class="point seat-1 " style="left:39.0%;top:83.0%" title="15 ·">·<small>15</small></span>
+<span class="point seat-1 " style="left:44.5%;top:83.0%" title="16 营">营<small>16</small></span>
+<span class="point seat2 " style="left:50.0%;top:83.0%" title="17 北连长">北连<small>17</small></span>
+<span class="point seat-1 " style="left:55.5%;top:83.0%" title="18 营">营<small>18</small></span>
+<span class="point seat-1 " style="left:61.0%;top:83.0%" title="19 ·">·<small>19</small></span>
+<span class="point seat-1 " style="left:39.0%;top:88.5%" title="20 ·">·<small>20</small></span>
+<span class="point seat-1 " style="left:44.5%;top:88.5%" title="21 ·">·<small>21</small></span>
+<span class="point seat-1 " style="left:50.0%;top:88.5%" title="22 ·">·<small>22</small></span>
+<span class="point seat-1 " style="left:55.5%;top:88.5%" title="23 ·">·<small>23</small></span>
+<span class="point seat-1 " style="left:61.0%;top:88.5%" title="24 ·">·<small>24</small></span>
+<span class="point seat-1 " style="left:39.0%;top:94.0%" title="25 ·">·<small>25</small></span>
+<span class="point seat-1 hq " style="left:44.5%;top:94.0%" title="26 本">本<small>26</small></span>
+<span class="point seat-1 " style="left:50.0%;top:94.0%" title="27 ·">·<small>27</small></span>
+<span class="point seat-1 hq " style="left:55.5%;top:94.0%" title="28 本">本<small>28</small></span>
+<span class="point seat-1 " style="left:61.0%;top:94.0%" title="29 ·">·<small>29</small></span>
+<span class="point seat-1 " style="left:66.5%;top:61.0%" title="30 ·">·<small>30</small></span>
+<span class="point seat-1 " style="left:66.5%;top:55.5%" title="31 ·">·<small>31</small></span>
+<span class="point seat-1 " style="left:66.5%;top:50.0%" title="32 ·">·<small>32</small></span>
+<span class="point seat-1 " style="left:66.5%;top:44.5%" title="33 ·">·<small>33</small></span>
+<span class="point seat-1 " style="left:66.5%;top:39.0%" title="34 ·">·<small>34</small></span>
+<span class="point seat-1 " style="left:72.0%;top:61.0%" title="35 ·">·<small>35</small></span>
+<span class="point seat-1 " style="left:72.0%;top:55.5%" title="36 营">营<small>36</small></span>
+<span class="point seat-1 " style="left:72.0%;top:50.0%" title="37 ·">·<small>37</small></span>
+<span class="point seat-1 " style="left:72.0%;top:44.5%" title="38 营">营<small>38</small></span>
+<span class="point seat-1 " style="left:72.0%;top:39.0%" title="39 ·">·<small>39</small></span>
+<span class="point seat-1 " style="left:77.5%;top:61.0%" title="40 ·">·<small>40</small></span>
+<span class="point seat-1 " style="left:77.5%;top:55.5%" title="41 ·">·<small>41</small></span>
+<span class="point seat-1 " style="left:77.5%;top:50.0%" title="42 营">营<small>42</small></span>
+<span class="point seat-1 " style="left:77.5%;top:44.5%" title="43 ·">·<small>43</small></span>
+<span class="point seat-1 " style="left:77.5%;top:39.0%" title="44 ·">·<small>44</small></span>
+<span class="point seat-1 " style="left:83.0%;top:61.0%" title="45 ·">·<small>45</small></span>
+<span class="point seat-1 " style="left:83.0%;top:55.5%" title="46 营">营<small>46</small></span>
+<span class="point seat-1 " style="left:83.0%;top:50.0%" title="47 ·">·<small>47</small></span>
+<span class="point seat1 " style="left:83.0%;top:44.5%" title="48 东暗">东暗<small>48</small></span>
+<span class="point seat-1 " style="left:83.0%;top:39.0%" title="49 ·">·<small>49</small></span>
+<span class="point seat1 " style="left:88.5%;top:61.0%" title="50 东暗">东暗<small>50</small></span>
+<span class="point seat-1 " style="left:88.5%;top:55.5%" title="51 ·">·<small>51</small></span>
+<span class="point seat1 " style="left:88.5%;top:50.0%" title="52 东暗">东暗<small>52</small></span>
+<span class="point seat-1 " style="left:88.5%;top:44.5%" title="53 ·">·<small>53</small></span>
+<span class="point seat1 " style="left:88.5%;top:39.0%" title="54 东暗">东暗<small>54</small></span>
+<span class="point seat1 " style="left:94.0%;top:61.0%" title="55 东暗">东暗<small>55</small></span>
+<span class="point seat1 hq " style="left:94.0%;top:55.5%" title="56 东暗">东暗<small>56</small></span>
+<span class="point seat-1 " style="left:94.0%;top:50.0%" title="57 ·">·<small>57</small></span>
+<span class="point seat1 hq " style="left:94.0%;top:44.5%" title="58 东暗">东暗<small>58</small></span>
+<span class="point seat1 " style="left:94.0%;top:39.0%" title="59 东暗">东暗<small>59</small></span>
+<span class="point seat-1 " style="left:61.0%;top:33.5%" title="60 ·">·<small>60</small></span>
+<span class="point seat-1 " style="left:55.5%;top:33.5%" title="61 ·">·<small>61</small></span>
+<span class="point seat-1 " style="left:50.0%;top:33.5%" title="62 ·">·<small>62</small></span>
+<span class="point seat-1 " style="left:44.5%;top:33.5%" title="63 ·">·<small>63</small></span>
+<span class="point seat-1 " style="left:39.0%;top:33.5%" title="64 ·">·<small>64</small></span>
+<span class="point seat-1 " style="left:61.0%;top:28.0%" title="65 ·">·<small>65</small></span>
+<span class="point seat-1 " style="left:55.5%;top:28.0%" title="66 营">营<small>66</small></span>
+<span class="point seat2 " style="left:50.0%;top:28.0%" title="67 北炸弹">北炸<small>67</small></span>
+<span class="point seat2 " style="left:44.5%;top:28.0%" title="68 北营长">北营<small>68</small></span>
+<span class="point seat-1 " style="left:39.0%;top:28.0%" title="69 ·">·<small>69</small></span>
+<span class="point seat-1 " style="left:61.0%;top:22.5%" title="70 ·">·<small>70</small></span>
+<span class="point seat2 " style="left:55.5%;top:22.5%" title="71 北排长">北排<small>71</small></span>
+<span class="point seat2 " style="left:50.0%;top:22.5%" title="72 北旅长">北旅<small>72</small></span>
+<span class="point seat-1 " style="left:44.5%;top:22.5%" title="73 ·">·<small>73</small></span>
+<span class="point seat-1 " style="left:39.0%;top:22.5%" title="74 ·">·<small>74</small></span>
+<span class="point seat-1 " style="left:61.0%;top:17.0%" title="75 ·">·<small>75</small></span>
+<span class="point seat-1 " style="left:55.5%;top:17.0%" title="76 营">营<small>76</small></span>
+<span class="point seat-1 " style="left:50.0%;top:17.0%" title="77 ·">·<small>77</small></span>
+<span class="point seat2 " style="left:44.5%;top:17.0%" title="78 北工兵">北工<small>78</small></span>
+<span class="point seat-1 " style="left:39.0%;top:17.0%" title="79 ·">·<small>79</small></span>
+<span class="point seat3 " style="left:61.0%;top:11.5%" title="80 西暗">西暗<small>80</small></span>
+<span class="point seat-1 " style="left:55.5%;top:11.5%" title="81 ·">·<small>81</small></span>
+<span class="point seat2 " style="left:50.0%;top:11.5%" title="82 北地雷">北地<small>82</small></span>
+<span class="point seat2 " style="left:44.5%;top:11.5%" title="83 北师长">北师<small>83</small></span>
+<span class="point seat-1 " style="left:39.0%;top:11.5%" title="84 ·">·<small>84</small></span>
+<span class="point seat2 " style="left:61.0%;top:6.0%" title="85 北地雷">北地<small>85</small></span>
+<span class="point seat2 hq " style="left:55.5%;top:6.0%" title="86 北军旗">北军<small>86</small></span>
+<span class="point seat2 " style="left:50.0%;top:6.0%" title="87 北工兵">北工<small>87</small></span>
+<span class="point seat2 hq " style="left:44.5%;top:6.0%" title="88 北地雷">北地<small>88</small></span>
+<span class="point seat2 " style="left:39.0%;top:6.0%" title="89 北连长">北连<small>89</small></span>
+<span class="point seat3 " style="left:33.5%;top:39.0%" title="90 西暗">西暗<small>90</small></span>
+<span class="point seat-1 " style="left:33.5%;top:44.5%" title="91 ·">·<small>91</small></span>
+<span class="point seat-1 " style="left:33.5%;top:50.0%" title="92 ·">·<small>92</small></span>
+<span class="point seat-1 " style="left:33.5%;top:55.5%" title="93 ·">·<small>93</small></span>
+<span class="point seat-1 " style="left:33.5%;top:61.0%" title="94 ·">·<small>94</small></span>
+<span class="point seat-1 " style="left:28.0%;top:39.0%" title="95 ·">·<small>95</small></span>
+<span class="point seat3 " style="left:28.0%;top:44.5%" title="96 西暗">西暗<small>96</small></span>
+<span class="point seat-1 " style="left:28.0%;top:50.0%" title="97 ·">·<small>97</small></span>
+<span class="point seat-1 " style="left:28.0%;top:55.5%" title="98 营">营<small>98</small></span>
+<span class="point seat-1 " style="left:28.0%;top:61.0%" title="99 ·">·<small>99</small></span>
+<span class="point seat3 " style="left:22.5%;top:39.0%" title="100 西暗">西暗<small>100</small></span>
+<span class="point seat-1 " style="left:22.5%;top:44.5%" title="101 ·">·<small>101</small></span>
+<span class="point seat-1 " style="left:22.5%;top:50.0%" title="102 营">营<small>102</small></span>
+<span class="point seat-1 " style="left:22.5%;top:55.5%" title="103 ·">·<small>103</small></span>
+<span class="point seat-1 " style="left:22.5%;top:61.0%" title="104 ·">·<small>104</small></span>
+<span class="point seat-1 " style="left:17.0%;top:39.0%" title="105 ·">·<small>105</small></span>
+<span class="point seat-1 " style="left:17.0%;top:44.5%" title="106 营">营<small>106</small></span>
+<span class="point seat-1 " style="left:17.0%;top:50.0%" title="107 ·">·<small>107</small></span>
+<span class="point seat-1 " style="left:17.0%;top:55.5%" title="108 营">营<small>108</small></span>
+<span class="point seat-1 " style="left:17.0%;top:61.0%" title="109 ·">·<small>109</small></span>
+<span class="point seat1 " style="left:11.5%;top:39.0%" title="110 东暗">东暗<small>110</small></span>
+<span class="point seat3 " style="left:11.5%;top:44.5%" title="111 西暗">西暗<small>111</small></span>
+<span class="point seat-1 " style="left:11.5%;top:50.0%" title="112 ·">·<small>112</small></span>
+<span class="point seat3 " style="left:11.5%;top:55.5%" title="113 西暗">西暗<small>113</small></span>
+<span class="point seat3 highlight" style="left:11.5%;top:61.0%" title="114 西暗">西暗<small>114</small></span>
+<span class="point seat2 highlight" style="left:6.0%;top:39.0%" title="115 北旅长">北旅<small>115</small></span>
+<span class="point seat3 hq highlight" style="left:6.0%;top:44.5%" title="116 西暗">西暗<small>116</small></span>
+<span class="point seat3 " style="left:6.0%;top:50.0%" title="117 西暗">西暗<small>117</small></span>
+<span class="point seat3 hq " style="left:6.0%;top:55.5%" title="118 西暗">西暗<small>118</small></span>
+<span class="point seat3 " style="left:6.0%;top:61.0%" title="119 西暗">西暗<small>119</small></span>
+<span class="point seat1 " style="left:39.0%;top:39.0%" title="120 东暗">东暗<small>120</small></span>
+<span class="point seat-1 " style="left:50.0%;top:39.0%" title="121 ·">·<small>121</small></span>
+<span class="point seat-1 " style="left:61.0%;top:39.0%" title="122 ·">·<small>122</small></span>
+<span class="point seat-1 " style="left:39.0%;top:50.0%" title="123 ·">·<small>123</small></span>
+<span class="point seat-1 " style="left:50.0%;top:50.0%" title="124 ·">·<small>124</small></span>
+<span class="point seat-1 " style="left:61.0%;top:50.0%" title="125 ·">·<small>125</small></span>
+<span class="point seat2 highlight" style="left:39.0%;top:61.0%" title="126 北司令">北司<small>126</small></span>
+<span class="point seat-1 " style="left:50.0%;top:61.0%" title="127 ·">·<small>127</small></span>
+<span class="point seat-1 " style="left:61.0%;top:61.0%" title="128 ·">·<small>128</small></span>
+</div><details><summary>查看落子前的公开历史</summary><ol>
+<li>东 41→46，移动</li>
+<li>北 61→66，移动</li>
+<li>西 90→121，移动</li>
+<li>南 2→8，移动</li>
+<li>东 37→42，移动</li>
+<li>北 81→76，移动</li>
+<li>西 95→4，防守方存活</li>
+<li>南 13→12，移动</li>
+<li>东 30→4，防守方存活</li>
+<li>北 66→72，移动</li>
+<li>西 121→127，移动</li>
+<li>南 4→128，移动</li>
+<li>东 34→38，移动</li>
+<li>北 64→120，移动</li>
+<li>西 110→106，移动</li>
+<li>南 8→4，移动</li>
+<li>东 32→123，移动</li>
+<li>北 69→68，移动</li>
+<li>西 103→98，移动</li>
+<li>南 14→8，移动</li>
+<li>东 123→124，移动</li>
+<li>北 120→69，移动</li>
+<li>西 100→34，移动</li>
+<li>南 1→6，移动</li>
+<li>东 35→30，移动</li>
+<li>北 69→64，移动</li>
+<li>西 91→96，移动</li>
+<li>南 23→18，移动</li>
+<li>东 40→35，移动</li>
+<li>北 60→122，移动</li>
+<li>西 106→110，移动</li>
+<li>南 21→16，移动</li>
+<li>东 53→48，移动</li>
+<li>北 64→100，移动</li>
+<li>西 97→102，移动</li>
+<li>南 8→14，移动</li>
+<li>东 42→36，移动</li>
+<li>北 122→60，移动</li>
+<li>西 127→126，移动</li>
+<li>南 3→1，移动</li>
+<li>东 36→40，移动</li>
+<li>北 72→66，移动</li>
+<li>西 102→103，移动</li>
+<li>南 18→23，移动</li>
+<li>东 46→41，移动</li>
+<li>北 80→81，移动</li>
+<li>西 107→108，移动</li>
+<li>南 4→2，移动</li>
+<li>东 124→2，进攻方存活</li>
+<li>北 77→78，移动</li>
+<li>西 34→90，移动</li>
+<li>南 128→126，双方移除</li>
+<li>东 30→126，移动</li>
+<li>北 60→128，移动</li>
+<li>西 92→32，移动</li>
+<li>南 0→126，双方移除</li>
+<li>东 2→124，移动</li>
+<li>北 68→72，移动</li>
+<li>西 98→102，移动</li>
+<li>南 9→34，移动</li>
+<li>东 35→9，移动</li>
+<li>北 62→61，移动</li>
+<li>西 93→74，防守方存活</li>
+<li>南 34→120，移动</li>
+<li>东 41→46，移动</li>
+<li>北 76→77，移动</li>
+<li>西 112→106，移动</li>
+<li>南 5→126，移动</li>
+<li>东 52→53，移动</li>
+<li>北 63→64，移动</li>
+<li>西 103→98，移动</li>
+<li>南 7→2，移动</li>
+<li>东 31→30，移动</li>
+<li>北 64→62，移动</li>
+<li>西 98→97，移动</li>
+<li>南 2→30，防守方存活</li>
+<li>东 39→122，移动</li>
+<li>北 74→68，移动</li>
+<li>西 106→112，移动</li>
+<li>南 6→5，移动</li>
+<li>东 38→37，移动</li>
+<li>北 128→4，移动</li>
+<li>西 111→106，移动</li>
+<li>南 14→8，移动</li>
+<li>东 30→4，双方移除</li>
+<li>北 79→74，移动</li>
+<li>西 90→93，移动</li>
+<li>南 126→0，移动</li>
+<li>东 122→60，移动</li>
+<li>北 100→90，移动</li>
+<li>西 32→38，移动</li>
+<li>南 12→6，移动</li>
+<li>东 44→90，防守方存活</li>
+<li>北 84→79，移动</li>
+<li>西 96→92，移动</li>
+<li>南 120→63，移动</li>
+<li>东 40→30，移动</li>
+<li>北 79→84，移动</li>
+<li>西 102→107，移动</li>
+<li>南 0→120，移动</li>
+<li>东 49→2，移动</li>
+<li>北 90→91，移动</li>
+<li>西 112→111，移动</li>
+<li>南 5→126，移动</li>
+<li>东 2→34，移动</li>
+<li>北 75→76，移动</li>
+<li>西 99→98，移动</li>
+<li>南 8→12，移动</li>
+<li>东 30→35，移动</li>
+<li>北 74→69，移动</li>
+<li>西 106→102，移动</li>
+<li>南 120→34，双方移除</li>
+<li>东 60→128，移动</li>
+<li>北 65→122，移动</li>
+<li>西 92→96，移动</li>
+<li>南 10→5，移动</li>
+<li>东 33→34，移动</li>
+<li>北 69→123，移动</li>
+<li>西 98→92，移动</li>
+<li>南 126→127，移动</li>
+<li>东 48→44，移动</li>
+<li>北 81→80，移动</li>
+<li>西 107→112，移动</li>
+<li>南 11→10，移动</li>
+<li>东 46→41，移动</li>
+<li>北 84→69，移动</li>
+<li>西 38→33，移动</li>
+<li>南 16→11，移动</li>
+<li>东 34→60，移动</li>
+<li>北 66→65，移动</li>
+<li>西 94→126，移动</li>
+<li>南 127→124，防守方存活</li>
+<li>东 124→121，移动</li>
+<li>北 83→84，移动</li>
+<li>西 104→98，移动</li>
+<li>南 5→104，移动</li>
+<li>东 41→36，移动</li>
+<li>北 67→66，移动</li>
+<li>西 96→100，移动</li>
+<li>南 17→16，移动</li>
+<li>东 44→122，双方移除</li>
+<li>北 91→96，移动</li>
+<li>西 102→107，移动</li>
+<li>南 104→103，移动</li>
+<li>东 47→48，移动</li>
+<li>北 69→95，移动</li>
+<li>西 33→30，移动</li>
+<li>南 63→120，移动</li>
+<li>东 37→38，移动</li>
+<li>北 66→67，移动</li>
+<li>西 109→1，防守方存活</li>
+<li>南 12→18，移动</li>
+<li>东 121→124，移动</li>
+<li>北 68→74，移动</li>
+<li>西 110→106，移动</li>
+<li>南 6→0，移动</li>
+<li>东 38→44，移动</li>
+<li>北 96→91，移动</li>
+<li>西 100→95，防守方存活</li>
+<li>南 120→64，移动</li>
+<li>东 9→8，移动</li>
+<li>北 95→90，移动</li>
+<li>西 98→94，移动</li>
+<li>南 64→30，防守方存活</li>
+<li>东 44→121，移动</li>
+<li>北 84→83，移动</li>
+<li>西 111→110，移动</li>
+<li>南 18→13，移动</li>
+<li>东 43→38，移动</li>
+<li>北 89→84，移动</li>
+<li>西 106→102，移动</li>
+<li>南 0→126，进攻方存活</li>
+<li>东 38→39，移动</li>
+<li>北 90→95，移动</li>
+<li>西 30→14，移动</li>
+<li>南 126→94，防守方存活</li>
+<li>东 48→44，移动</li>
+<li>北 62→64，移动</li>
+<li>西 92→91，防守方存活</li>
+<li>南 1→0，移动</li>
+<li>东 60→65，防守方存活</li>
+<li>北 95→120，移动</li>
+<li>西 105→106，移动</li>
+<li>南 23→18，移动</li>
+<li>东 39→122，移动</li>
+<li>北 70→75，移动</li>
+<li>西 101→96，移动</li>
+<li>南 13→12，移动</li>
+<li>东 51→46，移动</li>
+<li>北 64→105，移动</li>
+<li>西 96→92，移动</li>
+<li>南 16→17，移动</li>
+<li>东 36→30，移动</li>
+<li>北 65→60，移动</li>
+<li>西 108→104，移动</li>
+<li>南 12→13，移动</li>
+<li>东 8→13，进攻方存活</li>
+<li>北 61→62，移动</li>
+<li>西 14→9，移动</li>
+<li>南 0→3，移动</li>
+<li>东 124→125，移动</li>
+<li>北 120→100，移动</li>
+<li>西 106→100，防守方存活</li>
+<li>南 10→94，防守方存活</li>
+<li>东 44→43，移动</li>
+<li>北 74→79，移动</li>
+<li>西 9→4，移动</li>
+<li>南 103→98，移动</li>
+<li>东 30→31，移动</li>
+<li>北 123→69，移动</li>
+<li>西 4→19，防守方存活</li>
+<li>南 17→16，移动</li>
+<li>东 125→123，移动</li>
+<li>北 79→74，移动</li>
+<li>西 97→96，移动</li>
+<li>南 18→14，移动</li>
+<li>东 121→120，移动</li>
+<li>北 62→63，移动</li>
+<li>西 94→99，移动</li>
+<li>南 15→0，移动</li>
+<li>东 123→0，双方移除</li>
+<li>北 60→34，移动</li>
+<li>西 99→126，移动</li>
+<li>南 19→18，移动</li>
+<li>东 120→69，进攻方存活</li>
+<li>北 34→65，移动</li>
+<li>西 126→5，移动</li>
+<li>南 18→19，移动</li>
+<li>东 128→94，移动</li>
+<li>北 65→60，移动</li>
+<li>西 104→108，移动</li>
+<li>南 16→21，移动</li>
+<li>东 94→126，移动</li>
+<li>北 100→64，移动</li>
+<li>西 92→123，移动</li>
+<li>南 14→13，防守方存活</li>
+<li>东 35→36，移动</li>
+<li>北 105→120，移动</li>
+<li>西 102→101，移动</li>
+<li>南 98→93，双方移除</li>
+<li>东 31→33，移动</li>
+<li>北 64→100，移动</li>
+<li>西 123→92，移动</li>
+<li>南 21→16，移动</li>
+<li>东 69→74，进攻方存活</li>
+<li>北 100→64，移动</li>
+<li>西 5→99，移动</li>
+<li>南 19→35，移动</li>
+<li>东 45→35，防守方存活</li>
+<li>北 60→34，移动</li>
+<li>西 101→102，移动</li>
+<li>南 35→50，防守方存活</li>
+<li>东 122→121，移动</li>
+<li>北 64→95，移动</li>
+<li>西 102→97，移动</li>
+<li>南 3→2，移动</li>
+<li>东 126→15，移动</li>
+<li>北 75→9，移动</li>
+<li>西 99→109，移动</li>
+<li>南 2→121，防守方存活</li>
+<li>东 43→38，移动</li>
+<li>北 9→62，移动</li>
+<li>西 97→102，移动</li>
+<li>南 16→17，移动</li>
+<li>东 13→14，移动</li>
+<li>北 34→33，双方移除</li>
+<li>西 92→94，移动</li>
+<li>南 17→16，移动</li>
+<li>东 14→8，移动</li>
+<li>北 80→75，移动</li>
+<li>西 102→101，移动</li>
+<li>南 16→17，移动</li>
+<li>东 74→73，进攻方存活</li>
+<li>北 62→125，移动</li>
+<li>西 96→97，移动</li>
+<li>南 17→18，移动</li>
+<li>东 15→10，移动</li>
+<li>北 95→110，双方移除</li>
+<li>西 94→30，移动</li>
+<li>南 18→23，移动</li>
+<li>东 8→12，移动</li>
+<li>北 71→66，移动</li>
+<li>西 109→126，移动</li>
+<li>南 23→18，移动</li>
+<li>东 53→51，移动</li>
+<li>北 125→19，移动</li>
+<li>西 126→99，移动</li>
+<li>南 18→23，移动</li>
+<li>东 121→62，移动</li>
+<li>北 19→128，移动</li>
+<li>西 108→102，移动</li>
+<li>南 11→16，移动</li>
+<li>东 46→41，移动</li>
+<li>北 120→5，移动</li>
+<li>西 30→45，移动</li>
+<li>南 16→17，移动</li>
+<li>东 36→35，移动</li>
+<li>北 5→120，移动</li>
+<li>西 102→96，移动</li>
+<li>南 17→18，移动</li>
+<li>东 51→46，移动</li>
+<li>北 76→81，移动</li>
+<li>西 112→111，移动</li>
+<li>南 18→14，移动</li>
+<li>东 46→51，移动</li>
+<li>北 84→89，移动</li>
+<li>西 96→92，移动</li>
+<li>南 14→13，移动</li>
+<li>东 73→68，移动</li>
+<li>北 83→84，移动</li>
+<li>西 117→112，移动</li>
+<li>南 13→8，移动</li>
+<li>东 62→2，移动</li>
+<li>北 128→33，移动</li>
+<li>西 101→106，移动</li>
+<li>南 8→2，进攻方存活</li>
+<li>东 10→120，双方移除</li>
+<li>北 75→60，移动</li>
+<li>西 107→108，移动</li>
+<li>南 23→18，移动</li>
+<li>东 35→94，移动</li>
+<li>北 63→61，移动</li>
+<li>西 106→101，移动</li>
+<li>南 2→4，移动</li>
+<li>东 94→15，移动</li>
+<li>北 91→92，进攻方存活</li>
+<li>西 108→102，移动</li>
+<li>南 4→45，双方移除</li>
+<li>东 15→79，移动</li>
+<li>北 84→83，移动</li>
+<li>西 112→117，移动</li>
+<li>南 18→13，移动</li>
+<li>东 12→7，移动</li>
+<li>北 60→14，移动</li>
+<li>西 99→10，移动</li>
+<li>南 13→8，移动</li>
+<li>东 68→73，移动</li>
+<li>北 61→64，移动</li>
+<li>西 102→106，移动</li>
+<li>南 8→2，移动</li>
+<li>东 41→46，移动</li>
+<li>北 14→18，移动</li>
+<li>西 10→6，移动</li>
+<li>南 2→121，移动</li>
+<li>东 7→2，移动</li>
+<li>北 33→62，移动</li>
+<li>西 106→112，移动</li>
+<li>南 121→127，移动</li>
+<li>东 79→74，移动</li>
+<li>北 62→123，移动</li>
+<li>西 6→11，移动</li>
+<li>南 127→45，移动</li>
+<li>东 46→47，移动</li>
+<li>北 64→63，移动</li>
+<li>西 115→110，移动</li>
+<li>南 45→99，移动</li>
+<li>东 38→33，移动</li>
+<li>北 78→79，移动</li>
+<li>西 110→120，移动</li>
+<li>南 99→0，移动</li>
+<li>东 2→4，移动</li>
+<li>北 92→90，移动</li>
+<li>西 11→12，移动</li>
+<li>南 0→104，移动</li>
+<li>东 4→24，防守方存活</li>
+<li>北 81→80，移动</li>
+<li>西 120→123，进攻方存活</li>
+<li>南 104→128，移动</li>
+<li>东 73→78，移动</li>
+<li>北 90→110，移动</li>
+<li>西 101→102，移动</li>
+<li>南 128→104，移动</li>
+<li>东 74→90，移动</li>
+<li>北 79→90，进攻方存活</li>
+<li>西 102→103，移动</li>
+<li>南 104→40，移动</li>
+<li>东 78→82，防守方存活</li>
+<li>北 63→64，移动</li>
+<li>西 123→5，移动</li>
+<li>南 40→50，防守方存活</li>
+<li>东 33→32，移动</li>
+<li>北 80→125，移动</li>
+<li>西 5→123，移动，南退出</li>
+<li>东 47→46，移动</li>
+<li>北 72→78，移动</li>
+<li>西 103→98，移动</li>
+<li>东 46→42，移动</li>
+<li>北 78→72，移动</li>
+<li>西 12→7，移动</li>
+<li>东 42→41，移动</li>
+<li>北 110→115，移动</li>
+<li>西 98→103，移动</li>
+<li>东 32→30，移动</li>
+<li>北 90→91，移动</li>
+<li>西 103→102，移动</li>
+<li>东 41→40，移动</li>
+<li>北 66→71，移动</li>
+<li>西 7→12，移动</li>
+<li>东 30→9，移动</li>
+<li>北 91→94，移动</li>
+<li>西 123→125，防守方存活</li>
+<li>东 40→32，移动</li>
+<li>北 77→78，移动</li>
+<li>西 12→6，移动</li>
+<li>东 32→123，移动</li>
+<li>北 64→110，移动</li>
+<li>西 6→5，移动</li>
+<li>东 123→40，移动</li>
+<li>北 110→122，移动</li>
+<li>西 5→79，移动</li>
+<li>东 40→95，移动</li>
+<li>北 122→120，移动</li>
+<li>西 102→101，移动</li>
+<li>东 95→33，移动</li>
+<li>北 120→110，移动</li>
+<li>西 101→100，移动</li>
+<li>东 9→19，移动</li>
+<li>北 94→20，移动</li>
+<li>西 100→120，移动</li>
+<li>东 57→52，移动</li>
+<li>北 125→124，移动</li>
+<li>西 79→110，进攻方存活</li>
+<li>东 19→122，移动</li>
+<li>北 124→62，移动</li>
+<li>西 112→106，移动</li>
+<li>东 33→94，移动</li>
+<li>北 62→68，移动</li>
+<li>西 97→102，移动</li>
+<li>东 94→30，移动</li>
+<li>北 20→25，移动</li>
+<li>西 110→74，移动</li>
+<li>东 30→110，移动</li>
+<li>北 18→17，移动</li>
+<li>西 106→100，移动</li>
+<li>东 122→75，移动</li>
+<li>北 25→20，移动</li>
+<li>西 120→49，移动</li>
+<li>东 75→39，移动</li>
+<li>北 20→94，移动</li>
+<li>西 102→96，移动</li>
+<li>东 39→120，移动</li>
+<li>北 94→127，移动</li>
+<li>西 74→90，移动</li>
+<li>东 52→48，移动</li>
+<li>北 127→126，移动</li>
+<li>西 49→80，移动</li>
+<li>东 51→52，移动</li>
+</ol></details></section>
+<section><h2>局面 2</h2><p>北席走。候选 82→77 或 60→61。先选一手，并记下什么变化会让你改选。</p>
+<div class="board">
+<i class="edge rail" style="left:39.0%;top:66.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:66.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:66.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:66.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:66.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:66.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:44.5%;top:66.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:66.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:66.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:66.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:66.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:66.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:66.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:55.5%;top:66.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:66.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:66.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:66.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:66.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:72.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:72.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:72.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:72.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:72.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:72.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:72.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:72.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:72.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:72.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:72.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:72.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:72.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:77.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:77.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:77.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:77.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:77.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:77.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:77.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:77.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:77.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:77.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:77.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:77.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:77.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:83.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:83.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:83.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:83.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:83.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:83.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:83.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:83.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:83.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:83.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:83.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:83.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:83.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:88.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:88.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:88.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:44.5%;top:88.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:88.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:88.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:88.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:55.5%;top:88.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:88.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:94.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:94.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:94.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:94.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:61.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:61.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:61.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:61.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:55.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:55.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:50.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:50.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:50.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:50.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:50.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:44.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:44.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:39.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:66.5%;top:39.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:39.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:66.5%;top:39.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:72.0%;top:61.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:61.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:55.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:55.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:55.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:55.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:50.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:50.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:44.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:44.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:44.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:72.0%;top:44.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:72.0%;top:39.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:77.5%;top:61.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:61.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:61.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:55.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:55.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:50.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:50.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:50.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:50.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:44.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:44.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:77.5%;top:39.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:77.5%;top:39.0%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:83.0%;top:61.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:61.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:55.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:55.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:55.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:55.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:50.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:50.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:44.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:44.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:44.5%;width:7.778%;transform:rotate(45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:83.0%;top:44.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:83.0%;top:39.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:88.5%;top:61.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:88.5%;top:61.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:88.5%;top:55.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:88.5%;top:55.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:88.5%;top:50.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:88.5%;top:50.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:88.5%;top:44.5%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:88.5%;top:44.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:88.5%;top:39.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:94.0%;top:61.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:94.0%;top:55.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:94.0%;top:50.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:94.0%;top:44.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:33.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:33.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:33.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:33.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:33.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:55.5%;top:33.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:33.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:33.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:33.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:33.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:33.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:33.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:44.5%;top:33.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:33.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:33.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:33.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:33.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:28.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:28.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:28.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:28.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:28.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:28.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:28.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:28.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:28.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:28.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:28.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:28.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:28.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:22.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:22.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:22.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:22.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:22.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:22.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:22.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:22.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:22.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:22.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:22.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:22.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:22.5%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:17.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:17.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:17.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:17.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:17.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:17.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:17.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:17.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:17.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:17.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:17.0%;width:7.778%;transform:rotate(-45.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:17.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:17.0%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:11.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:11.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:11.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:55.5%;top:11.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:11.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:11.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:11.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:44.5%;top:11.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:39.0%;top:11.5%;width:5.500%;transform:rotate(-90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:61.0%;top:6.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:55.5%;top:6.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:50.0%;top:6.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:44.5%;top:6.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:39.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:39.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:39.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:39.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:44.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:44.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:50.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:50.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:50.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:50.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:50.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:55.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:55.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:61.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:33.5%;top:61.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:33.5%;top:61.0%;width:5.500%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:28.0%;top:39.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:39.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:44.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:44.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:44.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:44.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:50.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:50.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:55.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:55.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:55.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:28.0%;top:55.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:28.0%;top:61.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:22.5%;top:39.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:39.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:39.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:44.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:44.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:50.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:50.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:50.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:50.0%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:55.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:55.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:22.5%;top:61.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:22.5%;top:61.0%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:17.0%;top:39.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:39.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:44.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:44.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:44.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:44.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:50.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:50.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:55.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:55.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:55.5%;width:7.778%;transform:rotate(-135.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:17.0%;top:55.5%;width:7.778%;transform:rotate(135.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:17.0%;top:61.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:11.5%;top:39.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:11.5%;top:39.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:11.5%;top:44.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:11.5%;top:44.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:11.5%;top:50.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:11.5%;top:50.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:11.5%;top:55.5%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:11.5%;top:55.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:11.5%;top:61.0%;width:5.500%;transform:rotate(180.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:6.0%;top:39.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:6.0%;top:44.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:6.0%;top:50.0%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge " style="left:6.0%;top:55.5%;width:5.500%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:39.0%;width:11.000%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:39.0%;width:11.000%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:39.0%;width:11.000%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:39.0%;width:11.000%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:39.0%;width:11.000%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:50.0%;width:11.000%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:50.0%;width:11.000%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:50.0%;width:11.000%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:50.0%;width:11.000%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:61.0%;top:50.0%;width:11.000%;transform:rotate(90.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:39.0%;top:61.0%;width:11.000%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<i class="edge rail" style="left:50.0%;top:61.0%;width:11.000%;transform:rotate(0.000deg)" aria-hidden="true"></i>
+<span class="point seat0 " style="left:39.0%;top:66.5%" title="0 南暗">南暗<small>0</small></span>
+<span class="point seat0 " style="left:44.5%;top:66.5%" title="1 南暗">南暗<small>1</small></span>
+<span class="point seat0 " style="left:50.0%;top:66.5%" title="2 南暗">南暗<small>2</small></span>
+<span class="point seat0 " style="left:55.5%;top:66.5%" title="3 南暗">南暗<small>3</small></span>
+<span class="point seat0 " style="left:61.0%;top:66.5%" title="4 南暗">南暗<small>4</small></span>
+<span class="point seat0 " style="left:39.0%;top:72.0%" title="5 南暗">南暗<small>5</small></span>
+<span class="point seat0 " style="left:44.5%;top:72.0%" title="6 南暗">南暗<small>6</small></span>
+<span class="point seat0 " style="left:50.0%;top:72.0%" title="7 南暗">南暗<small>7</small></span>
+<span class="point seat-1 " style="left:55.5%;top:72.0%" title="8 营">营<small>8</small></span>
+<span class="point seat0 " style="left:61.0%;top:72.0%" title="9 南暗">南暗<small>9</small></span>
+<span class="point seat-1 " style="left:39.0%;top:77.5%" title="10 ·">·<small>10</small></span>
+<span class="point seat0 " style="left:44.5%;top:77.5%" title="11 南暗">南暗<small>11</small></span>
+<span class="point seat0 " style="left:50.0%;top:77.5%" title="12 南暗">南暗<small>12</small></span>
+<span class="point seat-1 " style="left:55.5%;top:77.5%" title="13 ·">·<small>13</small></span>
+<span class="point seat0 " style="left:61.0%;top:77.5%" title="14 南暗">南暗<small>14</small></span>
+<span class="point seat0 " style="left:39.0%;top:83.0%" title="15 南暗">南暗<small>15</small></span>
+<span class="point seat-1 " style="left:44.5%;top:83.0%" title="16 营">营<small>16</small></span>
+<span class="point seat0 " style="left:50.0%;top:83.0%" title="17 南暗">南暗<small>17</small></span>
+<span class="point seat-1 " style="left:55.5%;top:83.0%" title="18 营">营<small>18</small></span>
+<span class="point seat0 " style="left:61.0%;top:83.0%" title="19 南暗">南暗<small>19</small></span>
+<span class="point seat0 " style="left:39.0%;top:88.5%" title="20 南暗">南暗<small>20</small></span>
+<span class="point seat0 " style="left:44.5%;top:88.5%" title="21 南暗">南暗<small>21</small></span>
+<span class="point seat0 " style="left:50.0%;top:88.5%" title="22 南暗">南暗<small>22</small></span>
+<span class="point seat0 " style="left:55.5%;top:88.5%" title="23 南暗">南暗<small>23</small></span>
+<span class="point seat0 " style="left:61.0%;top:88.5%" title="24 南暗">南暗<small>24</small></span>
+<span class="point seat0 " style="left:39.0%;top:94.0%" title="25 南暗">南暗<small>25</small></span>
+<span class="point seat0 hq " style="left:44.5%;top:94.0%" title="26 南暗">南暗<small>26</small></span>
+<span class="point seat0 " style="left:50.0%;top:94.0%" title="27 南暗">南暗<small>27</small></span>
+<span class="point seat0 hq " style="left:55.5%;top:94.0%" title="28 南暗">南暗<small>28</small></span>
+<span class="point seat0 " style="left:61.0%;top:94.0%" title="29 南暗">南暗<small>29</small></span>
+<span class="point seat1 " style="left:66.5%;top:61.0%" title="30 东暗">东暗<small>30</small></span>
+<span class="point seat1 " style="left:66.5%;top:55.5%" title="31 东暗">东暗<small>31</small></span>
+<span class="point seat-1 " style="left:66.5%;top:50.0%" title="32 ·">·<small>32</small></span>
+<span class="point seat1 " style="left:66.5%;top:44.5%" title="33 东暗">东暗<small>33</small></span>
+<span class="point seat-1 " style="left:66.5%;top:39.0%" title="34 ·">·<small>34</small></span>
+<span class="point seat1 " style="left:72.0%;top:61.0%" title="35 东暗">东暗<small>35</small></span>
+<span class="point seat-1 " style="left:72.0%;top:55.5%" title="36 营">营<small>36</small></span>
+<span class="point seat1 " style="left:72.0%;top:50.0%" title="37 东暗">东暗<small>37</small></span>
+<span class="point seat-1 " style="left:72.0%;top:44.5%" title="38 营">营<small>38</small></span>
+<span class="point seat1 " style="left:72.0%;top:39.0%" title="39 东暗">东暗<small>39</small></span>
+<span class="point seat1 " style="left:77.5%;top:61.0%" title="40 东暗">东暗<small>40</small></span>
+<span class="point seat1 " style="left:77.5%;top:55.5%" title="41 东暗">东暗<small>41</small></span>
+<span class="point seat-1 " style="left:77.5%;top:50.0%" title="42 营">营<small>42</small></span>
+<span class="point seat1 " style="left:77.5%;top:44.5%" title="43 东暗">东暗<small>43</small></span>
+<span class="point seat1 " style="left:77.5%;top:39.0%" title="44 东暗">东暗<small>44</small></span>
+<span class="point seat1 " style="left:83.0%;top:61.0%" title="45 东暗">东暗<small>45</small></span>
+<span class="point seat1 " style="left:83.0%;top:55.5%" title="46 东暗">东暗<small>46</small></span>
+<span class="point seat1 " style="left:83.0%;top:50.0%" title="47 东暗">东暗<small>47</small></span>
+<span class="point seat-1 " style="left:83.0%;top:44.5%" title="48 营">营<small>48</small></span>
+<span class="point seat1 " style="left:83.0%;top:39.0%" title="49 东暗">东暗<small>49</small></span>
+<span class="point seat1 " style="left:88.5%;top:61.0%" title="50 东暗">东暗<small>50</small></span>
+<span class="point seat-1 " style="left:88.5%;top:55.5%" title="51 ·">·<small>51</small></span>
+<span class="point seat1 " style="left:88.5%;top:50.0%" title="52 东暗">东暗<small>52</small></span>
+<span class="point seat1 " style="left:88.5%;top:44.5%" title="53 东暗">东暗<small>53</small></span>
+<span class="point seat1 " style="left:88.5%;top:39.0%" title="54 东暗">东暗<small>54</small></span>
+<span class="point seat1 " style="left:94.0%;top:61.0%" title="55 东暗">东暗<small>55</small></span>
+<span class="point seat1 hq " style="left:94.0%;top:55.5%" title="56 东暗">东暗<small>56</small></span>
+<span class="point seat1 " style="left:94.0%;top:50.0%" title="57 东暗">东暗<small>57</small></span>
+<span class="point seat1 hq " style="left:94.0%;top:44.5%" title="58 东暗">东暗<small>58</small></span>
+<span class="point seat1 " style="left:94.0%;top:39.0%" title="59 东暗">东暗<small>59</small></span>
+<span class="point seat2 highlight" style="left:61.0%;top:33.5%" title="60 北团长">北团<small>60</small></span>
+<span class="point seat-1 highlight" style="left:55.5%;top:33.5%" title="61 ·">·<small>61</small></span>
+<span class="point seat-1 " style="left:50.0%;top:33.5%" title="62 ·">·<small>62</small></span>
+<span class="point seat2 " style="left:44.5%;top:33.5%" title="63 北排长">北排<small>63</small></span>
+<span class="point seat2 " style="left:39.0%;top:33.5%" title="64 北军长">北军<small>64</small></span>
+<span class="point seat2 " style="left:61.0%;top:28.0%" title="65 北排长">北排<small>65</small></span>
+<span class="point seat2 " style="left:55.5%;top:28.0%" title="66 北连长">北连<small>66</small></span>
+<span class="point seat2 " style="left:50.0%;top:28.0%" title="67 北营长">北营<small>67</small></span>
+<span class="point seat2 " style="left:44.5%;top:28.0%" title="68 北工兵">北工<small>68</small></span>
+<span class="point seat2 " style="left:39.0%;top:28.0%" title="69 北营长">北营<small>69</small></span>
+<span class="point seat2 " style="left:61.0%;top:22.5%" title="70 北炸弹">北炸<small>70</small></span>
+<span class="point seat2 " style="left:55.5%;top:22.5%" title="71 北旅长">北旅<small>71</small></span>
+<span class="point seat-1 " style="left:50.0%;top:22.5%" title="72 营">营<small>72</small></span>
+<span class="point seat2 " style="left:44.5%;top:22.5%" title="73 北团长">北团<small>73</small></span>
+<span class="point seat2 " style="left:39.0%;top:22.5%" title="74 北旅长">北旅<small>74</small></span>
+<span class="point seat2 " style="left:61.0%;top:17.0%" title="75 北工兵">北工<small>75</small></span>
+<span class="point seat2 " style="left:55.5%;top:17.0%" title="76 北连长">北连<small>76</small></span>
+<span class="point seat-1 highlight" style="left:50.0%;top:17.0%" title="77 ·">·<small>77</small></span>
+<span class="point seat-1 " style="left:44.5%;top:17.0%" title="78 营">营<small>78</small></span>
+<span class="point seat2 " style="left:39.0%;top:17.0%" title="79 北司令">北司<small>79</small></span>
+<span class="point seat2 " style="left:61.0%;top:11.5%" title="80 北地雷">北地<small>80</small></span>
+<span class="point seat2 " style="left:55.5%;top:11.5%" title="81 北工兵">北工<small>81</small></span>
+<span class="point seat2 highlight" style="left:50.0%;top:11.5%" title="82 北炸弹">北炸<small>82</small></span>
+<span class="point seat2 " style="left:44.5%;top:11.5%" title="83 北师长">北师<small>83</small></span>
+<span class="point seat2 " style="left:39.0%;top:11.5%" title="84 北师长">北师<small>84</small></span>
+<span class="point seat2 " style="left:61.0%;top:6.0%" title="85 北地雷">北地<small>85</small></span>
+<span class="point seat2 hq " style="left:55.5%;top:6.0%" title="86 北连长">北连<small>86</small></span>
+<span class="point seat2 " style="left:50.0%;top:6.0%" title="87 北排长">北排<small>87</small></span>
+<span class="point seat2 hq " style="left:44.5%;top:6.0%" title="88 北军旗">北军<small>88</small></span>
+<span class="point seat2 " style="left:39.0%;top:6.0%" title="89 北地雷">北地<small>89</small></span>
+<span class="point seat3 " style="left:33.5%;top:39.0%" title="90 西暗">西暗<small>90</small></span>
+<span class="point seat3 " style="left:33.5%;top:44.5%" title="91 西暗">西暗<small>91</small></span>
+<span class="point seat3 " style="left:33.5%;top:50.0%" title="92 西暗">西暗<small>92</small></span>
+<span class="point seat3 " style="left:33.5%;top:55.5%" title="93 西暗">西暗<small>93</small></span>
+<span class="point seat3 " style="left:33.5%;top:61.0%" title="94 西暗">西暗<small>94</small></span>
+<span class="point seat3 " style="left:28.0%;top:39.0%" title="95 西暗">西暗<small>95</small></span>
+<span class="point seat-1 " style="left:28.0%;top:44.5%" title="96 营">营<small>96</small></span>
+<span class="point seat-1 " style="left:28.0%;top:50.0%" title="97 ·">·<small>97</small></span>
+<span class="point seat3 " style="left:28.0%;top:55.5%" title="98 西暗">西暗<small>98</small></span>
+<span class="point seat3 " style="left:28.0%;top:61.0%" title="99 西暗">西暗<small>99</small></span>
+<span class="point seat3 " style="left:22.5%;top:39.0%" title="100 西暗">西暗<small>100</small></span>
+<span class="point seat3 " style="left:22.5%;top:44.5%" title="101 西暗">西暗<small>101</small></span>
+<span class="point seat-1 " style="left:22.5%;top:50.0%" title="102 营">营<small>102</small></span>
+<span class="point seat3 " style="left:22.5%;top:55.5%" title="103 西暗">西暗<small>103</small></span>
+<span class="point seat3 " style="left:22.5%;top:61.0%" title="104 西暗">西暗<small>104</small></span>
+<span class="point seat3 " style="left:17.0%;top:39.0%" title="105 西暗">西暗<small>105</small></span>
+<span class="point seat3 " style="left:17.0%;top:44.5%" title="106 西暗">西暗<small>106</small></span>
+<span class="point seat3 " style="left:17.0%;top:50.0%" title="107 西暗">西暗<small>107</small></span>
+<span class="point seat3 " style="left:17.0%;top:55.5%" title="108 西暗">西暗<small>108</small></span>
+<span class="point seat3 " style="left:17.0%;top:61.0%" title="109 西暗">西暗<small>109</small></span>
+<span class="point seat3 " style="left:11.5%;top:39.0%" title="110 西暗">西暗<small>110</small></span>
+<span class="point seat-1 " style="left:11.5%;top:44.5%" title="111 ·">·<small>111</small></span>
+<span class="point seat3 " style="left:11.5%;top:50.0%" title="112 西暗">西暗<small>112</small></span>
+<span class="point seat3 " style="left:11.5%;top:55.5%" title="113 西暗">西暗<small>113</small></span>
+<span class="point seat-1 " style="left:11.5%;top:61.0%" title="114 ·">·<small>114</small></span>
+<span class="point seat3 " style="left:6.0%;top:39.0%" title="115 西暗">西暗<small>115</small></span>
+<span class="point seat3 hq " style="left:6.0%;top:44.5%" title="116 西暗">西暗<small>116</small></span>
+<span class="point seat3 " style="left:6.0%;top:50.0%" title="117 西暗">西暗<small>117</small></span>
+<span class="point seat3 hq " style="left:6.0%;top:55.5%" title="118 西暗">西暗<small>118</small></span>
+<span class="point seat3 " style="left:6.0%;top:61.0%" title="119 西暗">西暗<small>119</small></span>
+<span class="point seat-1 " style="left:39.0%;top:39.0%" title="120 ·">·<small>120</small></span>
+<span class="point seat1 " style="left:50.0%;top:39.0%" title="121 东暗">东暗<small>121</small></span>
+<span class="point seat-1 " style="left:61.0%;top:39.0%" title="122 ·">·<small>122</small></span>
+<span class="point seat-1 " style="left:39.0%;top:50.0%" title="123 ·">·<small>123</small></span>
+<span class="point seat1 " style="left:50.0%;top:50.0%" title="124 东暗">东暗<small>124</small></span>
+<span class="point seat-1 " style="left:61.0%;top:50.0%" title="125 ·">·<small>125</small></span>
+<span class="point seat-1 " style="left:39.0%;top:61.0%" title="126 ·">·<small>126</small></span>
+<span class="point seat-1 " style="left:50.0%;top:61.0%" title="127 ·">·<small>127</small></span>
+<span class="point seat-1 " style="left:61.0%;top:61.0%" title="128 ·">·<small>128</small></span>
+</div><details><summary>查看落子前的公开历史</summary><ol>
+<li>北 62→68，移动</li>
+<li>西 97→98，移动</li>
+<li>南 5→6，移动</li>
+<li>东 32→124，移动</li>
+<li>北 77→76，移动</li>
+<li>西 114→108，移动</li>
+<li>南 13→12，移动</li>
+<li>东 51→46，移动</li>
+<li>北 61→66，移动</li>
+<li>西 111→106，移动</li>
+<li>南 10→5，移动</li>
+<li>东 34→121，移动</li>
+</ol></details></section>
+<p><a href="export-public-decision-contrast.md">选好后查看续局与复盘</a></p></html>

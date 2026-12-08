@@ -1,0 +1,19 @@
+{
+  "id": "ops1-token-lean-protocol",
+  "baseline": "1dc10a0",
+  "allowed": [
+    ".coreflow",
+    "tools",
+    "tests",
+    "ops",
+    "docs/DISPATCH_TEMPLATE.md",
+    "docs/REPORTS/ops1-protocol.md",
+    "docs/TICKET_OPS1.md"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

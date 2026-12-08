@@ -1,0 +1,17 @@
+{
+  "id": "d1-draw-autopsy",
+  "baseline": "a8551c7",
+  "allowed": [
+    "docs/REPORTS/d1-draw-autopsy.md",
+    "docs/TICKET_D1.md",
+    "ops/tasks/d1-draw-autopsy.json",
+    "tests/d1",
+    "tools/build_targets/d1_autopsy.target"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

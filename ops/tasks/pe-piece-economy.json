@@ -1,0 +1,17 @@
+{
+  "id": "pe-piece-economy",
+  "baseline": "4f004ec",
+  "allowed": [
+    "docs/REPORTS/pe-piece-economy.md",
+    "docs/TICKET_PE.md",
+    "ops/tasks/pe-piece-economy.json",
+    "tests/pe",
+    "tools/build_targets/pe_economy.target"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

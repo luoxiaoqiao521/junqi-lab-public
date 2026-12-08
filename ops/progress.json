@@ -1,0 +1,32 @@
+{
+  "current": "j1-judgment-bench",
+  "receipt": "docs/REPORTS/j1-judgment-bench.md",
+  "status": "merged",
+  "next": "J2 search player (docs/TICKET_J2.md)",
+  "merged_since_c5": [
+    "c5b-full-vision-review-taxonomy",
+    "backlog-audit-and-costing",
+    "handoff-coordinator-brief",
+    "coordination-channel-and-context-budget",
+    "state-gate-self-invalidation-fix",
+    "p0-3-conversion-diagnostics",
+    "b1-bomb-value",
+    "ts-tutorial-techniques",
+    "k1-seat-posterior",
+    "cleanup-c0",
+    "r1-retire-failed-candidates",
+    "e0-arena",
+    "j1-judgment-bench"
+  ],
+  "controller_verified": [
+    "product dirs core/ observe/ belief/ strategy/ sim/ config/ web/ zero diff",
+    "pwsh -NoProfile -File tools/check.ps1 exit 0 (202.992s) with golden seed42 and C1 4-policy byte-identical audits",
+    "tests/p0_3_conversion.py independent rerun byte-identical sha256 6dc243c8 on 120 frozen trajectories (0 new games)",
+    "16/16 hidden-truth substitution invariance and W1/W2a/W3 deterministic fixtures passed"
+  ],
+  "known_limits": [
+    "receipt index: 18 rows cross-checked for supersession, remaining rows marked unverified",
+    "tools/state.py imports a sibling module, so it needs the script dir on sys.path (plain python, not -I)",
+    "P0-3 panel is frozen 4-seat self-play (seeds 900000-900059); 0/35521 roots <=15 pieces, W1 selected 1/295 and 1/181"
+  ]
+}

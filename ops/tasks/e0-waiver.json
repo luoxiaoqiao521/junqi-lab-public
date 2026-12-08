@@ -1,0 +1,15 @@
+{
+  "id": "e0-waiver",
+  "baseline": "b1094a8",
+  "allowed": [
+    "docs/REPORTS",
+    "ops/tasks/e0-waiver.json",
+    "tests"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "integrate-d1r2f1b",
+  "baseline": "a8551c7",
+  "allowed": [
+    "belief/repetition.h",
+    "docs/DIFFS.md",
+    "docs/REPORTS",
+    "docs/TICKET_D1.md",
+    "docs/TICKET_R2.md",
+    "docs/TICKET_F1B.md",
+    "ops/tasks",
+    "ops/complexity.json",
+    "tests/d1",
+    "tests/r2",
+    "tests/f1b",
+    "tools/build_targets/d1_autopsy.target",
+    "tools/build_targets/r2_repetition.target"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 41
+  },
+  "complexity_reason": "R2a belief/repetition.h (+41, declared in its ticket); D1 and F1b-2 add no product code"
+}

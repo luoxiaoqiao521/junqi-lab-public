@@ -1,0 +1,94 @@
+{
+  "evidence": {
+    "families": {
+      "tactical-representation": {
+        "observed": {
+          "0": 3,
+          "1": 17
+        },
+        "switched": {
+          "0": 3,
+          "1": 16
+        },
+        "whole_game": {
+          "0": {
+            "difference_bounds": [
+              0.0,
+              0.0
+            ],
+            "exploratory_block_interval": [
+              -0.0029296875,
+              0.0029296875
+            ]
+          },
+          "1": {
+            "difference_bounds": [
+              0.005859375,
+              0.005859375
+            ],
+            "exploratory_block_interval": [
+              -0.0029296875,
+              0.015625
+            ]
+          }
+        },
+        "seconds": 33.14100000000326,
+        "admissible": false
+      },
+      "practice-distribution": {
+        "unequal_pairs": {
+          "heuristic": 27,
+          "contact": 188
+        },
+        "mixed_vs_control": [
+          {
+            "difference_bounds": [
+              -0.01171875,
+              -0.01171875
+            ],
+            "exploratory_block_interval": [
+              -0.0625,
+              0.03515625
+            ]
+          },
+          {
+            "difference_bounds": [
+              0.02734375,
+              0.02734375
+            ],
+            "exploratory_block_interval": [
+              -0.0234375,
+              0.07421875
+            ]
+          }
+        ],
+        "feedback_seconds": 19.312999999994645,
+        "training_and_evaluation_seconds": 45.264999999984866,
+        "admissible": false
+      },
+      "whole-game-update": {
+        "from_zero_rate_effect": {
+          "difference_bounds": [
+            0.044677734375,
+            0.044677734375
+          ],
+          "crossed_interval": [
+            0.010101318359375,
+            0.077880859375
+          ]
+        },
+        "independent_streams": 4,
+        "seconds": 277.1710000000021,
+        "admissible": true
+      }
+    },
+    "selected": "whole-game-update",
+    "source_digests": {
+      "public-flag-guard-transfer": "76f44d3d3d94aadeb7231cd94b0ee4240e63e5730088c905cce053296292157f",
+      "feedback-coverage": "b6f6047e703b29bb0561554befc90f358d0234ed00faa361c5416f8121cf8cbc",
+      "feedback-training-mixture": "afe1356c0f7522b7d0cbc785da3e47d77bcf6abb24d74e3cc48106042084468c",
+      "tuned-policy-confirmation": "34de71010aab56dc4bca97ba12a669d881c5ac4c9c302566e1e149c00e0b7700"
+    }
+  },
+  "seconds": 0.07800000000861473
+}

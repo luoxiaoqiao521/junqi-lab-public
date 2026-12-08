@@ -1,0 +1,70 @@
+{
+  "task": "FRAMEWORK_REVIEW-20261116",
+  "branch": "codex/framework-review-20261116",
+  "checkpoint": "documentation_written_and_hash_verified",
+  "machine_complete": false,
+  "supersedes_for_next_task": "TAKEOVER-P1-01 input document hashes; previous receipt retained unchanged",
+  "next": "P1-01 remaining validation; P2 still not authorized",
+  "checks": {
+    "scope": "pass",
+    "encoding": "pass",
+    "local_markdown_links": "pass",
+    "staged_hashes": "pass",
+    "original_hash_guard": "pass",
+    "rule_rows": 17,
+    "qq_confirmed_rows": 0,
+    "product_tests": "not_run_docs_only",
+    "full_check": "not_run",
+    "writeback_hashes": "pass",
+    "product_config_unchanged": "pass"
+  },
+  "product_and_config_hashes": {
+    "core/board.cpp": "7b5bfd310423ae4c5b33215af55bb04930528cb2d73ad06f3b627176c9d9cb88",
+    "core/board.h": "4197daff0f086771b9e9e5377f72a35843b49b1f3ba43b06325381d6b49384c6",
+    "core/layout.cpp": "0f734b9e16612c40c1dfd36799fb34376b095a51a77825c7cdcb135ea44ed193",
+    "core/layout.h": "75b936b1f501316b67d578236e0b76ab74e7ed4e186f00a9499576ae16a0f609",
+    "core/rng.h": "4e7e6685bc3ae4e5dedce4cf1e0131bbb31699647aa06fb2b8d8e9261fc3a617",
+    "core/rules.cpp": "e9e54650a410a141dc5523ebac317bab3169e382895b04cd68070ff58cfb2c0b",
+    "core/rules.h": "8dce13fc5bf9150c24651f7e204b1ff31993225ba26f54689714ae46914899cb",
+    "core/state.cpp": "e2fbbbf729c9870c95b7f2f3261836bae778561491241b2fc49c3313ac7f8fc6",
+    "core/state.h": "c4ff3420a60ec8ff7149692e0106697e51cf68755af36433b871224597c90843",
+    "core/types.h": "399e81d530c406f8e02e0bc199e4b674040bfd730a83e9545b3e33fa6e210dfd",
+    "config/observation.json": "bee384db2e9dbe57df376436558c22f7f198192e009d0302a0160a588ceb2701",
+    "config/ruleset.json": "4c056b7997a3255702b613a6ce54ba62ab8496e5b009294b33f392b568887d70",
+    "tests/core_smoke.cpp": "1aea7e8df98f06836612776fe13a99f12897c11567c33f9419622baf7e8701ba",
+    "tools/check_core.ps1": "afa1fd40ba3be4932d2e7fb69fe2ebbc28d2a4498c1bf2f58d9568b28308f814"
+  },
+  "artifact_hashes": {
+    "docs/EVAL_PLAN.md": "c362e5b5dce8af6031a0f55b536d6c53fff3c92542ca545a6ea5f9b5967cb400",
+    "docs/REPORTS/qq_pc_rule_evidence.md": "dfd4cc2bd6c83065f4743543d3ebd40eb59a6fdb35210fe167c29771da1e6d76",
+    "docs/RULESET_DRAFT.md": "f02b47cd0b156bcde7c78b08cb17d05656aed2f3b73e48e73c28ed35a0bd7290",
+    "docs/STRATEGY_HYPOTHESES.md": "e820e321d87e11f5a9b783881727b6cc80ed74ff08e07ab335122af6a758c928",
+    "AGENTS.md": "59a9390429df1c3f1f8dbeaedb8e862ebebf47efd8a8fc6ad5d254850834e198",
+    "docs/decisions.md": "292f8f7f3a5ef0f64ea241e45261418a6e41b43d864f75748d232ab84581ac17",
+    "docs/TASKS.md": "8c7152a165b5b3ea21475c930786be9a565f6fa40ab4d9ccffc52175c14ddea7",
+    "docs/TASK_AMENDMENTS.md": "78461ae8409ba5e962a911ade7fadbcd1cc3fbe74a8740b4b3b7f80e471f46f6",
+    "docs/AGENT_ROLES.md": "1b4ef051eeeb6a91b6fc9ab254d82c664a6eb2d5365f57ca234de41264ee3a2a",
+    "docs/OPEN_QUESTIONS.md": "df6391a58e2461cb45ec9f6cac40f5c08bf58834df42731fbbf4ee73b5fd191b",
+    "docs/DIFFS.md": "43a4c366361d492c7ca886fefdc10addcd4d03d9dac396838230c8b5a9ca02ce",
+    "docs/RULE_TESTS.md": "6b068bee646c19d69560bedad8be2ad63cfbac92ed024f64d16369099bea6e9f",
+    "docs/REPORTS/FRAMEWORK_REVIEW-20261116.md": "f127fdd177ffde03b995faf723ab20cc64bb8f8d809fd55e61e0b30e113056ed"
+  },
+  "input_hashes": {
+    "docs/EVAL_PLAN.md": "fa115b871fdd928c09a5212347bcb3eeeaffbcbb4572992411b00dd96fc1c6b4",
+    "docs/RULESET_DRAFT.md": "524ae356c8153012a54ee75f0cd9cd61494ef444b4bf81da64c946f74ce4e248",
+    "AGENTS.md": "482e29d88335ecd0d0bccde0c3029b74e9066bce2eedb1b099821198a49bb76e",
+    "docs/decisions.md": "d58677c757ab8f786a76db9833ee0b9c0ca40c97d991ac3897e4fa3a0faa24b5",
+    "docs/TASKS.md": "c7c07178552fecbcff027066831b98f9752c3264a67a35f173348f68a43a51cc",
+    "docs/TASK_AMENDMENTS.md": "4e4409c37c37775f5ee6694e52a16ba3b25d689b98b657bac21d28aab71a5f48",
+    "docs/AGENT_ROLES.md": "0dc4d5f2132acc9d68a311165257c7a229e2cde0b4da021686a6f5666def83ea",
+    "docs/OPEN_QUESTIONS.md": "1963e39c3acdc8faa6e4c42f9332d17579e05611264d5a40447d0abf7d10fcb3",
+    "docs/DIFFS.md": "59dc2b5f4ea24aa6ab3a02e565cc35d645e532bfbe0eaa24529dd050c695c232",
+    "docs/RULE_TESTS.md": "5e9cad78aab9ef6f032cce4b517376dbaf308dbbb1250c0cd797d62cb0afd957"
+  },
+  "measured": {
+    "documentation_validation_ms": 8.36,
+    "engine_throughput": null,
+    "peak_memory": null
+  },
+  "receipt": "docs/REPORTS/FRAMEWORK_REVIEW-20261116.md"
+}

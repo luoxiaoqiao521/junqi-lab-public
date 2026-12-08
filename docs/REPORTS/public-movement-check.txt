@@ -1,0 +1,61 @@
+board.cpp
+rules.cpp
+state.cpp
+layout.cpp
+core_smoke.cpp
+正在生成代码...
+board.cpp
+rules.cpp
+state.cpp
+layout.cpp
+mvp_core.cpp
+正在生成代码...
+board.cpp
+rules.cpp
+state.cpp
+layout.cpp
+main.cpp
+正在生成代码...
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+header_probe.cpp
+PASS layouts: 10000 seeds; topology invariants; collision survivor
+PASS single-seat contract: elimination, team score, truncation, hidden-layout invariance
+PASS config, moves, combat, isolation, invalid, undo; 100 seeds x2; plies=67059 results=0,30,29,41,0, seconds=3.02164
+REPLAY PASS plies=599 result=3
+PASS heuristic deterministic/legal replay and tampered explanation rejection
+PASS deterministic JSONL, overwrite rejection, 9 corruption/incomplete/version cases
+golden_seed42_sha256=cb9ae7c4400fff3eed6baaa83fc45486b2628d2a91878c04b292aa043e07bc7d
+integration_seconds=4.242
+PASS web logic: 4 hidden views / omniscient / play-pause / steps / timeline / rejected input; NOT a browser test
+Package bytes=1911422; hard limit=100000000; remaining=98088578
+PASS dependency/include closure, file line budget, package whitelist; files=51 lines=3175 bytes=1911422
+Function <=60 lines: manual review of new functions; lexical scan not a proof. Task additions tracked by M1/M2/M3 source scripts. Runtime isolation separately tested.
+PASS nested forbidden-include rejection
+warning: in the working copy of 'ops/task.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'sim/draw_branch.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/opponent_gate.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/pressure_ranking.py', LF will be replaced by CRLF the next time Git touches it
+PASS task scope public-movement; changed paths=8
+CHECK PASS elapsed_seconds=49.4224921
+UNVERIFIED: actual browser visual acceptance, QQ compatibility, independent topology. No inference/search/playing-strength claims.

@@ -1,0 +1,17 @@
+{
+  "id": "bl-blunder-library",
+  "baseline": "0035997",
+  "allowed": [
+    "docs/REPORTS/bl-blunder-library.md",
+    "docs/TICKET_BL.md",
+    "ops/tasks/bl-blunder-library.json",
+    "tests/bl",
+    "tools/build_targets/bl_library.target"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

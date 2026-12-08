@@ -1,0 +1,24 @@
+{
+  "id": "fast-check",
+  "baseline": "b7a5e92",
+  "allowed": [
+    "docs/REPORTS/fast-check.md",
+    "docs/TICKET_FAST.md",
+    "ops/tasks/fast-check.json",
+    "tests/fast",
+    "tools/build.ps1",
+    "tools/check.ps1",
+    "tools/fast_check.py"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "tools_files": 1,
+    "tools_lines": 256
+  },
+  "complexity_reason": "incremental build cache and impacted-test selection for the developer loop; +6 controller lines for the INV impacted stage at merge"
+}

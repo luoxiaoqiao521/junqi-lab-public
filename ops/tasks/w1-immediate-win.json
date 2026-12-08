@@ -1,0 +1,23 @@
+{
+  "id": "w1-immediate-win",
+  "baseline": "f53d18f",
+  "allowed": [
+    "docs/REPORTS/w1-immediate-win.md",
+    "docs/TICKET_W1.md",
+    "ops/tasks/w1-immediate-win.json",
+    "sim/decision.h",
+    "sim/immediate_win.h",
+    "tests/w1",
+    "tools/build_targets/w1_immediate_win.target"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 120
+  },
+  "complexity_reason": "referee-backed immediate team win check for all scorer-based players"
+}

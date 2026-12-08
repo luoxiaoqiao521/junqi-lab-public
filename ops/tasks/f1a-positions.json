@@ -1,0 +1,24 @@
+{
+  "id": "f1a-positions",
+  "baseline": "ebf563e",
+  "allowed": [
+    "docs/REPORTS/f1a-positions.md",
+    "docs/TICKET_F1A.md",
+    "ops/tasks/f1a-positions.json",
+    "sim/f1_features.h",
+    "sim/f1_symmetry.h",
+    "sim/selfplay_arena.h",
+    "tests/f1a",
+    "tools/build_targets/f1a_positions.target"
+  ],
+  "promotion_allowed": false,
+  "complexity_allowance": {
+    "product_lines": 195
+  },
+  "complexity_reason": "F1b requires the versioned referee-side feature vector and four-seat rotation. The arena adds visibility selection and a full-visibility-only position collector.",
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

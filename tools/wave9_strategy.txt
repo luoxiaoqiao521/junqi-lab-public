@@ -1,0 +1,62 @@
+    def future_uses(self,node,field,rank):
+        if self.map.kind[node]==HQ:return 0.
+        straight,bent=self.map.active_steps(node,field,self.team,rank==ENG)
+        moves=straight|bent
+        if not moves:return 0.
+        # Value a real exit into a contested rail, or a presently open flag mouth.
+        threats=moves&field.teams[1-self.team]
+        mouths=moves&self.goal_bits
+        return (min(3,threats.bit_count()) + min(2,mouths.bit_count()) +
+                .25*min(4,(moves&self.rail_bits).bit_count()))
+
+    def camp_capacity(self,node,field):
+        if self.map.kind[node]!=CAMP:return 0.
+        token=field.occ[node]
+        if token>=0:
+            if owner(token)&1!=self.team:return 0.
+            row=self.self_belief[token]
+            threat=sum(row.get(r,0.) for r in (BOMB,ENG,DIV,CORPS,MAR))
+            return self.future_uses(node,field,PLAT)*(.25+.75*threat)
+        options=[]
+        for n in self.map.road[node]:
+            u=field.occ[n]
+            if u<0 or owner(u)&1!=self.team or self.map.kind[n]==HQ:continue
+            row=self.self_belief[u]
+            capable=sum(row.get(r,0.) for r in (BOMB,ENG,DIV,CORPS,MAR))
+            if capable:options.append(capable)
+        return .65*max(options,default=0.)*self.future_uses(node,field,PLAT)
+
+    def candidate(self,move,quiet,ply,danger):
+        a,b=move
+        u=self.field.occ[a]
+        rank=self.hist.known[u]
+        branches=tuple(self.model.steps(self.field,{},move,self.retired,self.seat,quiet,ply,self.shown,self.values))
+        if branches and all(x.terminal==1+self.team for x in branches):
+            return float("inf"),move,0.,(),branches
+        dist=self.hops[int(rank==ENG)]
+        travel=max(-3,min(3,dist[a]-dist[b]))
+        origins=self.before_camp.get(a,0.)+self.before_camp.get(b,0.)
+        value=gain=0.
+        for edge in branches:
+            if edge.terminal:
+                value+=edge.weight*self.team_terminal(edge.terminal)
+                continue
+            field=edge.field
+            relief=danger-self.corridor(field,edge.patch,self.team)
+            gain+=edge.weight*relief
+            remaining=self.model.active(self.seat,field,edge.patch)[0]
+            cliff=98. if edge.retired&(1<<self.seat) else 45. if remaining==CERTAIN_SKIP else 0.
+            pos=self.camp_capacity(a,field)+self.camp_capacity(b,field)-origins
+            if field.occ[b]==u:
+                if self.map.kind[b]==HQ:pos-=self.eff_val[rank]
+                else:
+                    pos+=.65*travel+.18*(self.future_uses(b,field,rank)-self.home_uses[a])
+                downside=max((self.value_attack(field.occ[n],u,turn,edge.patch)
+                             for n,turn in self.map.attackers(b,field,1-self.team)),default=0.)
+                pos-=.72*downside
+                pos+=min(.50,self.intentions(a,b,relief))
+            # Two hostile seats pressing this wing make a measured reduction of danger more urgent.
+            if self.two_wings and relief>0:relief*=1.1
+            value+=edge.weight*(edge.material+relief-cliff+pos)
+        roles=tuple(label for label,due in (("collision",self.field.occ[b]>=0),("camp",self.map.kind[b]==CAMP),("progress",travel>0)) if due)
+        return value,move,gain,roles,branches

@@ -1,0 +1,19 @@
+{
+  "id": "publish-guard",
+  "baseline": "06a621c",
+  "allowed": [
+    "AGENTS.md",
+    "docs/PUBLISHING.md",
+    "docs/REPORTS",
+    "ops/tasks/publish-guard.json",
+    "tools/complexity.py",
+    "tools/publish_check.py"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [],
+  "complexity_allowance": {
+    "tools_files": 1,
+    "tools_lines": 104
+  },
+  "complexity_reason": "pre-push privacy guard required by red line 8 before any GitHub push"
+}

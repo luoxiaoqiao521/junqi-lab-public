@@ -1,0 +1,23 @@
+{
+  "task": "P0-00",
+  "machine_complete": false,
+  "state": "blocked",
+  "reason": "background_codex_child_exit_timeout",
+  "run": 1,
+  "verified": [
+    "dispatch_claim",
+    "session_created"
+  ],
+  "unverified": [
+    "cpp_hello",
+    "python_hello",
+    "write_scope",
+    "tool_network"
+  ],
+  "artifacts": [
+    {
+      "path": "docs/REPORTS/P0-00_env.md",
+      "sha256": "7db7b4c1464f25079933afa291f3049b5f48fa025efb8046bc629f6a89b63ea1"
+    }
+  ]
+}

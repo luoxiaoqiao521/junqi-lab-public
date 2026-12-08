@@ -1,0 +1,42 @@
+{
+  "train_range": [
+    20000,
+    20191
+  ],
+  "held_out_range": [
+    30000,
+    30095
+  ],
+  "training_cases": 9,
+  "complete_cases": 9,
+  "held_out_cases": 3,
+  "delayed_eliminated_win": true,
+  "before": {
+    "score_bounds": [
+      0.9643750000000001,
+      0.9643750000000001
+    ],
+    "immediate_win_probability": 0.03355392156862745
+  },
+  "after": {
+    "score_bounds": [
+      0.9709152604389449,
+      0.9709152604389449
+    ],
+    "immediate_win_probability": 0.1901648944711504
+  },
+  "seconds": 0.812,
+  "features": [
+    "occupied",
+    "hq",
+    "visible_flag",
+    "own_rank_scaled",
+    "occupied_hq"
+  ],
+  "hashes": {
+    "ruleset.json": "4c056b7997a3255702b613a6ce54ba62ab8496e5b009294b33f392b568887d70",
+    "junqi.exe": "5242d31d8a873fecaabf137bdcc7b1e95f950dc69ca85300155b0d62b5f4a2d4",
+    "initial.npy": "f7caabe6b9fbc594e0dc431279d21129c38a85327d4c7469c594fb84c2b87fb3",
+    "trained.npy": "db34d20b5977b6f7eeed4e06f07ed2a2def4929ecf056132684c06acde96610e"
+  }
+}
