@@ -1,9 +1,9 @@
 {
   "note": "Ratchet; only tools/complexity.py --accept <ticket> (controller) rewrites this. See docs/COMPLEXITY_RULES.md.",
   "metrics": {
-    "product_lines": 11303,
-    "tools_files": 120,
-    "tools_lines": 17545,
+    "product_lines": 11553,
+    "tools_files": 126,
+    "tools_lines": 18474,
     "policy_names": 10,
     "policy_flags": 6,
     "shortcut_without_trigger": 0
@@ -202,6 +202,105 @@
         "product_lines": 11303,
         "tools_files": 120,
         "tools_lines": 17545,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "publish-update",
+      "metrics": {
+        "product_lines": 11303,
+        "tools_files": 120,
+        "tools_lines": 17568,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "br-branch",
+      "metrics": {
+        "product_lines": 11553,
+        "tools_files": 120,
+        "tools_lines": 17568,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "rework-audit",
+      "metrics": {
+        "product_lines": 11553,
+        "tools_files": 121,
+        "tools_lines": 17653,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "no-console-NAME-018",
+      "metrics": {
+        "product_lines": 11553,
+        "tools_files": 121,
+        "tools_lines": 17672,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "mrg-tools",
+      "metrics": {
+        "product_lines": 11553,
+        "tools_files": 123,
+        "tools_lines": 18036,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "audit-run-fix",
+      "metrics": {
+        "product_lines": 11553,
+        "tools_files": 123,
+        "tools_lines": 18039,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "ent-forward-state",
+      "metrics": {
+        "product_lines": 11553,
+        "tools_files": 126,
+        "tools_lines": 18463,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "audit-full-perms",
+      "metrics": {
+        "product_lines": 11553,
+        "tools_files": 126,
+        "tools_lines": 18467,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "dispatch-baseline-guard",
+      "metrics": {
+        "product_lines": 11553,
+        "tools_files": 126,
+        "tools_lines": 18474,
         "policy_names": 10,
         "policy_flags": 6,
         "shortcut_without_trigger": 0

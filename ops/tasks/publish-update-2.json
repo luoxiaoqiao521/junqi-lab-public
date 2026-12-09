@@ -1,0 +1,9 @@
+{
+  "id": "publish-update-2",
+  "baseline": "d271787",
+  "brief": "docs/TICKET_PUB2.md",
+  "allowed": ["docs/REPORTS/publish-update-2.md", "docs/TICKET_PUB2.md", "ops/tasks/publish-update-2.json"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "audit-run-fix",
+  "baseline": "01c35de",
+  "allowed": ["docs/TASK_AMENDMENTS.md", "docs/TICKET_ENT.md", "ops/tasks/audit-run-fix.json", "ops/tasks/ent-forward-state.json", "tools/audit_run.py"],
+  "promotion_allowed": false,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"tools_lines": 6},
+  "complexity_reason": "audit_run: read-only tool allowlist instead of unavailable sandbox; empty output fails"
+}

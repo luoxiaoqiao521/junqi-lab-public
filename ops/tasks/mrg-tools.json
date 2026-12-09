@@ -1,0 +1,22 @@
+{
+  "id": "mrg-tools",
+  "baseline": "83a2a36",
+  "brief": "docs/TICKET_MRG.md",
+  "allowed": [
+    "docs/REPORTS/mrg-tools.md",
+    "docs/TICKET_MRG.md",
+    "ops/tasks/mrg-tools.json",
+    "tests/mrg",
+    "tools/cpu_lock.py",
+    "tools/merge_ticket.py",
+    "tools/ticket_lint.py"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {"tools_files": 2, "tools_lines": 400},
+  "complexity_reason": "merge_ticket and ticket_lint tools plus cpu_lock hold log (retro 2026-12-09 root causes 1, 3, 4)"
+}

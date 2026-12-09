@@ -1,0 +1,9 @@
+{
+  "id": "audit-full-perms",
+  "baseline": "62c4fbf",
+  "allowed": ["docs/TASK_AMENDMENTS.md", "ops/tasks/audit-full-perms.json", "tools/audit_run.py"],
+  "promotion_allowed": false,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"tools_lines": 8},
+  "complexity_reason": "audit_run: full permissions by user decision; work/ scratch area; outside-work changes warn"
+}

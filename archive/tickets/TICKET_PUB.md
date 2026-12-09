@@ -1,6 +1,6 @@
 # 票 PUB `publish-update`：把项目更新到用户的 GitHub（不含真人数据与书籍）
 
-用户 2026-12-09 明确要求推送到其 GitHub：`https://github.com/NAME-017/junqi-lab-public`（现 HEAD `d48ad0b`，公开可读）。
+用户 2026-12-09 明确要求推送到其 GitHub：`https://github.com/luoxiaoqiao521/junqi-lab-public`（现 HEAD `d48ad0b`，公开可读）。
 规则：`docs/PUBLISHING.md`；红线 8；名字已同意用占位名（`NAME-001`…）。
 
 ## 1. 排除清单（主控已核对）
@@ -18,3 +18,13 @@
 
 ## 范围
 仓库内允许：`tools/publish_export.py`、`tests/pub`、`docs/PUBLISHING.md`、`docs/REPORTS/publish-update.md`、`docs/TICKET_PUB.md`、`ops/tasks/publish-update.json`。外部写入只限步骤 2–5 的暂存仓、克隆仓与推送。
+
+## 主控修订：替换公开仓历史
+
+用户在收到已有公开历史的扫描结果后，授权把已通过扫描的干净快照作为公开仓唯一提交强推到 `main`。以下步骤接续停在第 3 步的发布流程。
+
+1. 在公开仓克隆中用 `git ls-remote origin` 列出全部远端引用。若发现 `HEAD` 和 `refs/heads/main` 以外的引用，立即停止，只报告额外引用名及其指向的提交，等用户决定。
+2. 若远端仅有 `main` 和 `HEAD`，在克隆仓用 `git checkout --orphan` 建新分支，换入暂存快照。以 `junqi-lab <noreply@example.invalid>` 提交 `Snapshot of source <main 短哈希>`，核对它为唯一提交且无父提交。
+3. 用 `python tools/publish_check.py --repo D:/junqi-lab-public-clone <新分支名>` 单独扫描该提交，必须 `PUBLISH CHECK PASS`，并核对 10 个排除路径均不存在。
+4. 用 `git push --force origin <新分支名>:main` 发布，认证失败即停报。凭据不得进入文件、日志或回执。
+5. 用 `git ls-remote origin` 确认 `main` 指向已扫描的新提交。回执记录新提交哈希、文件数、占位名数、两次扫描结果，并注明 GitHub 可能仍按旧哈希短期提供 `d48ad0b`，已有克隆／分叉保留旧历史。

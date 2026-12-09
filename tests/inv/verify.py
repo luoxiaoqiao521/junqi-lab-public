@@ -9,6 +9,7 @@ from time import perf_counter
 import layout_replay
 import lock_queue
 import publish_scan
+import rework_lint
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,6 +22,7 @@ def verify():
     subprocess.run([ROOT / 'build/w1_immediate_win.exe', rules, ROOT / 'config/ruleset.json'], cwd=ROOT, check=True)
     subprocess.run([ROOT / 'build/s0_tactical_search.exe', rules], cwd=ROOT, check=True)
     publish_scan.verify()
+    rework_lint.verify()
     layouts = layout_replay.layout_totals()
     digest = layout_replay.replay(ROOT)
     lock_queue.verify(ROOT)

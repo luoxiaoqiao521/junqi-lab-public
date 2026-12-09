@@ -1,0 +1,23 @@
+{
+  "id": "br-branch",
+  "baseline": "cfaabf8",
+  "allowed": [
+    "docs/REPORTS/br-branch.md",
+    "docs/TICKET_BR.md",
+    "ops/tasks/br-branch.json",
+    "sim/branch.h",
+    "sim/main.cpp",
+    "tests/br",
+    "tools/build_targets/br_branch.target"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 250
+  },
+  "complexity_reason": "branch-from-here: exact state restore, original-move reproduction, paired continuations"
+}

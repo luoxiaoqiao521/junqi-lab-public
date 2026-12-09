@@ -1,0 +1,7 @@
+{
+  "id": "ent-inputs",
+  "baseline": "fa58032",
+  "allowed": ["archive", "ops/constraints.json", "ops/forward.json", "ops/tasks/ent-inputs.json"],
+  "promotion_allowed": false,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"]
+}

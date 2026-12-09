@@ -1,0 +1,24 @@
+{
+  "id": "rework-audit",
+  "baseline": "853cff9",
+  "allowed": [
+    "config/audit_models.json",
+    "docs/TASK_AMENDMENTS.md",
+    "ops/tasks/rework-audit.json",
+    "tests/inv/rework_lint.py",
+    "tests/inv/verify.py",
+    "tools/agent_lint.py",
+    "tools/audit_run.py"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "tools_lines": 85,
+    "tools_files": 1
+  },
+  "complexity_reason": "rework cap and heterogeneous audit records enforced by agent lint; includes the 2-line run_job no-window fix (0004b7c); audit_run.py selects the audit model by evidence-ranked preference and verifies the packet is untouched"
+}

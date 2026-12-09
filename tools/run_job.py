@@ -104,7 +104,8 @@ def pinned(spec):
         raise JobError("program needs tracked source paths")
     paths = [source.relative_to(ROOT).as_posix() for source in sources]
     for args in (["ls-files", "--error-unmatch"], ["status", "--porcelain", "--untracked-files=all"]):
-        result = subprocess.run(["git", "--literal-pathspecs", *args, "--", *paths], cwd=ROOT, capture_output=True)
+        result = subprocess.run(["git", "--literal-pathspecs", *args, "--", *paths], cwd=ROOT, capture_output=True,
+                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         if result.returncode or (args[0] == "status" and result.stdout):
             raise JobError("program source is untracked or has uncommitted changes")
     pins = {program: spec["sha256"]}
@@ -172,7 +173,9 @@ def child(argv):
         launcher = ("import subprocess,sys;"
                     "sys.exit(subprocess.call(sys.argv[1:],stdin=subprocess.DEVNULL)"
                     " if sys.stdin.buffer.read(1)==b'1' else 2)")
-        with subprocess.Popen([sys.executable, "-c", launcher, *argv], stdin=subprocess.PIPE, **stdio) as process:
+        # No console window: detached workers would otherwise open one per block.
+        with subprocess.Popen([sys.executable, "-c", launcher, *argv], stdin=subprocess.PIPE,
+                              creationflags=subprocess.CREATE_NO_WINDOW, **stdio) as process:
             try:
                 with windows_job() as assign:
                     assign(process)

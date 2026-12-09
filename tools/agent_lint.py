@@ -176,9 +176,27 @@ def changed_lines(baseline, name, text):
     return [(int(start), int(start) + max(1, int(size or '1')) - 1) for start, size in spans]
 
 
+def check_rework(task, root=ROOT):
+    """TASK_AMENDMENTS rework cap and heterogeneous audit: records must exist before work continues."""
+    rounds = task.get('design_rounds', 0)
+    if type(rounds) is not int or rounds < 0:
+        return ['design_rounds must be a non-negative integer']
+    def recorded(key):
+        value = task.get(key)
+        return isinstance(value, str) and (root / value).is_file()
+    errors = []
+    if rounds >= 2 and not recorded('redesign_audit'):
+        errors.append('design_rounds >= 2 needs redesign_audit: path of the audited redesign record')
+    if rounds >= 3 and not str(task.get('user_ruling', '')).strip():
+        errors.append('design_rounds >= 3 needs user_ruling: the user decides the next step')
+    if task.get('promotion_allowed') and not recorded('promotion_audit'):
+        errors.append('promotion_allowed needs promotion_audit: path of the audit record')
+    return errors
+
+
 def check_tree(task):
     baseline = task['baseline']
-    errors = []
+    errors = [f'ops/tasks/{task["id"]}.json: {error}' for error in check_rework(task)]
     for name in paths_since(baseline):
         path = (ROOT / name).resolve()
         if not path.is_relative_to(ROOT) or not path.is_file():

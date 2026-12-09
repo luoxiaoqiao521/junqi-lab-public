@@ -1,0 +1,9 @@
+{
+  "id": "dispatch-baseline-guard",
+  "baseline": "d4eac65",
+  "allowed": ["docs/DISPATCH_TEMPLATE.md", "ops/tasks/dispatch-baseline-guard.json", "tools/ticket_lint.py"],
+  "promotion_allowed": false,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"tools_lines": 8},
+  "complexity_reason": "ticket_lint --at-dispatch: stale-baseline guard (MRG and PUB2 incidents)"
+}

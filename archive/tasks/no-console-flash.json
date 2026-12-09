@@ -1,0 +1,9 @@
+{
+  "id": "no-console-NAME-018",
+  "baseline": "ec8c5cd",
+  "allowed": ["ops/tasks/no-console-NAME-018.json", "tools/cpu_lock.py", "tools/run_job.py"],
+  "promotion_allowed": false,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"tools_lines": 25},
+  "complexity_reason": "lock waiters query process liveness through the kernel instead of spawning tasklist every 10 s (each spawn flashed a console window); git helpers spawn without a console"
+}

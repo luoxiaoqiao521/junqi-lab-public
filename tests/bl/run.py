@@ -208,15 +208,30 @@ def run_group(aggregate, cases, workers=8):
                 print("BL validated games",sum(aggregate.games.values()),flush=True)
 
 
+REFEREE_PROVABLE = {"C1"}  # decisions 2026-12-09: referee-provable categories are regression gates, never human-calibrated
+
+
 def calibration(data, category):
+    """Classification per the corrected rule (decisions 2026-12-09, BL-1 merge)."""
     if category=="C8":
         return "信息项"
-    human = data["human"][category]["ci95"]
-    reference = [data[source][category]["ci95"] for source in ("dark/t1","reveal/t1")]
-    t1 = [ci for ci in reference if ci]
-    if human is None or not t1:
-        return "不可校准"
-    return "判定待改" if any(human[1]>=ci[0] for ci in t1) else "人谱较低"
+    if category in REFEREE_PROVABLE:
+        return "回归门（裁判可证，T1 须为 0）"
+    human = data["human"][category]
+    # Human rates are four-dark: compare only with four-dark T1 sources (never the all-visible
+    # "full" arm or the flag-reveal panel), using the largest of them.
+    source, t1 = max(((s, data.get(s, {}).get(category, {})) for s in ("d1", "dark/t1")),
+                     key=lambda item: item[1].get("n", 0))
+    if not t1.get("hits") and not human.get("hits"):
+        return f"判定待改：从不触发（对照 {source}）"
+    if human.get("ci95") is None or t1.get("ci95") is None:
+        return f"判定待改：样本不足（对照 {source}）"
+    (h_low, h_high), (t_low, t_high) = human["ci95"], t1["ci95"]
+    if h_high < t_low:
+        return f"真实差距：T1 更常犯（对照 {source}）"
+    if h_low > t_high:
+        return f"判定不成立：高手更常（对照 {source}）"
+    return f"判定待改：样本不足或无差异（对照 {source}）"
 
 
 def report(data):

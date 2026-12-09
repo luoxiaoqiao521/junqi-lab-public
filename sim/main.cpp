@@ -4,6 +4,7 @@
 #include "decision.h"
 #include "replay.h"
 #include "archive_review.h"
+#include "branch.h"
 #include "config.h"
 #include "learning_probe.h"
 #include "transfer_probe.h"
@@ -462,7 +463,7 @@ void run_simulation(int argc, char** argv) {
   const std::string command=argc>1 ? argv[1] : "";
   if ((argc<6 || argc>8) ||
       (command!="simulate" && command!="simulate-single" && command!="simulate-dual" && command!="simulate-full"))
-    throw std::runtime_error("Usage: junqi simulate|simulate-single|simulate-dual|simulate-full SEED OUTPUT RULES OBSERVATION [POLICY [PRIOR]], or junqi ladder --help");
+    throw std::runtime_error("Usage: junqi simulate|simulate-single|simulate-dual|simulate-full SEED OUTPUT RULES OBSERVATION [POLICY [PRIOR]], or junqi ladder --help or junqi branch --help");
   uint64_t seed = 0; std::string n = argv[2]; auto c = std::from_chars(n.data(), n.data() + n.size(), seed);
   if (c.ec != std::errc{} || c.ptr != n.data() + n.size()) throw std::runtime_error("invalid seed");
   const auto match=command=="simulate-single" ? jq::MatchKind::SouthNorth : jq::MatchKind::FourSeats;
@@ -479,6 +480,7 @@ void run_simulation(int argc, char** argv) {
 int main(int argc, char** argv) {
   try {
     if (argc>1 && std::string(argv[1])=="ladder") return jq::ladder::run(argc,argv);
+    if (argc>1 && std::string(argv[1])=="branch") return jq::branch::run(argc,argv);
     if (dispatch_arena(argc,argv) ||
         dispatch_research(argc,argv) ||
         dispatch_training(argc,argv) ||

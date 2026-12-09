@@ -1,0 +1,11 @@
+{
+  "id": "ent-forward-state",
+  "baseline": "6417751",
+  "brief": "docs/TICKET_ENT.md",
+  "allowed": ["archive", "docs", "ops/tasks", "tests/ent", "tools/close_ticket.py", "tools/context_caps.py", "tools/forward_state.py", "tools/merge_ticket.py", "tools/ticket_lint.py"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"tools_files": 3, "tools_lines": 450},
+  "complexity_reason": "forward-only context: state generator, ticket archiving, context caps (decisions 2026-12-09 low-entropy ruling)"
+}

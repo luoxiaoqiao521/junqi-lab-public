@@ -1,0 +1,19 @@
+{
+  "id": "retro-rules",
+  "baseline": "dc60a63",
+  "allowed": [
+    "docs/DISPATCH_TEMPLATE.md",
+    "docs/REPORTS/retro-20261209.md",
+    "docs/TASK_AMENDMENTS.md",
+    "docs/TICKET_MRG.md",
+    "docs/templates",
+    "ops/tasks/mrg-tools.json",
+    "ops/tasks/retro-rules.json"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

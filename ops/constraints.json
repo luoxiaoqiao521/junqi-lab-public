@@ -1,0 +1,152 @@
+{
+  "schema": "constraints-v1",
+  "note": "Negative results and binding invariants that still constrain future work. A ticket whose allowed paths match an entry's paths prefix must cite its id. Each anchor points at the verbatim source; read it before relying on the one-line summary.",
+  "constraints": [
+    {
+      "id": "C01",
+      "paths": [
+        "sim/decision.h",
+        "sim/tactical_search.h",
+        "strategy/"
+      ],
+      "rule": "Do not let an unquiesced one-ply value leaf override the move choice.",
+      "why": "It caused frequent move changes.",
+      "reopen": "Show a net per-leaf gain first.",
+      "anchor": "archive/continue-20261209.md:18"
+    },
+    {
+      "id": "C02",
+      "paths": [
+        "experiments/",
+        "strategy/"
+      ],
+      "rule": "Global linear SPSA residual tuning against v3 is closed.",
+      "why": "It did not improve v3 stably.",
+      "reopen": "A locatable per-term contribution.",
+      "anchor": "archive/continue-20261209.md:19"
+    },
+    {
+      "id": "C03",
+      "paths": [
+        "belief/"
+      ],
+      "rule": "Generator players built from four discrete hidden boards are closed.",
+      "why": "They failed to cover collision outcomes.",
+      "reopen": "Verified support coverage.",
+      "anchor": "archive/continue-20261209.md:20"
+    },
+    {
+      "id": "C04",
+      "paths": [
+        "sim/decision.h",
+        "strategy/"
+      ],
+      "rule": "No raw Shannon-entropy reward for long probes.",
+      "why": "It hurt good moves in revealed-flag races.",
+      "reopen": "Calibrated on revealed-flag races.",
+      "anchor": "archive/continue-20261209.md:21"
+    },
+    {
+      "id": "C05",
+      "paths": [
+        "sim/decision.h",
+        "strategy/"
+      ],
+      "rule": "No fixed CombinedArms-style penalty.",
+      "why": "It suppressed viable attacks and returns to defend.",
+      "reopen": "Situation-split A/B evidence.",
+      "anchor": "archive/continue-20261209.md:22"
+    },
+    {
+      "id": "C06",
+      "paths": [
+        "sim/decision.h",
+        "strategy/"
+      ],
+      "rule": "No partner-intent bonus like +2.0.",
+      "why": "Same-model partners double-focused the same target.",
+      "reopen": "Cross-partner evaluation.",
+      "anchor": "archive/continue-20261209.md:23"
+    },
+    {
+      "id": "C07",
+      "paths": [
+        "sim/decision.h",
+        "strategy/"
+      ],
+      "rule": "Do not discount enemy invasion of an empty flag entrance (0.80).",
+      "why": "It underestimated threats early.",
+      "reopen": "Calibrated threat model.",
+      "anchor": "archive/continue-20261209.md:24"
+    },
+    {
+      "id": "C08",
+      "paths": [
+        "sim/decision.h",
+        "strategy/"
+      ],
+      "rule": "No uncalibrated revealed-flag corridor soft penalty (-51.8).",
+      "why": "It changed moves in won revealed-flag games.",
+      "reopen": "Calibration on revealed-flag wins.",
+      "anchor": "archive/continue-20261209.md:25"
+    },
+    {
+      "id": "C09",
+      "paths": [
+        "tools/evaluate.py",
+        "sim/arena_protocol.h",
+        "experiments/"
+      ],
+      "rule": "Memoryless four-dark tables (flag-route, heuristic-3) are not used for strength ranking or training.",
+      "why": "They lack public history and inventory constraints.",
+      "reopen": "Declared legacy diagnostics only, reported separately.",
+      "anchor": "archive/continue-20261209.md:26"
+    },
+    {
+      "id": "C10",
+      "paths": [
+        "tests/bl/"
+      ],
+      "rule": "Calibrate four-dark human rates only against same-visibility four-dark sources.",
+      "why": "Choosing the largest sample picked the full-visibility arm.",
+      "reopen": "None; this is a measurement invariant.",
+      "anchor": "docs/decisions.md:564"
+    },
+    {
+      "id": "C11",
+      "paths": [
+        "sim/decision.h",
+        "sim/reply_choice.h",
+        "belief/world_sampler.h"
+      ],
+      "rule": "Reply-aware choice must model every other seat before our next turn, count each side's own losses, rank a game win above eliminating one seat, deduplicate sampled worlds and not depend on call history.",
+      "why": "The first V2 design failed on all of these under native verification.",
+      "reopen": "Not a reopen item: requirements for the rewrite.",
+      "anchor": "docs/decisions.md:598"
+    },
+    {
+      "id": "C12",
+      "paths": [
+        "experiments/",
+        "tools/evaluate.py",
+        "tests/"
+      ],
+      "rule": "The strength yardstick is frozen grandmaster_v3.py (SHA-256 prefix 3a6bf250); do not modify it or retune against it outside the evaluation contract.",
+      "why": "Comparisons across tickets need one fixed reference.",
+      "reopen": "User decision only.",
+      "anchor": "archive/continue-20261209.md:5"
+    },
+    {
+      "id": "C13",
+      "paths": [
+        "experiments/",
+        "tools/evaluate.py",
+        "tests/"
+      ],
+      "rule": "R768's 11 confirmation tables are permanently sealed; development uses the 24 dev layout families (seeds 915601-915624).",
+      "why": "Sealed holdouts keep promotion verdicts honest.",
+      "reopen": "User decision only.",
+      "anchor": "archive/continue-20261209.md:6"
+    }
+  ]
+}
