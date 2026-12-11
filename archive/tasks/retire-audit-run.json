@@ -1,0 +1,7 @@
+{
+  "id": "retire-audit-run",
+  "baseline": "7bfb7d3",
+  "allowed": ["config/audit_models.json", "docs/TASK_AMENDMENTS.md", "ops/constraints.json", "ops/forward.json", "ops/tasks/retire-audit-run.json", "tools/audit_run.py"],
+  "promotion_allowed": false,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"]
+}

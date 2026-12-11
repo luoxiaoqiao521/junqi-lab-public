@@ -48,7 +48,7 @@ def verify_row(row):
 
 
 def sweep(policy, output):
-    args = [ENGINE, "ladder", "--generate", str(COUNT), "--seed", SEED, "--policy", policy]
+    args = [ENGINE, "ladder", "--generate", str(COUNT), "--seed", SEED, "--policy", policy, "--rules", RULES]
     if policy == "flag-route-belief":
         args += ["--prior", PRIOR]
     with output.open("xb") as stream:
@@ -105,7 +105,7 @@ def verify_custom_and_minimizer():
         assert row["passed"] and row["winning"] == [[51, 56]] and row["selected"] == [51, 56]
         invalid = run_position(work, dict(fixture, pieces=fixture["pieces"] + [fixture["pieces"][0]]))
         assert invalid.returncode != 0 and not invalid.stdout
-        failure = run_local(work, "--generate", "40", "--policy", "random", "--seed", SEED)
+        failure = run_local(work, "--generate", "40", "--policy", "random", "--seed", SEED, "--rules", RULES)
         path = work / "ladder-counterexample.json"
         assert failure.returncode == 1 and path.is_file(), failure.stderr
         last = json.loads(failure.stdout.splitlines()[-1])

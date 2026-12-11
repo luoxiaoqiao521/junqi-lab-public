@@ -1,0 +1,13 @@
+{
+  "id": "bc-big-capture",
+  "baseline": "4b0f937",
+  "brief": "docs/TICKET_BC.md",
+  "brief_format": 2,
+  "allowed": ["config/bc-big-capture.json", "docs/REPORTS/bc-big-capture.md", "docs/TICKET_BC.md", "ops/tasks/bc-big-capture.json", "tests/bc", "tests/verify/bc-big-capture.py"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"tools_lines": 0, "tools_files": 0},
+  "complexity_reason": "test harness and analysis only"
+}

@@ -1,6 +1,6 @@
 {
   "id": "publish-update-2",
-  "baseline": "d271787",
+  "baseline": "13ec337",
   "brief": "docs/TICKET_PUB2.md",
   "allowed": ["docs/REPORTS/publish-update-2.md", "docs/TICKET_PUB2.md", "ops/tasks/publish-update-2.json"],
   "promotion_allowed": false,

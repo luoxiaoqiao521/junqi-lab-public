@@ -1,0 +1,13 @@
+{
+  "id": "ib-intruder-bomb",
+  "baseline": "5d5afd8",
+  "brief": "docs/TICKET_IB.md",
+  "brief_format": 2,
+  "allowed": ["config/ib-intruder-bomb.json", "docs/REPORTS/ib-intruder-bomb.md", "docs/TICKET_IB.md", "ops/tasks/ib-intruder-bomb.json", "sim/dark_proof.h", "sim/intruder_guard.h", "sim/main.cpp", "tests/ib", "tests/verify/ib-intruder-bomb.py"],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"product_lines": 60, "policy_flags": 1},
+  "complexity_reason": "optional full-visibility intruder-bomb rule, default off"
+}

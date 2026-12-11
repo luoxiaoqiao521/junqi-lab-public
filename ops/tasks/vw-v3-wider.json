@@ -1,0 +1,13 @@
+{
+  "id": "vw-v3-wider",
+  "baseline": "7afcf45",
+  "brief": "docs/TICKET_VW.md",
+  "brief_format": 2,
+  "allowed": ["config/vw-v3-wider.json", "docs/REPORTS/vw-v3-wider.md", "docs/TICKET_VW.md", "ops/tasks/vw-v3-wider.json", "private/v3_native", "sim/decision.h", "sim/main.cpp", "sim/private_player.h", "sim/private_session.h", "tests/verify/vw-v3-wider.py", "tests/vw"],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"product_lines": 60, "tools_lines": 0, "policy_names": 3},
+  "complexity_reason": "three optional candidate-cap variants of the private v3 port; default unchanged"
+}

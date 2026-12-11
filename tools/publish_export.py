@@ -67,10 +67,11 @@ def main():
     mapping = json.loads(MAPPING.read_text(encoding='utf-8')) if MAPPING.is_file() else {}
     with tempfile.TemporaryDirectory(prefix='export-') as folder:
         with tarfile.open(fileobj=io.BytesIO(tar)) as archive:
-            bad = [m.name for m in archive.getmembers() if pc.FORBIDDEN_PATHS.search(m.name)]
+            public = [m for m in archive.getmembers() if not pc.PRIVATE_SOURCE.search(m.name)]
+            bad = [m.name for m in public if pc.FORBIDDEN_PATHS.search(m.name)]
             if bad:
                 raise SystemExit(f'EXPORT ERROR: {len(bad)} forbidden paths in tracked HEAD')
-            members = [m for m in archive.getmembers() if m.name not in BOOK_EXCLUSIONS]
+            members = [m for m in public if m.name not in BOOK_EXCLUSIONS]
             unexpected = [m.name for m in members if BOOK_PATH.search(m.name)
                           and m.name not in BOOK_CODE_EXCEPTIONS]
             if unexpected:

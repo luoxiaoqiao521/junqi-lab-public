@@ -1,0 +1,30 @@
+{
+  "id": "sl-search-leaf",
+  "baseline": "d6235b5",
+  "brief": "docs/TICKET_SL.md",
+  "allowed": [
+    "config/decision_constants.json",
+    "config/sl-search-leaf.json",
+    "docs/REPORTS/sl-search-leaf.md",
+    "docs/TICKET_SL.md",
+    "ops/tasks/sl-search-leaf.json",
+    "sim/value_search.h",
+    "tests/sl",
+    "tests/verify/sl-search-leaf.py",
+    "tools/build_targets/sl_search_leaf.target"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 1,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json",
+    "tools/qq_shim/inject.cpp",
+    "tools/qq_shim/shim.cpp"
+  ],
+  "complexity_allowance": {
+    "product_lines": 250
+  },
+  "complexity_reason": "separate value search with material leaf and quiescence for the A/B/C full-visibility comparison; default unchanged"
+}

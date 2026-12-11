@@ -19,13 +19,13 @@ from arena import T1
 from pe.run import inputs, verify_inputs, wire, RULES
 
 WORK = ROOT / "build/bl"
-EVIDENCE_DIR = WORK / "w1"
+EVIDENCE_DIR = WORK / "hb"
 NATIVE = ROOT / "build/bl_library.exe"
 OBS = (ROOT / "config/observation.json", ROOT / "config/observation-reveal.json")
 CATEGORIES = tuple(f"C{i}" for i in range(1,9))
-EVIDENCE = ("immediate-team-win", "j1-enter-loss", "public-stronger-reply", "public-contact-support",
+EVIDENCE = ("immediate-team-win", "public-enter-loss", "public-stronger-reply", "public-contact-support",
             "public-team-inventory", "r2-public-swing", "public-hq-route")
-VERSION = 2
+VERSION = 3
 FIRST_FULL_SEED, FULL_GAMES, FULL_BLOCK = 1830000, 200, 4
 
 
@@ -126,7 +126,7 @@ class Aggregate:
         self.library = library
         self.families = defaultdict(lambda: defaultdict(lambda: [[0,0,0] for _ in CATEGORIES]))
         self.dark_c1 = defaultdict(lambda: defaultdict(lambda: [0,0,0]))
-        self.w1b = defaultdict(Counter)
+        self.transitions = {name: defaultdict(Counter) for name in ("c2", "w1b")}
         self.games = Counter()
 
     def count(self, source, family, category, evaluated, hits, unknown):
@@ -166,10 +166,14 @@ class Aggregate:
             bucket = lambda seat: group if focal is None else group+("/t1" if seat==focal else "/v3")
             for seat, categories in enumerate(stats["counts"]):
                 source = bucket(seat)
-                roots, changed = stats["w1b"][seat]
-                if not 0 <= changed <= roots:
-                    raise ValueError("BL invalid W1b counts")
-                self.w1b[source].update(roots=roots, would_change=changed)
+                for name, table in self.transitions.items():
+                    cells = stats[f"{name}_hindsight_to_public"][seat]
+                    if len(cells) != 9 or any(type(n) is not int or n < 0 for n in cells):
+                        raise ValueError("BL invalid transition counts")
+                    table[source].update(dict(enumerate(cells)))
+                    if group == "human":
+                        visibility = "reveal" if stats["flag_reveal"] else "dark"
+                        table[f"human/{visibility}"].update(dict(enumerate(cells)))
                 self.families[source][family]
                 _, clear, hits, unknown = stats["dark_c1"][seat]
                 dark_counts = self.dark_c1[source][family]
@@ -178,6 +182,9 @@ class Aggregate:
                 dark_counts[2] += unknown
                 for category, (_, clear, hits, unknown) in enumerate(categories):
                     self.count(source, family, category, clear+hits, hits, unknown)
+            for name in self.transitions:
+                if sum(map(sum, stats[f"{name}_hindsight_to_public"])) != plies:
+                    raise ValueError("BL transition coverage differs")
             if group == "human":
                 more = c8_choices(game_id,extra)
                 self.count(group, family, 7, len(extra), len(more), plies-len(extra))
@@ -217,6 +224,8 @@ def calibration(data, category):
         return "信息项"
     if category in REFEREE_PROVABLE:
         return "回归门（裁判可证，T1 须为 0）"
+    if category=="C2":
+        return "见按亮旗档拆分的公开判定转移表"
     human = data["human"][category]
     # Human rates are four-dark: compare only with four-dark T1 sources (never the all-visible
     # "full" arm or the flag-reveal panel), using the largest of them.
@@ -236,8 +245,8 @@ def calibration(data, category):
 
 def report(data):
     columns = ("human","dark/t1","dark/v3","reveal/t1","reveal/v3","d1","full")
-    lines = ["# BL-1 触发率", "", "括号内为触发率，方括号为 2,000 次布局族 bootstrap 的 95% 区间。",
-             "表中比较人谱与暗盘及亮旗面板 T1。人谱区间未完全低于相应 T1 区间的类别标为判定待改。",
+    lines = ["# BL 触发率", "", "括号内为触发率，方括号为 2,000 次布局族 bootstrap 的 95% 区间。",
+             "C2 按亮旗档位的校准见公开判定转移表。",
              "", "| 类别 | " + " | ".join(columns) + " | 校准 |", "|" + "---|"*(len(columns)+2)]
     for category in CATEGORIES:
         rows = [data.get(source,{}).get(category,{}) for source in columns]
@@ -270,7 +279,8 @@ def human_stage():
         if aggregate.games!=dict(human=913):
             raise ValueError("BL human replay coverage differs")
         rates = aggregate.stats()["human"]
-        sealed = dict(rates=rates,C1_dark=aggregate.dark_summary()["human"], W1b=aggregate.w1b["human"],
+        sealed = dict(rates=rates,C1_dark=aggregate.dark_summary()["human"],
+                      hindsight_to_public=aggregate.transitions,
                       cards_sha256=digest(staged),program_sha256=aggregate.program)
         staged.rename(output)
         with summary.open("x",encoding="ascii") as stream:
@@ -307,7 +317,8 @@ def study():
     with (EVIDENCE_DIR / "aggregate.json").open("x",encoding="ascii") as stream:
         json.dump(dict(format=VERSION, games=dict(human=913,**aggregate.games), rates=result,
                        C1_dark=dict(human=human["C1_dark"],**aggregate.dark_summary()),
-                       W1b=dict(human=human["W1b"],**aggregate.w1b),
+                       hindsight_to_public={name: {**human["hindsight_to_public"][name], **table}
+                                            for name, table in aggregate.transitions.items()},
                        calibration={category:calibration(result,category) for category in CATEGORIES},
                        cards_sha256=digest(temporary)),
                   stream,sort_keys=True)
@@ -393,17 +404,16 @@ def counterfactual_w1b():
             runs = pool.map(lambda block: native(block, w1b_only=True), batch)
             for block, rows in zip(batch, runs, strict=True):
                 for (group, _, focal, game, plies, _, _), row in zip(block, rows, strict=True):
-                    if (row["summary"], row["plies"]) != (game, plies) or sum(rowset[0] for rowset in row["w1b"]) != plies:
+                    matrix = row["w1b_hindsight_to_public"]
+                    if (row["summary"], row["plies"]) != (game, plies) or sum(map(sum,matrix)) != plies:
                         raise ValueError("BL W1b replay coverage differs")
-                    for seat, (roots, changed) in enumerate(row["w1b"]):
+                    for seat, cells in enumerate(matrix):
                         source = group if focal is None else group+("/t1" if seat==focal else "/v3")
-                        if not 0 <= changed <= roots:
-                            raise ValueError("BL invalid W1b counts")
-                        sources[source].update(roots=roots, would_change=changed)
+                        sources[source].update(dict(enumerate(cells)))
                     games[group] += 1
     if games != dict(human=913, dark=316, reveal=316):
         raise ValueError("BL W1b source coverage differs")
-    result = dict(games=games, W1b=sources, program_sha256=digest(NATIVE))
+    result = dict(games=games, w1b_hindsight_to_public=sources, program_sha256=digest(NATIVE))
     print(json.dumps(result, sort_keys=True))
 
 

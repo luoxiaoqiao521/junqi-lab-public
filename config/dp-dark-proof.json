@@ -1,0 +1,9 @@
+{
+  "schema": "dp-dark-proof-v1",
+  "depth": 5,
+  "nodes": 25000,
+  "timeout_ms": 12,
+  "p99_gate_ms": 50,
+  "pilot_seconds": 900,
+  "lanes": 6
+}

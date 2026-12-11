@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "oracle_nodes": 50000,
+  "tactical_nodes": 25000,
+  "max_distance": 8,
+  "small_seed": 39511000,
+  "formal_seed": 39521000,
+  "prefix_plies": 256,
+  "prefix_games_per_profile": 4,
+  "small_positions": 50,
+  "formal_positions": 500
+}

@@ -1,0 +1,9 @@
+{
+  "id": "default-caller-lint",
+  "baseline": "fc5a734",
+  "allowed": ["tools/ticket_lint.py", "tests/inv/brief_lint.py", "docs/DISPATCH_TEMPLATE.md"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "complexity_allowance": {"tools_lines": 10},
+  "complexity_reason": "second recurrence of a scope missing an entry's callers: ticket_lint requires a printed caller search for default changes"
+}

@@ -115,10 +115,7 @@ def merge_and_retry(folder, main, source, args, head):
     head = git(source, 'rev-parse', 'HEAD')
     write(folder, 'check.txt', f'CHECK HEAD {head}\nPASS task scope {TICKET}; changed paths=1\n'
                                'CHECK PASS elapsed_seconds=1.0\n')
-    write(source, 'build/new/proof.txt', 'build\n')
-    write(main, 'build/existing/kept.txt', 'main\n')
-    write(source, 'build/existing/kept.txt', 'source\n')
-    write(source, 'data/derived/new/proof.txt', 'local\n')
+    modified = prepare_artifacts(main, source)
     run = merge.run
 
     def reject_accept_commit(root, *argv, check=True):
@@ -143,12 +140,11 @@ def merge_and_retry(folder, main, source, args, head):
             return False
         return ancestor(root, earlier, later)
 
-    with patch.object(merge, 'containing', deny_cleanup):
+    output = io.StringIO()
+    with patch.object(merge, 'containing', deny_cleanup), redirect_stdout(output):
         stops(lambda: merge.merge(main, args), 'Cleanup refused')
     assert git(main, 'rev-parse', BRANCH) == head and source.is_dir()
-    assert (main / 'build/new/proof.txt').read_text() == 'build\n'
-    assert (main / 'data/derived/new/proof.txt').read_text() == 'local\n'
-    assert (main / 'build/existing/kept.txt').read_text() == 'main\n'
+    verify_artifacts(main, source, head, modified, output.getvalue())
     assert git(main, 'log', '-1', '--pretty=%s') == f'Accept {TICKET} complexity'
     accepted = git(main, 'rev-parse', 'HEAD')
     args.expect_main = accepted
@@ -161,6 +157,31 @@ def merge_and_retry(folder, main, source, args, head):
     merge.merge(main, args)
     assert git(main, 'rev-parse', 'HEAD') == accepted
     assert len(json.loads((main / merge.COMPLEXITY).read_text())['history']) == 1
+
+
+def prepare_artifacts(main, source):
+    write(source, 'build/new/proof.txt', 'build\n')
+    write(main, 'build/existing/kept.txt', 'main\n')
+    write(source, 'build/existing/kept.txt', 'source\n')
+    common = write(main, 'build/existing/common.txt', 'same\n')
+    write(source, 'build/existing/common.txt', 'same\n')
+    write(source, 'build/existing/nested/new.txt', 'added\n')
+    write(source, 'data/derived/new/proof.txt', 'local\n')
+    return common.stat().st_mtime_ns
+
+
+def verify_artifacts(main, source, head, modified, output):
+    assert (main / 'build/new/proof.txt').read_text() == 'build\n'
+    assert (main / 'data/derived/new/proof.txt').read_text() == 'local\n'
+    assert (main / 'build/existing/kept.txt').read_text() == 'main\n'
+    assert (main / 'build/existing/common.txt').stat().st_mtime_ns == modified
+    assert (main / 'build/existing/nested/new.txt').read_text() == 'added\n'
+    saved = main / f'build/existing.from-{head[:12]}'
+    for relative in ('kept.txt', 'common.txt', 'nested/new.txt'):
+        assert (saved / relative).read_bytes() == (source / 'build/existing' / relative).read_bytes()
+    assert 'added=1 skipped=1 conflicts=1' in output
+    assert 'conflict path sha256=' in output
+    assert 'kept.txt' not in output
 
 
 def holds(folder):

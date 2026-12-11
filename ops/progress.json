@@ -1,11 +1,11 @@
 {
-  "current": "publish-update-2",
+  "current": "ib2-first-response",
   "status": "open",
-  "receipt": "docs/REPORTS/publish-update-2.md",
+  "receipt": "docs/REPORTS/ib2-first-response.md",
   "next": [
-    "Finish and merge CA (constant audit): replace rank-agnostic scoring constants only with A/B evidence.",
-    "Controller rewrites V2 (reply-aware choice) per constraint C11; step 0 checks whether J2 search can host it; Gemini audits the design before code.",
-    "ENT stage 2 after CA: wire context caps, ticket lint and constraints into agent_lint and check."
+    "IB2: move the confirmed first-response intruder-bomb rule into the product (default off), synced against EV records.",
+    "Then: controller diagnoses the next stage-1 candidate on EV (search with quiescence on the v3 evaluation is the leading idea); only a checked mechanism becomes a ticket.",
+    "V0 cheap checks; PLAN_BELIEF_AND_AUDIT revision; belief grafting in stage 3."
   ],
-  "main": "3530dea4ef7824fc35838d774a2d0e68c171bc5b"
+  "main": "84606b967cae1a902a499b9eac82ea17d7afcb1d"
 }

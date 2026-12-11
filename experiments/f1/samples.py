@@ -33,3 +33,10 @@ def read_samples(path, schema, source):
             np.any(rows["source"] != source) or np.any(rows["seat"] >= 4)):
         raise ValueError("invalid F1 sample fields")
     return rows, hashlib.sha256(data).hexdigest()
+
+
+def labeled_rows(rows):
+    """Return completed rows and the number of experiment-truncated rows removed."""
+    keep = rows["remaining"] >= 0
+    dropped = int(len(rows) - np.count_nonzero(keep))
+    return (rows[keep] if dropped else rows), dropped

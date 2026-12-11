@@ -1,0 +1,9 @@
+{
+  "id": "why-diagnosis-lint",
+  "baseline": "b2adfd9",
+  "allowed": ["tools/ticket_lint.py", "tools/agent_lint.py", "tests/inv/brief_lint.py", "tests/inv/receipt_lint.py", "docs/DISPATCH_TEMPLATE.md"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "complexity_allowance": {"tools_lines": 12},
+  "complexity_reason": "user 2026-12-11: diagnose before a round (诊断) and explain every result (原因)"
+}

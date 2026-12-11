@@ -1,0 +1,17 @@
+{
+  "pilot_commit": "301042bb0488e8b8dd753d6084b56ac639642f09",
+  "rules": "config/ruleset-selfplay-cw.json",
+  "repeats": 3,
+  "native_repeats": 1,
+  "lanes": 6,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 82531001,
+  "alpha": 0.05,
+  "whole_equivalence_pp": 0.5,
+  "jobs": [
+    {"name": "roots-a", "stage": "roots", "seed": 82511001, "layouts": 2900, "seconds": 590},
+    {"name": "roots-b", "stage": "roots", "seed": 82515001, "layouts": 2900, "seconds": 590},
+    {"name": "roots-c", "stage": "roots", "seed": 82519001, "layouts": 2900, "seconds": 590},
+    {"name": "whole", "stage": "whole", "seed": 82525001, "layouts": 6300, "seconds": 885}
+  ]
+}

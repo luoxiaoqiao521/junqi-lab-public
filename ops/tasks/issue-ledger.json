@@ -1,0 +1,9 @@
+{
+  "id": "issue-ledger",
+  "baseline": "ce6b246",
+  "allowed": ["ops/issues.jsonl", "tools/issue_stats.py", "tests/inv/verify.py", "docs/DISPATCH_TEMPLATE.md"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "complexity_allowance": {"tools_lines": 70, "tools_files": 1},
+  "complexity_reason": "user requirement 2026-12-11: categorised issue ledger with statistics"
+}

@@ -15,7 +15,10 @@ from task_scope import ROOT, load_task
 LIMIT = 60
 SOURCES = ('core', 'observe', 'belief', 'strategy', 'sim', 'web', 'tools', 'tests')
 TEXT_PATHS = (*SOURCES, 'AGENTS.md', 'docs', 'ops')
-RECEIPT_FIELDS = ('结论', '做了什么', '门槛', '产物', '未确认', '关键数', '待决问题')
+# 原因 (user, 2026-12-11): every result must say why it came out that way, not only the numbers.
+RECEIPT_FIELDS = ('结论', '原因', '做了什么', '门槛', '产物', '未确认', '关键数', '待决问题')
+FAILED = re.compile(r'未通过|不通过|停止|停票|失败|作废|不确定')
+RETRO_PARTS = ('疏漏', '不足', '改进')
 ARCHIVE = re.compile(
     r"(?i)(?:data[/\\]+raw|勇芳_军棋迷)[/\\]+[^\s`'<>\"]+"
     r"|[^\s`'\"<>/\\]+\.(?:jq[mshlrg]|jgs)(?![\w.])"
@@ -50,11 +53,18 @@ def check_artifact(kind, text):
     if kind == 'dispatch' and count_lines(text) > 5:
         errors.append('dispatch exceeds 5 lines')
     if kind == 'receipt':
-        if count_lines(text) > 15:
-            errors.append('format R exceeds 15 lines')
+        # A failed, stopped or inconclusive receipt adds one 复盘 line (user, 2026-12-11).
+        verdict = re.search(r'^\s*(?:[-*]\s+)?结论\s+(.*)$', text, re.M)
+        failed = bool(verdict and FAILED.search(verdict.group(1)))
+        if count_lines(text) > (17 if failed else 16):
+            errors.append(f'format R exceeds {17 if failed else 16} lines')
         for field in RECEIPT_FIELDS:
             if not re.search(rf'^\s*(?:[-*]\s+)?{field}\s+\S', text, re.M):
                 errors.append(f'receipt missing {field}')
+        if failed:
+            review = re.search(r'^\s*(?:[-*]\s+)?复盘\s+(.*)$', text, re.M)
+            if not review or not all(part in review.group(1) for part in RETRO_PARTS):
+                errors.append('failed receipt needs 复盘 with 疏漏：…；不足：…；改进：…')
     if kind in {'receipt', 'dispatch'} and not text.strip():
         errors.append('empty agent artifact')
     if ARCHIVE.search(text):

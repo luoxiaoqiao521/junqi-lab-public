@@ -1,0 +1,23 @@
+{
+  "id": "review-fixes-1",
+  "baseline": "13ec337",
+  "allowed": [
+    "archive",
+    "docs/TICKET_BRC.md",
+    "docs/TICKET_FD.md",
+    "docs/TICKET_MJ.md",
+    "ops/constraints.json",
+    "ops/tasks",
+    "tools/check_scope.py"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "tools_lines": 7
+  },
+  "complexity_reason": "check_scope starts from where the branch left main (no stale-baseline failures)"
+}

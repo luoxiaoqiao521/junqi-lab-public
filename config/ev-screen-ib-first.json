@@ -1,0 +1,40 @@
+{
+  "schema": "EV0001",
+  "stage": "screen",
+  "rules": "config/ruleset-selfplay-cw.json",
+  "k": 3,
+  "alpha": 0.05,
+  "screen_seconds": 590,
+  "comparisons": [
+    {
+      "id": "first",
+      "arms": {
+        "base": {"base": "v3-native", "overrides": []},
+        "treatment": {"base": "v3-native", "overrides": ["intruder_bomb_first"]}
+      },
+      "modes": {
+        "divergence": {"first_seed": 82611001, "layouts": 900},
+        "whole": {"first_seed": 82621001, "layouts": 600, "team": 0}
+      },
+      "hypotheses": [
+        {"id": "first-divergence", "mode": "divergence", "subset": "all", "delta_pp": 3, "formal_layouts": 8700},
+        {"id": "first-whole", "mode": "whole", "subset": "all", "delta_pp": 1, "formal_layouts": 6300}
+      ]
+    },
+    {
+      "id": "first_or_near",
+      "arms": {
+        "base": {"base": "v3-native", "overrides": []},
+        "treatment": {"base": "v3-native", "overrides": ["intruder_bomb_first_or_near"]}
+      },
+      "modes": {
+        "divergence": {"first_seed": 82611001, "layouts": 900},
+        "whole": {"first_seed": 82621001, "layouts": 600, "team": 0}
+      },
+      "hypotheses": [
+        {"id": "first-or-near-divergence", "mode": "divergence", "subset": "all", "delta_pp": 3, "formal_layouts": 8700},
+        {"id": "first-or-near-whole", "mode": "whole", "subset": "all", "delta_pp": 1, "formal_layouts": 6300}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "tr-truncation-label",
+  "baseline": "323a587",
+  "brief": "docs/TICKET_TR.md",
+  "allowed": ["docs/REPORTS/tr-truncation-label.md", "docs/TICKET_TR.md", "experiments/f1/samples.py", "experiments/f1/train.py", "ops/tasks/tr-truncation-label.json", "tests/f1a"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"]
+}

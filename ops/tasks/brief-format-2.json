@@ -1,0 +1,17 @@
+{
+  "id": "brief-format-2",
+  "baseline": "e962ba7",
+  "allowed": [
+    "docs/DISPATCH_TEMPLATE.md",
+    "docs/templates/TICKET_BRIEF.md",
+    "tests/inv/brief_lint.py",
+    "tests/inv/verify.py",
+    "tools/ticket_lint.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": false,
+  "complexity_allowance": {
+    "tools_lines": 60
+  },
+  "complexity_reason": "controller change approved by the user 2026-12-11: brief format 2 checks in ticket_lint (quoted premises, equivalence and seat-role evidence, 待测/设计选择 sections)"
+}

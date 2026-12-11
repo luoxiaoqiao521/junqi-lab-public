@@ -1,0 +1,16 @@
+{
+  "id": "review-fixes-2",
+  "baseline": "2e43d27",
+  "allowed": [
+    "docs/DISPATCH_TEMPLATE.md",
+    "docs/TICKET_SL.md",
+    "ops/tasks/review-fixes-2.json",
+    "ops/tasks/sl-search-leaf.json"
+  ],
+  "promotion_allowed": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

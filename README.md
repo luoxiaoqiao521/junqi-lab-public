@@ -19,8 +19,9 @@ JGS 入口校验走子、碰撞、亮旗和原谱状态，按原谱的跳过、�
 
 ## 自选种子与命令行
 发布目录PowerShell：`powershell -NoProfile -File .\start-mvp.ps1 -Seed 123`。
+练习和普通模拟默认顺时针。历史逆时针模拟可加 `-Direction ccw`，归档模式按各自的档案规则运行。
 不打开浏览器：增加 `-NoOpen`。
-手动生成：`.\junqi.exe simulate 123 game.jsonl config/ruleset.json config/observation.json`。
+手动生成：`.\junqi.exe simulate 123 game.jsonl config/ruleset-cw.json config/observation.json`。
 重放校验：`.\junqi.exe replay game.jsonl`；已有输出路径会被拒绝，不覆盖原文件。
 运行日志与回放保存在 `%LOCALAPPDATA%\JunqiLab\runs`；超过30份提示自行归档，不自动删除。
 完整日志含参赛方的真实布局，请仅在本机复盘。棋手按当前规则提供的观察落子，播放器的研究全明按钮只影响复盘显示。
@@ -31,11 +32,15 @@ JGS 入口校验走子、碰撞、亮旗和原谱状态，按原谱的跳过、�
 
 添加 `-ArchiveFlagReveal` 会按 Teaonly 的旧 QQ 棋谱启用司令阵亡亮旗。生成记录会保存所用规则与观察配置，方便复验。判和与退出继续用当前实验裁判。
 
-四人模式可用 `powershell -NoProfile -File .\start-mvp.ps1 -ArchiveQQ` 试用 QQ 档案规则。它启用司令阵亡亮旗、档案坐标下的走棋方向、连续 71 手静步判和，以及先检查本手走子方和被碰方是否无着。当前 QQ 房规则及档案例外仍待核实。旧启动选项保留原有配置。
+四人模式可用 `powershell -NoProfile -File .\start-mvp.ps1 -ArchiveQQ` 试用 QQ 档案规则。它启用司令阵亡亮旗、档案坐标下的走棋方向、连续 71 手静步判和，以及先检查本手走子方和被碰方是否无着。当前 QQ 房规则及档案例外仍待核实。
 
 ## 夺旗练习
 
-普通启动默认使用 `flag-route`。练习局沿用自训的退场方式，并启用司令阵亡亮旗。亮旗前，棋手只把在场敌席中仍可能藏旗的大本营当作目标。亮旗后锁定该席的真旗。局部推进沿棋盘公路线估算距离，首着始终从包含铁路走法的合法着中选择。占位、行营保护和碰撞仍由同一裁判结算。
+四暗练习默认使用本机构建中的 `v3-native-proof`（原生 v3＋可证胜）。练习包的 `config/dp-practice.json` 将证明限制为深度 5、25 万节点，时间上限关闭。缺少证明策略时依次回落到 `v3-native`、有本机 C3 布阵先验时的 `flag-route-belief`、`flag-route`。可用 `-Policy v3-native` 或 `-Policy flag-route-belief` 显式选择。公开导出包从两个内置策略中选择。练习局沿用自训的退场方式，并启用司令阵亡亮旗。两种原生 v3 回放均显示结果与走法。占位、行营保护和碰撞由裁判结算。
+
+在源码仓库根目录运行 `build\junqi.exe ladder --level 1 --generate 100` 生成顺时针练习题，第二关用 `--level 2`。历史对照可用 `--rules config/ruleset.json`（第一关）或 `--rules config/ruleset-selfplay.json`（第二关）。用 `--position` 校验自定义局面时，由文件的 `rules` 字段指定规则档。
+
+源码仓库的 `python tools/arena_runner.py 42` 默认用顺时针自训档，历史对照可加 `--rules config/ruleset-selfplay.json`。
 
 第六排的第二、第四格是大本营，其中一格放军旗。其余三格是普通兵站。沿画出的公路线一步进营，也可以从底排相邻普通格进营。两个大本营都锁子。夺旗或耗尽敌席可动子会使该席出局。四国须让两敌席出局，单挑只须让对手出局。临时堵住时由裁判顺延。练习局无投降和主动跳过，也无真实时间倒数。
 
@@ -47,7 +52,7 @@ JGS 入口校验走子、碰撞、亮旗和原谱状态，按原谱的跳过、�
 JSON支持本工具schema的整数及直接UTF-8，暂不支持浮点/Unicode转义；不声称通用格式兼容。
 
 ## 研究能力与产品边界
-已有单席回报驱动学习、模型保存和续训、冻结对照、公开历史证据及真人棋谱诊断；入口主要在 sim/ 和 tools/。发布启动器的夺旗练习使用启发式，不自动加载研究模型。尚未证明稳定逐代变强或真实房间效果。
+已有单席回报驱动学习、模型保存和续训、冻结对照、公开历史证据及真人棋谱诊断；入口主要在 sim/ 和 tools/。夺旗练习只加载上述棋手及其适用的配置。尚未证明稳定逐代变强或真实房间效果。
 Windows agent-autoloop 已支持一张声明票内的阶段自动接续。跨票的假设选择、开票和新触发仍由主控完成，见 [调度说明](ops/README.md)。不要重跑旧草稿或已完成计划。
 规则变动需新版本和回归，不能把不同规则成绩直接比较。研究日志包含真值；策略训练输入仍须重建为当时可见信息，不因可复盘全明而获得读取底牌的权限。
 

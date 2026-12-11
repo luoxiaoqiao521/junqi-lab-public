@@ -1,0 +1,44 @@
+{
+  "schema": "EV0001",
+  "stage": "confirm",
+  "rules": "config/ruleset-selfplay-cw.json",
+  "k": 3,
+  "alpha": 0.05,
+  "arms": {
+    "base": {
+      "base": "v3-native",
+      "overrides": []
+    },
+    "treatment": {
+      "base": "v3-native",
+      "overrides": [
+        "intruder_bomb_first"
+      ]
+    }
+  },
+  "modes": {
+    "divergence": {
+      "first_seed": 83611001,
+      "layouts": 8700
+    },
+    "whole": {
+      "first_seed": 83621001,
+      "layouts": 6300,
+      "team": 0
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "first-divergence",
+      "mode": "divergence",
+      "subset": "all",
+      "delta_pp": 3
+    },
+    {
+      "id": "first-whole",
+      "mode": "whole",
+      "subset": "all",
+      "delta_pp": 1
+    }
+  ]
+}

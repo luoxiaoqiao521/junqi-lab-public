@@ -2,6 +2,9 @@
 #include <filesystem>
 #include "header.h"
 #include "decision.h"
+#include "dark_proof.h"
+#include "intruder_guard.h"
+#include "private_player.h"
 #include "replay.h"
 #include "archive_review.h"
 #include "branch.h"
@@ -35,10 +38,16 @@
 #include "../core/layout.h"
 #include "../strategy/random.h"
 namespace jq {
+std::optional<Move> full_proof_move(const State& state,const Rules& rules) {
+  const auto claim=tactical::analyze(state,rules,{5,250000});
+  return claim.proof_nodes && !claim.budget_exhausted && claim.value==(team_of(state.to_move,state.match)==0 ? 1 : -1) ? claim.move : std::nullopt;
+}
 void simulate(uint64_t seed, const std::string& file, const std::string& rules_file,
               const std::string& obs_file, const std::string& policy,
-              MatchKind match,IdentityVisibility visibility,const LoadedOpeningPrior* prior=nullptr) {
-  const auto mode=simulation_policy(policy);
+              MatchKind match,IdentityVisibility visibility,const LoadedOpeningPrior* prior,
+              std::optional<dark_proof::Limits> proof) {
+  const bool full=visibility==IdentityVisibility::AllIdentities;
+  auto mode=simulation_policy(policy); mode.live_belief|=proof && !full;
   expect_value(!prior || mode.human_prior,"policy does not accept an opening prior");
   Rules rules; std::string err, rt = read_text(rules_file), ot = read_text(obs_file);
   auto rules_document = parse_json(rt);
@@ -63,7 +72,10 @@ void simulate(uint64_t seed, const std::string& file, const std::string& rules_f
   int first=rules.random_first_seat ? int(layout_rng.below(kSeats)) : 0;
   while (!participates(match,first)) first=next_seat(first,rules);
   State s; init_state(s, layouts, first, rules, match); Rng policy_rng(mix_seed(seed, 1));
-  auto history=decision_history(s,mode,rules);
+  auto history=proof && !full ? std::optional<DecisionHistory>(std::in_place,s,mode,rules) : decision_history(s,mode,rules);
+  PrivatePlayers private_players(mode.private_kind==DecisionKind::Private,rules,match==MatchKind::FourSeats &&
+      (visibility==IdentityVisibility::OwnAndPublic || full));
+  const bool guard=full && private_players && intruder_guard::enabled(parse_json(ot));
   std::ofstream log(file, std::ios::binary); if (!log) throw std::runtime_error("cannot create log");
   write_header(log,seed,rules,rt,ot,first,layouts,policy,match,prior ? prior->fingerprint : "",mode.live_belief);
   log << frame_json(s,nullptr,visibility) << '\n';
@@ -71,11 +83,16 @@ void simulate(uint64_t seed, const std::string& file, const std::string& rules_f
     Move m;
     const auto observation = observe(s,s.to_move,visibility);
     const auto scorer=game_scorer(observation,rules,mode,history ? &*history : nullptr,
-                                  prior ? &prior->weights : nullptr);
-    if (!scorer.choose(policy_rng,m) || !is_legal(s, m)) throw std::runtime_error("no valid action");
+                                  prior ? &prior->weights : nullptr,visibility);
+    const bool chosen=private_players ? private_players.choose(observation,m) : scorer.choose(policy_rng,m);
+    if (chosen && (proof || guard)) m=full ? intruder_guard::select(observation,guard,m,proof ? full_proof_move(s,rules) : std::nullopt) :
+                                          dark_proof::pick(observation,*history,rules,*proof).move.value_or(m);
+    if (!chosen || !is_legal(s,m)) throw std::runtime_error("no valid action");
     State before;
     if (history) before=s;
     auto event = step(s, m, rules);
+    if (private_players) private_players.observe({s.ply,event.seat,event.move,event.outcome,
+                                                  event.revealed_mask,event.eliminated_mask,event.skipped_mask});
     log << (mode.records_decision() ? decision_frame(s,event,decision_record(scorer,m),visibility,
                                                     rules.eliminate_exhausted_movers || mode.live_belief)
                  : frame_json(s,&event,visibility,rules.eliminate_exhausted_movers)) << '\n';
@@ -150,7 +167,6 @@ void run_crossplay(int argc, char** argv) {
     transfer_probe(rules,seats[0].weights,first,n,seats[0].policy,0,&seats[1],&seats[2],
                    profiles==4 ? &seats[3] : nullptr);
 }
-
 void run_parent_audit(int argc,char** argv) {
   ParentAudit settings{};
   if (argc>=23) {
@@ -190,7 +206,6 @@ void run_parent_audit(int argc,char** argv) {
   }
   parent_update_audit(settings);
 }
-
 void run_update_probe(int argc, char** argv) {
   Rules rules; std::string error;
   if (!parse_rules(read_text(argv[2]),rules,error)) throw std::runtime_error(error);
@@ -222,7 +237,6 @@ void run_update_probe(int argc, char** argv) {
 }
 
 namespace {
-
 bool dispatch_arena(int argc, char** argv) {
   if (argc>1 && std::string(argv[1])=="selfplay-arena") {
     jq::selfplay_arena(argc,argv); return true;
@@ -235,7 +249,6 @@ bool dispatch_arena(int argc, char** argv) {
   }
   return false;
 }
-
 bool is_decision_probe(int argc, char** argv) {
   return (argc == 12 && (std::string(argv[1]) == "camp-control-pair" || std::string(argv[1]) == "flag-urgency-pair")) ||
       (argc == 11 && (std::string(argv[1]) == "decision-branches" ||
@@ -260,7 +273,6 @@ bool is_decision_probe(int argc, char** argv) {
                      std::string(argv[1]) == "goal-followthrough" ||
                      std::string(argv[1]) == "formation-one-swap"));
 }
-
 jq::ShortWeights decision_probe_weights(char** argv) {
   jq::ShortWeights weights{};
   for (int i=0; i<5; ++i) {
@@ -271,7 +283,6 @@ jq::ShortWeights decision_probe_weights(char** argv) {
   }
   return weights;
 }
-
 void run_decision_probe(char** argv) {
   jq::Rules rules; std::string error;
   if (!jq::parse_rules(jq::read_text(argv[2]),rules,error)) throw std::runtime_error(error);
@@ -329,7 +340,6 @@ void run_decision_probe(char** argv) {
                           std::string(argv[1])=="credit-windows-reseed",
                           std::string(argv[1])=="credit-windows-live");
 }
-
 bool dispatch_research(int argc, char** argv) {
   if ((argc==6 || argc==7) && std::string(argv[1])=="replay-public-policy-value") {
     const std::string budget=argv[5];
@@ -358,7 +368,6 @@ bool dispatch_research(int argc, char** argv) {
   run_decision_probe(argv);
   return true;
 }
-
 bool dispatch_training(int argc, char** argv) {
   if ((argc==7 && std::string(argv[1])=="train-tuned") ||
       ((argc==9 || argc==14) && std::string(argv[1])=="train-general")) {
@@ -393,7 +402,6 @@ bool dispatch_training(int argc, char** argv) {
   }
   return false;
 }
-
 bool dispatch_replay(int argc, char** argv) {
   if ((argc==3 || argc==4) && std::string(argv[1])=="replay") {
     const auto prior=jq::load_opening_prior(argc==4 ? argv[3] : nullptr);
@@ -458,27 +466,27 @@ bool dispatch_archive(int argc, char** argv) {
   }
   return false;
 }
-
 void run_simulation(int argc, char** argv) {
   const std::string command=argc>1 ? argv[1] : "";
   if ((argc<6 || argc>8) ||
       (command!="simulate" && command!="simulate-single" && command!="simulate-dual" && command!="simulate-full"))
-    throw std::runtime_error("Usage: junqi simulate|simulate-single|simulate-dual|simulate-full SEED OUTPUT RULES OBSERVATION [POLICY [PRIOR]], or junqi ladder --help or junqi branch --help");
+    throw std::runtime_error("Usage: junqi simulate|simulate-single|simulate-dual|simulate-full SEED OUTPUT RULES OBSERVATION [POLICY [PRIOR|PROOF_CONFIG]], or junqi ladder --help or junqi branch --help");
   uint64_t seed = 0; std::string n = argv[2]; auto c = std::from_chars(n.data(), n.data() + n.size(), seed);
   if (c.ec != std::errc{} || c.ptr != n.data() + n.size()) throw std::runtime_error("invalid seed");
   const auto match=command=="simulate-single" ? jq::MatchKind::SouthNorth : jq::MatchKind::FourSeats;
   auto visibility=jq::IdentityVisibility::OwnAndPublic;
   if (command=="simulate-dual") visibility=jq::IdentityVisibility::AllyAndPublic;
   if (command=="simulate-full") visibility=jq::IdentityVisibility::AllIdentities;
-  const auto prior=jq::load_opening_prior(argc==8 ? argv[7] : nullptr);
-  jq::simulate(seed,argv[3],argv[4],argv[5],argc>=7 ? argv[6] : "random",match,visibility,
-               prior ? &*prior : nullptr);
+  const std::string policy=argc>=7 ? argv[6] : "random";
+  const auto proof=jq::is_proof_policy(policy) ? std::optional(jq::dark_proof::load_limits(argc==8 ? argv[7] : nullptr)) : std::nullopt;
+  const auto prior=jq::load_opening_prior(argc==8 && !proof ? argv[7] : nullptr);
+  jq::simulate(seed,argv[3],argv[4],argv[5],policy,match,visibility,prior ? &*prior : nullptr,proof);
 }
-
 }  // namespace
-
 int main(int argc, char** argv) {
   try {
+    if (argc==3 && std::string_view(argv[1])=="has-policy") return jq::has_private_player() &&
+        (std::string_view(argv[2])==jq::private_policy_name || jq::is_proof_policy(argv[2])) ? 0 : 1;
     if (argc>1 && std::string(argv[1])=="ladder") return jq::ladder::run(argc,argv);
     if (argc>1 && std::string(argv[1])=="branch") return jq::branch::run(argc,argv);
     if (dispatch_arena(argc,argv) ||

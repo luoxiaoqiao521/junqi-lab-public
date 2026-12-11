@@ -1,0 +1,33 @@
+{
+  "id": "dp-dark-proof",
+  "baseline": "799e41a",
+  "brief": "docs/TICKET_DP.md",
+  "brief_format": 2,
+  "allowed": [
+    "config/dp-dark-proof.json",
+    "docs/REPORTS/dp-dark-proof.md",
+    "docs/TICKET_DP.md",
+    "ops/tasks/dp-dark-proof.json",
+    "sim/dark_proof.h",
+    "sim/decision.h",
+    "sim/main.cpp",
+    "tests/dp",
+    "tests/inv",
+    "tests/verify/dp-dark-proof.py",
+    "tools/build_targets/dp_dark_proof.target"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 500,
+    "tools_lines": 0,
+    "policy_names": 1
+  },
+  "complexity_reason": "observation-closed four-dark forced-win prover as an optional hook before the v3 port; default unchanged"
+}

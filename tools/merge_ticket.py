@@ -1,5 +1,6 @@
 """Fast-forward a checked ticket from main's checkout, then preserve local artifacts."""
 import argparse
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -10,9 +11,11 @@ import sys
 from tempfile import TemporaryDirectory
 
 from task_scope import ROOT, load_task
+from worktree_assets import file_hash
 
 
 COMPLEXITY = 'ops/complexity.json'
+CACHES = {'fast-check', 'venv-train'}
 MAIN = 'refs/heads/main'
 
 
@@ -111,13 +114,56 @@ def accept_complexity(root, ticket, head):
     return git(root, 'rev-parse', 'HEAD')
 
 
-def copy_artifacts(root, source):
-    def check_links(directory, names):
-        for name in names:
-            path = Path(directory) / name
-            if path.is_symlink() or path.is_junction():
-                raise ValueError('Artifact directory contains a link')
-        return []
+def check_links(directory, names):
+    for name in names:
+        path = Path(directory) / name
+        if path.is_symlink() or path.is_junction():
+            raise ValueError('Artifact directory contains a link')
+    return []
+
+
+def artifact_plan(source, target):
+    added, skipped, conflicts = [], [], []
+
+    def visit(relative):
+        incoming, outgoing = source / relative, target / relative
+        for path in (incoming, outgoing):
+            check_links(path.parent, [path.name])
+        if incoming.is_dir():
+            if outgoing.exists() and not outgoing.is_dir():
+                conflicts.append(relative)
+            else:
+                for child in sorted(incoming.iterdir()):
+                    visit(relative / child.name)
+        elif not incoming.is_file():
+            raise ValueError('Artifact source contains a special file')
+        elif not outgoing.exists():
+            added.append(relative)
+        elif outgoing.is_file() and file_hash(incoming) == file_hash(outgoing):
+            skipped.append(relative)
+        else:
+            conflicts.append(relative)
+
+    visit(Path('.'))
+    return added, skipped, conflicts
+
+
+def preserve_directory(root, source, target, staging):
+    path = target.relative_to(root).as_posix() + '/'
+    if run(root, 'git', 'check-ignore', '-q', '--', path, check=False).returncode:
+        raise ValueError('Artifact destination must be ignored by Git')
+    check_links(target.parent, [target.name])
+    if target.exists():
+        added, _, conflicts = artifact_plan(source, target)
+        if added or conflicts:
+            raise ValueError('Artifact conflict directory already exists with different contents')
+        return
+    staged = staging / 'artifact'
+    shutil.copytree(source, staged, ignore=check_links)
+    staged.rename(target)
+
+
+def copy_artifacts(root, source, head):
 
     for relative in ('build', 'data/derived'):
         incoming = source / relative
@@ -127,25 +173,49 @@ def copy_artifacts(root, source):
         if not incoming.is_dir():
             continue
         for directory in sorted(incoming.iterdir()):
-            if not directory.is_dir():
-                continue
+            if not directory.is_dir() or (relative == 'build' and directory.name in CACHES):
+                continue  # worktree-local build caches are not artifacts
             target = outgoing / directory.name
-            check_links(outgoing, [directory.name])
-            if target.exists():
-                continue
             path = target.relative_to(root).as_posix() + '/'
             if run(root, 'git', 'check-ignore', '-q', '--', path, check=False).returncode:
                 raise ValueError('Artifact destination must be ignored by Git')
-            check_links(incoming, [directory.name])
-            outgoing.mkdir(parents=True, exist_ok=True)
             try:
+                added, skipped, conflicts = artifact_plan(directory, target)
+                if not added and not conflicts and target.is_dir():
+                    print_artifacts(relative, path, added, skipped, conflicts, head)
+                    continue
+                outgoing.mkdir(parents=True, exist_ok=True)
                 with TemporaryDirectory(prefix='.merge-', dir=outgoing) as staging:
-                    staged = Path(staging) / 'artifact'
-                    shutil.copytree(directory, staged, ignore=check_links)
-                    staged.rename(target)
+                    stage = Path(staging)
+                    if conflicts:
+                        fallback = target.with_name(f'{target.name}.from-{head[:12]}')
+                        preserve_directory(root, directory, fallback, stage)
+                    if not target.exists():
+                        preserve_directory(root, directory, target, stage)
+                    else:
+                        for relative_file in added:
+                            destination = target / relative_file
+                            destination.parent.mkdir(parents=True, exist_ok=True)
+                            staged = stage / 'file'
+                            shutil.copy2(directory / relative_file, staged)
+                            if os.name == 'nt':
+                                staged.rename(destination)
+                            else:
+                                os.link(staged, destination)
+                                staged.unlink()
             except (OSError, shutil.Error):
                 raise ValueError(f'Could not preserve a directory under {relative}/') from None
-            print(f'Copied {path}', flush=True)
+            print_artifacts(relative, path, added, skipped, conflicts, head)
+
+
+def print_artifacts(relative, path, added, skipped, conflicts, head):
+    # Artifact names may contain private replay identifiers.
+    digest = sha256(path.encode()).hexdigest()
+    print(f'{relative}/ directory sha256={digest} added={len(added)} '
+          f'skipped={len(skipped)} conflicts={len(conflicts)}', flush=True)
+    for conflict in conflicts:
+        digest = sha256((path + conflict.as_posix()).encode()).hexdigest()
+        print(f'  conflict path sha256={digest} preserved under .from-{head[:12]}', flush=True)
 
 
 def cleanup(main, branch, head, expected, source, confirmed):
@@ -231,7 +301,7 @@ def merge(root, args):
     expected = accept_complexity(main, args.ticket, expected)
     print('5 complexity acceptance complete', flush=True)
     if source:
-        copy_artifacts(main, source)
+        copy_artifacts(main, source, head)
     print('6 artifact preservation complete', flush=True)
 
     if cleanup(main, branch, head, expected, source, args.confirm_worker_finished):

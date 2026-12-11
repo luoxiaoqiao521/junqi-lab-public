@@ -52,6 +52,12 @@ def check(task, head=None):
         raise ValueError('Protected path explicitly admitted by ticket scope')
 
     baseline = task['baseline'] + '^{commit}'
+    # Changes that already landed on main are not the ticket's: start from where the branch left main.
+    tip = 'HEAD' if head is None else head
+    fork = subprocess.run(['git', 'merge-base', 'main', tip], cwd=ROOT, capture_output=True, text=True)
+    if fork.returncode == 0 and subprocess.run(['git', 'merge-base', '--is-ancestor', baseline, fork.stdout.strip()],
+                                               cwd=ROOT).returncode == 0:
+        baseline = fork.stdout.strip()
     if head is None:
         changed = git('diff', '--name-only', '--no-renames', '-z', baseline, '--')
         changed |= git('diff', '--cached', '--name-only', '--no-renames', '-z', baseline, '--')

@@ -1,0 +1,24 @@
+{
+  "id": "brc-continue-policy",
+  "baseline": "13ec337",
+  "brief": "docs/TICKET_BRC.md",
+  "allowed": [
+    "docs/REPORTS/brc-continue-policy.md",
+    "docs/TICKET_BRC.md",
+    "ops/tasks/brc-continue-policy.json",
+    "sim/branch.h",
+    "sim/main.cpp",
+    "tests/br"
+  ],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 120
+  },
+  "complexity_reason": "branch review: separate continuation policy"
+}

@@ -6,9 +6,11 @@ from pathlib import Path
 import subprocess
 from time import perf_counter
 
+import brief_lint
 import layout_replay
 import lock_queue
 import publish_scan
+import receipt_lint
 import rework_lint
 
 
@@ -21,8 +23,13 @@ def verify():
     subprocess.run([ROOT / 'build/inv_invariants.exe', rules], cwd=ROOT, check=True)
     subprocess.run([ROOT / 'build/w1_immediate_win.exe', rules, ROOT / 'config/ruleset.json'], cwd=ROOT, check=True)
     subprocess.run([ROOT / 'build/s0_tactical_search.exe', rules], cwd=ROOT, check=True)
+    subprocess.run([ROOT / 'build/hb_fusion.exe', rules], cwd=ROOT, check=True)
+    subprocess.run([ROOT / 'build/dp_dark_proof.exe', rules], cwd=ROOT, check=True)
     publish_scan.verify()
     rework_lint.verify()
+    brief_lint.verify()
+    receipt_lint.verify()
+    subprocess.run(['python', ROOT / 'tools/issue_stats.py', '--check'], cwd=ROOT, check=True)
     layouts = layout_replay.layout_totals()
     digest = layout_replay.replay(ROOT)
     lock_queue.verify(ROOT)

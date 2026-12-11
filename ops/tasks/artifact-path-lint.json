@@ -1,0 +1,9 @@
+{
+  "id": "artifact-path-lint",
+  "baseline": "adf529f",
+  "allowed": ["tools/ticket_lint.py", "tests/inv/brief_lint.py"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "complexity_allowance": {"tools_lines": 8},
+  "complexity_reason": "second recurrence of a stale cited path: ticket_lint requires printed artifacts to exist"
+}

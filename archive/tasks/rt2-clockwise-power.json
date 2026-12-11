@@ -1,0 +1,30 @@
+{
+  "id": "rt2-clockwise-power",
+  "baseline": "8d78be4",
+  "brief": "docs/TICKET_RT2.md",
+  "brief_format": 2,
+  "allowed": [
+    "config/rt2-clockwise-power.json",
+    "docs/REPORTS/rt2-clockwise-power.md",
+    "docs/TICKET_RT2.md",
+    "ops/tasks/rt2-clockwise-power.json",
+    "sim/rollout_teacher.h",
+    "tests/rt",
+    "tests/verify/rt2-clockwise-power.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json",
+    "tools/qq_shim/inject.cpp",
+    "tools/qq_shim/shim.cpp"
+  ],
+  "complexity_allowance": {
+    "product_lines": 40,
+    "tools_lines": 0
+  },
+  "complexity_reason": "optional top-k candidate concentration in the rollout teacher (default unchanged); divergence-point evaluator in tests/rt"
+}

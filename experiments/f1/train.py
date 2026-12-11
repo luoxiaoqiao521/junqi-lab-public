@@ -11,7 +11,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from samples import read_samples
+from samples import labeled_rows, read_samples
 
 ROOT = Path(__file__).resolve().parents[2]
 PRIVATE = ROOT / "data/derived/f1"
@@ -43,6 +43,9 @@ def material(rows, team0_start, team1_start):
 
 
 def fit(train, offsets):
+    train, _ = labeled_rows(train)
+    if not len(train):
+        raise ValueError("F1 training requires completed sample rows")
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
     torch.manual_seed(SEED)
@@ -108,6 +111,9 @@ def direction(logit, verdict):
 
 
 def assess(net, baseline, rows, offsets, primary):
+    rows, _ = labeled_rows(rows)
+    if not len(rows):
+        raise ValueError("F1 evaluation requires completed sample rows")
     z = logits(net, rows["x"])
     b = logits(baseline, material(rows, *offsets))
     target = rows["score"]
@@ -147,7 +153,8 @@ def local_samples(paths, directory, schema, source):
     parts, digests = zip(*(read_samples(p, schema, source) for p in resolved))
     if len(set(digests)) != len(paths):
         raise ValueError("duplicate F1 sample block")
-    return np.concatenate(parts), list(digests)
+    rows, truncated = labeled_rows(np.concatenate(parts))
+    return rows, list(digests), truncated
 
 
 def save_run(out, manifest, weights, result):
@@ -166,9 +173,9 @@ def run(args):
     out = args.out.resolve()
     if not out.is_relative_to(PRIVATE) or out.exists():
         raise ValueError("F1 output must be a new directory under data/derived/f1")
-    rows, digests = local_samples(args.human, PRIVATE, args.schema, 0)
+    rows, digests, human_truncated = local_samples(args.human, PRIVATE, args.schema, 0)
     train, test = split(rows)
-    selfplay, selfplay_digests = local_samples(args.selfplay, BUILD, args.schema, 1)
+    selfplay, selfplay_digests, selfplay_truncated = local_samples(args.selfplay, BUILD, args.schema, 1)
     _, selfplay_test = split(selfplay)
     if test.dtype != selfplay_test.dtype:
         raise ValueError("F1 train and self-play feature widths differ")
@@ -182,7 +189,8 @@ def run(args):
     result = {"human_holdout": assess(net, baseline, test, offsets, primary=True),
               "selfplay_holdout": assess(net, baseline, selfplay_test, offsets, primary=False),
               "train_rows": len(train), "train_families": len(np.unique(train["family"])),
-              "human_blocks": len(digests), "selfplay_blocks": len(selfplay_digests)}
+              "human_blocks": len(digests), "selfplay_blocks": len(selfplay_digests),
+              "human_truncated_rows": human_truncated, "selfplay_truncated_rows": selfplay_truncated}
     weights = encode_model(net, args.schema, manifest)
     result["seconds"] = time.monotonic() - started
     result["manifest_sha256"] = hashlib.sha256(manifest).hexdigest()

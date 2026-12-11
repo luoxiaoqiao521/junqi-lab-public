@@ -1,0 +1,29 @@
+{
+  "id": "vf-v3-full",
+  "baseline": "6cc9889",
+  "brief": "docs/TICKET_VF.md",
+  "brief_format": 2,
+  "allowed": [
+    "config/vf-v3-full.json",
+    "docs/REPORTS/vf-v3-full.md",
+    "docs/TICKET_VF.md",
+    "ops/tasks/vf-v3-full.json",
+    "sim/main.cpp",
+    "sim/private_player.h",
+    "tests/verify/vf-v3-full.py",
+    "tests/vf"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 20,
+    "tools_lines": 0
+  },
+  "complexity_reason": "allow the private port in full-visibility mode; measurement only"
+}

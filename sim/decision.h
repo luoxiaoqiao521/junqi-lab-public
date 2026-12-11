@@ -1,13 +1,23 @@
 #pragma once
 #include "immediate_win.h"
 #include "log.h"
+#include "private_session.h"
 #include "public_reply_history.h"
 #include "search_player.h"
+#include "rollout_teacher.h"
+#include "tactical_search.h"
 #include "visible_terminal.h"
 #include "../strategy/flag_objective.h"
+#include <chrono>
 #include <optional>
 namespace jq {
-enum class DecisionKind { Random, Heuristic, FlagRoute, CollisionHeuristic, TerminalHeuristic, FlagRouteEvidence };
+enum class DecisionKind { Random, Heuristic, FlagRoute, CollisionHeuristic, TerminalHeuristic, FlagRouteEvidence, Private };
+enum class TacticalProof { Disabled, Enabled };
+
+struct TacticalProofTrace {
+  tactical::Analysis analysis;
+  int64_t ns=0;
+};
 
 struct SimulationPolicy {
   int heuristic_seats=0;
@@ -19,8 +29,12 @@ struct SimulationPolicy {
   bool certified_flag=false;
   bool live_belief=false;
   const SearchPlayerConfig* search=nullptr;
+  const RolloutConfig* rollout=nullptr;
+  DecisionKind private_kind=DecisionKind::Random;
+  TacticalProof proof=TacticalProof::Disabled;
   bool records_decision() const { return flag_route || flag_route_evidence || heuristic_seats; }
   DecisionKind at(int seat) const {
+    if (private_kind==DecisionKind::Private) return private_kind;
     if (flag_route_evidence) return DecisionKind::FlagRouteEvidence;
     if (flag_route) return DecisionKind::FlagRoute;
     if (!(heuristic_seats&(1<<seat))) return DecisionKind::Random;
@@ -29,12 +43,27 @@ struct SimulationPolicy {
   }
 };
 
-inline SimulationPolicy simulation_policy(const std::string& policy) {
+inline bool is_proof_policy(std::string_view policy) { return policy == "v3-native-proof"; }
+inline SimulationPolicy simulation_policy(const std::string& policy,const RolloutConfig* rollout=nullptr) {
   if (policy == "random") return {};
+  if (policy == private_policy_name || is_proof_policy(policy)) {
+    SimulationPolicy mode;
+    mode.private_kind=DecisionKind::Private;
+    return mode;
+  }
   if (policy == "flag-route") return {0,true};
   if (policy == "flag-route-evidence" || policy=="A10") return {0,false,1,true,true,true};
   if (policy == "flag-route-certified") return {0,false,1,true,true,true,true};
   if (policy == "flag-route-belief") return {0,false,1,true,true,true,true,true};
+  if (policy == "flag-route-belief-proof") {
+    auto mode=simulation_policy("flag-route-belief");
+    mode.proof=TacticalProof::Enabled;
+    return mode;
+  }
+  if (policy == "rt-flag-route-belief") {
+    expect_value(rollout,"rt-flag-route-belief requires a rollout config");
+    return {0,false,1,true,true,true,true,true,nullptr,rollout};
+  }
   if (policy == "flag-route-search") return {0,false,1,true,true,true,true,true,&search_configuration()};
   if (policy == "A00") return {0,false,1,true,false,true};
   if (policy == "A01") return {0,false,1,true,false,false};
@@ -57,7 +86,7 @@ struct DecisionHistory : PublicReplyHistory {
   DecisionHistory(const State& opening,SimulationPolicy policy,const Rules& rules)
       : PublicReplyHistory(opening,true,policy.live_belief),live(policy.live_belief) {
     if (live) refine_live_opening();
-    if (live && !search_config_path().empty()) behaviour.emplace();
+    if (live && (policy.rollout || !search_config_path().empty())) behaviour.emplace();
     if (policy.certified_flag && opening.match==MatchKind::FourSeats && rules.eliminate_exhausted_movers &&
         rules.flag_eliminates && !rules.draw_before_win)
       terminal.emplace(opening,true,true);
@@ -104,6 +133,10 @@ struct DecisionScorer {
   bool veto=true;
   int certified_flag=kNone;
   SearchPlayerHook search;
+  RolloutTeacherHook rollout;
+  const DecisionHistory* rollout_history=nullptr;
+  bool full_proof=false;
+  TacticalProofTrace* proof_trace=nullptr;
   DecisionScorer(const Observation& o, const Rules& r, DecisionKind type, const OpeningMarks* marks=nullptr)
       : view(o),rules(r),kind(type),evidence(type==DecisionKind::FlagRouteEvidence ? marks : nullptr) {
     expect_value(kind!=DecisionKind::FlagRouteEvidence || evidence,"evidence policy requires a public history");
@@ -112,10 +145,12 @@ struct DecisionScorer {
       visible_board=visible_terminal_board(view);
   }
   DecisionScorer(const Observation& o,const Rules& r,SimulationPolicy mode,const OpeningMarks* marks,
-                 const OpeningPrior* opening_prior=nullptr,const PublicReplyHistory* terminal=nullptr)
+                 const OpeningPrior* opening_prior=nullptr,const PublicReplyHistory* terminal=nullptr,
+                 IdentityVisibility visibility=IdentityVisibility::OwnAndPublic)
       : DecisionScorer(o,r,mode.at(o.turn),marks) {
     prior=mode.human_prior ? opening_prior : nullptr;
     veto=mode.veto;
+    full_proof=mode.proof==TacticalProof::Enabled && visibility==IdentityVisibility::AllIdentities;
     if (mode.certified_flag && terminal) certified_flag=certify_terminal_flag(view,*terminal,rules);
   }
   MoveScore score(Move m) const {
@@ -141,24 +176,58 @@ struct DecisionScorer {
     moves.erase(std::remove_if(moves.begin(),moves.end(),rejected),moves.end());
     return false;
   }
-  bool choose(Rng& rng, Move& selected) const {
-    if (kind==DecisionKind::Random) return random_move(view,rng,selected);  // rule-validation player stays uniform
-    if (const auto win=provable_team_win(view,rules,evidence)) { selected=*win; return true; }
-    if (view.viewer!=view.turn) return false;
-    std::vector<Move> moves;
-    candidates(moves);
-    retain_best_risk(view,rules,moves);
-    if (search.select(view,rules,prior,moves,rng,selected,[&](Move m){return score(m).total();})) return true;
-    return preferred_move(moves,rng,selected,[&](Move m){return score(m).total();});
-  }
+  bool choose(Rng& rng, Move& selected) const;
 };
 
 inline DecisionScorer game_scorer(const Observation& view,const Rules& rules,SimulationPolicy policy,
-                                 const DecisionHistory* history,const OpeningPrior* prior=nullptr) {
+                                 const DecisionHistory* history,const OpeningPrior* prior=nullptr,
+                                 IdentityVisibility visibility=IdentityVisibility::OwnAndPublic) {
   DecisionScorer scorer(view,rules,policy,history ? &history->marks() : nullptr,prior,
-                        history && history->terminal ? &*history->terminal : nullptr);
+                        history && history->terminal ? &*history->terminal : nullptr,visibility);
   if (policy.search) scorer.search={policy.search,history,history && history->behaviour ? &*history->behaviour : nullptr};
+  if (policy.rollout) {
+    scorer.rollout.config=policy.rollout;
+    scorer.rollout_history=history;
+  }
   return scorer;
+}
+
+inline bool DecisionScorer::choose(Rng& rng,Move& selected) const {
+  if (kind==DecisionKind::Private) throw std::runtime_error("private policy requires a seat session");
+  if (kind==DecisionKind::Random) return random_move(view,rng,selected);  // rule-validation player stays uniform
+  if (const auto win=provable_team_win(view,rules,evidence)) { selected=*win; return true; }
+  if (view.viewer!=view.turn) return false;
+  if (full_proof) {
+    const auto board=visible_terminal_board(view);
+    // Without immediate retirement, an empty seat can still be in the game.
+    if (board && (rules.flag_eliminates || rules.check_involved_no_move ||
+                  std::none_of(std::begin(board->out),std::end(board->out),[](bool out){return out;}))) {
+      const auto start=proof_trace ? std::chrono::steady_clock::now() : std::chrono::steady_clock::time_point{};
+      const auto answer=tactical::analyze(*board,rules,{5,250000});
+      if (proof_trace) {
+        proof_trace->ns=std::chrono::duration_cast<std::chrono::nanoseconds>(
+            std::chrono::steady_clock::now()-start).count();
+        proof_trace->analysis=answer;
+      }
+      const int win=view.team(view.turn)==0 ? 1 : -1;
+      // analyze sets a winning value only after its independent reply check.
+      if (answer.value==win && answer.move && answer.proof_nodes) { selected=*answer.move; return true; }
+    }
+  }
+  std::vector<Move> moves;
+  candidates(moves);
+  retain_best_risk(view,rules,moves);
+  if (rollout.config) {
+    expect_value(rollout_history,"rollout teacher requires public history");
+    const auto student=simulation_policy("flag-route-belief");
+    const auto next=[&](const Observation& observed,const DecisionHistory& history,Rng& keyed,Move& move) {
+      return game_scorer(observed,rules,student,&history,prior).choose(keyed,move);
+    };
+    if (rollout.select(view,rules,prior,*rollout_history,moves,rng,selected,next,
+                       [&](Move m){return score(m).total();})) return true;
+  }
+  if (search.select(view,rules,prior,moves,rng,selected,[&](Move m){return score(m).total();})) return true;
+  return preferred_move(moves,rng,selected,[&](Move m){return score(m).total();});
 }
 
 inline Json decision_record(const DecisionScorer& scorer, Move m) {

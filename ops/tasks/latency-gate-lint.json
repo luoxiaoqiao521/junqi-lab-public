@@ -1,0 +1,9 @@
+{
+  "id": "latency-gate-lint",
+  "baseline": "966f3bd",
+  "allowed": ["tools/ticket_lint.py", "tests/inv/brief_lint.py"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "complexity_allowance": {"tools_lines": 10},
+  "complexity_reason": "third recurrence of gates on unmeasured quantities: ticket_lint requires a measured latency baseline"
+}

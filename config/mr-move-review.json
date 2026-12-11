@@ -1,0 +1,23 @@
+{
+  "schema": "mr-full-v1",
+  "rules": "config/ruleset-selfplay-cw.json",
+  "observation": "config/observation-full.json",
+  "policies": ["flag-route-belief", "heuristic-3-all"],
+  "pilot_first_seed": 742891000,
+  "scan_first_seed": 742892000,
+  "sample_seed": 71243624,
+  "continuation_seed": 61726,
+  "pilot_layouts": 25,
+  "scan_layouts": 192,
+  "pilot_roots": 50,
+  "pilot_k": 4,
+  "scan_min_k": 10,
+  "k_max": 32,
+  "threads": 6,
+  "ply_cap": 3000,
+  "proof_depth": 5,
+  "proof_nodes": 25000,
+  "pilot_seconds": 600,
+  "scan_seconds": 2400,
+  "max_block_seconds": 1150
+}

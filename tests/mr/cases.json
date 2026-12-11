@@ -1,0 +1,15 @@
+{
+  "schema": "mr-cases-v1",
+  "source_base": "2fe2def",
+  "source_roots_sha256": "14921a53c2bfb3c53db1cf6f59415ca6e712ce52e0c9bc28e76c6bad1b917b42",
+  "source_games_sha256": "ff4f38e42a1024ebc0e235c952ad70ca806d327d484122c1b691a58299628aa2",
+  "stream": 1837945019,
+  "split_seed": 97428613,
+  "right_seed": 147416074,
+  "confirmation_roots": 200,
+  "right_roots": 200,
+  "repeats": 40,
+  "seconds": 1800,
+  "block_seconds": 1150,
+  "lanes": 6
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "FP0001",
+  "eg_sha256": "7ed865a99870f554d888f8b6b942ad59e27adbd029cedebae5a478710e3aefc6",
+  "reference": "2fe2def",
+  "seed": 39531000,
+  "games": 201,
+  "roots": 19226,
+  "sample": 2000,
+  "sample_seconds": 900,
+  "depth": 5,
+  "nodes": 25000,
+  "online_nodes": 250000,
+  "online_p99_ms": 40,
+  "efficiency_ratio": 1.5,
+  "pilot_roots": 128,
+  "pilot": [[6, 250000], [7, 500000], [8, 1000000]]
+}

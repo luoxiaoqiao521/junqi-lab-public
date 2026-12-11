@@ -233,6 +233,8 @@ function render(){
  $('policy').textContent=source?'真人原谱':({
   random:'随机合法走法（规则验证）','heuristic-all':`全席启发式 ${heuristicVersion}`,'flag-route':'夺旗练习棋手',
   'flag-route-belief':'实时信念棋手（flag-route-belief）',
+  'v3-native':'原生 v3 棋手',
+  'v3-native-proof':'原生 v3＋可证胜',
   'heuristic-ns':single?`南北均为启发式 ${heuristicVersion}`:`南北启发式 ${heuristicVersion}，东西随机`,
   'heuristic-ew':`东西启发式 ${heuristicVersion}，南北随机`,
   'heuristic-south':single?`南方启发式 ${heuristicVersion}，北方随机`:`南方启发式 ${heuristicVersion}，其余随机`,

@@ -32,4 +32,6 @@
 | 实物粒度与消费者 | **静态｜T2a**：宣称已有逐手教师记录，冻结件只有逐局摘要，实际再生 1,152 局。派前验字段、粒度和重建成本。见 `docs/TICKET_T2A.md:18–25`、`docs/REPORTS/t2a-distill-v3.md:5–22`。 |
 | 生命周期 | **探针｜状态门禁**：快照一提交就自判过期。用隔离的生成→提交→校验验证。见 `docs/REPORTS/state-gate-fix.md:7–14`。 |
 | 迁移前列调用方 | **静态／探针｜OPS1**：范围迁移后旧串行夹具找不到入口。列出旧路径引用，优先跑真实调用方夹具。见 `docs/REPORTS/ops1-protocol.md:29–33`。 |
+| 默认入口及发布清单 | **静态／探针｜CW2**：`Start-MVP.cmd:2–5` 调用 `start-mvp.ps1:46–79` 的练习、普通模拟和三个归档入口。发布清单见 `tools/package.ps1:6–8` 与 `tools/check_engineering.py:26–36`，练习梯第 1、2 关生成默认值见 `sim/ladder.h:248–252`，arena CLI 与库函数分别见 `tools/arena_runner.py:247–261`、`tools/arena_runner.py:191–193`。变更默认值前保存全库调用方搜索。 |
+| 默认入口的独立关卡 | **探针｜CW2**：`tests/lad/verify.py:50,95` 的面板与缩减器显式传第 1 关旧档。`tests/w1b/verify.py:19,55,81` 复用第 1 关面板，第 2 关面板和缩减器显式传第 2 关旧档。`tests/verify/cw-clockwise-profile.py:154–158` 用 `tests/cw/ladder.cpp` 显式传顺时针档。迁移验收 `tests/verify/cw2-default-entries.py` 跑两套独立关卡，比较生成输出原始哈希，并检查默认启动日志及显式逆时针对照。 |
 

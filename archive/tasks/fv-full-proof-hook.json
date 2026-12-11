@@ -1,0 +1,30 @@
+{
+  "id": "fv-full-proof-hook",
+  "baseline": "75f7317",
+  "brief": "docs/TICKET_FV.md",
+  "brief_format": 2,
+  "allowed": [
+    "config/fv-full-proof-hook.json",
+    "docs/REPORTS/fv-full-proof-hook.md",
+    "docs/TICKET_FV.md",
+    "ops/tasks/fv-full-proof-hook.json",
+    "sim/decision.h",
+    "sim/main.cpp",
+    "tests/fv",
+    "tests/verify/fv-full-proof-hook.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 60,
+    "tools_lines": 0,
+    "policy_names": 1
+  },
+  "complexity_reason": "full-visibility proof hook on T1 as an optional policy; default unchanged"
+}

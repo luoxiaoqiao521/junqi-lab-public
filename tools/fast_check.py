@@ -169,13 +169,17 @@ def build(plan):
         if targets.keys() & HYPOTHESIS.keys():
             raise ValueError('Build target conflicts with a check fixture')
         targets.update(HYPOTHESIS)
-    objects = compile_sources(run, OBJECT, (*CORE, *targets.values()), version, previous.get('units', {}), units)
+    private = ROOT / 'private/v3_native'
+    player_sources = tuple(sorted(private.glob('*.cpp'))) if private.is_dir() else (ROOT / 'sim/private_player_stub.cpp',)
+    objects = compile_sources(run, OBJECT, (*CORE, *targets.values(), *player_sources),
+                              version, previous.get('units', {}), units)
     def link(item):
         name, source = item
         core = (CORE[0], CORE[3], CORE[1], CORE[2]) if name in HYPOTHESIS else CORE
+        sources = (*core, source, *(player_sources if name in ('junqi', 'v3n_protocol', 'v3n_isolation') else ()))
         output = (CACHE if name in HYPOTHESIS else BUILD) / f'{name}.exe'
-        args = ['/nologo', f'/Fe:{output}', *(objects[p] for p in (*core, source))]
-        stamp = key(version, args, tuple(units[p.as_posix()]['key'] for p in (*core, source)))
+        args = ['/nologo', f'/Fe:{output}', *(objects[p] for p in sources)]
+        stamp = key(version, args, tuple(units[p.as_posix()]['key'] for p in sources))
         last = previous.get('links', {}).get(name, {})
         if not output.is_file() or last.get('key') != stamp or last.get('artifact') != file_hash(output):
             run(args, BUILD)

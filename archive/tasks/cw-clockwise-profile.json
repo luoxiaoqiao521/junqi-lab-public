@@ -1,0 +1,32 @@
+{
+  "id": "cw-clockwise-profile",
+  "baseline": "2fdf464",
+  "brief": "docs/TICKET_CW.md",
+  "brief_format": 2,
+  "allowed": [
+    "config/ruleset-cw.json",
+    "config/ruleset-selfplay-cw.json",
+    "config/ruleset-selfplay-reveal-cw.json",
+    "docs/DIFFS.md",
+    "docs/REPORTS/cw-clockwise-profile.md",
+    "docs/TICKET_CW.md",
+    "ops/tasks/cw-clockwise-profile.json",
+    "tests/cw",
+    "tests/verify/cw-clockwise-profile.py",
+    "tools/build_targets/cw_mirror.target"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json",
+    "tools/qq_shim/inject.cpp",
+    "tools/qq_shim/shim.cpp"
+  ],
+  "complexity_allowance": {
+    "product_lines": 0
+  },
+  "complexity_reason": "configuration profiles, mirror fixtures and inventory only"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "eg-endgame-ladder",
+  "baseline": "74a2d4e",
+  "brief": "docs/TICKET_EG.md",
+  "brief_format": 2,
+  "allowed": [
+    "config/eg-endgame-ladder.json",
+    "docs/REPORTS/eg-endgame-ladder.md",
+    "docs/TICKET_EG.md",
+    "ops/tasks/eg-endgame-ladder.json",
+    "sim/decision.h",
+    "sim/endgame_play.h",
+    "tests/eg",
+    "tests/inv",
+    "tests/verify/eg-endgame-ladder.py",
+    "tools/build_targets/eg_endgame_ladder.target"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json",
+    "tools/qq_shim/inject.cpp",
+    "tools/qq_shim/shim.cpp"
+  ],
+  "complexity_allowance": {
+    "product_lines": 150,
+    "tools_lines": 0,
+    "policy_names": 1
+  },
+  "complexity_reason": "optional endgame policy: exact oracle and proved N-move wins when information allows; default unchanged"
+}

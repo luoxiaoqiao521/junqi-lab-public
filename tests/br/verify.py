@@ -1,5 +1,7 @@
 """Run BR acceptance locally. Human inputs and archived frames stay in the subprocess and scratch directory."""
+from argparse import ArgumentParser
 import gzip
+from hashlib import sha256
 import json
 from pathlib import Path
 import random
@@ -12,16 +14,19 @@ ENGINE = ROOT / "build/junqi.exe"
 RULES = ROOT / "config/ruleset-selfplay.json"
 OBS = ROOT / "config/observation.json"
 PRIOR = ROOT / "data/derived/c3-human-layout-prior/marginal.json"
+BASELINE = None
+BRANCH_BYTES = sha256()
+BYTE_CASES = 0
 
 
 def run(args, context, *, failure=False):
-    result = subprocess.run(args, cwd=ROOT, capture_output=True, encoding="utf-8")
+    result = subprocess.run(args, cwd=ROOT, capture_output=True)
     if failure:
         assert result.returncode != 0 and not result.stdout, context
-        return result.stderr
+        return result.stderr.decode("utf-8")
     if result.returncode != 0:
         # Never print a subprocess command, input path, or archive contents.
-        category = result.stderr.rsplit("ERROR: ", 1)[-1].strip()
+        category = result.stderr.decode("utf-8").rsplit("ERROR: ", 1)[-1].strip()
         if "cannot open " in category or "prior" in category:
             category = "input/asset unavailable"
         raise AssertionError(f"{context}: exit {result.returncode} ({category})")
@@ -29,7 +34,13 @@ def run(args, context, *, failure=False):
 
 
 def branch(path, ply, *args):
-    output = run([ENGINE, "branch", "--log", path, "--ply", str(ply), *args], f"branch ply {ply}")
+    global BYTE_CASES
+    command = ["branch", "--log", path, "--ply", str(ply), *args]
+    output = run([ENGINE, *command], f"branch ply {ply}")
+    if BASELINE:
+        assert output == run([BASELINE, *command], "baseline branch"), f"branch bytes at ply {ply}"
+        BRANCH_BYTES.update(output)
+        BYTE_CASES += 1
     return json.loads(output)
 
 
@@ -83,8 +94,8 @@ def selfplay(scratch, rng):
     return len(roots)
 
 
-def archive(scratch):
-    teachers = list((ROOT / "data/derived").rglob("teacher.jsonl.gz"))
+def archive(scratch, asset_root):
+    teachers = list((asset_root / "data/derived").rglob("teacher.jsonl.gz"))
     assert len(teachers) == 1, "local archive evidence missing"
     with gzip.open(teachers[0], "rt", encoding="utf-8") as stream:
         games = [json.loads(line) for line in stream]
@@ -124,15 +135,22 @@ def archive(scratch):
 
 
 def main():
+    global BASELINE
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--baseline", type=Path)
+    parser.add_argument("--archive-root", type=Path, default=ROOT)
+    options = parser.parse_args()
+    BASELINE = options.baseline.resolve() if options.baseline else None
     started = perf_counter()
     run([ROOT / "build/br_branch.exe"], "clock fixture")
     with TemporaryDirectory(prefix="junqi-br-") as folder:
         scratch = Path(folder)
         matched = selfplay(scratch, random.Random(130881))
-        games, archival, controls = archive(scratch)
+        games, archival, controls = archive(scratch, options.archive_root)
+    baseline = {"byte_cases": BYTE_CASES, "branch_sha256": BRANCH_BYTES.hexdigest()} if BASELINE else {}
     print(json.dumps({"gates": {"clock": True, "selfplay_suffix": matched == 200, "archive": archival == 100},
                       "selfplay_roots": matched, "archive_games": games, "archive_roots": archival,
-                      "archive_controls": controls, "seconds": round(perf_counter() - started, 3)}))
+                      "archive_controls": controls, "seconds": round(perf_counter() - started, 3), **baseline}))
 
 
 if __name__ == "__main__":

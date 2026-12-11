@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "smoke_seed": 6159531100,
+  "smoke_games": 8,
+  "dark_seed": 6159531200,
+  "dark_games": 10,
+  "pilot_seed": 6159531300,
+  "pilot_blocks": 2,
+  "confirmation_seed": 6159540000,
+  "minimum_blocks": 80,
+  "first_step_seconds": 600,
+  "comparison_seconds": 1800,
+  "hold_seconds": 900,
+  "equivalence_pp": 2,
+  "bootstrap_seed": 6159550000,
+  "bootstrap_samples": 10000,
+  "jobs": 4
+}

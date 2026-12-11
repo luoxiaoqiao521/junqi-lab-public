@@ -1,0 +1,13 @@
+{
+  "id": "mr-move-review",
+  "baseline": "bf81ebe",
+  "brief": "docs/TICKET_MR.md",
+  "brief_format": 2,
+  "allowed": ["config/mr-move-review.json", "docs/REPORTS/mr-move-review.md", "docs/TICKET_MR.md", "ops/tasks/mr-move-review.json", "tests/mr", "tests/verify/mr-move-review.py"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"product_lines": 0, "tools_lines": 0},
+  "complexity_reason": "measurement only"
+}

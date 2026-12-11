@@ -247,14 +247,18 @@ def run_match(engine, seats, seed, folder, episode=1, budget_ms=1000,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("seed", type=int)
+    parser.add_argument("--rules", type=Path, default=ROOT / "config/ruleset-selfplay-cw.json")
     parser.add_argument("--seats", choices=PLAYERS, nargs=4, default=["first-legal", "flag-route"] * 2)
     parser.add_argument("--budget-ms", type=int, default=1000)
     parser.add_argument("--seat-protocols", type=int, choices=(1, 2), nargs=4, default=(1, 1, 1, 1))
     args = parser.parse_args()
     result = run_match(ROOT / "build/junqi.exe", args.seats, args.seed,
-                       ROOT / "build/arena-runtime", budget_ms=args.budget_ms, seat_protocols=args.seat_protocols)
-    print(json.dumps({key: value for key, value in result.items() if key != "events"} |
-                     {"plies": len(result["events"])}, ensure_ascii=False))
+                       ROOT / "build/arena-runtime", budget_ms=args.budget_ms,
+                       seat_protocols=args.seat_protocols, _rules=args.rules)
+    events = result.pop("events")
+    direction = json.loads(args.rules.read_bytes())["experimental"]["turn.order"]
+    print(json.dumps(dict(result, plies=len(events), rules={"turn.order": direction},
+                          opening_actors=[event[1] for event in events[:4]]), ensure_ascii=False))
 
 
 if __name__ == "__main__":

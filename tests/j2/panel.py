@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import mean
 import sys
 
-from verify import CONFIG, MODEL_SHA, ROOT, SEARCH, WORK, configuration, j1
+from verify import CONFIG, MODEL_SHA, ROOT, SEARCH, WORK, configuration, j1, passes_judgment
 import c2_paired_evidence as c2
 from arena_runner import Peer
 from c2_paired_evidence import PLAYER, V3, build, labels, paired_interval
@@ -23,7 +23,7 @@ ARMS = {"belief": "flag-route-belief", "search": SEARCH}
 
 def panel_inputs():
     record = j1.read(WORK / "judgment.json")
-    if (not record["gates"]["judgment"] or record["judgment"]["t1"]["ci95"][1]>=0 or
+    if (not record["gates"]["judgment"] or not passes_judgment(record["judgment"]["t1"]) or
             record["model_sha256"]!=MODEL_SHA or record["config_sha256"]!=j1.digest(CONFIG)):
         raise ValueError("J2 judgment gate has not passed with this configuration")
     _, keys, baseline = freeze_inputs()

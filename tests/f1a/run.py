@@ -130,6 +130,7 @@ def roundtrip(folder):
     verify_samples(path, report, 1)
     (width, schema, count), rows = read_samples(path)
     rows = list(rows)
+    # These are the stored scores, including the truncated-row placeholder.
     assert count == 4 and [r.score for r in rows] == [1, 1, 0.5, 0.5]
     assert [r.remaining for r in rows] == [1, 1, -1, -1]
     assert [r.family for r in rows] == [19, 19, 20, 20]

@@ -1,0 +1,9 @@
+{
+  "id": "merge-skip-caches",
+  "baseline": "20923ba",
+  "allowed": ["ops/tasks/merge-skip-caches.json", "tools/merge_ticket.py"],
+  "promotion_allowed": false,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"tools_lines": 2},
+  "complexity_reason": "merge_ticket: do not copy worktree build caches (60 MB conflict copy per merge)"
+}

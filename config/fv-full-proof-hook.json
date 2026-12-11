@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "first_seed": 66100401,
+  "pilot_games": 24,
+  "pilot_seconds": 900,
+  "production_seconds": 2400,
+  "lanes": 6,
+  "minimum_points": 100,
+  "continuation_repeats": 4,
+  "continuation_cap": 400,
+  "eg_per_tier": 50,
+  "prior_sha256": "98fa59622f21b7a6d180aa8b6e7df07aad535c8b0e9b87ee254527cb0aa8ffbf",
+  "eg_archive_sha256": "7ed865a99870f554d888f8b6b942ad59e27adbd029cedebae5a478710e3aefc6"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "fx-v3-full-proof",
+  "baseline": "88acb8f",
+  "brief": "docs/TICKET_FX.md",
+  "brief_format": 2,
+  "allowed": ["config/fx-v3-full-proof.json", "docs/REPORTS/fx-v3-full-proof.md", "docs/TICKET_FX.md", "ops/tasks/fx-v3-full-proof.json", "sim/main.cpp", "tests/fx", "tests/verify/fx-v3-full-proof.py"],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"product_lines": 40, "tools_lines": 0},
+  "complexity_reason": "full-visibility proof hook on the v3 core; four-dark unchanged"
+}

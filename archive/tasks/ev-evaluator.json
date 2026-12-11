@@ -1,0 +1,13 @@
+{
+  "id": "ev-evaluator",
+  "baseline": "03ecd01",
+  "brief": "docs/TICKET_EV.md",
+  "brief_format": 2,
+  "allowed": ["config/ev-screen-ib-first.json", "docs/EVALUATOR.md", "docs/REPORTS/ev-evaluator.md", "docs/TICKET_EV.md", "ops/tasks/ev-evaluator.json", "tests/ev", "tests/verify/ev-evaluator.py"],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"tools_lines": 0},
+  "complexity_reason": "shared evaluator under tests/; no product or tools change"
+}

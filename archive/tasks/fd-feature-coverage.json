@@ -1,0 +1,19 @@
+{
+  "id": "fd-feature-coverage",
+  "baseline": "13ec337",
+  "brief": "docs/TICKET_FD.md",
+  "allowed": [
+    "docs/REPORTS/fd-feature-coverage.md",
+    "docs/TICKET_FD.md",
+    "ops/tasks/fd-feature-coverage.json",
+    "tests/fd",
+    "tools/build_targets/fd_feature_coverage.target"
+  ],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ]
+}

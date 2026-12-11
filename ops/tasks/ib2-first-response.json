@@ -1,0 +1,13 @@
+{
+  "id": "ib2-first-response",
+  "baseline": "bdeb67f",
+  "brief": "docs/TICKET_IB2.md",
+  "brief_format": 2,
+  "allowed": ["config/ib2-first-response.json", "docs/EVALUATOR.md", "docs/REPORTS/ib2-first-response.md", "docs/TICKET_IB2.md", "ops/tasks/ib2-first-response.json", "sim/intruder_guard.h", "sim/main.cpp", "tests/ev", "tests/verify/ib2-first-response.py"],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"product_lines": 45},
+  "complexity_reason": "first-response mode of the optional intruder-bomb rule, moved from the evaluator into the product"
+}

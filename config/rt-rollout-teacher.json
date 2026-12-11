@@ -1,0 +1,12 @@
+{
+  "schema": "rollout-teacher-v2",
+  "worlds": 8,
+  "repeats": 2,
+  "attempts_per_world": 32,
+  "proof_nodes": 2048,
+  "horizon": 400,
+  "sequential_halving": true,
+  "behaviour": "uniform",
+  "screen_worlds": 2,
+  "confidence_milli": 1645
+}

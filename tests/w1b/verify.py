@@ -17,7 +17,8 @@ CASES = ("exposed-flag", "vacated-blocker", "retreat-to-camp", "already-lost")
 
 
 def run_level_two(policy, work):
-    cmd = [ENGINE, "ladder", "--level", "2", "--generate", str(COUNT), "--seed", SEED, "--policy", policy]
+    cmd = [ENGINE, "ladder", "--level", "2", "--generate", str(COUNT), "--seed", SEED, "--policy", policy,
+           "--rules", "config/ruleset-selfplay.json"]
     if policy=="flag-route-belief":
         cmd += ["--prior", PRIOR]
     output = work / f"level2-{policy}.jsonl"
@@ -57,7 +58,8 @@ def check_minimizer(work):
     for name in ("ruleset-selfplay.json", "observation.json"):
         (root / "config" / name).write_bytes((ROOT / "config" / name).read_bytes())
     prefix = [ENGINE, "ladder", "--level", "2", "--policy", "random", "--seed", SEED]
-    failure = subprocess.run([*prefix, "--generate", "40"], cwd=root, capture_output=True)
+    failure = subprocess.run([*prefix, "--generate", "40", "--rules", "config/ruleset-selfplay.json"],
+                             cwd=root, capture_output=True)
     assert failure.returncode==1 and failure.stdout
     original = json.loads(failure.stdout.splitlines()[-1])
     path = root / "ladder-counterexample.json"

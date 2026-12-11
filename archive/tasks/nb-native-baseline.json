@@ -1,0 +1,13 @@
+{
+  "id": "nb-native-baseline",
+  "baseline": "5e74424",
+  "brief": "docs/TICKET_NB.md",
+  "brief_format": 2,
+  "allowed": ["config/nb-native-baseline.json", "docs/REPORTS/nb-native-baseline.md", "docs/TICKET_NB.md", "ops/tasks/nb-native-baseline.json", "tests/nb", "tests/verify/nb-native-baseline.py"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json", "tools/qq_shim/inject.cpp", "tools/qq_shim/shim.cpp"],
+  "complexity_allowance": {"product_lines": 0, "tools_lines": 0},
+  "complexity_reason": "measurement only"
+}

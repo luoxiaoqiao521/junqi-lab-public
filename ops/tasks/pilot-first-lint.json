@@ -1,0 +1,9 @@
+{
+  "id": "pilot-first-lint",
+  "baseline": "abac357",
+  "allowed": ["tools/ticket_lint.py", "tests/inv/brief_lint.py", "docs/DISPATCH_TEMPLATE.md", "docs/templates/TICKET_BRIEF.md"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "complexity_allowance": {"tools_lines": 10},
+  "complexity_reason": "user requirement 2026-12-11: strength gates must first show at small scale that they can give a decisive answer"
+}

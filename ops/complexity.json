@@ -1,10 +1,10 @@
 {
   "note": "Ratchet; only tools/complexity.py --accept <ticket> (controller) rewrites this. See docs/COMPLEXITY_RULES.md.",
   "metrics": {
-    "product_lines": 11553,
-    "tools_files": 126,
-    "tools_lines": 18474,
-    "policy_names": 10,
+    "product_lines": 12607,
+    "tools_files": 128,
+    "tools_lines": 18911,
+    "policy_names": 13,
     "policy_flags": 6,
     "shortcut_without_trigger": 0
   },
@@ -302,6 +302,446 @@
         "tools_files": 126,
         "tools_lines": 18474,
         "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "review-fixes-1",
+      "metrics": {
+        "product_lines": 11553,
+        "tools_files": 126,
+        "tools_lines": 18480,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "review-fixes-2",
+      "metrics": {
+        "product_lines": 11553,
+        "tools_files": 126,
+        "tools_lines": 18480,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "publish-update-2",
+      "metrics": {
+        "product_lines": 11553,
+        "tools_files": 126,
+        "tools_lines": 18480,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "mj-handoff-judgment",
+      "metrics": {
+        "product_lines": 11553,
+        "tools_files": 127,
+        "tools_lines": 18587,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "brc-continue-policy",
+      "metrics": {
+        "product_lines": 11641,
+        "tools_files": 127,
+        "tools_lines": 18587,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "fd-feature-coverage",
+      "metrics": {
+        "product_lines": 11641,
+        "tools_files": 127,
+        "tools_lines": 18587,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "retire-audit-run",
+      "metrics": {
+        "product_lines": 11641,
+        "tools_files": 126,
+        "tools_lines": 18515,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "tr-truncation-label",
+      "metrics": {
+        "product_lines": 11641,
+        "tools_files": 126,
+        "tools_lines": 18515,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "merge-skip-caches",
+      "metrics": {
+        "product_lines": 11641,
+        "tools_files": 126,
+        "tools_lines": 18516,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "hb-hindsight-labels",
+      "metrics": {
+        "product_lines": 11641,
+        "tools_files": 126,
+        "tools_lines": 18516,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "brief-format-2",
+      "metrics": {
+        "product_lines": 11641,
+        "tools_files": 126,
+        "tools_lines": 18564,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "failure-retro",
+      "metrics": {
+        "product_lines": 11641,
+        "tools_files": 126,
+        "tools_lines": 18573,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "cw-clockwise-profile",
+      "metrics": {
+        "product_lines": 11641,
+        "tools_files": 126,
+        "tools_lines": 18573,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "default-caller-lint",
+      "metrics": {
+        "product_lines": 11641,
+        "tools_files": 126,
+        "tools_lines": 18577,
+        "policy_names": 10,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "rt-rollout-teacher",
+      "metrics": {
+        "product_lines": 11915,
+        "tools_files": 126,
+        "tools_lines": 18577,
+        "policy_names": 11,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "cw2-default-entries",
+      "metrics": {
+        "product_lines": 11916,
+        "tools_files": 126,
+        "tools_lines": 18583,
+        "policy_names": 11,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "pilot-first-lint",
+      "metrics": {
+        "product_lines": 11916,
+        "tools_files": 126,
+        "tools_lines": 18589,
+        "policy_names": 11,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "reuse-entry-lint",
+      "metrics": {
+        "product_lines": 11916,
+        "tools_files": 126,
+        "tools_lines": 18595,
+        "policy_names": 11,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "rt2-clockwise-power",
+      "metrics": {
+        "product_lines": 11916,
+        "tools_files": 126,
+        "tools_lines": 18595,
+        "policy_names": 11,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "eg-endgame-ladder",
+      "metrics": {
+        "product_lines": 11916,
+        "tools_files": 126,
+        "tools_lines": 18595,
+        "policy_names": 11,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "v3n-native-port",
+      "metrics": {
+        "product_lines": 12010,
+        "tools_files": 126,
+        "tools_lines": 18649,
+        "policy_names": 11,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "nb-native-baseline",
+      "metrics": {
+        "product_lines": 12010,
+        "tools_files": 126,
+        "tools_lines": 18649,
+        "policy_names": 11,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "call-path-lint",
+      "metrics": {
+        "product_lines": 12010,
+        "tools_files": 126,
+        "tools_lines": 18653,
+        "policy_names": 11,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "issue-ledger",
+      "metrics": {
+        "product_lines": 12010,
+        "tools_files": 127,
+        "tools_lines": 18710,
+        "policy_names": 11,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "dp-dark-proof",
+      "metrics": {
+        "product_lines": 12343,
+        "tools_files": 127,
+        "tools_lines": 18710,
+        "policy_names": 12,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "fv-full-proof-hook",
+      "metrics": {
+        "product_lines": 12379,
+        "tools_files": 127,
+        "tools_lines": 18710,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "mr-move-review",
+      "metrics": {
+        "product_lines": 12379,
+        "tools_files": 127,
+        "tools_lines": 18710,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "pd-practice-proof",
+      "metrics": {
+        "product_lines": 12379,
+        "tools_files": 127,
+        "tools_lines": 18710,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "latency-gate-lint",
+      "metrics": {
+        "product_lines": 12379,
+        "tools_files": 127,
+        "tools_lines": 18716,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "fp-prover-speed",
+      "metrics": {
+        "product_lines": 12551,
+        "tools_files": 127,
+        "tools_lines": 18716,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "vf-v3-full",
+      "metrics": {
+        "product_lines": 12551,
+        "tools_files": 127,
+        "tools_lines": 18716,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "v3m-full-error-map",
+      "metrics": {
+        "product_lines": 12551,
+        "tools_files": 127,
+        "tools_lines": 18716,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "fx-v3-full-proof",
+      "metrics": {
+        "product_lines": 12551,
+        "tools_files": 127,
+        "tools_lines": 18716,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "sa-score-audit",
+      "metrics": {
+        "product_lines": 12568,
+        "tools_files": 128,
+        "tools_lines": 18897,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "pilot-stop-lint",
+      "metrics": {
+        "product_lines": 12568,
+        "tools_files": 128,
+        "tools_lines": 18900,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "bc-big-capture",
+      "metrics": {
+        "product_lines": 12568,
+        "tools_files": 128,
+        "tools_lines": 18900,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "ib-intruder-bomb",
+      "metrics": {
+        "product_lines": 12607,
+        "tools_files": 128,
+        "tools_lines": 18900,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "artifact-path-lint",
+      "metrics": {
+        "product_lines": 12607,
+        "tools_files": 128,
+        "tools_lines": 18905,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "why-diagnosis-lint",
+      "metrics": {
+        "product_lines": 12607,
+        "tools_files": 128,
+        "tools_lines": 18911,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "ev-evaluator",
+      "metrics": {
+        "product_lines": 12607,
+        "tools_files": 128,
+        "tools_lines": 18911,
+        "policy_names": 13,
         "policy_flags": 6,
         "shortcut_without_trigger": 0
       }

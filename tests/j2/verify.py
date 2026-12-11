@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "tools")]
 import j1_bench as j1
 from frozen_gates import frozen_gates
+from judgment_pairs import compare, rates
 from run_job import seals
 
 WORK = ROOT / "build/j2-search-player"
@@ -26,6 +27,8 @@ ROOTS_SHA = "cc7e01e3c38b257f9effded554eb6d2a481c6ddf10a799eecadfac3e3c5c82f5"
 LABELS_SHA = "36300a21360f5902db5da3c6aff76e40201aeae76900ad07c1071412cc286dc6"
 BASE = "flag-route-belief"
 SEARCH = "flag-route-search"
+JUDGMENTS = {"miss_win": (-1, 2), "enter_loss": (-1,)}
+DRAWS = 2000
 
 
 def configuration():
@@ -150,51 +153,68 @@ def measure(name, stage, policy, selected, meta):
     return rows, timing, dict(**result, seconds=perf_counter()-started)
 
 
-def counts(rows, labels, roots, meta):
-    groups = defaultdict(lambda: defaultdict(lambda: [0]*6))
+def grouped_marks(base, search, labels, roots, meta):
+    groups = defaultdict(lambda: defaultdict(lambda: {name: ({}, {}) for name in JUDGMENTS}))
     for source, family, *_ in meta.values():
         groups["human" if source=="human" else "t1"][family]
     for key, (proof, *_, moves) in labels.items():
         source, family, *_ = meta[key[0]]
-        result, actual, chosen = rows[key]
-        if (result, actual) != roots[key][1:]:
-            raise ValueError("J2 selected roots differ from the frozen reference")
-        mark = moves[str(chosen)][0]
         opportunity = any(value[0] in (1, 2) for value in moves.values())
         values = groups["human" if source=="human" else "t1"][family]
-        values[0] += proof==1 and mark in (-1, 2)
-        values[1] += proof==1 and mark!=0
-        values[2] += proof==1 and mark==0
-        values[3] += opportunity and mark==-1
-        values[4] += opportunity and mark!=0
-        values[5] += opportunity and mark==0
+        for side, rows in enumerate((base, search)):
+            result, actual, chosen = rows[key]
+            if (result, actual) != roots[key][1:]:
+                raise ValueError("J2 selected roots differ from the frozen reference")
+            mark = moves[str(chosen)][0]
+            for (name, wrong), eligible in zip(JUDGMENTS.items(), (proof==1, opportunity), strict=True):
+                if eligible:
+                    values[name][side][key] = "unknown" if mark==0 else "wrong" if mark in wrong else "right"
     return groups
 
 
-def paired(base, search):
-    def combined(row):
-        return row[0]/row[1]+row[3]/row[4] if row[1] and row[4] else None
+def differences(row):
+    scores = [rates(*row[start:start+3]) for start in range(0, 12, 3)]
+    result = {}
+    for method in ("decided", "conservative"):
+        a, b, c, d = (score[method] for score in scores)
+        result[method] = (c+d) - (a+b) if None not in (a, b, c, d) else None
+    return result
 
-    def metrics(row):
-        return {name: dict(zip(("errors", "decided", "unknown"), row[index:index+3], strict=True))
-                for name, index in (("miss_win", 0), ("enter_loss", 3))}
 
-    blocks = [base[k]+search[k] for k in sorted(base)]
+def paired(families):
+    if not families:
+        raise ValueError("J2 paired judgment requires at least one layout family")
+    blocks = []
+    joined = {name: ({}, {}) for name in JUDGMENTS}
+    for family in sorted(families):
+        outcomes = {name: compare(*families[family][name]) for name in JUDGMENTS}
+        blocks.append([outcomes[name][side][count] for side in ("base", "search")
+                       for name in JUDGMENTS for count in ("errors", "decided", "unknown")])
+        for name in JUDGMENTS:
+            for total, marks in zip(joined[name], families[family][name], strict=True):
+                if total.keys() & marks.keys():
+                    raise ValueError("J2 paired judgment root belongs to multiple layout families")
+                total.update(marks)
     totals = list(map(sum, zip(*blocks, strict=True)))
     rng = Random(j1.SEED)
-    draws = []
-    for _ in range(2000):
+    point = differences(totals)
+    draws = {method: [] for method in point}
+    for _ in range(DRAWS):
         resample = list(map(sum, zip(*rng.choices(blocks, k=len(blocks)), strict=True)))
-        a, b = combined(resample[:6]), combined(resample[6:])
-        if a is not None and b is not None:
-            draws.append(b-a)
-    draws.sort()
-    a, b = combined(totals[:6]), combined(totals[6:])
-    if len(draws) != 2000 or a is None or b is None:
-        raise ValueError("J2 paired judgment has no eligible comparison in a bootstrap draw")
-    ci = [draws[int((len(draws)-1)*p)] for p in (.025, .975)]
-    return dict(families=len(blocks), base=metrics(totals[:6]), search=metrics(totals[6:]),
-                difference=b-a, ci95=ci, draws=len(draws))
+        for method, value in differences(resample).items():
+            if value is not None:
+                draws[method].append(value)
+    report = dict(families=len(blocks), pairs={name: compare(*marks) for name, marks in joined.items()})
+    for method, values in draws.items():
+        values.sort()
+        ci = [values[int((DRAWS-1)*p)] for p in (.025, .975)] if len(values)==DRAWS else None
+        report[method] = dict(difference=point[method], ci95=ci, draws=len(values))
+    return report
+
+
+def passes_judgment(report):
+    interval = report.get("conservative", {}).get("ci95")
+    return interval is not None and interval[1] < 0
 
 
 def sealed_baseline(meta, roots):
@@ -243,11 +263,11 @@ def study():
     if base != sealed_baseline(meta, roots):
         raise ValueError("J2 changed the sealed flag-route-belief actions")
     search, micros, search_run = measure("search", "choose", SEARCH, roots, meta)
-    a, b = (counts(rows, labels, roots, meta) for rows in (base, search))
-    judgment = {source: paired(a[source], b[source]) for source in ("human", "t1")}
+    marks = grouped_marks(base, search, labels, roots, meta)
+    judgment = {source: paired(marks[source]) for source in ("human", "t1")}
     micros.sort()
     latency = {f"p{p}": micros[(len(micros)-1)*p//100]/1000 for p in (50, 95, 99)}
-    gate = judgment["t1"]["ci95"][1]<0
+    gate = passes_judgment(judgment["t1"])
     summary = dict(gates=dict(parity=True, baseline=True, judgment=gate), parity=equal, roots=len(roots), judgment=judgment,
                    latency_ms=latency, roots_over_two_seconds=sum(us>2000000 for us in micros),
                    changed=sum(base[k]!=search[k] for k in roots),

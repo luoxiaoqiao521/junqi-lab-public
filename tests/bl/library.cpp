@@ -6,7 +6,9 @@
 #undef main
 
 #include "predicates.h"
+#include "public_risk.h"
 #include "../full_information_fixtures.h"
+#include "../hb/j2_diagnostic.h"
 
 namespace jq::bl {
 
@@ -88,21 +90,27 @@ struct Analysis {
   const bool human;
   const bool full;
   const int game;
-  std::array<std::array<int,2>,kSeats> w1b{};
+  using Transition=std::array<int,9>;
+  std::array<Transition,kSeats> c2_transitions{},w1b_transitions{};
 
-  void count_w1b(const State& root,const Rules& rules,Move actual,const std::vector<Move>& legal) {
-    auto& tally=w1b[root.to_move];
-    ++tally[0];
+  static Status hindsight_w1b(const State& root,const Rules& rules,Move actual,const std::vector<Move>& legal) {
     std::vector<Move> replies;
     const auto played=loss_risk(root,actual,rules,replies);
-    if (played==LossRisk::Safe) return;
+    if (played==LossRisk::Safe) return Status::Clear;
     const auto view=observe(root,root.to_move,IdentityVisibility::AllIdentities);
-    if (provable_team_win(view,rules,nullptr)) return;
+    if (provable_team_win(view,rules,nullptr)) return Status::Clear;
     for (const auto move:legal) {
-      if (loss_risk(root,move,rules,replies)<=played) continue;
-      ++tally[1];
-      break;
+      if (loss_risk(root,move,rules,replies)>played) return Status::Trigger;
     }
+    return Status::Clear;
+  }
+
+  static void transition(Transition& table,Status hindsight,Status observed) {
+    const auto index=[](Status status) {
+      return status==Status::Trigger ? 0 : status==Status::Clear ? 1 : 2;
+    };
+    // Outside is unresolved on the requested common denominator of all recorded decisions.
+    ++table[index(hindsight)*3+index(observed)];
   }
 
   void add(const State& root,Move actual,size_t category,const Finding& finding,bool dark_proof=false) {
@@ -122,8 +130,26 @@ struct Analysis {
     std::cout<<"}\n";
   }
 
+  void other_findings(const State& root,const Observation& own,const Rules& rules,Move actual,
+                      const std::vector<Move>& legal,const PublicReplyHistory& evidence,
+                      const PublicReplyHistory& terminal,const Finding& immediate) {
+    const auto support=r2::masks(own,evidence.marks());
+    auto known=own;
+    for (int node=0;node<kNodes;++node) {
+      const unsigned ranks=support[node];
+      if (ranks && !(ranks&(ranks-1)))
+        known.ranks[node]=static_cast<int8_t>(first_supported_rank(ranks));
+    }
+    add(root,actual,2,exposed_large(known,rules,support,actual,legal));
+    const auto heavy=dark_contact_large(known,rules,support,terminal,actual);
+    add(root,actual,3,heavy.status==Status::Trigger && immediate.status==Status::Clear?
+                     Finding{Status::Clear}:heavy);
+    add(root,actual,4,scarce_engineer(known,support,actual));
+    add(root,actual,6,neglect_hq(known,rules,support,actual,legal));
+  }
+
   void analyze(const d1::Game& replay,const Rules& rules,const std::vector<TacticalWitness>& witnesses,
-               const std::vector<int>& new_roots={},bool w1b_only=false) {
+               const std::vector<int>& new_roots={},bool w1b_only=false,bool hb_only=false) {
     r2::Diagnostics repetition(replay.frames.front());
     PublicReplyHistory evidence(replay.frames.front(),true);
     PublicReplyHistory terminal(replay.frames.front(),true,true);
@@ -134,12 +160,21 @@ struct Analysis {
       const auto own=observe(root,root.to_move,full?IdentityVisibility::AllIdentities:IdentityVisibility::OwnAndPublic);
       std::vector<Move> legal;
       gen_moves(own,root.to_move,legal);
-      if (!full) count_w1b(root,rules,actual,legal);
-      if (w1b_only) continue;
-      const bool visible=visible_terminal_board(own).has_value();
-      const auto immediate=visible?missed_immediate(own,rules,actual,legal):
-                                  missed_dark_immediate(own,rules,actual,evidence.marks());
-      add(root,actual,0,immediate,!visible);
+      const auto losses=full ? PublicLoss{} : public_loss(own,terminal.marks(),rules,actual,legal,128);
+      if (!full) {
+        transition(w1b_transitions[own.viewer],hindsight_w1b(root,rules,actual,legal),losses.w1b.status);
+      }
+      if (w1b_only) {
+        terminal.advance_settlement(root,after,event,rules);
+        continue;
+      }
+      Finding immediate;
+      if (!hb_only) {
+        const bool visible=visible_terminal_board(own).has_value();
+        immediate=visible?missed_immediate(own,rules,actual,legal):
+                          missed_dark_immediate(own,rules,actual,evidence.marks());
+        add(root,actual,0,immediate,!visible);
+      }
       if (full) continue;
 
       const auto witness=std::lower_bound(witnesses.begin(),witnesses.end(),root.ply,
@@ -148,21 +183,13 @@ struct Analysis {
       if (witness!=witnesses.end() && witness->ply==root.ply) loss=replay_label(*witness,actual,legal);
       else if (std::binary_search(new_roots.begin(),new_roots.end(),root.ply))
         loss=enter_loss(root,rules,actual,legal);
-      add(root,actual,1,loss);
-      const auto support=r2::masks(own,evidence.marks());
-      auto known=own;
-      for (int node=0;node<kNodes;++node) {
-        const unsigned ranks=support[node];
-        if (ranks && !(ranks&(ranks-1)))
-          for (int rank=Flag;rank<RankCount;++rank)
-            if (ranks==(1u<<rank)) known.ranks[node]=static_cast<int8_t>(rank);
+      transition(c2_transitions[own.viewer],loss.status,losses.c2.status);
+      if (hb_only) {
+        terminal.advance_settlement(root,after,event,rules);
+        continue;
       }
-      add(root,actual,2,exposed_large(known,rules,support,actual,legal));
-      const auto heavy=dark_contact_large(known,rules,support,terminal,actual);
-      add(root,actual,3,heavy.status==Status::Trigger && immediate.status==Status::Clear?
-                       Finding{Status::Clear}:heavy);
-      add(root,actual,4,scarce_engineer(known,support,actual));
-      add(root,actual,6,neglect_hq(known,rules,support,actual,legal));
+      add(root,actual,1,losses.c2);
+      other_findings(root,own,rules,actual,legal,evidence,terminal,immediate);
       const auto facts=repetition.advance(root,after,event,rules);
       add(root,actual,5,Finding{facts.swing?Status::Trigger:Status::Clear});
       evidence.advance_settlement(root,after,event,rules);
@@ -189,16 +216,21 @@ struct Analysis {
       if (seat) std::cout<<',';
       d1::numbers(dark_c1[seat]);
     }
-    std::cout<<"],\"w1b\":[";
-    for (size_t seat=0;seat<w1b.size();++seat) {
-      if (seat) std::cout<<',';
-      d1::numbers(w1b[seat]);
-    }
-    std::cout<<"]}\n";
+    const auto transitions=[](const auto& table) {
+      for (size_t seat=0;seat<table.size();++seat) {
+        if (seat) std::cout<<',';
+        d1::numbers(table[seat]);
+      }
+    };
+    std::cout<<"],\"c2_hindsight_to_public\":[";
+    transitions(c2_transitions);
+    std::cout<<"],\"w1b_hindsight_to_public\":[";
+    transitions(w1b_transitions);
+    std::cout<<"],\"flag_reveal\":"<<(rules.marshal_reveals_flag?"true":"false")<<"}\n";
   }
 };
 
-d1::Game archive_with_settlement(Rules& rules,int plies,int result) {
+d1::Game archive_with_settlement(Rules& rules,int plies,int result,State* opening=nullptr) {
   int first,ccw,reveal;
   std::string tape;
   d1::read(first); d1::read(ccw); d1::read(reveal); d1::read(tape);
@@ -209,6 +241,7 @@ d1::Game archive_with_settlement(Rules& rules,int plies,int result) {
   ArchiveReview review;
   review.render_frames=false;
   init_state(review.state,rows.layouts,first,rules);
+  if (opening) *opening=review.state;
   d1::Game game;
   for (int i=0;i<rows.entries;++i) {
     const auto row=rows.row(i);
@@ -226,6 +259,32 @@ d1::Game archive_with_settlement(Rules& rules,int plies,int result) {
   game.events.push_back(review.last);
   game.frames.push_back(review.state);
   return game;
+}
+
+int diagnose_j2(char** argv) {
+  const auto human=d1::load_rules(argv[1],true),dark=d1::load_rules(argv[2]),reveal=d1::load_rules(argv[3]);
+  const auto prior=load_opening_prior(argv[5]);
+  expect_value(prior.has_value(),"HB diagnostic prior not loaded");
+  char source;
+  while (std::cin>>source) {
+    int game,result,plies,fold,count;
+    d1::read(game); d1::read(result); d1::read(plies); d1::read(fold); d1::read(count);
+    expect_value((source=='G' || source=='D' || source=='R') && fold>=0 && fold<6 &&
+                 count>0 && count<=plies,"HB diagnostic replay header invalid");
+    std::vector<int> roots(static_cast<size_t>(count));
+    for (auto& ply:roots) d1::read(ply);
+    expect_value(roots.front()>=0 && roots.back()<plies && std::is_sorted(roots.begin(),roots.end()),
+                 "HB diagnostic roots malformed");
+    auto rules=source=='G'?human:source=='R'?reveal:dark;
+    State opening{};
+    const auto replay=source=='G'?archive_with_settlement(rules,plies,result,&opening):
+                                   d1::generated(source,rules,plies,result);
+    const auto counts=hb::diagnose(replay,rules,prior->weights,game,static_cast<size_t>(fold),roots,20261207,
+                                   source=='G'?&opening:nullptr);
+    d1::numbers(counts);
+    std::cout<<'\n';
+  }
+  return std::cin.eof()?0:3;
 }
 
 d1::Game full_replay(const SelfplayArena& cfg,size_t index) {
@@ -285,6 +344,91 @@ void contact_fixtures(const Rules& rules) {
                "BL headquarters defense fixture");
 }
 
+OpeningMarks singleton_marks(const State& state) {
+  auto marks=OpeningMarks(observe(state,0),false);
+  for (int n=0;n<kNodes;++n)
+    if (state.seat_at[n]>=0) marks.ranks[n]=1u<<state.rank_at[n];
+  return marks;
+}
+
+void reply_fixtures(Rules rules) {
+  for (const int enemy:{1,3}) {
+    rules.ccw=true;
+    auto state=c5::empty_position();
+    const auto node=[](int seat,int row,int col) {
+      return static_cast<uint8_t>(c5::point(seat,row,col));
+    };
+    c5::put(state,0,0,node(0,5,1),Flag);
+    c5::put(state,0,1,node(0,4,2),Division);
+    c5::put(state,0,2,node(0,0,0),Engineer);
+    c5::put(state,enemy,0,node(enemy,5,1),Flag);
+    c5::put(state,enemy,1,node(0,4,1),Company);
+    c5::put(state,enemy,2,node(enemy,4,4),Platoon);
+    const auto own=observe(state,0);
+    auto marks=singleton_marks(state);
+    const Move actual{node(0,0,0),node(0,0,1)}, repair{node(0,4,2),node(0,4,1)};
+    std::vector<Move> legal,replies;
+    legal_moves(state,legal);
+    const auto positive=public_loss(own,marks,rules,actual,legal,128);
+    expect_value(is_legal(state,actual) && is_legal(state,repair) && state.out[2] &&
+                 positive.c2.status==Status::Trigger && positive.w1b.status==Status::Trigger,
+                 "HB public C2 and W1b immediate reply fixture");
+    marks.ranks[repair.to]|=1u<<Mine;
+    const auto negative=public_loss(own,marks,rules,actual,legal,128);
+    expect_value(loss_risk(state,actual,rules,replies)==LossRisk::Reply &&
+                 loss_risk(state,repair,rules,replies)==LossRisk::Safe &&
+                 negative.c2.status==Status::Unknown && negative.w1b.status==Status::Unknown,
+                 "HB concealed identity counterexample");
+    if (enemy==3) {
+      auto both=state;
+      c5::put(both,1,0,node(1,5,1),Flag);
+      c5::put(both,1,1,node(1,4,3),Company);
+      auto after=both;
+      step(after,actual,rules);
+      const auto delayed=public_loss(observe(both,0),singleton_marks(both),rules,actual,legal,128);
+      expect_value(after.to_move==1,"HB consecutive enemy fixture did not reach the lower seat");
+      expect_value(delayed.w1b.status==Status::Clear,"HB W1b must inspect only the actual next seat");
+      const auto window=reply_risk(both,actual,rules,true);
+      expect_value(window.tier==LossRisk::Reply,"HB second enemy reply is not stable across first replies");
+      expect_value(delayed.c2.status==Status::Trigger,"HB second enemy fixture has no safe alternative");
+    }
+    c5::put(state,2,0,node(2,5,1),Flag);
+    c5::put(state,2,1,node(2,1,0),Company);
+    const auto partner=observe(state,0);
+    expect_value(public_loss(partner,marks,rules,actual,legal,128).w1b.status==Status::Clear,
+                 "HB partner turn or two surviving defenders skips the W1b threat");
+  }
+}
+
+void contact_loss_fixtures(const Rules& rules) {
+  auto state=c5::two_flags();
+  const Move attack{static_cast<uint8_t>(c5::point(1,4,2)),static_cast<uint8_t>(c5::point(1,4,1))};
+  c5::put(state,0,1,attack.from,Company);
+  c5::put(state,1,1,attack.to,Platoon);
+  c5::put(state,1,2,c5::point(1,0,0),Company);
+  const auto own=observe(state,0);
+  auto marks=singleton_marks(state);
+  marks.ranks[attack.to]|=1u<<Mine;
+  std::vector<Move> legal;
+  legal_moves(state,legal);
+  expect_value(is_legal(state,attack) &&
+               public_loss(own,marks,rules,attack,legal,128).w1b.status==Status::Unknown,
+               "HB mixed hidden contact cannot establish an actual risk tier");
+
+  auto sealed=c5::known_win();
+  const auto threat=c5::point(0,4,1);
+  const Move quiet{static_cast<uint8_t>(c5::point(1,4,1)),static_cast<uint8_t>(c5::point(1,4,2))};
+  c5::put(sealed,1,2,threat,Company);
+  legal_moves(sealed,legal);
+  auto sealed_marks=singleton_marks(sealed);
+  sealed_marks.ranks[threat]|=1u<<Mine;
+  const auto public_view=observe(sealed,0);
+  expect_value(is_legal(sealed,quiet) && enter_loss(sealed,rules,quiet,legal).status==Status::Trigger &&
+               public_loss(public_view,sealed_marks,rules,quiet,legal,128).c2.status==Status::Unknown,
+               "HB old C2 triggers only in the true exposed world");
+  std::cout<<"PASS HB C2/W1b positive, concealment, collision and eliminated seats\n";
+}
+
 void fixtures(const Rules& rules) {
   auto win=c5::known_win();
   c5::put(win,0,2,c5::point(0,3,2),Platoon);
@@ -328,6 +472,8 @@ void fixtures(const Rules& rules) {
                replay_label({lose.ply,lose.actual,-1,-1},quiet,legal).status==Status::Outside,
                "BL J1 denominator fixture");
   contact_fixtures(rules);
+  reply_fixtures(rules);
+  contact_loss_fixtures(rules);
   std::cout<<"PASS BL C1/C2/C3/C4/C5/C7 fixtures\n";
 }
 
@@ -340,6 +486,7 @@ int main(int argc,char** argv) {
   std::cin.tie(nullptr);
   const char* stage="configuration";
   try {
+    if (argc==6 && std::string(argv[4])=="--hb-j2") return diagnose_j2(argv);
     if (argc>=10 && std::string(argv[1])=="selfplay-arena") {
       const auto cfg=arena_arguments(argc,argv);
       for (size_t i=0;i<cfg.games;++i)
@@ -351,7 +498,8 @@ int main(int argc,char** argv) {
       return 0;
     }
     const bool w1b_only=argc==5 && std::string(argv[4])=="--w1b-only";
-    if (argc!=4 && !w1b_only) return 2;
+    const bool hb_only=argc==5 && std::string(argv[4])=="--hb-summary";
+    if (argc!=4 && !w1b_only && !hb_only) return 2;
     const auto human=d1::load_rules(argv[1],true), dark=d1::load_rules(argv[2]), reveal=d1::load_rules(argv[3]);
     char source;
     while (std::cin>>source) {
@@ -375,7 +523,7 @@ int main(int argc,char** argv) {
                                       d1::generated(source,rules,plies,result);
       stage="diagnosis";
       const auto selected=roots==-1 && !w1b_only?arena_tactical_roots(replay,rules,game):std::vector<int>{};
-      Analysis{{},{},source=='G',false,game}.analyze(replay,rules,sealed,selected,w1b_only);
+      Analysis{{},{},source=='G',false,game}.analyze(replay,rules,sealed,selected,w1b_only,hb_only);
     }
     return std::cin.eof()?0:3;
   } catch (const std::exception& error) {

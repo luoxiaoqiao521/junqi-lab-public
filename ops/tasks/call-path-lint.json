@@ -1,0 +1,9 @@
+{
+  "id": "call-path-lint",
+  "baseline": "8be603f",
+  "allowed": ["tools/ticket_lint.py", "tests/inv/brief_lint.py"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "complexity_allowance": {"tools_lines": 10},
+  "complexity_reason": "second recurrence of a scope missing the wiring path: ticket_lint requires a printed call path for new policies"
+}

@@ -232,27 +232,28 @@ inline int run_panel(const Json* position,const Rules& rules,SimulationPolicy po
 }
 
 inline int run(int argc,char** argv) {
-  constexpr auto usage="Usage: junqi ladder [--position FILE | --generate COUNT] [--level 1|2] [--seed N] [--policy NAME] [--prior FILE]";
+  constexpr auto usage="Usage: junqi ladder [--position FILE | --generate COUNT [--rules FILE]] [--level 1|2] [--seed N] [--policy NAME] [--prior FILE]";
   if (argc==3 && std::string(argv[2])=="--help") { std::cout<<usage<<'\n'; return 0; }
   std::map<std::string,const char*> opts;
   for (int i=2;i<argc;i+=2) {
     const std::string key=argv[i];
     expect_value(i+1<argc && (key=="--position" || key=="--generate" || key=="--seed" ||
-                 key=="--policy" || key=="--prior" || key=="--level") && opts.emplace(key,argv[i+1]).second,usage);
+                 key=="--policy" || key=="--prior" || key=="--level" || key=="--rules") && opts.emplace(key,argv[i+1]).second,usage);
   }
   const bool custom=opts.count("--position")!=0;
+  expect_value(!custom || (!opts.count("--generate") && !opts.count("--rules")),usage);
   const auto doc=custom ? parse_json(read_text(opts.at("--position"))) : Json{};
   const auto seed=opts.count("--seed") ? parse_json(opts.at("--seed")).integer() : doc.object.count("seed") ? doc.at("seed").integer() : 20261208;
   const auto count=custom ? 1 : parse_json(opts.count("--generate") ? opts.at("--generate") : "10000").integer();
   const std::string level=opts.count("--level") ? opts.at("--level") : "1";
   expect_value(level=="1" || level=="2",usage);
   const bool second=level=="2";
-  const auto path=custom ? doc.at("rules").str() : second ? "config/ruleset-selfplay.json" : "config/ruleset.json";
+  const auto path=custom ? doc.at("rules").str() : opts.count("--rules") ? opts.at("--rules") :
+                  second ? "config/ruleset-selfplay-cw.json" : "config/ruleset-cw.json";
   const std::string name=opts.count("--policy") ? opts.at("--policy") : doc.object.count("policy") ? doc.at("policy").str() : "flag-route";
   const auto policy=simulation_policy(name=="heuristic-3" ? "heuristic-3-all" : name);
   const auto prior=load_opening_prior(opts.count("--prior") ? opts.at("--prior") : nullptr);
-  expect_value(seed>=0 && count>0 && count<=1000000 && (!custom || !opts.count("--generate")) &&
-               !policy.search && (!prior || policy.human_prior),usage);
+  expect_value(seed>=0 && count>0 && count<=1000000 && !policy.search && (!prior || policy.human_prior),usage);
   Rules rules; std::string error;
   if (!parse_rules(read_text(path),rules,error)) throw std::runtime_error(error);
   const auto config=match_observation_config(read_text(rules.marshal_reveals_flag ? "config/observation-reveal.json" :

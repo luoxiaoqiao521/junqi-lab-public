@@ -1,0 +1,29 @@
+{
+  "id": "hb-hindsight-labels",
+  "baseline": "60ffd08",
+  "brief": "docs/TICKET_HB.md",
+  "allowed": [
+    "docs/REPORTS/hb-hindsight-labels.md",
+    "docs/TICKET_HB.md",
+    "ops/tasks/hb-hindsight-labels.json",
+    "tests/bl",
+    "tests/hb",
+    "tests/inv",
+    "tests/verify/hb-hindsight-labels.py",
+    "tools/build_targets/hb_fusion.target"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json",
+    "tools/qq_shim/inject.cpp",
+    "tools/qq_shim/shim.cpp"
+  ],
+  "complexity_allowance": {
+    "product_lines": 0
+  },
+  "complexity_reason": "tests, labels and invariant fixtures only; no product selection code"
+}

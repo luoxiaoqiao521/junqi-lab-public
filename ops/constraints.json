@@ -129,7 +129,7 @@
       "paths": [
         "experiments/",
         "tools/evaluate.py",
-        "tests/"
+        "tools/arena_runner.py"
       ],
       "rule": "The strength yardstick is frozen grandmaster_v3.py (SHA-256 prefix 3a6bf250); do not modify it or retune against it outside the evaluation contract.",
       "why": "Comparisons across tickets need one fixed reference.",
@@ -141,12 +141,101 @@
       "paths": [
         "experiments/",
         "tools/evaluate.py",
-        "tests/"
+        "tools/arena_runner.py"
       ],
       "rule": "R768's 11 confirmation tables are permanently sealed; development uses the 24 dev layout families (seeds 915601-915624).",
       "why": "Sealed holdouts keep promotion verdicts honest.",
       "reopen": "User decision only.",
       "anchor": "archive/continue-20261209.md:6"
+    },
+    {
+      "id": "C14",
+      "paths": [
+        "sim/tactical_search.h",
+        "sim/decision.h",
+        "sim/reply_choice.h"
+      ],
+      "rule": "A search that returns 0 for every non-terminal leaf cannot value exchanges: a commander that wins a platoon and is then bombed scores the same as one that is safe. Any search used for move choice needs a leaf evaluation and capture/recapture (quiescence) extension, measured against the zero-leaf search on the same roots and budget. Exception (2026-12-11, EG): a proof-only hook that chooses only on an independently verified forced win or an exact oracle value, uses no non-terminal leaf value, and otherwise defers to the existing policy, is not value-based search choice and is allowed.",
+      "why": "External review counterexample confirmed against the code: depth limit returns terminal_score, which is 0 while the game is ongoing.",
+      "reopen": "Not a reopen item: requirement for search-based choice.",
+      "anchor": "sim/tactical_search.h:117"
+    },
+    {
+      "id": "C15",
+      "paths": [
+        "sim/reply_choice.h",
+        "belief/world_sampler.h",
+        "sim/decision.h"
+      ],
+      "rule": "Do not choose by solving each sampled hidden world as if fully visible and averaging (strategy fusion): the replies and our later moves inside a world must not depend on identities not yet observed. This includes activation gates that run a full-information prover per sampled world, and partner telepathy: a full-state search lets partners act on each other's hidden identities. J2 flag-route-search (sim/search_player.h:95-111) is a known fusion site: its v3 game results stand, its J1 judgment gate does not count as evidence (C20).",
+      "why": "Per-world full-information search overvalues moves; both V2 audits flagged intra-world omniscience.",
+      "reopen": "Not a reopen item: requirement for the V2 rewrite.",
+      "anchor": "docs/decisions.md:598"
+    },
+    {
+      "id": "C16",
+      "paths": [
+        "tests/j2/",
+        "tools/judgment_pairs.py"
+      ],
+      "rule": "Paired judgment gates must report the transition table and a conservative rate that counts unknown as error; a move that turns a proven error into unknown is not an improvement.",
+      "why": "The decided-only rate reports improvement for 20 errors turning into 20 unknowns.",
+      "reopen": "None; measurement invariant.",
+      "anchor": "tests/j2/verify.py:176"
+    },
+    {
+      "id": "C17",
+      "paths": [
+        "sim/f1_features.h",
+        "sim/f1_value.h",
+        "experiments/f1/",
+        "sim/tactical_search.h"
+      ],
+      "rule": "V0 was trained only on clockwise positions while our rulesets play counter-clockwise; do not use V0 as a value (search leaf, F1c, selection) until positions are canonicalized to clockwise by an exact, fixture-verified mirror transform, or a direction feature is added and V0 retrained.",
+      "why": "89 features are identical for a clockwise and a counter-clockwise position whose forced winners differ, so V0 cannot tell them apart.",
+      "reopen": "Mirror exactness proven on the FD fixture, or a retrained V0 with a direction feature passes its holdout.",
+      "anchor": "archive/reports/fd-feature-coverage.md:3"
+    },
+    {
+      "id": "C18",
+      "paths": [
+        "experiments/f1/",
+        "tests/f1a/",
+        "sim/f1_selfplay.h"
+      ],
+      "rule": "An experiment-truncated game (Result::Truncated, remaining=-1) is unknown, never a 0.5 draw label; every training or evaluation label path must exclude it and report how many rows it dropped.",
+      "why": "Not finishing the computation is no evidence of a draw; the shared sample format writes 0.5 for truncated rows.",
+      "reopen": "None; label-meaning invariant.",
+      "anchor": "tests/f1a/positions.cpp:53"
+    },
+    {
+      "id": "C19",
+      "paths": [
+        "sim/f1_symmetry.h",
+        "sim/selfplay_arena.h",
+        "experiments/f1/"
+      ],
+      "rule": "In one-on-one (SouthNorth) a half-turn rotation swaps our side and the enemy, so fixed-team result labels must be swapped; do not just remove the four-seat check in rotated_state.",
+      "why": "In four-seat play a half-turn keeps teams, in one-on-one it does not.",
+      "reopen": "None; only relevant once one-on-one data enters training.",
+      "anchor": "sim/f1_symmetry.h:20"
+    },
+    {
+      "id": "C20",
+      "paths": [
+        "tests/bl/",
+        "tests/j1_judgment.cpp",
+        "tests/j1_bench.py",
+        "tests/j2/",
+        "tests/f1a/",
+        "tools/judgment_pairs.py",
+        "sim/review_taxonomy.h",
+        "experiments/"
+      ],
+      "rule": "A per-move verdict (error card, right/wrong label, judgment gate, per-root best-move label) must be computable from the mover's observation and public history. Anything that reads the true State, or solves a sampled world with full information, goes only into a separate hindsight column and is never an error label or gate input. True-layout outcomes may serve only as averaged scalar training targets (roots not selected by truth, truncation reported per candidate), never as per-root argmax or pairwise labels from single-world continuations.",
+      "why": "BL C2 and the J1 labels judged moves on the true hidden layout (hindsight); J2's gate was scored against those labels by a selector that itself solves per world, so the result was circular.",
+      "reopen": "None; label-meaning invariant.",
+      "anchor": "tests/bl/library.cpp:150"
     }
   ]
 }

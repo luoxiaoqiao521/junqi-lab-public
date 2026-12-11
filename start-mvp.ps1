@@ -1,13 +1,35 @@
 param([UInt64]$Seed=42,[switch]$NoOpen,[string]$RunDirectory,
- [ValidateSet('flag-route-belief','flag-route','random','heuristic-ns','heuristic-ew','heuristic-all','heuristic-south','heuristic-east',
+ [ValidateSet('v3-native-proof','v3-native','flag-route-belief','flag-route','random','heuristic-ns','heuristic-ew','heuristic-all','heuristic-south','heuristic-east',
  'heuristic-2-ns','heuristic-2-ew','heuristic-2-all','heuristic-2-south','heuristic-2-east',
  'heuristic-3-ns','heuristic-3-ew','heuristic-3-all','heuristic-3-south','heuristic-3-east')][string]$Policy='random',
- [ValidateSet('four-dark','single-dark','four-dual','four-full')][string]$Mode='four-dark',[switch]$ArchiveFlagReveal,[switch]$ArchiveQQ,[string]$ArchiveFile)
+ [ValidateSet('four-dark','single-dark','four-dual','four-full')][string]$Mode='four-dark',[switch]$ArchiveFlagReveal,[switch]$ArchiveQQ,[string]$ArchiveFile,
+ [ValidateSet('cw','ccw')][string]$Direction='cw')
 $ErrorActionPreference='Stop'
 $root=$PSScriptRoot
-if(!$PSBoundParameters.ContainsKey('Policy') -and !$ArchiveFile -and !$ArchiveFlagReveal -and !$ArchiveQQ){$Policy='flag-route-belief'}
-$practice=$Policy -in @('flag-route','flag-route-belief')
+$exe=Join-Path $root 'junqi.exe'
+if(!(Test-Path -LiteralPath $exe)){$exe=Join-Path $root 'build\junqi.exe'}
+if(!(Test-Path -LiteralPath $exe)){throw 'Build junqi.exe first with tools/build.ps1'}
+$priorRoot=$root
+$parent=Split-Path -Parent $root
+if((Split-Path -Leaf $root) -eq 'junqi-mvp' -and (Split-Path -Leaf $parent) -eq 'dist'){
+ $priorRoot=Split-Path -Parent $parent
+}
+$prior=Join-Path $priorRoot 'data\derived\c3-human-layout-prior\marginal.json'
+$hasPrior=Test-Path -LiteralPath $prior -PathType Leaf
+$privatePolicies=@('v3-native-proof','v3-native')
+function Test-PrivatePolicy($name){
+ $PSNativeCommandUseErrorActionPreference=$false
+ & $exe has-policy $name | Out-Null
+ $LASTEXITCODE -eq 0
+}
+if(!$PSBoundParameters.ContainsKey('Policy') -and !$ArchiveFile -and !$ArchiveFlagReveal -and !$ArchiveQQ){
+ $Policy=if($Mode -eq 'four-dark' -and (Test-PrivatePolicy 'v3-native-proof')){'v3-native-proof'}
+ elseif($Mode -eq 'four-dark' -and (Test-PrivatePolicy 'v3-native')){'v3-native'}
+ elseif($hasPrior){'flag-route-belief'}else{'flag-route'}
+}
+$practice=$Policy -in ($privatePolicies+@('flag-route','flag-route-belief'))
 if($practice -and ($ArchiveQQ -or $ArchiveFlagReveal)){throw "$Policy uses the local practice rule profile"}
+if($Policy -in $privatePolicies -and $Mode -ne 'four-dark'){throw "$Policy requires four-dark mode"}
 if($ArchiveQQ -and $Mode -eq 'single-dark'){throw 'ArchiveQQ requires a four-seat mode'}
 if($ArchiveFile){
  if($Mode -ne 'four-dark' -or $ArchiveQQ -or $ArchiveFlagReveal -or $Policy -ne 'random'){throw 'ArchiveFile uses the strict archival profile'}
@@ -15,20 +37,11 @@ if($ArchiveFile){
 }
 $priorArgs=@()
 if($Policy -eq 'flag-route-belief'){
- $priorRoot=$root
- $parent=Split-Path -Parent $root
- if((Split-Path -Leaf $root) -eq 'junqi-mvp' -and (Split-Path -Leaf $parent) -eq 'dist'){
-  $priorRoot=Split-Path -Parent $parent
- }
- $prior=Join-Path $priorRoot 'data\derived\c3-human-layout-prior\marginal.json'
- if(!(Test-Path -LiteralPath $prior -PathType Leaf)){
+ if(!$hasPrior){
   throw "flag-route-belief requires the local C3 opening prior. Missing file: $prior"
  }
  $priorArgs=@($prior)
 }
-$exe=Join-Path $root 'junqi.exe'
-if(!(Test-Path -LiteralPath $exe)){$exe=Join-Path $root 'build\junqi.exe'}
-if(!(Test-Path -LiteralPath $exe)){throw 'Build junqi.exe first with tools/build.ps1'}
 $userRoot=if($RunDirectory){[IO.Path]::GetFullPath($RunDirectory)}else{
  Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'JunqiLab\runs'
 }
@@ -42,11 +55,13 @@ $command=switch($Mode){
  'four-full'{'simulate-full'}
  default{'simulate'}
 }
-$rulesPath=Join-Path $root $(if($practice){'config\ruleset-selfplay.json'}else{'config\ruleset.json'})
+$profile=if($practice){'ruleset-selfplay'}else{'ruleset'}
+if($Direction -eq 'cw' -and !($ArchiveFile -or $ArchiveFlagReveal -or $ArchiveQQ)){$profile+='-cw'}
+$rulesPath=Join-Path $root "config\$profile.json"
 $observationPath=Join-Path $root 'config\observation.json'
 if($practice -or $ArchiveFlagReveal -or $ArchiveQQ){
- $rules=Get-Content -LiteralPath $rulesPath -Raw|ConvertFrom-Json
- $observation=Get-Content -LiteralPath $observationPath -Raw|ConvertFrom-Json
+ $rules=Get-Content -LiteralPath $rulesPath -Raw -Encoding UTF8|ConvertFrom-Json
+ $observation=Get-Content -LiteralPath $observationPath -Raw -Encoding UTF8|ConvertFrom-Json
  $rules.experimental.'marshal_death.reveal_flag'=$true
  $rules.evidence.'marshal_death.reveal_flag'=if($practice){'user_defined_offline_practice'}else{'observed_in_teaonly_qq_archive'}
  $observation.marshal_reveals_flag=$true
@@ -74,7 +89,9 @@ if($ArchiveFile){
  if($LASTEXITCODE -ne 0){throw 'JGS replay validation failed'}
  & $exe export $log (Join-Path $run 'demo.js')
 }else{
- & $exe $command $Seed $log $rulesPath $observationPath $Policy @priorArgs
+ $policyArgs=$priorArgs
+ if($Policy -eq 'v3-native-proof'){$policyArgs=@(Join-Path $root 'config\dp-practice.json')}
+ & $exe $command $Seed $log $rulesPath $observationPath $Policy @policyArgs
  if($LASTEXITCODE -ne 0){throw 'Simulation failed'}
  & $exe export-review $log (Join-Path $run 'demo.js') @priorArgs
 }

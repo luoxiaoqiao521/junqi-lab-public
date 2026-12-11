@@ -6,6 +6,7 @@ ASCII terms match as whole words only (a name inside a longer identifier is not 
 match as substrings. Prints paths and counts only, never the matched terms.
 
 usage: python tools/publish_check.py [--repo PATH] [REF ...]   (default: this repo, all branches and tags)
+       python tools/publish_check.py --allow-private-source [REF ...]   (local self-check only)
        python tools/publish_check.py --refresh-denylist [ARCHIVE_ROOT]  (your own nicknames/accounts go in by hand)
 """
 import collections, os, re, shutil, subprocess, sys, tempfile
@@ -20,6 +21,7 @@ FORBIDDEN_PATHS = re.compile(
     r'^(data|build|dist|third_party|QIPAN|junq|Layout library|新建文件夹|四国军棋电子书教程|四暗系统教程)/'
     r'|\.(jgs|jqr|jqg|jqh|db|sqlite)$'
     r'|(^|/)(\.env|claude-login\.ps1|settings\.local\.json)$', re.I)
+PRIVATE_SOURCE = re.compile(r'^private(?:/|$)', re.I)
 WORD = re.compile(r'[A-Za-z0-9_]')
 
 
@@ -86,6 +88,11 @@ def main():
     args = sys.argv[1:]
     if args[:1] == ['--refresh-denylist']:  # optional second arg: checkout that holds the archives
         return refresh_denylist(Path(args[1]) if len(args) > 1 else ROOT)
+    allow_private = args[:1] == ['--allow-private-source']
+    if allow_private:
+        args = args[1:]
+        if '--repo' in args:
+            raise SystemExit('--allow-private-source is for the local source checkout only')
     repo = ROOT
     if args[:1] == ['--repo']:
         repo, args = Path(args[1]), args[2:]
@@ -99,7 +106,12 @@ def main():
         oid, _, path = line.partition(' ')
         if path:
             objects.setdefault(oid, path)
-    bad_paths = sorted({p for p in objects.values() if FORBIDDEN_PATHS.search(p)})
+    bad_paths = {p for p in objects.values() if FORBIDDEN_PATHS.search(p)}
+    if not allow_private:
+        # Git's blob listing can omit a second path that shares an object ID.
+        changes = git('log', '--full-history', '-m', '--format=', '--name-only', '-z', *refs,
+                      '--', ':(icase)private').decode('utf-8', 'surrogateescape')
+        bad_paths.update(p for p in changes.split('\0') if PRIVATE_SOURCE.search(p))
     terms, hits = denylist(), {}
     if terms:
         with tempfile.TemporaryDirectory(prefix='publish-') as folder:
@@ -119,7 +131,7 @@ def main():
     emails = sorted({e for e in git('log', '--format=%ae%n%ce', *refs).decode().split() if e})
     print(f'scanned blobs={len(objects)} denylist_terms={len(terms)}'
           + ('' if terms else ' (WARNING: no local denylist; only path rules checked)'))
-    for p in bad_paths:
+    for p in sorted(bad_paths):
         print('FORBIDDEN PATH', p)
     for p, n in sorted(hits.items()):
         print(f'DENYLIST HIT {p} matches={n}')

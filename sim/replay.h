@@ -91,7 +91,7 @@ inline StepInfo replay_frame(const Json& frame, const Rules& rules, State& s, St
   expect_value(!history || (!history->terminal && !history->live) || settlement,
                "public evidence requires public settlement details");
   const auto scorer=game_scorer(observation,rules,policy,history,prior);
-  if (candidates) report_candidates(scorer,move);
+  if (candidates && policy.private_kind!=DecisionKind::Private) report_candidates(scorer,move);
   StepInfo info;
   expect_value(apply_checked(s,move,rules,undo,info),"illegal replay move");
   const auto expected=policy.records_decision() ? decision_frame(s,info,decision_record(scorer,move),visibility,settlement,review)

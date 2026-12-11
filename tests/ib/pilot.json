@@ -1,0 +1,10 @@
+{
+  "rules": "config/ruleset-selfplay-cw.json",
+  "repeats": 8,
+  "lanes": 6,
+  "roots": {"first_seed": 82411001, "layouts": 600, "seconds": 365},
+  "whole": {"first_seed": 82421001, "layouts": 160, "seconds": 215},
+  "projection_minutes": {"roots": 30, "whole": 15},
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 82431001
+}

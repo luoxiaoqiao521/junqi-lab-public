@@ -1,0 +1,9 @@
+{
+  "id": "reuse-entry-lint",
+  "baseline": "d61dd7f",
+  "allowed": ["tools/ticket_lint.py", "tests/inv/brief_lint.py"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "complexity_allowance": {"tools_lines": 10},
+  "complexity_reason": "second recurrence of reusing a player or tool without its entry settings: ticket_lint requires them quoted"
+}

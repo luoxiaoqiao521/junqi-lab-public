@@ -1,0 +1,27 @@
+{
+  "id": "mj-handoff-judgment",
+  "baseline": "13ec337",
+  "brief": "docs/TICKET_MJ.md",
+  "allowed": [
+    "docs/DISPATCH_TEMPLATE.md",
+    "docs/REPORTS/mj-handoff-judgment.md",
+    "docs/TICKET_MJ.md",
+    "ops/tasks/mj-handoff-judgment.json",
+    "tests/j2",
+    "tests/mrg",
+    "tools/judgment_pairs.py",
+    "tools/merge_ticket.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "tools_files": 1,
+    "tools_lines": 150
+  },
+  "complexity_reason": "artifact merge per file; transition-table judgment"
+}

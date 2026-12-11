@@ -1,0 +1,36 @@
+{
+  "id": "pd-practice-proof",
+  "baseline": "540f891",
+  "brief": "docs/TICKET_PD.md",
+  "brief_format": 2,
+  "allowed": [
+    "README.md",
+    "config/dp-practice.json",
+    "docs/REPORTS/pd-practice-proof.md",
+    "docs/TICKET_PD.md",
+    "ops/tasks/pd-practice-proof.json",
+    "sim/dark_proof.h",
+    "sim/main.cpp",
+    "start-mvp.ps1",
+    "tests/cw2/check_launcher.py",
+    "tests/verify/cw2-default-entries.py",
+    "tests/verify/pd-practice-proof.py",
+    "tools/check_engineering.py",
+    "tools/package.ps1",
+    "web/app.js"
+  ],
+  "promotion_allowed": true,
+  "promotion_audit": "docs/REPORTS/pd-promotion-audit.md",
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 20,
+    "tools_lines": 20
+  },
+  "complexity_reason": "practice default switch and launcher fallback order"
+}

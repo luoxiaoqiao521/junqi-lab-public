@@ -1,0 +1,48 @@
+{
+  "id": "v3n-native-port",
+  "baseline": "fbac96d",
+  "brief": "docs/TICKET_V3N.md",
+  "brief_format": 2,
+  "allowed": [
+    "README.md",
+    "docs/REPORTS/v3n-native-port.md",
+    "docs/TICKET_V3N.md",
+    "ops/tasks/v3n-native-port.json",
+    "private/v3_native",
+    "sim/decision.h",
+    "sim/main.cpp",
+    "sim/private_player.h",
+    "sim/private_player_stub.cpp",
+    "sim/private_session.h",
+    "sim/replay.h",
+    "start-mvp.ps1",
+    "tests/cw2/check_launcher.py",
+    "tests/pub",
+    "tests/v3n",
+    "tests/verify/v3n-native-port.py",
+    "tools/build_targets",
+    "tools/check_engineering.py",
+    "tools/fast_check.py",
+    "tools/publish_check.py",
+    "tools/publish_export.py",
+    "web/app.js"
+  ],
+  "promotion_allowed": true,
+  "promotion_audit": "docs/REPORTS/v3n-promotion-audit.md",
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json",
+    "tools/qq_shim/inject.cpp",
+    "tools/qq_shim/shim.cpp"
+  ],
+  "complexity_allowance": {
+    "product_lines": 160,
+    "tools_lines": 160,
+    "tools_files": 2,
+    "policy_names": 1
+  },
+  "complexity_reason": "public seam and stub for a private native player; build, export and check support; one policy name"
+}

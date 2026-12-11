@@ -1,0 +1,16 @@
+{
+  "id": "failure-retro",
+  "baseline": "73f597a",
+  "allowed": [
+    "docs/DISPATCH_TEMPLATE.md",
+    "tests/inv/receipt_lint.py",
+    "tests/inv/verify.py",
+    "tools/agent_lint.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": false,
+  "complexity_allowance": {
+    "tools_lines": 20
+  },
+  "complexity_reason": "user requirement 2026-12-11: failed receipts must carry a three-part retrospective; agent_lint check"
+}

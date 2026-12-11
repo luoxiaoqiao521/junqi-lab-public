@@ -1,0 +1,33 @@
+{
+  "id": "rt-rollout-teacher",
+  "baseline": "5cfcbb0",
+  "brief": "docs/TICKET_RT.md",
+  "allowed": [
+    "config/rt-rollout-teacher.json",
+    "docs/REPORTS/rt-rollout-teacher.md",
+    "docs/TICKET_RT.md",
+    "ops/tasks/rt-rollout-teacher.json",
+    "sim/decision.h",
+    "sim/rollout_teacher.h",
+    "tests/inv",
+    "tests/rt",
+    "tests/verify/rt-rollout-teacher.py",
+    "tools/build_targets/rt_rollout_teacher.target"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json",
+    "tools/qq_shim/inject.cpp",
+    "tools/qq_shim/shim.cpp"
+  ],
+  "complexity_allowance": {
+    "product_lines": 300,
+    "policy_names": 1
+  },
+  "complexity_reason": "optional four-dark rollout teacher with successive halving and held-out paired switching bound",
+  "brief_format": 2
+}

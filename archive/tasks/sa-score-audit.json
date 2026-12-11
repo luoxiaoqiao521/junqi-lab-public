@@ -1,0 +1,13 @@
+{
+  "id": "sa-score-audit",
+  "baseline": "cbcf511",
+  "brief": "docs/TICKET_SA.md",
+  "brief_format": 2,
+  "allowed": ["config/sa-score-audit.json", "docs/REPORTS/sa-score-audit.md", "docs/TICKET_SA.md", "ops/tasks/sa-score-audit.json", "private/v3_native", "sim/private_session.h", "tests/sa", "tests/verify/sa-score-audit.py", "tools/score_audit.py"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"product_lines": 30, "tools_lines": 200, "tools_files": 1},
+  "complexity_reason": "optional score-component recording in the private port and the audit tool; choices unchanged"
+}

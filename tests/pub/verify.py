@@ -70,6 +70,24 @@ class ExportTest(unittest.TestCase):
         self.assertIn('4 unclassified book or tutorial paths', result.stderr)
         self.assertFalse(self.out.exists())
 
+    def test_private_source_is_rejected_by_guard_and_absent_from_export(self):
+        private = 'private/v3_native/player.cpp'
+        self.commit_files(('README.md', private))
+        guard = [sys.executable, str(self.source / 'tools/publish_check.py')]
+        strict = subprocess.run(guard, cwd=self.source, capture_output=True, text=True)
+        self.assertNotEqual(strict.returncode, 0)
+        self.assertIn(f'FORBIDDEN PATH {private}', strict.stdout)
+        local = subprocess.run([*guard, '--allow-private-source'], cwd=self.source, capture_output=True, text=True)
+        self.assertEqual(local.returncode, 0, local.stderr)
+        explicit = subprocess.run([*guard, '--allow-private-source', '--repo', str(self.source)],
+                                  cwd=self.source, capture_output=True, text=True)
+        self.assertNotEqual(explicit.returncode, 0)
+        result = self.export()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('PUBLISH CHECK PASS', result.stdout)
+        self.assertFalse((self.out / 'private').exists())
+        self.assertEqual(self.git(self.out, 'ls-tree', '-r', '--name-only', 'HEAD').splitlines(), ['README.md'])
+
 
 if __name__ == '__main__':
     unittest.main()

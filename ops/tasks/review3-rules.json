@@ -1,0 +1,7 @@
+{
+  "id": "review3-rules",
+  "baseline": "794ecdd",
+  "allowed": ["ops/constraints.json", "ops/tasks/review3-rules.json"],
+  "promotion_allowed": false,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json", "docs/TICKET_TR.md"]
+}

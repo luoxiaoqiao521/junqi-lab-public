@@ -1,0 +1,9 @@
+{
+  "id": "pilot-stop-lint",
+  "baseline": "e1173a3",
+  "allowed": ["tools/ticket_lint.py", "tests/inv/brief_lint.py"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "complexity_allowance": {"tools_lines": 5},
+  "complexity_reason": "second recurrence of formal runs on underpowered pilots: ticket_lint requires a pilot prediction and a stop"
+}
