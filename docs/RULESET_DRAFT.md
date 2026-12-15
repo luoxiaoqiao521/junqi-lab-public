@@ -1,14 +1,16 @@
 # 规则草案与实现状态
 
-现役实验值以 `config/ruleset.json` 为准；来源和目标验证状态以 [规则证据库](REPORTS/qq_pc_rule_evidence.md) 为准，不再在此维护重复参数表。
+现役实验规则为第 2 版，通用档见 [ruleset-cw-v2.json](../config/ruleset-cw-v2.json)，自对弈档见 [ruleset-selfplay-cw-v2.json](../config/ruleset-selfplay-cw-v2.json)。两档保留各自的无着处置。佐证与待验项见[规则证据库](REPORTS/qq_pc_rule_evidence.md)。
+
+`start-mvp.ps1` 的顺时针四暗、双明、全明和单挑暗棋默认使用第 2 版。练习棋手使用自对弈档，普通模拟使用通用档，均从 `observation-reveal.json` 派生本局观察。练习梯生成题目时，第 1 关默认使用通用档，第 2 关默认使用自对弈档。显式指定的规则档和自定义题目仍按指定配置运行。
+
+逆时针、归档导入与归档模拟沿用原有配置和处理方式。冻结对照 `tools/arena_runner.py`、历史实验及复算保留第 1 版，包括 `ruleset-cw.json`、`ruleset-selfplay-cw.json` 和早期 `ruleset.json` 等原档。
 
 - 目标是QQ电脑端四人四暗；具体build/房间选项未知。用户指定盟友不可见属于产品选择，不等于完成QQ实测。
 - ruleset已标 `runnable:true`，表示有实验取值；不是完整对局通过。上一版“配置尚不可用于模拟”的说法过时。
-- `core/` 已有规则、拓扑、布局和状态实现；只取得局部编译与冒烟证据，见 REPORTS/TAKEOVER-P1-01.md。
-- `observation.json` 的 `public_reveal_rules=null` 未闭合，而规则文件已有碰撞result_only和司令死亡揭示开关。P1-03前要统一可执行观察契约，并拒绝冲突/缺失值；不能假装当前已有观察引擎。
+- 第 2 版四暗配合已有的 `config/observation-reveal.json` 使用。盟友身份不可见，碰撞只报告结果，司令阵亡后该席军旗对所有座位可见。第 1 版不亮旗档仍配 `config/observation.json`。
 - 铁路及部署目前部分固定在核心，尚未实现任意规则集。用固定拓扑版本表达已支持的配置，不为所有想象的变体增加开关；未支持取值明确拒绝。
-- 司令亮旗当前false，其他平台资料支持true；保留差异，经过版本化与回归后再变更。
-- 无进展计数的capture含义见证据库；总步数保护是截断，不是和棋。
+- 用户于 2026-12-12 裁定司令阵亡亮旗，连续 71 手无碰撞判和。从零计走棋动作，碰撞清零，归档控制事件不计手。第 1 版对应值为不亮旗、70 手。总手数上限仍按截断处理。
 - QQ兼容性保持未验证；外部规则/文章不升级为目标版本实证。
 
 ## P0-02补验收

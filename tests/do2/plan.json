@@ -1,0 +1,21 @@
+{
+  "schema": "DO2-B-1",
+  "settings": "tests/do1/plan.json",
+  "archive_file": "config/ruleset-cw-v2.json",
+  "trigger_seed": 73200001,
+  "trigger_games": 300,
+  "probe_seed": 73201001,
+  "probe_reserve": 50,
+  "probe_positions": 200,
+  "probe_stride": 8,
+  "probe_per_deal": 10,
+  "isolation_seed": 73202001,
+  "pilot_seed": 73203001,
+  "pilot_deals": 20,
+  "screen_cap": 150,
+  "ablation_seed": 73204001,
+  "ablation_cap": 100,
+  "nodes": 65536,
+  "max_ms": 2000,
+  "workers": 5
+}

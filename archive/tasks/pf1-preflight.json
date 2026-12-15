@@ -1,0 +1,30 @@
+{
+  "id": "pf1-preflight",
+  "baseline": "0dcc21c",
+  "brief": "docs/TICKET_PF1.md",
+  "brief_format": 2,
+  "allowed": [
+    "docs/DISPATCH_TEMPLATE.md",
+    "docs/REPORTS/pf1-preflight.md",
+    "docs/TICKET_PF1.md",
+    "ops/tasks/pf1-preflight.json",
+    "ops/worktree-assets.json",
+    "tests/inv/brief_lint.py",
+    "tests/verify/pf1-preflight.py",
+    "tools/ticket_lint.py",
+    "tools/worktree_assets.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": false,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 0,
+    "tools_lines": 220
+  },
+  "complexity_reason": "three machine-checked brief line formats, an asset-path check and a data-driven asset allow-list"
+}

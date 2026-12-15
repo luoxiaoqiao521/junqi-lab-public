@@ -1,0 +1,273 @@
+{
+  "n": 26,
+  "lo": 92,
+  "hi": 92,
+  "llr": [
+    3.068088232544244,
+    3.068088232544244
+  ],
+  "verdict": "accept",
+  "cap": 150,
+  "wdl": [
+    46,
+    0,
+    6,
+    0
+  ],
+  "score": [
+    0.8846153846153846,
+    0.8846153846153846
+  ],
+  "elo": [
+    353.8426325191721,
+    353.8426325191721
+  ],
+  "transitions": {
+    "win->win": 20,
+    "win->loss": 3,
+    "loss->win": 3
+  },
+  "first": {
+    "first->win": 23,
+    "second->win": 23,
+    "second->loss": 3,
+    "first->loss": 3
+  },
+  "first_flag": {
+    "1->win": 42,
+    "0->win": 4,
+    "0->loss": 4,
+    "1->loss": 2
+  },
+  "mean_plies": 131.44230769230768,
+  "max_plies": 389,
+  "beyond140": 16,
+  "stats": {
+    "depth2": 3676,
+    "nodes": 40277192,
+    "extensions": 6797570,
+    "proof_calls": 2361,
+    "proof_moves": 12,
+    "d1": {
+      "n": 3676,
+      "avg_ms": 143.2611468171926,
+      "max_ms": 900.7491
+    },
+    "gate": {
+      "n": 3159,
+      "avg_ms": 15.982087780943337,
+      "max_ms": 571.3987
+    },
+    "max_nodes": 58906,
+    "mean_nodes": 10956.798694232863,
+    "partner_turns": 3940976,
+    "partner_children": 13406772,
+    "partner_active": 3203
+  },
+  "contacts": [
+    1318,
+    1173
+  ],
+  "flags_lost": [
+    23,
+    88
+  ],
+  "reveals": [
+    74,
+    67
+  ],
+  "retirements": [
+    0,
+    8
+  ],
+  "header": {
+    "schema": "DO2-screen-1",
+    "source": "98c93474978e5797294ed8f1f6968e9f5fb0d4e680ac5f980a99f3e180927e3d",
+    "pilot_source": "e3de8d18490d2caeff2457aaa4dbf7bed6773fc62f64e2af3129a9dc6f49852a",
+    "prefix": "5d4320a2601068c98aaab475ec0c8e5be8de2a5e34a8f84882d71c7bc6f3eebb",
+    "driver": "c2d7d031a7b92b30eacea33a3831efa2f865f267e370b967bdde3088061b4d60",
+    "metadata": {
+      "isolation": 16,
+      "rules": "16911164571526809060",
+      "observation": "4760402718683205977",
+      "prior": "378460541336134822",
+      "training": 371,
+      "purged": 1244,
+      "families": 1224,
+      "uniform": 0
+    },
+    "seed": 73203001,
+    "dealer": "v5::deal",
+    "nodes": 65536,
+    "elo": [
+      0,
+      60
+    ],
+    "alpha": 0.05,
+    "beta": 0.05,
+    "unit": "deal",
+    "cap": 150
+  },
+  "ledger": "eb9727d5a95331585f7bfd3cacbae46e5a7328eca3a95713a770c2951f583a20",
+  "pairs": [
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "loss"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "loss"
+    ],
+    [
+      "win",
+      "loss"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "loss",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "loss",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "loss",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ],
+    [
+      "win",
+      "win"
+    ]
+  ],
+  "nonwins": [
+    {
+      "deal": 10,
+      "seed": 73203010,
+      "team": 1,
+      "ply": 152,
+      "outcome": "loss",
+      "end_reason": 1
+    },
+    {
+      "deal": 12,
+      "seed": 73203012,
+      "team": 1,
+      "ply": 389,
+      "outcome": "loss",
+      "end_reason": 1
+    },
+    {
+      "deal": 13,
+      "seed": 73203013,
+      "team": 1,
+      "ply": 186,
+      "outcome": "loss",
+      "end_reason": 1
+    },
+    {
+      "deal": 16,
+      "seed": 73203016,
+      "team": 0,
+      "ply": 77,
+      "outcome": "loss",
+      "end_reason": 1
+    },
+    {
+      "deal": 18,
+      "seed": 73203018,
+      "team": 0,
+      "ply": 158,
+      "outcome": "loss",
+      "end_reason": 1
+    },
+    {
+      "deal": 23,
+      "seed": 73203023,
+      "team": 0,
+      "ply": 156,
+      "outcome": "loss",
+      "end_reason": 1
+    }
+  ],
+  "previous": [
+    2.91023240468303,
+    2.91023240468303
+  ],
+  "ablation": "skipped_stage_1"
+}

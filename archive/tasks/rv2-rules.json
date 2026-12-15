@@ -1,0 +1,13 @@
+{
+  "id": "rv2-rules",
+  "baseline": "491f8e6",
+  "brief": "docs/TICKET_RV2.md",
+  "brief_format": 2,
+  "allowed": ["config/ruleset-cw-v2.json", "config/ruleset-selfplay-cw-v2.json", "docs/DIFFS.md", "docs/REPORTS/qq_pc_rule_evidence.md", "docs/REPORTS/rv2-rules.md", "docs/RULESET_DRAFT.md", "docs/TICKET_RV2.md", "ops/tasks/rv2-rules.json", "tests/rv2", "tests/verify/rv2-rules.py", "tools/build_targets/rv2_audit.target"],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"product_lines": 0, "tools_files": 1, "tools_lines": 1},
+  "complexity_reason": "rule-set version 2 config files and a record-replay audit under tests/; one native build target line"
+}

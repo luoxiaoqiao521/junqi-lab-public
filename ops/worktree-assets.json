@@ -1,4 +1,7 @@
 {
+  "allowed_prefixes": ["build/private", "data/derived/c3-human-layout-prior", "data/derived/layout-lib"],
+  "data/derived/layout-lib/layouts.txt": "cbe65b2796a5d9ca8ebf63333046b7e6c3468cc404f192a48be7886c79265346",
+  "data/derived/layout-lib/manifest.json": "32d97f055d5dc1366a5b89258eba79da648890fbf6e1d70f8200d14e0939e272",
   "build/private/grandmaster_v3.py": "3a6bf2501f8f0021affb2b008440924b65286c506c6c3d1c69b8504a39599aad",
   "data/derived/c3-human-layout-prior/book.bin": "d6b40cf4d5193ae14cb13fd738491eb2452c6769f905a741bed066edd94c86c2",
   "data/derived/c3-human-layout-prior/calibration.json": "e619b54b6b40d1b00ae656bd744d47249ee555a0c95c357a705f019906dbb6f2",

@@ -1,0 +1,32 @@
+{
+  "id": "rv2b-defaults",
+  "baseline": "ffb5fb7",
+  "brief": "docs/TICKET_RV2B.md",
+  "brief_format": 2,
+  "allowed": [
+    "docs/REPORTS/rv2b-defaults.md",
+    "docs/RULESET_DRAFT.md",
+    "docs/TICKET_RV2B.md",
+    "ops/tasks/rv2b-defaults.json",
+    "sim/ladder.h",
+    "start-mvp.ps1",
+    "tests/cw2/check_launcher.py",
+    "tests/verify/cw2-default-entries.py",
+    "tests/verify/rv2b-defaults.py",
+    "tools/check_engineering.py",
+    "tools/package.ps1"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 5,
+    "tools_lines": 10
+  },
+  "complexity_reason": "default rule-file paths move to version 2"
+}

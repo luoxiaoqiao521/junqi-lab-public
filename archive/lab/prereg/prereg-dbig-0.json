@@ -1,0 +1,14 @@
+{
+ "candidate": "double-open HV1 with forecast cap 4000 and depth 10 (scratch build/scratch_voi, env OPT_CAP=4000 OPT_DEPTH=10)",
+ "exe": "987bef1655b64ee278887fb9a283c57ca01d861ce8531e694dfdc8fdda0f1c5f",
+ "env": {
+  "OPT_CAP": "4000",
+  "OPT_DEPTH": "10"
+ },
+ "test": "tests/hv2/match.py test: split 2, deals 3200.., cap 200 deals, GSPRT elo0=0 elo1=+60 alpha=beta=0.05, looks every 8; opponent frozen HV1",
+ "evidence_before": {
+  "screen": "dev deals 132-181: 57.0% (100 games, old CPU, 2.0x time)"
+ },
+ "hardware": "Ryzen 9 5950X, 10 match workers (match.py)",
+ "written_utc": "2026-12-15T06:59:55+00:00"
+}

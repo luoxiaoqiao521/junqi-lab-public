@@ -1,0 +1,26 @@
+{
+  "id": "hv3-root-belief",
+  "baseline": "702e011",
+  "brief": "docs/TICKET_HV3.md",
+  "brief_format": 2,
+  "allowed": [
+    "docs/REPORTS/hv3.md",
+    "docs/TICKET_HV3.md",
+    "ops/tasks/hv3-root-belief.json",
+    "tests/hv3",
+    "tests/verify/hv3-root-belief.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json",
+    "tests/scratch_voi/"
+  ],
+  "complexity_allowance": {
+    "product_lines": 0
+  },
+  "complexity_reason": "experiment under tests/hv3; no product code"
+}

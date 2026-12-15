@@ -1,0 +1,50 @@
+{
+  "schema": "HV2-1",
+  "frozen_utc": "2026-12-14T06:45:39Z",
+  "arena_exe": "56ce9693ab8926e71223ba02909f840d92cd6ab2a158ff85a0fd32ff5ccb6d92",
+  "sources": {
+    "tests\\hv2\\features.h": "3f9fada9d42f59fa0ae0b2ac8a78e8663b8455fdb581d0f499d71d394c0e02e2",
+    "tests\\hv2\\frozen_parts.h": "8b32d93f0bc7e24c93126b879bcd6ff82f587ca4bc06b1200764ae2d0d67a4de",
+    "tests\\hv2\\player.h": "563b07ad8b286bf9102115e3c167af522b36ed34cbbc62238ba35d1942f620af",
+    "tests\\hv2\\record.h": "142df42a0174792ba50396f46c08a47cda55fed5868850cc2d4aba32ef36f00f",
+    "tests\\hv2\\search.h": "5d88ac37a2a704d002063da873cb30d71d1d28e1ced6464c2b384d4fd9117443",
+    "tests\\hv2\\value.h": "42307738c7bb2dd3144a11e05b66aea0880b6f94d7497c1ba6d8c2e482a59c15",
+    "tests/hv2/arena.cpp": "f098a3f0b0f35909b313285a0815b229fb62c93e1e9463e1c904056620c03861",
+    "tests/hv2/match.py": "37754ec0c6de811af7325d8f7b30879840c9840b436ae5163405b9328fc14bd4"
+  },
+  "test": {
+    "split": 2,
+    "begin": 2000,
+    "cap": 200,
+    "looks": 8,
+    "elo0": 0,
+    "elo1": 60,
+    "alpha": 0.05,
+    "beta": 0.05
+  },
+  "double_open": {
+    "model": "v1-0-gbdt",
+    "model_sha256": "f5f684236d15a3e28b5034dd417ec107ad6d91bc3d2dc74b9184f336c39719bc",
+    "model_fnv": "8822806070878741848",
+    "k_centi": 1995,
+    "lambda_cal": 39.904,
+    "dev": {
+      "1995": 0.5625,
+      "3990": 0.4961,
+      "5986": 0.5078
+    }
+  },
+  "four_dark": {
+    "model": "v1-1-gbdt",
+    "model_sha256": "dcaed02a223b7b028836128448260f0c501c595b3984972b52330236489bf8e0",
+    "model_fnv": "4661974933284045632",
+    "k_centi": 3022,
+    "lambda_cal": 60.443,
+    "dev": {
+      "3022": 0.5234,
+      "6044": 0.4648,
+      "9066": 0.5
+    },
+    "frozen_utc": "2026-12-14T07:04:00Z"
+  }
+}

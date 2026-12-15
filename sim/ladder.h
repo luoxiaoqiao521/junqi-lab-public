@@ -249,7 +249,7 @@ inline int run(int argc,char** argv) {
   expect_value(level=="1" || level=="2",usage);
   const bool second=level=="2";
   const auto path=custom ? doc.at("rules").str() : opts.count("--rules") ? opts.at("--rules") :
-                  second ? "config/ruleset-selfplay-cw.json" : "config/ruleset-cw.json";
+                  second ? "config/ruleset-selfplay-cw-v2.json" : "config/ruleset-cw-v2.json";
   const std::string name=opts.count("--policy") ? opts.at("--policy") : doc.object.count("policy") ? doc.at("policy").str() : "flag-route";
   const auto policy=simulation_policy(name=="heuristic-3" ? "heuristic-3-all" : name);
   const auto prior=load_opening_prior(opts.count("--prior") ? opts.at("--prior") : nullptr);

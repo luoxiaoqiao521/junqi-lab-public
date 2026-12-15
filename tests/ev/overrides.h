@@ -12,27 +12,6 @@ std::optional<Move> full_proof_move(const State&,const Rules&);
 namespace ev {
 using namespace jq;
 
-// IB's pending arrival and the last legal bomb in move generation order.
-struct Arrival {
-  int target=-1, owner=-1, ply=-1;
-
-  int reply(const Observation& view) {
-    if (target<0) return -1;
-    if (view.ply<=ply+2 && view.team(view.turn)!=view.team(Board::get().node(target).seat)) return -1;
-    const int node=std::exchange(target,-1);
-    return view.seat_at(node)==owner && view.team(view.turn)==view.team(Board::get().node(node).seat) ? node : -1;
-  }
-
-  void observe(const StepInfo& event,const Observation& view) {
-    if (target>=0) return;
-    const int node=event.move.to;
-    const auto& square=Board::get().node(node);
-    if (square.seat>=0 && view.team(square.seat)!=view.team(event.seat) && square.r>=4 &&
-        view.seat_at(node)==event.seat && view.rank_at(node)>=Division)
-      *this={node,event.seat,view.ply};
-  }
-};
-
 struct Decision {
   const Observation& view;
   const Rules& rules;
@@ -82,13 +61,4 @@ inline std::optional<Move> select(const Arm& arm,const Decision& d) {
   return {};
 }
 
-inline std::optional<Move> first_bomb(const Observation& view,int target) {
-  if (target<0) return {};
-  std::vector<Move> legal;
-  gen_moves(view,view.turn,legal);
-  std::optional<Move> bomb;
-  for (auto move:legal)
-    if (move.to==target && view.rank_at(move.from)==Bomb) bomb=move;
-  return bomb;
-}
 }

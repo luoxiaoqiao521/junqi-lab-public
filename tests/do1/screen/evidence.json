@@ -1,0 +1,439 @@
+{
+  "B": {
+    "n": 26,
+    "lo": 92,
+    "hi": 92,
+    "llr": [
+      3.068088232544244,
+      3.068088232544244
+    ],
+    "verdict": "accept",
+    "cap": 200,
+    "wdl": [
+      46,
+      0,
+      6,
+      0
+    ],
+    "score": [
+      0.8846153846153846,
+      0.8846153846153846
+    ],
+    "elo": [
+      353.8426325191721,
+      353.8426325191721
+    ],
+    "transitions": {
+      "win->win": 20,
+      "loss->win": 3,
+      "win->loss": 3
+    },
+    "first": {
+      "second->win": 22,
+      "first->win": 24,
+      "second->loss": 4,
+      "first->loss": 2
+    },
+    "first_flag": {
+      "1->win": 40,
+      "-1->win": 2,
+      "0->win": 4,
+      "0->loss": 5,
+      "1->loss": 1
+    },
+    "mean_plies": 148.57692307692307,
+    "max_plies": 696,
+    "beyond140": 19,
+    "stats": {
+      "depth2": 4517,
+      "nodes": 32977995,
+      "extensions": 2614839,
+      "proof_calls": 2447,
+      "proof_moves": 8,
+      "d1": {
+        "n": 4517,
+        "avg_ms": 72.91121910560106,
+        "max_ms": 442.7591
+      },
+      "gate": {
+        "n": 3209,
+        "avg_ms": 12.409349797444685,
+        "max_ms": 312.8809
+      },
+      "max_nodes": 41801,
+      "mean_nodes": 7300.862297985389
+    },
+    "contacts": [
+      1349,
+      1212
+    ],
+    "flags_lost": [
+      19,
+      84
+    ],
+    "reveals": [
+      74,
+      71
+    ],
+    "retirements": [
+      1,
+      11
+    ],
+    "header": {
+      "schema": "DO1-S-1",
+      "hashes": {
+        "source": "0e0e353ed7929f2d4e7ca6a3182899759014bd0e4fa9479c2eb5604485a2f7b9",
+        "plan": "2dae2fe634dc75ae8346618f4026dae56a4763256f00f72d869cedd982437d96",
+        "library": "cbe65b2796a5d9ca8ebf63333046b7e6c3468cc404f192a48be7886c79265346",
+        "rule_file": "fb50a3d23a4c35526e708009118fadb07f8b0f3a4d40b01853e6313f49698399",
+        "observation_file": "e3f3020a745280bf7f630329c40ef24cb1f5861dea15ae56c311b0b5c917eab0",
+        "proof_file": "977d2b513395ccc92510a7928fe6e03db214b1f0d9ebd8dc2857080b954142c7",
+        "value_file": "db56490fed68524bb2c214f83d3a50ea4f1e20ab5e79d42f4a0e38b7602edfbc"
+      },
+      "nodes": 65536,
+      "rule": "16911164571526809060",
+      "observation": "9610815564032377144",
+      "prior": "12098732333837744957",
+      "elo": [
+        0,
+        60
+      ],
+      "alpha": 0.05,
+      "beta": 0.05,
+      "unit": "deal",
+      "arm": "B",
+      "opponent": "gate",
+      "cap": 200,
+      "seed": 73130001,
+      "prefix": "988f7ed11cc39805a7f791d51ea2f5a27acea431c39d52306efa6e2fc05f320f",
+      "driver": "21b5cf3a763b225b2040949d4a54e36d5aa18a7fe52ae6f8fc6bd9b923728633"
+    },
+    "ledger": "e75d54d248de3941d94ba7b9a02d27c5e2a115835e2db0e2c0cec5cff1e5daf8",
+    "native": {
+      "isolation": 16,
+      "rules": "16911164571526809060",
+      "observation": "9610815564032377144",
+      "prior": "12098732333837744957",
+      "budget": 65536
+    },
+    "previous_llr": [
+      2.91023240468303,
+      2.91023240468303
+    ],
+    "max_previous_low": 2.91023240468303,
+    "min_previous_high": 0.157855827861214,
+    "executables": [
+      "c32532c92ed1c7f705776252312cb2b04588b0a87032ffab7a4234066d92610d"
+    ]
+  },
+  "L": {
+    "n": 24,
+    "lo": 87,
+    "hi": 87,
+    "llr": [
+      3.011417399783645,
+      3.011417399783645
+    ],
+    "verdict": "accept",
+    "cap": 200,
+    "wdl": [
+      42,
+      3,
+      3,
+      0
+    ],
+    "score": [
+      0.90625,
+      0.90625
+    ],
+    "elo": [
+      394.1106972717174,
+      394.1106972717174
+    ],
+    "transitions": {
+      "win->win": 18,
+      "loss->win": 2,
+      "win->draw": 3,
+      "win->loss": 1
+    },
+    "first": {
+      "first->win": 22,
+      "second->win": 20,
+      "second->loss": 2,
+      "second->draw": 2,
+      "first->loss": 1,
+      "first->draw": 1
+    },
+    "first_flag": {
+      "1->win": 39,
+      "0->win": 3,
+      "0->loss": 2,
+      "1->draw": 3,
+      "1->loss": 1
+    },
+    "mean_plies": 125.125,
+    "max_plies": 421,
+    "beyond140": 11,
+    "stats": {
+      "depth2": 3211,
+      "nodes": 25501056,
+      "extensions": 1460013,
+      "proof_calls": 2009,
+      "proof_moves": 6,
+      "d1": {
+        "n": 3211,
+        "avg_ms": 110.5477039862971,
+        "max_ms": 729.2629
+      },
+      "gate": {
+        "n": 2795,
+        "avg_ms": 16.647274490161003,
+        "max_ms": 492.8721
+      },
+      "max_nodes": 44216,
+      "mean_nodes": 7941.780130800374
+    },
+    "contacts": [
+      1334,
+      1003
+    ],
+    "flags_lost": [
+      15,
+      85
+    ],
+    "reveals": [
+      69,
+      65
+    ],
+    "retirements": [
+      3,
+      3
+    ],
+    "header": {
+      "schema": "DO1-S-1",
+      "hashes": {
+        "source": "0e0e353ed7929f2d4e7ca6a3182899759014bd0e4fa9479c2eb5604485a2f7b9",
+        "plan": "2dae2fe634dc75ae8346618f4026dae56a4763256f00f72d869cedd982437d96",
+        "library": "cbe65b2796a5d9ca8ebf63333046b7e6c3468cc404f192a48be7886c79265346",
+        "rule_file": "fb50a3d23a4c35526e708009118fadb07f8b0f3a4d40b01853e6313f49698399",
+        "observation_file": "e3f3020a745280bf7f630329c40ef24cb1f5861dea15ae56c311b0b5c917eab0",
+        "proof_file": "977d2b513395ccc92510a7928fe6e03db214b1f0d9ebd8dc2857080b954142c7",
+        "value_file": "db56490fed68524bb2c214f83d3a50ea4f1e20ab5e79d42f4a0e38b7602edfbc"
+      },
+      "nodes": 65536,
+      "rule": "16911164571526809060",
+      "observation": "9610815564032377144",
+      "prior": "12098732333837744957",
+      "elo": [
+        0,
+        60
+      ],
+      "alpha": 0.05,
+      "beta": 0.05,
+      "unit": "deal",
+      "arm": "L",
+      "opponent": "gate",
+      "cap": 200,
+      "seed": 73140001,
+      "packages": {
+        "prior_sha256": "8bde43ca1c9d961d681b11a1e89a1806bf24f5db69caf55b5967d7045eac75d6",
+        "package_code": "cca71854e48495fcfdb377f21010bcd231a94e1ad65316dd0c4e2e6c6054187e",
+        "B": "f02212be87a81c883672f5cb3b242056d111be5d70322473f8fb55b9abf6edf9",
+        "L": "1a9a8ceec6ff952a2d644eb0e3e46bf36beb3e64092350fbd3dd9b7b8b2172ec",
+        "weights": "f15b14626fe08d0623fe50f47618a48cd7480facc7a9e7c764701638b358299b"
+      },
+      "driver": "9d32ed791fb32317a209aabe45fa91302afbfce69824da766dce3e71e3eefe74"
+    },
+    "ledger": "d9f526fd4997f4c31a869c892f5face6fd8b0b376b281e0fd31e6ca4873ca367",
+    "native": {
+      "isolation": 16,
+      "rules": "16911164571526809060",
+      "observation": "9610815564032377144",
+      "prior": "12098732333837744957",
+      "budget": 65536,
+      "B_parity": 16,
+      "changed_values": 8,
+      "alpha": 0.546738140203876
+    },
+    "previous_llr": [
+      2.853561571922431,
+      2.853561571922431
+    ],
+    "max_previous_low": 2.853561571922431,
+    "min_previous_high": 0.14301777374787458,
+    "executables": [
+      "8b61ef38d140fc9d4e738139ad1219c6c90148ce2d1df980593d1a6eeb518df8"
+    ],
+    "active": [
+      3076,
+      0
+    ],
+    "queries": [
+      16992,
+      0
+    ]
+  },
+  "BL": {
+    "n": 150,
+    "lo": 326,
+    "hi": 328,
+    "llr": [
+      0.019312348668282908,
+      0.19200623064283562
+    ],
+    "verdict": "undecided",
+    "cap": 150,
+    "wdl": [
+      156,
+      14,
+      129,
+      1
+    ],
+    "score": [
+      0.5433333333333333,
+      0.5466666666666666
+    ],
+    "elo": [
+      30.186814899020415,
+      32.52197587099214
+    ],
+    "transitions": {
+      "draw->loss": 3,
+      "win->win": 31,
+      "loss->win": 41,
+      "win->loss": 45,
+      "loss->loss": 18,
+      "win->draw": 5,
+      "loss->draw": 4,
+      "draw->win": 2,
+      "win->truncated": 1
+    },
+    "first": {
+      "second->draw": 6,
+      "first->loss": 68,
+      "first->win": 74,
+      "second->win": 82,
+      "second->loss": 61,
+      "first->draw": 8,
+      "second->truncated": 1
+    },
+    "first_flag": {
+      "1->draw": 6,
+      "0->loss": 112,
+      "1->win": 140,
+      "0->win": 14,
+      "1->loss": 16,
+      "0->draw": 6,
+      "-1->draw": 2,
+      "-1->win": 2,
+      "-1->loss": 1,
+      "-1->truncated": 1
+    },
+    "mean_plies": 114.33666666666667,
+    "max_plies": 463,
+    "beyond140": 41,
+    "stats": {
+      "depth2": 17683,
+      "nodes": 132014819,
+      "extensions": 5954664,
+      "proof_calls": 0,
+      "proof_moves": 0,
+      "d1": {
+        "n": 17683,
+        "avg_ms": 105.12467030481253,
+        "max_ms": 970.1718
+      },
+      "gate": {
+        "n": 16618,
+        "avg_ms": 108.44846316042846,
+        "max_ms": 824.4152
+      },
+      "max_nodes": 63270,
+      "mean_nodes": 7465.634733925239,
+      "L": {
+        "depth2": 16618,
+        "nodes": 119159221,
+        "max_nodes": 56184
+      }
+    },
+    "contacts": [
+      6992,
+      8827
+    ],
+    "flags_lost": [
+      276,
+      311
+    ],
+    "reveals": [
+      519,
+      525
+    ],
+    "retirements": [
+      37,
+      50
+    ],
+    "header": {
+      "schema": "DO1-S-1",
+      "hashes": {
+        "source": "0e0e353ed7929f2d4e7ca6a3182899759014bd0e4fa9479c2eb5604485a2f7b9",
+        "plan": "2dae2fe634dc75ae8346618f4026dae56a4763256f00f72d869cedd982437d96",
+        "library": "cbe65b2796a5d9ca8ebf63333046b7e6c3468cc404f192a48be7886c79265346",
+        "rule_file": "fb50a3d23a4c35526e708009118fadb07f8b0f3a4d40b01853e6313f49698399",
+        "observation_file": "e3f3020a745280bf7f630329c40ef24cb1f5861dea15ae56c311b0b5c917eab0",
+        "proof_file": "977d2b513395ccc92510a7928fe6e03db214b1f0d9ebd8dc2857080b954142c7",
+        "value_file": "db56490fed68524bb2c214f83d3a50ea4f1e20ab5e79d42f4a0e38b7602edfbc"
+      },
+      "nodes": 65536,
+      "rule": "16911164571526809060",
+      "observation": "9610815564032377144",
+      "prior": "12098732333837744957",
+      "elo": [
+        0,
+        60
+      ],
+      "alpha": 0.05,
+      "beta": 0.05,
+      "unit": "deal",
+      "arm": "BL",
+      "opponent": "L",
+      "cap": 150,
+      "seed": 73160001,
+      "packages": {
+        "prior_sha256": "8bde43ca1c9d961d681b11a1e89a1806bf24f5db69caf55b5967d7045eac75d6",
+        "package_code": "cca71854e48495fcfdb377f21010bcd231a94e1ad65316dd0c4e2e6c6054187e",
+        "B": "f02212be87a81c883672f5cb3b242056d111be5d70322473f8fb55b9abf6edf9",
+        "L": "1a9a8ceec6ff952a2d644eb0e3e46bf36beb3e64092350fbd3dd9b7b8b2172ec",
+        "weights": "f15b14626fe08d0623fe50f47618a48cd7480facc7a9e7c764701638b358299b"
+      },
+      "driver": "9d32ed791fb32317a209aabe45fa91302afbfce69824da766dce3e71e3eefe74"
+    },
+    "ledger": "0eb4aed8d59059441af7106bd00ab3b6409dcf862288a1d663770f1e2e37cfdc",
+    "native": {
+      "isolation": 16,
+      "rules": "16911164571526809060",
+      "observation": "9610815564032377144",
+      "prior": "12098732333837744957",
+      "budget": 65536,
+      "B_parity": 16,
+      "changed_values": 8,
+      "alpha": 0.546738140203876
+    },
+    "previous_llr": [
+      -0.05219653820565462,
+      0.12049734376889809
+    ],
+    "max_previous_low": 0.5332814752496429,
+    "min_previous_high": -1.0912221013520558,
+    "executables": [
+      "e5e365e52fd02f6a86a3a40c62269b063022ab7b08073684cc2534adee2b0d03"
+    ],
+    "active": [
+      16354,
+      15333
+    ],
+    "queries": [
+      87961,
+      81069
+    ]
+  }
+}

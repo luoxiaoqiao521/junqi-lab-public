@@ -1,0 +1,9 @@
+{
+  "schema": 1, "sample_seed": 12132030, "split_seed": 12132031, "case_count": 30,
+  "pilot_count": 10, "judge_nodes": 800000, "judge_plies": 12,
+  "delay_cap": 4, "comparison_depth": 6, "comparison_nodes": 120000,
+  "method_nodes": 100000, "extensions": 2, "race_depth": 3,
+  "danger_centipoints": 400, "clock_ms": 45, "deep_nodes": 100000,
+  "sim_seed": 12132032, "sim_trials": 5000, "bundle_candidates": 3,
+  "selection_deals": 50, "cycles": 8, "per_cycle": 150
+}

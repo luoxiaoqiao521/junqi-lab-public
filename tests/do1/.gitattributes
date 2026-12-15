@@ -1,0 +1,2 @@
+# Freeze the exact plan bytes used in the local receipt on Windows.
+plan.json text eol=lf

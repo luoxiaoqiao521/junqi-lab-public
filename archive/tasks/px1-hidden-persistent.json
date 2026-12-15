@@ -1,0 +1,13 @@
+{
+  "id": "px1-hidden-persistent",
+  "baseline": "2079176",
+  "brief": "docs/TICKET_PX1.md",
+  "brief_format": 2,
+  "allowed": ["docs/REPORTS/px1-hidden-persistent.md", "docs/TICKET_PX1.md", "ops/tasks/px1-hidden-persistent.json", "tests/px1", "tests/verify/px1-hidden-persistent.py"],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"product_lines": 0},
+  "complexity_reason": "persistent research under tests/px1; no product code"
+}

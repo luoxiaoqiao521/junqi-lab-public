@@ -1,0 +1,12 @@
+{
+  "schema": "HV1-1",
+  "seed": 93478121,
+  "isolation": 93479121,
+  "workers": 8,
+  "block_seconds": 780,
+  "hold_percent": 70,
+  "champion_nodes": 65536,
+  "bootstrap": 50000,
+  "bootstrap_seed": 93480121,
+  "library_size": 1615
+}

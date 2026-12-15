@@ -1,0 +1,16 @@
+{
+  "schema": "BL10-1",
+  "pilot": 20,
+  "cap": 100,
+  "seeds": {"practice": 73200001, "B": 73220001},
+  "elo": [0,60],
+  "alpha_pct": 5,
+  "beta_pct": 5,
+  "probe": 100,
+  "sample_seed": 202612151,
+  "stride_if_over_1200s": 16,
+  "prior_pct": 5,
+  "bootstrap_seed": 202612152,
+  "draws": 2000,
+  "threads": 8
+}

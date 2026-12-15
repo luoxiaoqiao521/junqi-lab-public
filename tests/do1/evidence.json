@@ -1,0 +1,137 @@
+{
+  "schema": "DO1-B-1",
+  "gates": {
+    "configuration": true,
+    "isolation": true,
+    "probe": true,
+    "pilot": true
+  },
+  "metadata": {
+    "isolation": 16,
+    "rules": "16911164571526809060",
+    "observation": "9610815564032377144",
+    "prior": "12098732333837744957",
+    "training": 831,
+    "purged": 784,
+    "families": 763
+  },
+  "hashes": {
+    "source": "0e0e353ed7929f2d4e7ca6a3182899759014bd0e4fa9479c2eb5604485a2f7b9",
+    "plan": "2dae2fe634dc75ae8346618f4026dae56a4763256f00f72d869cedd982437d96",
+    "library": "cbe65b2796a5d9ca8ebf63333046b7e6c3468cc404f192a48be7886c79265346",
+    "rule_file": "fb50a3d23a4c35526e708009118fadb07f8b0f3a4d40b01853e6313f49698399",
+    "observation_file": "e3f3020a745280bf7f630329c40ef24cb1f5861dea15ae56c311b0b5c917eab0",
+    "proof_file": "977d2b513395ccc92510a7928fe6e03db214b1f0d9ebd8dc2857080b954142c7",
+    "value_file": "db56490fed68524bb2c214f83d3a50ea4f1e20ab5e79d42f4a0e38b7602edfbc"
+  },
+  "budget": 65536,
+  "exe": "2c2aa0449eca007d7c7f55299488f73d5f9228ab5c935ca9ea31eaf4107fb644",
+  "probe": {
+    "depth2": 200,
+    "nodes": 1591737,
+    "extensions": 99527,
+    "proof_calls": 691,
+    "proof_moves": 0,
+    "vs_zero_changed": 185,
+    "d1": {
+      "n": 200,
+      "avg_ms": 82.89121150000001,
+      "max_ms": 270.8216
+    },
+    "gate": {
+      "n": 1460,
+      "avg_ms": 4.064868561643835,
+      "max_ms": 168.8457
+    },
+    "max_nodes": 23520,
+    "mean_nodes": 7958.685,
+    "deals": 20,
+    "stride": 8
+  },
+  "pilot": {
+    "depth2": 3755,
+    "nodes": 26982078,
+    "extensions": 2178329,
+    "proof_calls": 1931,
+    "proof_moves": 8,
+    "d1": {
+      "n": 3755,
+      "avg_ms": 68.04339656458056,
+      "max_ms": 350.7533
+    },
+    "gate": {
+      "n": 2576,
+      "avg_ms": 12.330812461180125,
+      "max_ms": 312.8809
+    },
+    "max_nodes": 32368,
+    "mean_nodes": 7185.639946737683,
+    "lower": {
+      "score": 0.85,
+      "elo": 301.3310666634446,
+      "quarters": [
+        0,
+        0,
+        6,
+        0,
+        14
+      ],
+      "pilot_path": {
+        "n": 20,
+        "llr": 2.1209532653769596,
+        "boundary": "pending"
+      },
+      "forecast": {
+        "expected_deals": 28.55626160795463,
+        "median_deals": 28,
+        "p_accept": 1.0,
+        "p_reject": 8.853799629195824e-105,
+        "p_undecided": 1.1864534066432365e-54
+      }
+    },
+    "deals": 20,
+    "games": 40,
+    "wdl": [
+      34,
+      0,
+      6,
+      0
+    ],
+    "transitions": {
+      "loss->win": 3,
+      "win->loss": 3,
+      "win->win": 14
+    },
+    "first_flag": {
+      "d1->loss": 5,
+      "d1->win": 4,
+      "gate->loss": 1,
+      "gate->win": 29,
+      "none->win": 1
+    },
+    "ends": {
+      "1": 40
+    },
+    "mean_plies": 158.275,
+    "max_plies": 696,
+    "beyond140": 16,
+    "contacts": [
+      1046,
+      953
+    ],
+    "flags_lost": [
+      19,
+      62
+    ],
+    "reveals": [
+      55,
+      53
+    ],
+    "retirements": [
+      1,
+      9
+    ]
+  },
+  "pilot_seconds": 94.84824830000434,
+  "ledger_sha256": "988f7ed11cc39805a7f791d51ea2f5a27acea431c39d52306efa6e2fc05f320f"
+}

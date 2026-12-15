@@ -1,0 +1,31 @@
+{
+  "id": "v5-search",
+  "baseline": "9d0b962",
+  "brief": "docs/TICKET_V5.md",
+  "brief_format": 2,
+  "allowed": [
+    "config/ev-confirm-v5.json",
+    "config/v5-search.json",
+    "docs/EVALUATOR.md",
+    "docs/REPORTS/v5-search.md",
+    "docs/TICKET_V5.md",
+    "ops/tasks/v5-search.json",
+    "ops/worktree-assets.json",
+    "sim/main.cpp",
+    "sim/v5_search.h",
+    "tests/ev",
+    "tests/verify/v5-search.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 320
+  },
+  "complexity_reason": "V5 value search (team negamax, capture quiescence, transposition table and move ordering, railway distances, flag-threat term) as an optional full-visibility player, plus EV search-player arm, match mode and pre-match check"
+}

@@ -269,9 +269,14 @@ def main():
     parser.add_argument("config", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--lanes", type=int)
+    parser.add_argument("--phase", choices=("pilot", "confirm"))
     args = parser.parse_args()
     out = args.output or WORK / args.config.stem
-    report = run(args.config, out, args.lanes)
+    if args.phase:
+        from search_match import run_match
+        run_match(args.config, out, args.phase, args.lanes)
+    else:
+        run(args.config, out, args.lanes)
     print(json.dumps(dict(report=str(out / "report.json"))))
 
 

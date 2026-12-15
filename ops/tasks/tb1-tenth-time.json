@@ -1,0 +1,13 @@
+{
+  "id": "tb1-tenth-time",
+  "baseline": "6599f8f",
+  "brief": "docs/TICKET_TB1.md",
+  "brief_format": 2,
+  "allowed": ["docs/REPORTS/tb1-tenth-time.md", "docs/TICKET_TB1.md", "ops/tasks/tb1-tenth-time.json", "tests/tb1", "tests/verify/tb1-tenth-time.py", "sim/v5_search.h", "config/v5-search.json", "tests/verify/v5-search.py"],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"product_lines": 120},
+  "complexity_reason": "see brief"
+}

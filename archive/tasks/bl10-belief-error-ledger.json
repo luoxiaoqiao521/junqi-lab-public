@@ -1,0 +1,25 @@
+{
+  "id": "bl10-belief-error-ledger",
+  "baseline": "016fb59",
+  "brief": "docs/TICKET_BL10.md",
+  "brief_format": 2,
+  "allowed": [
+    "docs/REPORTS/bl10-belief-error-ledger.md",
+    "docs/TICKET_BL10.md",
+    "ops/tasks/bl10-belief-error-ledger.json",
+    "tests/bl10",
+    "tests/verify/bl10-belief-error-ledger.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 0
+  },
+  "complexity_reason": "measurement under tests/; no product code"
+}

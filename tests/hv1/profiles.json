@@ -1,0 +1,15 @@
+{
+  "quick": {"depth": 2, "roots": 7, "width": 3, "temperature": 35, "discount": 95, "blend": 100, "cap": 170, "reduce": 0, "conditional": 100, "finish": 0, "calibrated_plies": 0},
+  "cycle": {"depth": 5, "roots": 6, "width": 3, "temperature": 35, "discount": 92, "blend": 84, "cap": 725, "reduce": 0, "conditional": 100, "finish": 0, "calibrated_plies": 0},
+  "round": {"depth": 6, "roots": 7, "width": 3, "temperature": 35, "discount": 92, "blend": 84, "cap": 1430, "reduce": 0, "conditional": 100, "finish": 0, "calibrated_plies": 0},
+  "taper": {"depth": 6, "roots": 18, "width": 3, "temperature": 35, "discount": 92, "blend": 84, "cap": 1750, "reduce": 50, "conditional": 100, "finish": 0, "calibrated_plies": 0},
+  "soft": {"depth": 6, "roots": 18, "width": 3, "temperature": 35, "discount": 92, "blend": 84, "cap": 1750, "reduce": 50, "conditional": 50, "finish": 1, "calibrated_plies": 0},
+  "broad": {"depth": 5, "roots": 14, "width": 4, "temperature": 35, "discount": 92, "blend": 84, "cap": 1750, "reduce": 45, "conditional": 100, "finish": 0, "calibrated_plies": 0},
+  "learned": {"depth": 6, "roots": 18, "width": 3, "temperature": 35, "discount": 92, "blend": 84, "cap": 1510, "reduce": 50, "conditional": 50, "finish": 1, "calibrated_plies": 1},
+  "turn_open": {"depth": 7, "roots": 18, "width": 3, "temperature": 35, "discount": 92, "blend": 84, "cap": 2250, "reduce": 50, "conditional": 50, "finish": 1, "calibrated_plies": 0},
+  "long_open": {"depth": 8, "roots": 18, "width": 2, "temperature": 35, "discount": 92, "blend": 84, "cap": 2250, "reduce": 43, "conditional": 50, "finish": 1, "calibrated_plies": 0},
+  "turn_dark": {"depth": 7, "roots": 18, "width": 3, "temperature": 35, "discount": 92, "blend": 84, "cap": 1930, "reduce": 50, "conditional": 50, "finish": 1, "calibrated_plies": 0},
+  "long_dark": {"depth": 8, "roots": 18, "width": 2, "temperature": 35, "discount": 92, "blend": 84, "cap": 1930, "reduce": 43, "conditional": 50, "finish": 1, "calibrated_plies": 0},
+  "even_open": {"depth": 8, "roots": 18, "width": 2, "temperature": 35, "discount": 92, "blend": 84, "cap": 2000, "reduce": 43, "conditional": 50, "finish": 1, "calibrated_plies": 0},
+  "choice_model": {"model": "response1", "scale": 125, "threshold_ppm": 500}
+}

@@ -1,9 +1,9 @@
 {
-  "milestone": "Practice engine: v3-native-proof (four-dark). Curriculum stage 1 (four-player full visibility) now uses the v3 port as its decision core (VF).",
+  "milestone": "Practice engine: v3-native-proof (four-dark, proof budget 250k kept). Stage 1: product V5 ported speed-ups at 320k nodes (beats old 20k; puzzles 0/35 -> 29/35); hand-made full-visibility changes at a bottleneck. Stage 2: double-open D1 beats the practice engine (~88-91%); oracle ceiling 92.4% (beliefs are the bottleneck).",
   "next": [
-    "IB2: move the confirmed first-response intruder-bomb rule into the product (default off), synced against EV records.",
-    "Then: controller diagnoses the next stage-1 candidate on EV (search with quiescence on the v3 evaluation is the leading idea); only a checked mechanism becomes a ticket.",
-    "V0 cheap checks; PLAN_BELIEF_AND_AUDIT revision; belief grafting in stage 3."
+    "DO2: four-dark partner model (public-belief chance nodes) against the practice engine; BL2: beliefs accurate at decision points (sensitivity-weighted), then a D1 play check.",
+    "TB1: the 320k V5 strength at one tenth of the time (adaptive budget, table kept between moves, identical speed-ups; non-inferiority at -30 Elo); headroom doubling to 640k.",
+    "Then: first persistent Codex round on an objective target (identical-play speed or held-out puzzles); D1 double-open product ticket."
   ],
   "authorizations": [
     "Local four-dark review, training and self-play only; red lines in AGENTS.md.",
@@ -11,10 +11,7 @@
     "Merges via tools/merge_ticket.py; heavy compute via tools/cpu_lock.py, jobs over 20 minutes split into run_job blocks."
   ],
   "paused": [
-    "F1c (resume at block 14)",
-    "R2b (premise under review)",
-    "BL-2 (after CA)",
     "tools/qq_shim (QQ client DLL injection): set aside by the user; do not run, commit or delete."
   ],
-  "current": "ib2-first-response"
+  "current": "do2-fourdark-partner"
 }

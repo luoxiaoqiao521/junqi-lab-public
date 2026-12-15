@@ -1,0 +1,1 @@
+{"id": "publish-update-4", "baseline": "e6f748d", "brief": "docs/TICKET_PUB4.md", "brief_format": 2, "allowed": ["docs/REPORTS/publish-update-4.md", "docs/TICKET_PUB4.md", "ops/tasks/publish-update-4.json"], "promotion_allowed": false, "behavior": false, "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"]}

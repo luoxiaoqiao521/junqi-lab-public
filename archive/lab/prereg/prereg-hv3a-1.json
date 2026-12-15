@@ -1,0 +1,15 @@
+{
+ "candidate": "HV3 root belief (scratch, tests/scratch_voi/belief3.h) four-dark",
+ "exe": "761ed5198312ed353d9a7bc8a894334b12d88cad2d6b9e10359e623f30c5fcbc",
+ "model": "584ea1cecbc42664d2b7f8b62391bf62aaed998a9c5d6e14002c72d8730771d9",
+ "env": {
+  "HV3_MODEL": "data/derived/hv2/b3-1.bin",
+  "HV3_KEEP": "0"
+ },
+ "test": "tests/hv2/match.py test: split 2, deals 3000.., cap 200 deals, GSPRT elo0=0 elo1=+60 alpha=beta=0.05, looks every 8",
+ "evidence_before": {
+  "screen": "32 dev deals 100-131: 60.9% (64 games)",
+  "confirm": "100 dev deals 132-231: 61.0% (200 games)"
+ },
+ "written_utc": "2026-12-14T14:52:25Z"
+}

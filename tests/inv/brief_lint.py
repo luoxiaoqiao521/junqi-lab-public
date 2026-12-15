@@ -1,5 +1,7 @@
 """Synthetic cases for brief format 2 in tools/ticket_lint.py (quoted premises, 待测, 设计选择)."""
 
+from contextlib import redirect_stdout
+from io import StringIO
 import json
 from pathlib import Path
 import subprocess
@@ -42,6 +44,58 @@ def run(root, base, evidence, rest, brief_format=2):
     (root / f'ops/tasks/{TICKET}.json').write_text(json.dumps(task), encoding='utf-8')
     (root / 'docs/brief.md').write_text(f'# Fixture\n\n## 依据\n{evidence}\n{rest}', encoding='utf-8')
     return lint.lint(root, TICKET)
+
+
+def preflight_cases(root, old):
+    evidence = '- 原生打印 build/x/path.txt'
+    unknown = 'data/derived/layout-lib/unknown.txt'
+    seq = 'SEQUENTIAL: elo0=0 elo1=+20 alpha=0.05 beta=0.05 unit=deal cap=100'
+    scale = 'SCALE: deals=400 games_per_deal=2 games=800'
+    skip = 'SKIP_FORMAL: min_pilot=100 margin=2.5'
+    strength = ('## 诊断\n- 机制：出击，见 build/x/path.txt\n## 小规模试验\n- δ 单位为百分点，明确后预测并停票\n'
+                + skip + '\n## 验收\n- 棋力门 55%')
+    (root / 'ops/worktree-assets.json').write_bytes((ROOT / 'ops/worktree-assets.json').read_bytes())
+    git(root, 'add', 'ops/worktree-assets.json')
+    git(root, '-c', 'user.name=fixture', '-c', 'user.email=fixture@localhost', 'commit', '-qm', 'PF1')
+    base = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+    assert not run(root, old, evidence, SECTIONS + unknown)
+    assert run(root, old, evidence, SECTIONS + scale + '\n' + unknown, None)
+    cases = [
+        (seq + ' deadline=50', 'deadline', 'n_min=53'),
+        (seq.replace('cap=100', 'cap=52'), 'cap', 'n_min=53'),
+        (seq + ' deadline=0', 'deadline', 'n_min=53'),
+        (seq + ' deadline=53\n' + scale + '\n' + strength, '', 'n_min=53'),
+        (seq.replace('unit=deal', 'unit=game'), '', 'n_min=53'),
+        (seq.replace('unit=deal', 'unit=ply'), 'SEQUENTIAL', ''),
+        (seq.replace('0.05', 'nan'), 'SEQUENTIAL', ''),
+        (seq.replace('+20', '-20'), 'SEQUENTIAL', ''),
+        (scale.replace('deal=2', 'deal=4'), 'SCALE', ''),
+        (scale + '\ndeals=400，实际 799 局', 'SCALE', ''),
+        (scale + '\n800 games for deals=400', '', ''),
+        (scale + '\ndeals=400 (801 games)', 'SCALE', ''),
+        (scale + '\n共deals=401，实际 800 局', 'SCALE', ''),
+        (scale + '\n预计 801 局', 'SCALE', ''),
+        (scale.replace('400', '0'), 'SCALE', ''),
+        (unknown, 'asset', ''),
+        ('data/derived/未登记.bin', 'asset', ''),
+        ('build/private/unknown.bin', 'asset', ''),
+        (unknown + ' CONTROLLER_PROVISIONED', '', ''),
+        ('CONTROLLER_PROVISIONED\n' + unknown, 'asset', ''),
+        ('data/derived/layout-lib/layouts.txt', '', ''),
+        (skip, '验收', ''),
+        (strength.replace(' margin=2.5', ''), 'SKIP_FORMAL', ''),
+        (strength.replace('2.5', '0'), 'SKIP_FORMAL', ''),
+        (strength.replace('100', '1.5'), 'SKIP_FORMAL', ''),
+        (strength.replace('2.5', 'inf'), 'SKIP_FORMAL', ''),
+        (strength.replace('2.5', '2 margin=3'), 'SKIP_FORMAL', ''),
+    ]
+    for line, expected, output in cases:
+        with redirect_stdout(StringIO()) as stream:
+            errors = run(root, base, evidence, SECTIONS + line)
+        assert (any(expected in e for e in errors) if expected else not errors), (line, errors)
+        assert output in stream.getvalue(), (line, stream.getvalue())
+    print(f'PASS preflight cases={len(cases) + 2} I039 n_min=53')
+    return len(cases) + 2
 
 
 def verify():
@@ -87,7 +141,9 @@ def verify():
                 assert any(expected in error for error in errors), (evidence, errors)
             else:
                 assert not errors, (evidence, errors)
-    print('PASS brief format 2 lint cases=24')
+        count = preflight_cases(root, base)
+    print(f'PASS brief format 2 lint cases={len(cases) + count}')
+    return len(cases) + count
 
 
 if __name__ == '__main__':

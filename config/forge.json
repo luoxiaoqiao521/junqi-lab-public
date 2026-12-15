@@ -1,0 +1,47 @@
+{
+  "schema": 1, "rules": "config/ruleset-selfplay-cw-v2.json", "observation": "tests/forge/observation-full-v2.json",
+  "layout_sha256": "cbe65b2796a5d9ca8ebf63333046b7e6c3468cc404f192a48be7886c79265346",
+  "v5": {"rail": true, "threat": true, "threat_weight": 6, "lmr": false, "depth": 16},
+  "v4_depth": 8, "nodes": 20000, "qdepth": 6, "proof_depth": 5, "proof_nodes": 250000,
+  "rank_centipoints": [0,220,760,490,115,165,245,350,480,650,920,1220],
+  "advance_centipoints": 6, "advance_range": 12, "pressure_centipoints": [400,200,70],
+  "heavy_percent": 150, "terminal_points": 1000, "ply_centipoints": 1,
+  "judge_nodes": 100000, "judge_multiplier": 4, "loss": 2, "history": 20,
+  "library_min": 200, "proof_sample": 200, "rollout_sample": 24, "quick_seconds": 300,
+  "simulation": {"seed": 1212026, "repeats": 2500, "draw_percent": 4,
+                 "elos": [-20,0,10,20,30,60,160], "fixed_pairs": 100},
+  "S": {"elo0": 0, "elo1": 60, "alpha_percent": 5, "beta_percent": 5, "cap": 1000},
+  "C": {"elo0": 0, "elo1": 20, "alpha_percent": 5, "beta_percent": 5, "cap": 1000},
+  "expected_small": [], "workers": 10, "aa_deals": 2, "first_aa": 7001,
+  "first_replay": 1, "replay_deals": 20, "bootstrap_seed": 3, "bootstrap_repeats": 3000,
+  "confirmation_pairs": 400, "block_seconds": 1100, "max_lock_seconds": 3600,
+  "cycle": {
+    "seconds": [180, 240, 2640, 240, 300], "pair_ms": 6580, "expected_pairs_centi": 9006,
+    "batch": 10, "cap": 150, "candidates": ["G3","G4","G8","G2"],
+    "aa_seed": 140001, "aa_pairs": 10, "known_seed": 150001, "known_pairs": 20,
+    "anchor_seed": 120001, "anchor_pairs": 20, "double_seed": 160001,
+    "probe_seed": 170001, "probe_roots": 200, "candidate_seed": 200001, "seed_stride": 3000,
+    "proof_share_percent": 15, "extensions": 1, "clock_window": 14, "clock_percent": 65,
+    "phase_ends": [48,104], "hold_percent": 20, "ridge_micro": 1000,
+    "fit_iterations": 40, "judge_games": 5, "judge_seed": 1213
+  },
+  "round2": {
+    "panel_seed": 12132026, "roots": 200, "profile_roots": 32, "b3_seconds": 300,
+    "probe_nodes": [5000, 10000, 20000, 40000], "aspiration_cp": 120, "exchange_plies": 3,
+    "speed_floor_percent": 70, "seed": 300001, "previous": "rv2-hour1",
+    "slots": 6, "cutoff_seconds": 3300, "cache_entries": 4096
+  },
+  "round3": {
+    "previous": "rv2-hour2", "confirm_seed": 304001, "confirm_cap": 300, "timed_seed": 400001,
+    "double_seed": 403001, "lower_seed": 406001, "training_seed": 409001, "training_deals": 40,
+    "policy_seed": 412001, "split_seed": 12132027, "top_k": 5, "min_depth": 3,
+    "iterations": 80, "step_milli": 150, "model": "data/derived/forge/rv2-hour3/policy.txt"
+  },
+  "round4": {
+    "previous": "rv2-hour3", "defence_plies": 8, "defence_nodes": 100000, "far_road": 3,
+    "training_seed": 500001, "training_deals": 160, "opening_plies": 4, "opening_percent": 25,
+    "quiet_samples": 6, "split_seed": 12132028, "shrink_milli": 250, "phase_full": 100,
+    "candidate_seed": 503001, "model": "data/derived/forge/rv2-hour4/outcome.txt",
+    "logit_milli": 35, "direct_cp": 600, "immediate_cp": 1800, "rail_cp": 250
+  }
+}

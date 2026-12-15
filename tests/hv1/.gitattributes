@@ -1,0 +1,15 @@
+# final.json binds on-disk bytes. Preserve them on Windows checkouts.
+*.h text eol=crlf
+*.cpp text eol=crlf
+*.py text eol=crlf
+*.json text eol=lf
+profiles.json text eol=crlf
+panel.h text eol=lf
+postgame.h text eol=lf
+# These original files have LF internally and a CRLF final newline.
+choice_data.cpp -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+choice_features.h -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+decision_audit.h -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+fit_choice.py -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+late.cpp -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+rank_audit.cpp -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

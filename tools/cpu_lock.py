@@ -117,12 +117,11 @@ def run_locked(lock, argv):
     started = time.monotonic()
     cwd = os.getcwd()
     command = subprocess.list2cmdline(argv)
-    if PRIVATE.search(command) or PRIVATE.search(cwd):
+    if PRIVATE.search(command) or PRIVATE.search(cwd):  # redact the records only; argv still runs
         command = cwd = '[redacted]'
-        argv = [command]
     try:
-        (lock / 'owner.json').write_text(json.dumps({'pid': os.getpid(), 'cwd': cwd,
-                                                     'command': argv}), encoding='utf-8')
+        (lock / 'owner.json').write_text(json.dumps({'pid': os.getpid(), 'cwd': cwd, 'command': [command]
+                                                     if cwd == '[redacted]' else argv}), encoding='utf-8')
         sys.exit(subprocess.run(argv).returncode)
     finally:
         seconds = time.monotonic() - started

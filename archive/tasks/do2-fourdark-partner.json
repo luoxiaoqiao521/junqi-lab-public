@@ -1,0 +1,25 @@
+{
+  "id": "do2-fourdark-partner",
+  "baseline": "e174f3b",
+  "brief": "docs/TICKET_DO2.md",
+  "brief_format": 2,
+  "allowed": [
+    "docs/REPORTS/do2-fourdark-partner.md",
+    "docs/TICKET_DO2.md",
+    "ops/tasks/do2-fourdark-partner.json",
+    "tests/do2",
+    "tests/verify/do2-fourdark-partner.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 0
+  },
+  "complexity_reason": "see brief"
+}

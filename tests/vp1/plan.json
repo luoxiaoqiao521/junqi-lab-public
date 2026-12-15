@@ -1,0 +1,9 @@
+{
+  "schema": 1, "baseline": "016fb5986c811187af450e973ab503c2f89d6113",
+  "bank_sha256": "ec75259c8a1a1049523668c1a9d69401abbe584fecf462b248c0dd15e069e115",
+  "dev_sha256": "304c4e2d7d64ecb7458eef0739689324f0d8b16211eb150ce762be8c9ddb07db",
+  "budgets": [20000, 40000, 60000, 100000, 160000, 320000], "median_ms": 400, "p99_ms": 1500,
+  "replay_seed": 71010001, "replays": 20, "full_seed": 71020001, "dark_seed": 71030001,
+  "full_cap": 150, "dark_cap": 100, "proof_nodes": 500000, "workers": 8,
+  "test": {"elo0": 0, "elo1": 60, "alpha_percent": 5, "beta_percent": 5}
+}

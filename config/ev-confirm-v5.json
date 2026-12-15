@@ -1,0 +1,17 @@
+{
+  "schema": "EVV50001",
+  "rules": "config/ruleset-selfplay-cw.json",
+  "search": "config/v5-search.json",
+  "layout_sha256": "cbe65b2796a5d9ca8ebf63333046b7e6c3468cc404f192a48be7886c79265346",
+  "lanes": 10,
+  "alpha": 0.05,
+  "block_seconds": 1100,
+  "confirm_seconds": 9000,
+  "pilot": {"first_seed": 53021001, "deals": 50},
+  "confirm": {"first_seed": 53031001, "deals": 400},
+  "comparisons": [
+    {"id": "stage1", "base": "v3-native,proof_full,intruder_bomb_first", "nodes": 0, "delta_pp": 10, "gate": true},
+    {"id": "zero", "base": "v5-zero", "nodes": 20000, "delta_pp": 5, "gate": true},
+    {"id": "zero_2x", "base": "v5-zero", "nodes": 40000, "delta_pp": 5, "gate": false}
+  ]
+}

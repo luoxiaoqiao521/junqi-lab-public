@@ -1,5 +1,5 @@
 {
-  "main_sha": "7406f5eb656884082c05557f3dcea2c0efe0b4a8",
+  "main_sha": "dbb86ae417b65cf0f67cafb9861e1cbc1d918f27",
   "merged_tickets": {
     "c1-extract-belief-module": "5eadbc9",
     "c2-player-reads-evidence": "5eadbc9",
@@ -32,20 +32,29 @@
     "e0-waiver": "bce6d16",
     "publish-export": "4bcf3e2",
     "efficiency-plan": "4bcf3e2",
-    "f1a-positions": "451a360",
-    "f1b-value": "c87c1e5",
-    "d1-draw-autopsy": "9be0051",
-    "r2-repetition": "cf59072"
+    "f1a-positions": "fdb8463",
+    "f1b-value": "fdb8463",
+    "integrate-f1": "fdb8463",
+    "d1-draw-autopsy": "0a03456",
+    "r2-repetition": "0a03456",
+    "integrate-d1r2f1b": "0a03456",
+    "pe-piece-economy": "3ba6f71",
+    "w1-immediate-win": "f522195",
+    "lad-ladder": "1f92d61",
+    "pb-practice-board": "64b547a",
+    "inv-invariants": "64b547a",
+    "fast-check": "64b547a",
+    "publish-update": "8c43f18"
   },
   "current": {
-    "ticket": "integrate-d1r2f1b",
+    "ticket": "hv4-expert-iteration",
     "branch": "main",
-    "baseline": "a8551c799b0e9a02b87ea8b279ca93821bcf0526"
+    "baseline": "dbb86ae417b65cf0f67cafb9861e1cbc1d918f27"
   },
   "progress_checkpoint": {
-    "ticket": "j1-judgment-bench",
-    "status": "merged",
-    "receipt": "docs/REPORTS/j1-judgment-bench.md"
+    "ticket": "hv4-expert-iteration",
+    "status": "open",
+    "receipt": "docs/REPORTS/hv4.md"
   },
   "p0_queue": [
     "P0-2",

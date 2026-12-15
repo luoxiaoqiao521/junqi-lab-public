@@ -1,0 +1,22 @@
+{
+  "schema": "DO1-B-1",
+  "pilot_seed": 73130001,
+  "pilot_deals": 20,
+  "screen_cap": 200,
+  "probe_seed": 73131001,
+  "probe_reserve": 50,
+  "probe_positions": 200,
+  "probe_stride": 8,
+  "probe_per_deal": 10,
+  "isolation_seed": 73132001,
+  "nodes": 65536,
+  "depth": 2,
+  "recapture_plies": 1,
+  "temperature_centi": 170,
+  "exposure_centi": 150,
+  "smoothing": 8,
+  "rule_file": "config/ruleset-selfplay-cw-v2.json",
+  "observation_file": "config/observation-reveal.json",
+  "proof_file": "config/dp-practice.json",
+  "value_file": "config/v5-search.json"
+}

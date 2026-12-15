@@ -1,9 +1,9 @@
 {
   "note": "Ratchet; only tools/complexity.py --accept <ticket> (controller) rewrites this. See docs/COMPLEXITY_RULES.md.",
   "metrics": {
-    "product_lines": 12607,
+    "product_lines": 13101,
     "tools_files": 128,
-    "tools_lines": 18911,
+    "tools_lines": 19051,
     "policy_names": 13,
     "policy_flags": 6,
     "shortcut_without_trigger": 0
@@ -741,6 +741,226 @@
         "product_lines": 12607,
         "tools_files": 128,
         "tools_lines": 18911,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "publish-update-3",
+      "metrics": {
+        "product_lines": 12607,
+        "tools_files": 128,
+        "tools_lines": 18911,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "ib2-first-response",
+      "metrics": {
+        "product_lines": 12651,
+        "tools_files": 128,
+        "tools_lines": 18911,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "rv2-rules",
+      "metrics": {
+        "product_lines": 12651,
+        "tools_files": 128,
+        "tools_lines": 18911,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "v5-search",
+      "metrics": {
+        "product_lines": 12964,
+        "tools_files": 128,
+        "tools_lines": 18911,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "bd1-belief-calibration",
+      "metrics": {
+        "product_lines": 12964,
+        "tools_files": 128,
+        "tools_lines": 18911,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "pf1-preflight",
+      "metrics": {
+        "product_lines": 12964,
+        "tools_files": 128,
+        "tools_lines": 19048,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "rv2b-defaults",
+      "metrics": {
+        "product_lines": 12964,
+        "tools_files": 128,
+        "tools_lines": 19052,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "cs1-core-step-speed",
+      "metrics": {
+        "product_lines": 12973,
+        "tools_files": 128,
+        "tools_lines": 19052,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "bd2-learned-belief",
+      "metrics": {
+        "product_lines": 12973,
+        "tools_files": 128,
+        "tools_lines": 19052,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "fg-forge",
+      "metrics": {
+        "product_lines": 12973,
+        "tools_files": 128,
+        "tools_lines": 19052,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "bd3-belief-package",
+      "metrics": {
+        "product_lines": 12973,
+        "tools_files": 128,
+        "tools_lines": 19052,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "do1-belief-search",
+      "metrics": {
+        "product_lines": 12973,
+        "tools_files": 128,
+        "tools_lines": 19052,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "fgr0-flag-loss-study",
+      "metrics": {
+        "product_lines": 12973,
+        "tools_files": 128,
+        "tools_lines": 19052,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "bl10-belief-error-ledger",
+      "metrics": {
+        "product_lines": 12973,
+        "tools_files": 128,
+        "tools_lines": 19052,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "fg2-funnel-cycle5",
+      "metrics": {
+        "product_lines": 12973,
+        "tools_files": 128,
+        "tools_lines": 19052,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "vp1-v5-speed-budget",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 128,
+        "tools_lines": 19052,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "do2-fourdark-partner",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 128,
+        "tools_lines": 19052,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "hv1-hidden-arch",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 128,
+        "tools_lines": 19052,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "hv2-learned-value",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 128,
+        "tools_lines": 19051,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "hv3-root-belief",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 128,
+        "tools_lines": 19051,
         "policy_names": 13,
         "policy_flags": 6,
         "shortcut_without_trigger": 0

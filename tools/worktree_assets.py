@@ -66,12 +66,38 @@ def publish_copy(source, destination, expected):
             temporary.unlink()
 
 
-def provision(source_root, target_root, manifest):
-    pending = []
-    for relative, expected in manifest.items():
-        if not re.fullmatch(r'(?:build/private|data/derived/c3-human-layout-prior)/[a-zA-Z0-9_.-]+',
-                            relative) or relative.rsplit('/', 1)[-1] in ('.', '..'):
+def private_directory(prefix):
+    if not isinstance(prefix, str) or not (prefix + '/').startswith(('data/derived/', 'build/private/')):
+        return False
+    return all(re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9_.-]*', part) and not part.endswith('.')
+               for part in prefix.split('/'))
+
+
+def asset_files(config):
+    """Validate the configured directories inside the two private, ignored trees."""
+    prefixes = config.get('allowed_prefixes') if isinstance(config, dict) else None
+    if not isinstance(prefixes, list) or not prefixes or not all(map(private_directory, prefixes)):
+        raise ValueError('Invalid asset allowed_prefixes')
+    files = {k: v for k, v in config.items() if k != 'allowed_prefixes'}
+    for relative, expected in files.items():
+        folder, _, name = relative.rpartition('/')
+        if folder not in prefixes or not re.fullmatch(r'[a-zA-Z0-9_.-]+', name) or name.endswith('.'):
             raise ValueError(f'Invalid asset path: {relative}')
+        if not isinstance(expected, str) or not re.fullmatch('[0-9a-f]{64}', expected):
+            raise ValueError(f'Invalid asset hash: {relative}')
+    return files
+
+
+def provision(source_root, target_root, manifest):
+    # OPS1 iterates and retries the same flat path->hash dict after provisioning.
+    if 'allowed_prefixes' in manifest:
+        files = asset_files(manifest)
+    else:
+        prefixes = json.loads(MANIFEST.read_bytes())['allowed_prefixes']
+        files = asset_files(dict(manifest, allowed_prefixes=prefixes))
+    manifest.pop('allowed_prefixes', None)
+    pending = []
+    for relative, expected in files.items():
         source = asset_path(source_root, relative)
         destination = asset_path(target_root, relative)
         if not source.is_file() or source.stat().st_size > MAX_COPY_BYTES:
@@ -105,10 +131,11 @@ def main():
                 or git_path(target, '--git-common-dir') != git_path(ROOT, '--git-common-dir')):
             raise ValueError('Target must be another worktree root of this repository')
         manifest = json.loads(MANIFEST.read_bytes())
-        subprocess.run(['git', '-C', str(target), 'check-ignore', '-q', 'build/private/grandmaster_v3.py'],
-                       check=True)
-        subprocess.run(['git', '-C', str(target), 'check-ignore', '-q',
-                        'data/derived/c3-human-layout-prior/book.bin'], check=True)
+        files = asset_files(manifest)
+        ignored = subprocess.check_output(['git', '-C', str(target), 'check-ignore', '-z', '--stdin'],
+                                          input=b''.join(name.encode() + b'\0' for name in files))
+        if set(ignored.rstrip(b'\0').decode().split('\0')) != set(files):
+            raise ValueError('All target assets must be ignored by Git')
         print(json.dumps(provision(ROOT, target, manifest)))
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f'ASSET ERROR: {error}\n')

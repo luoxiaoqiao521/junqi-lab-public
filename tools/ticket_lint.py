@@ -1,5 +1,7 @@
 """Check one ticket brief against its declared baseline."""
 import argparse
+import json
+import math
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
@@ -7,6 +9,7 @@ import sys
 
 from task_scope import ROOT, load_task
 from context_caps import constraints
+from worktree_assets import asset_files
 
 
 HEADING = re.compile(r'^(#{1,6})\s+(.*?)\s*#*\s*$')
@@ -27,6 +30,12 @@ ENTRY_SETTING = re.compile(r'协议|预算|budget|version|参数|use_clock')
 DEFAULT_CHANGE = re.compile(r'(?:默认|缺省)入口|(?:默认|缺省)(?:值|档)?(?:改为|切到|切换|改成)')
 # Brief format 2 (2026-12-11): five of seven step-0 stops came from premises written from memory.
 FORMAT2_SECTIONS = ('待测', '设计选择')
+DECLARATION = re.compile(r'^(SEQUENTIAL|SCALE|SKIP_FORMAL):\s*(.*)$')
+ASSET = re.compile(r'(?:data/derived|build/private)/[\w./*?%-]+')
+DEALS = re.compile(r'(?<![A-Za-z0-9_])deals\s*=\s*(\d+)')
+GAMES = re.compile(r'(?<![\d.])(\d+)\s*(?:局|games\b(?!\s*=))', re.I)
+FIELDS = {'SEQUENTIAL': {'elo0', 'elo1', 'alpha', 'beta', 'unit', 'cap'},
+          'SCALE': {'deals', 'games_per_deal', 'games'}, 'SKIP_FORMAL': {'min_pilot', 'margin'}}
 
 
 def sections(text):
@@ -66,6 +75,106 @@ def anchored_text(root, baseline, anchors):
             lines = blob.stdout.decode('utf-8', 'replace').splitlines()
             texts.append(squash('\n'.join(lines[int(first) - 1:int(last or first)])))
     return texts
+
+
+def fields(kind, body):
+    tokens = body.split()
+    values = dict(token.split('=', 1) for token in tokens)
+    required = FIELDS[kind]
+    optional = {'deadline'} if kind == 'SEQUENTIAL' else set()
+    if len(values) != len(tokens) or not required <= values.keys() <= required | optional:
+        raise ValueError('missing, duplicate or unknown field')
+    for key, value in values.items():
+        if key == 'unit':
+            if value not in ('game', 'deal'):
+                raise ValueError('unit must be deal or game')
+        elif key in ('elo0', 'elo1', 'alpha', 'beta', 'margin'):
+            values[key] = float(value)
+            if not math.isfinite(values[key]):
+                raise ValueError(f'{key} must be finite')
+        elif key in ('cap', 'deadline') and re.fullmatch('-?[0-9]+', value):
+            values[key] = int(value)  # Report n_min even when the budget is zero.
+        elif re.fullmatch('[0-9]+', value) and int(value) > 0:
+            values[key] = int(value)
+        else:
+            raise ValueError(f'{key} must be a positive integer')
+    return values
+
+
+def sequential_errors(number, values):
+    alpha, beta = values['alpha'], values['beta']
+    if not (0 < beta < 1 and 0 < alpha < 1 - beta and values['elo1'] > values['elo0']):
+        raise ValueError('require elo1 > elo0 and positive alpha, beta with sum < 1')
+    # log of the Elo expected score, avoiding overflow for negative ratings.
+    def log_score(elo):
+        x = elo * (math.log(10) / 400)
+        return min(0, x) - math.log1p(math.exp(-abs(x)))
+    gain = log_score(values['elo1']) - log_score(values['elo0'])
+    if gain <= 0:
+        raise ValueError('Elo scores indistinguishable at machine precision')
+    minimum = math.ceil((math.log1p(-beta) - math.log(alpha)) / gain)
+    print(f"{number}: SEQUENTIAL n_min={minimum} unit={values['unit']}", flush=True)
+    return [f'{number}: SEQUENTIAL {key}={values[key]} below n_min={minimum}'
+            for key in ('cap', 'deadline') if key in values and values[key] < minimum]
+
+
+def scale_errors(lines, scales):
+    errors = []
+    for index, line in enumerate(lines):
+        for deals in DEALS.findall(line):
+            expected = scales.get(int(deals))
+            neighbors = lines[max(0, index - 1):index] + lines[index + 1:index + 2]
+            claims = [line] + [other for other in neighbors if not DEALS.search(other)]
+            if any(int(n) != expected for claim in claims for n in GAMES.findall(claim)):
+                reason = 'has no declaration' if expected is None else f'requires {expected} games'
+                errors.append(f'{index + 1}: SCALE deals={deals} {reason}')
+    return errors
+
+
+def preflight_errors(root, baseline, text, content, format2):
+    lines = re.sub(r'<!--.*?-->', lambda m: '\n' * m[0].count('\n'), text, flags=re.S).splitlines()
+    errors, scales, assets = [], {}, []
+    declared = False
+    for number, line in enumerate(lines, 1):
+        if not re.search(r'\bCONTROLLER_PROVISIONED\b', line):
+            assets.extend((number, path.rstrip('.')) for path in ASSET.findall(line.replace('\\', '/')))
+        body = ITEM.sub('', line).strip()
+        if body.startswith('`') and body.endswith('`'):
+            body = body[1:-1]
+        match = DECLARATION.fullmatch(body)
+        if not match:
+            continue
+        declared = True
+        kind, raw = match.groups()
+        try:
+            values = fields(kind, raw)
+            if kind == 'SEQUENTIAL':
+                errors += sequential_errors(number, values)
+            elif kind == 'SCALE':
+                deals, games = values['deals'], values['games']
+                if deals * values['games_per_deal'] != games:
+                    raise ValueError('deals * games_per_deal != games')
+                if scales.setdefault(deals, games) != games:
+                    raise ValueError('contradictory games for the same deals')
+            elif values['margin'] <= 0 or not any(STRENGTH.search(s) for _, s in content.get('验收', [])):
+                raise ValueError('positive margin and a strength gate in 验收 required')
+        except (ValueError, OverflowError) as exc:
+            errors.append(f'{number}: {kind} {exc}')
+    if scales:
+        errors += scale_errors(lines, scales)
+    if assets and (declared or format2 and pf1_baseline(root, baseline)):
+        config = root / 'ops/worktree-assets.json'
+        files = asset_files(json.loads(config.read_bytes())) if config.is_file() else {}
+        errors += [f'{n}: unregistered asset, register it or mark CONTROLLER_PROVISIONED'
+                   for n, path in assets if path not in files]
+    return errors
+
+
+def pf1_baseline(root, baseline):
+    # The registry schema in the opening commit marks PF1, including after a squash merge.
+    blob = subprocess.run(['git', 'cat-file', 'blob', f'{baseline}:ops/worktree-assets.json'],
+                          cwd=root, capture_output=True)
+    return blob.returncode == 0 and 'allowed_prefixes' in json.loads(blob.stdout)
 
 
 def format2_errors(root, baseline, text, content, evidence):
@@ -165,6 +274,7 @@ def lint(root, ticket):
                 errors.append(f'missing or empty section: {title}')
     if task.get('brief_format') == 2:
         errors += format2_errors(root, baseline, text, content, evidence)
+    errors += preflight_errors(root, baseline, text, content, task.get('brief_format') == 2)
     return errors + constraint_errors(root, task, text)
 
 

@@ -1,0 +1,25 @@
+{
+  "id": "hv4-expert-iteration",
+  "baseline": "45f61b1",
+  "brief": "docs/TICKET_HV4.md",
+  "brief_format": 2,
+  "allowed": [
+    "docs/REPORTS/hv4.md",
+    "docs/TICKET_HV4.md",
+    "ops/tasks/hv4-expert-iteration.json",
+    "tests/hv4",
+    "tests/verify/hv4-expert-iteration.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 0
+  },
+  "complexity_reason": "experiment under tests/hv4; no product code"
+}

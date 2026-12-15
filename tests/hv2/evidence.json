@@ -1,0 +1,6 @@
+{
+  "double_open": {"label": "test1-0", "verdict": "H0 (no +60 gain)", "deals": 144, "llr": -3.256, "score": 0.5226, "elo": 15.7, "w_d_l": [134, 33, 121], "hv2_ms": 144.0, "hv1_ms": 90.7},
+  "four_dark": {"label": "test1-1", "verdict": "H0 (no +60 gain)", "deals": 152, "llr": -3.113, "score": 0.5247, "elo": 17.2, "w_d_l": [144, 31, 129], "hv2_ms": 174.0, "hv1_ms": 113.7},
+  "oracle_headroom_dev": {"double_open": {"deals": 32, "w_d_l": [60, 3, 1], "score": 0.9609}, "four_dark": {"deals": 32, "w_d_l": [63, 0, 1], "score": 0.9844}},
+  "autopsy_selfplay": {"double_open": {"captures": 841, "checked": 661, "preventable_last_decision": 59}, "four_dark": {"captures": 856, "checked": 659, "preventable_last_decision": 44}}
+}

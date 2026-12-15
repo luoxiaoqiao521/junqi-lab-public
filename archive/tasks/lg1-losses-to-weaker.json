@@ -1,0 +1,13 @@
+{
+  "id": "lg1-losses-to-weaker",
+  "baseline": "805f101",
+  "brief": "docs/TICKET_LG1.md",
+  "brief_format": 2,
+  "allowed": ["docs/REPORTS/lg1-losses-to-weaker.md", "docs/TICKET_LG1.md", "ops/tasks/lg1-losses-to-weaker.json", "tests/lg1", "tests/verify/lg1-losses-to-weaker.py"],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"product_lines": 0},
+  "complexity_reason": "loss analysis under tests/; no product code"
+}

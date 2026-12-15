@@ -1,0 +1,13 @@
+{
+  "id": "bl2-decision-beliefs",
+  "baseline": "6599f8f",
+  "brief": "docs/TICKET_BL2.md",
+  "brief_format": 2,
+  "allowed": ["docs/REPORTS/bl2-decision-beliefs.md", "docs/TICKET_BL2.md", "ops/tasks/bl2-decision-beliefs.json", "tests/bl2", "tests/verify/bl2-decision-beliefs.py"],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": ["docs/REPORTS/l2a-run9-blocked.md", "ops/claude-login.ps1", "ops/claude-review.rules.draft.json"],
+  "complexity_allowance": {"product_lines": 0},
+  "complexity_reason": "see brief"
+}

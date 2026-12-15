@@ -1,16 +1,16 @@
 # 串行续跑现役入口
 
-Main 84606b967cae1a902a499b9eac82ea17d7afcb1d
+Main dbb86ae417b65cf0f67cafb9861e1cbc1d918f27
 
-Practice engine: v3-native-proof (four-dark). Curriculum stage 1 (four-player full visibility) now uses the v3 port as its decision core (VF).
+Practice engine: v3-native-proof (four-dark, proof budget 250k kept). Stage 1: product V5 ported speed-ups at 320k nodes (beats old 20k; puzzles 0/35 -> 29/35); hand-made full-visibility changes at a bottleneck. Stage 2: double-open D1 beats the practice engine (~88-91%); oracle ceiling 92.4% (beliefs are the bottleneck).
 
-当前票 [ib2-first-response](../docs/TICKET_IB2.md)
+当前票 [hv4-expert-iteration](../docs/TICKET_HV4.md)
 
 ## 下一步
 
-- IB2: move the confirmed first-response intruder-bomb rule into the product (default off), synced against EV records.
-- Then: controller diagnoses the next stage-1 candidate on EV (search with quiescence on the v3 evaluation is the leading idea); only a checked mechanism becomes a ticket.
-- V0 cheap checks; PLAN_BELIEF_AND_AUDIT revision; belief grafting in stage 3.
+- HV4 expert iteration: gate 0 (public reply network, offline), label/encoding v2 with same-depth targets, generation-0 network, both isolation tests, then network-guided search screens against the champions (HV1 double-open, HV3 four-dark).
+- Process: 400-game screens on fresh dev indices, one pre-registered held-out GSPRT per candidate (pre-registration committed before the run), anti-drift tripwires once the loop is automatic.
+- Lab record of closed directions and tools: archive/lab/README.md.
 
 ## 现行授权
 
@@ -20,9 +20,6 @@ Practice engine: v3-native-proof (four-dark). Curriculum stage 1 (four-player fu
 
 ## 暂停
 
-- F1c (resume at block 14)
-- R2b (premise under review)
-- BL-2 (after CA)
 - tools/qq_shim (QQ client DLL injection): set aside by the user; do not run, commit or delete.
 
-<!-- junqi-next: ib2-first-response -->
+<!-- junqi-next: hv4-expert-iteration -->

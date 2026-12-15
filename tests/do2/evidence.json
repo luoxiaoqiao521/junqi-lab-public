@@ -1,0 +1,239 @@
+{
+  "trigger": {
+    "schema": "DO2-B-1",
+    "source": "aa7384e243f3f7561fd1946db2680a35b3edc1bf44462e67ca0fae1571346839",
+    "exe": "d7a2205449adf275e166e277a3ff0f215b2e01134e790b9b6758e84dca205395",
+    "library": "cbe65b2796a5d9ca8ebf63333046b7e6c3468cc404f192a48be7886c79265346",
+    "rules": "fb50a3d23a4c35526e708009118fadb07f8b0f3a4d40b01853e6313f49698399",
+    "observation": "e3f3020a745280bf7f630329c40ef24cb1f5861dea15ae56c311b0b5c917eab0",
+    "visibility": "OwnAndPublic",
+    "dealer": "v5::deal",
+    "archive": {
+      "groups": 1403,
+      "rules": "16911167870061693693",
+      "games": 1403,
+      "plies": 295701,
+      "partners": 266022,
+      "one": 17804,
+      "attack": 48360,
+      "defend": 79728,
+      "either": 107496,
+      "recapture": 4585
+    },
+    "practice": {
+      "games": 300,
+      "plies": 54838,
+      "partners": 44512,
+      "one": 5121,
+      "attack": 7726,
+      "defend": 7585,
+      "either": 12372,
+      "recapture": 509,
+      "proof_calls": 35703,
+      "proof_moves": 381,
+      "truncated": 0,
+      "avg_ms": 21.08925562566104
+    },
+    "ledger": "0298add307686a392c42a74eb56a3487ad420820ef8939203097a348eeaf64c3",
+    "seconds": 277.87352610000016
+  },
+  "prototype": {
+    "schema": "DO2-B-1",
+    "source": "4b8e8e9b24a4cfd5c6c64ef531792d17a1d4a7c256f3bf46c06b867721f0f1cf",
+    "exe": "0fd82be6a88d0466b0dc567271a58b41b3df9ea17e9fca0fa4317bae2254e9db",
+    "metadata": {
+      "isolation": 16,
+      "rules": "16911164571526809060",
+      "observation": "4760402718683205977",
+      "prior": "378460541336134822",
+      "training": 371,
+      "purged": 1244,
+      "families": 1224,
+      "uniform": 1
+    },
+    "stage": "prototype",
+    "dealer": "v5::deal",
+    "probe": {
+      "depth2": 200,
+      "nodes": 2438212,
+      "extensions": 594700,
+      "proof_calls": 572,
+      "proof_moves": 0,
+      "vs_zero_changed": 189,
+      "d1": {
+        "n": 200,
+        "avg_ms": 162.575176,
+        "max_ms": 672.9362
+      },
+      "gate": {
+        "n": 1460,
+        "avg_ms": 4.357628287671233,
+        "max_ms": 69.876
+      },
+      "max_nodes": 41593,
+      "mean_nodes": 12191.06,
+      "deals": 20,
+      "stride": 8,
+      "partner_turns": 295184,
+      "partner_children": 610526,
+      "partner_active": 196
+    },
+    "seconds": 87.1219971999999,
+    "ledger": "5dc00221bf4909e7953c33fd786015f2d6f1554ae5141b7d436345fce0e6fbe1"
+  },
+  "probe": {
+    "schema": "DO2-B-1",
+    "source": "e3de8d18490d2caeff2457aaa4dbf7bed6773fc62f64e2af3129a9dc6f49852a",
+    "exe": "d7d561b2dca3c601acf2b3013c2fcba05133c617ce8cb011779112e616d72d6e",
+    "metadata": {
+      "isolation": 16,
+      "rules": "16911164571526809060",
+      "observation": "4760402718683205977",
+      "prior": "378460541336134822",
+      "training": 371,
+      "purged": 1244,
+      "families": 1224,
+      "uniform": 0
+    },
+    "stage": "probe",
+    "dealer": "v5::deal",
+    "probe": {
+      "depth2": 200,
+      "nodes": 2438212,
+      "extensions": 594700,
+      "proof_calls": 572,
+      "proof_moves": 0,
+      "vs_zero_changed": 189,
+      "d1": {
+        "n": 200,
+        "avg_ms": 162.9872775,
+        "max_ms": 713.7386
+      },
+      "gate": {
+        "n": 1460,
+        "avg_ms": 4.217588767123288,
+        "max_ms": 70.5514
+      },
+      "max_nodes": 41593,
+      "mean_nodes": 12191.06,
+      "deals": 20,
+      "stride": 8,
+      "partner_turns": 295184,
+      "partner_children": 610526,
+      "partner_active": 196,
+      "vs_uniform_changed": 1,
+      "vs_uniform_value": 195
+    },
+    "seconds": 120.17887949999931,
+    "ledger": "5424030a63048e9787fba06ce8b9adba92e53fcd50e36129c319db8ccde8c079"
+  },
+  "pilot": {
+    "schema": "DO2-B-1",
+    "source": "e3de8d18490d2caeff2457aaa4dbf7bed6773fc62f64e2af3129a9dc6f49852a",
+    "exe": "d7d561b2dca3c601acf2b3013c2fcba05133c617ce8cb011779112e616d72d6e",
+    "metadata": {
+      "isolation": 16,
+      "rules": "16911164571526809060",
+      "observation": "4760402718683205977",
+      "prior": "378460541336134822",
+      "training": 371,
+      "purged": 1244,
+      "families": 1224,
+      "uniform": 0
+    },
+    "stage": "pilot",
+    "dealer": "v5::deal",
+    "pilot": {
+      "depth2": 2901,
+      "nodes": 31827690,
+      "extensions": 5325265,
+      "proof_calls": 1782,
+      "proof_moves": 8,
+      "d1": {
+        "n": 2901,
+        "avg_ms": 145.51315456739056,
+        "max_ms": 900.7491
+      },
+      "gate": {
+        "n": 2427,
+        "avg_ms": 12.939877585496498,
+        "max_ms": 369.099
+      },
+      "max_nodes": 58906,
+      "mean_nodes": 10971.282316442606,
+      "lower": {
+        "score": 0.875,
+        "elo": 338.0392160057027,
+        "quarters": [
+          0,
+          0,
+          5,
+          0,
+          15
+        ],
+        "pilot_path": {
+          "n": 20,
+          "llr": 2.2936471473515128,
+          "boundary": "pending"
+        },
+        "forecast": {
+          "expected_deals": 26.46570999009341,
+          "median_deals": 26,
+          "p_accept": 0.9999999999999998,
+          "p_reject": 0,
+          "p_undecided": 2.6357668697150495e-46
+        }
+      },
+      "deals": 20,
+      "games": 40,
+      "wdl": [
+        35,
+        0,
+        5,
+        0
+      ],
+      "transitions": {
+        "loss->win": 2,
+        "win->loss": 3,
+        "win->win": 15
+      },
+      "first_flag": {
+        "d1->loss": 4,
+        "d1->win": 2,
+        "gate->loss": 1,
+        "gate->win": 33
+      },
+      "ends": {
+        "1": 40
+      },
+      "mean_plies": 133.2,
+      "max_plies": 389,
+      "beyond140": 13,
+      "contacts": [
+        1010,
+        890
+      ],
+      "flags_lost": [
+        17,
+        68
+      ],
+      "reveals": [
+        57,
+        51
+      ],
+      "retirements": [
+        0,
+        5
+      ],
+      "partner_turns": 3118724,
+      "partner_children": 11139284,
+      "partner_active": 2542
+    },
+    "ledger": "5d4320a2601068c98aaab475ec0c8e5be8de2a5e34a8f84882d71c7bc6f3eebb",
+    "seconds": 123.41567190000023
+  },
+  "measurement": {
+    "pilot.py": "1090b7786094331513fa94195cdfc0cb79ac0648e8128775baba47e3fef1c3ac",
+    "probe.py": "599362ef06e88f25b9066295ffc6c2cb590282964680dd8d9b79232441c8c3db"
+  }
+}

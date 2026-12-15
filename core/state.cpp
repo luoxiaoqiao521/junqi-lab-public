@@ -42,12 +42,10 @@ bool team_lost(const State& st, int team) {
 }
 
 void check_involved_no_move(State& st, int defender, StepInfo& info) {
-  std::vector<Move> moves;
   const int seats[] = {defender, info.seat};
   for (int seat : seats) {
     if (seat == kNone || st.out[seat]) continue;
-    gen_moves(StateView{st}, seat, moves);
-    if (!moves.empty()) continue;
+    if (has_legal_move(StateView{st}, seat)) continue;
     eliminate(st, seat, info, ExitReason::NoLegalMove);
     if (team_lost(st, team_of(seat, st.match))) return;
   }
@@ -92,14 +90,12 @@ int collide(State& st, Move m, const Rules& rules, StepInfo& info) {
 
 // Returns whether the next decision has a legal move.
 bool advance_turn(State& st, const Rules& rules, StepInfo& info) {
-  std::vector<Move> buf;
   int s = st.to_move;
   const int limit = rules.eliminate_exhausted_movers ? kSeats : 2 * kSeats;
   for (int guard = 0; guard < limit; ++guard) {
     s = next_seat(s, rules);
     if (st.out[s]) continue;
-    gen_moves(StateView{st}, s, buf);
-    if (!buf.empty()) { st.to_move = static_cast<int8_t>(s); return true; }
+    if (has_legal_move(StateView{st}, s)) { st.to_move = static_cast<int8_t>(s); return true; }
     if (rules.eliminate_exhausted_movers) {
       info.skipped_mask |= static_cast<uint8_t>(1u << s);
       continue;

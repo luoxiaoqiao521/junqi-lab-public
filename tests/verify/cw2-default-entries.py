@@ -14,8 +14,8 @@ from check_launcher import check_practice, check_run, digest
 ENGINE = ROOT / 'build/junqi.exe'
 PACKAGE = ROOT / 'dist/junqi-mvp'
 RULES = ['config/ruleset.json', 'config/ruleset-selfplay.json']
-CW_RULES = [path.replace('.json', '-cw.json') for path in RULES]
-CW_FINGERPRINTS = ['1126451285578360830', '4493495200050442548']
+CW_RULES = [path.replace('.json', '-cw-v2.json') for path in RULES]
+CW_FINGERPRINTS = ['9303530919967508622', '16911164571526809060']
 
 
 def run(args):
@@ -84,7 +84,8 @@ def check_regressions():
 
 
 def check_package():
-    extra = [*CW_RULES, 'config/ruleset-selfplay-reveal-cw.json', 'config/dp-practice.json']
+    extra = [*CW_RULES, 'config/ruleset-cw.json', 'config/ruleset-selfplay-cw.json',
+             'config/ruleset-selfplay-reveal-cw.json', 'config/observation-reveal.json', 'config/dp-practice.json']
     expected = set(extra + RULES + ['config/observation.json', 'Start-MVP.cmd', 'start-mvp.ps1',
                                   'README.md', 'junqi.exe', 'web/index.html', 'web/style.css',
                                   'web/review.js', 'web/app.js', 'web/demo.js'])

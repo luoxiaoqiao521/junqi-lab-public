@@ -1,6 +1,7 @@
 #include <iostream>
 #include <filesystem>
 #include "header.h"
+#include "v5_search.h"
 #include "decision.h"
 #include "dark_proof.h"
 #include "intruder_guard.h"
@@ -8,7 +9,6 @@
 #include "replay.h"
 #include "archive_review.h"
 #include "branch.h"
-#include "config.h"
 #include "learning_probe.h"
 #include "transfer_probe.h"
 #include "opening_train.h"
@@ -35,8 +35,6 @@
 #include "arena_protocol.h"
 #include "selfplay_arena.h"
 #include "ladder.h"
-#include "../core/layout.h"
-#include "../strategy/random.h"
 namespace jq {
 std::optional<Move> full_proof_move(const State& state,const Rules& rules) {
   const auto claim=tactical::analyze(state,rules,{5,250000});
@@ -45,7 +43,7 @@ std::optional<Move> full_proof_move(const State& state,const Rules& rules) {
 void simulate(uint64_t seed, const std::string& file, const std::string& rules_file,
               const std::string& obs_file, const std::string& policy,
               MatchKind match,IdentityVisibility visibility,const LoadedOpeningPrior* prior,
-              std::optional<dark_proof::Limits> proof) {
+              std::optional<dark_proof::Limits> proof,v5::Simulation* search=nullptr) {
   const bool full=visibility==IdentityVisibility::AllIdentities;
   auto mode=simulation_policy(policy); mode.live_belief|=proof && !full;
   expect_value(!prior || mode.human_prior,"policy does not accept an opening prior");
@@ -60,22 +58,22 @@ void simulate(uint64_t seed, const std::string& file, const std::string& rules_f
   if (!parse_rules(rt, rules, err)) throw std::runtime_error(err);
   ot = match_observation_config(ot,rules,visibility);
   if (std::filesystem::exists(file)) throw std::runtime_error("output exists; choose a new log path");
-  Rng layout_rng(seed); int8_t layouts[kSeats][kPiecesPerSeat]{};
+  Rng layout_rng(seed); v5::Deal opening=search ? v5::deal(search->cfg.library,seed,rules) : v5::Deal{};
+  auto& layouts=opening.ranks;
   int participants=0;
-  // Draw layouts in the same order so the seed pairs the retained seats across modes.
   for (int seat=0; seat<kSeats; ++seat) {
-    generate_layout(layouts[seat],layout_rng);
+    if (!search) generate_layout(layouts[seat],layout_rng);
     if (participates(match,seat)) participants |= 1 << seat;
   }
-  if (mode.heuristic_seats && !(mode.heuristic_seats & participants))
-    throw std::runtime_error("policy selects no participant");
-  int first=rules.random_first_seat ? int(layout_rng.below(kSeats)) : 0;
+  expect_value(!mode.heuristic_seats || (mode.heuristic_seats & participants),"policy selects no participant");
+  int first=search ? opening.first : rules.random_first_seat ? int(layout_rng.below(kSeats)) : 0;
   while (!participates(match,first)) first=next_seat(first,rules);
   State s; init_state(s, layouts, first, rules, match); Rng policy_rng(mix_seed(seed, 1));
   auto history=proof && !full ? std::optional<DecisionHistory>(std::in_place,s,mode,rules) : decision_history(s,mode,rules);
   PrivatePlayers private_players(mode.private_kind==DecisionKind::Private,rules,match==MatchKind::FourSeats &&
       (visibility==IdentityVisibility::OwnAndPublic || full));
-  const bool guard=full && private_players && intruder_guard::enabled(parse_json(ot));
+  intruder_guard::Guard guard{full && private_players ? intruder_guard::mode(parse_json(ot)) : intruder_guard::Mode::Off};
+  if (search) search->open(file,seed,rules,ot,opening);
   std::ofstream log(file, std::ios::binary); if (!log) throw std::runtime_error("cannot create log");
   write_header(log,seed,rules,rt,ot,first,layouts,policy,match,prior ? prior->fingerprint : "",mode.live_belief);
   log << frame_json(s,nullptr,visibility) << '\n';
@@ -84,13 +82,15 @@ void simulate(uint64_t seed, const std::string& file, const std::string& rules_f
     const auto observation = observe(s,s.to_move,visibility);
     const auto scorer=game_scorer(observation,rules,mode,history ? &*history : nullptr,
                                   prior ? &prior->weights : nullptr,visibility);
-    const bool chosen=private_players ? private_players.choose(observation,m) : scorer.choose(policy_rng,m);
-    if (chosen && (proof || guard)) m=full ? intruder_guard::select(observation,guard,m,proof ? full_proof_move(s,rules) : std::nullopt) :
+    bool chosen=private_players ? private_players.choose(observation,m) : scorer.choose(policy_rng,m);
+    if (chosen && (proof || guard)) m=full ? guard.select(observation,m,proof ? full_proof_move(s,rules) : std::nullopt) :
                                           dark_proof::pick(observation,*history,rules,*proof).move.value_or(m);
+    if (search) search->select(observation,rules,m,chosen);
     if (!chosen || !is_legal(s,m)) throw std::runtime_error("no valid action");
     State before;
     if (history) before=s;
     auto event = step(s, m, rules);
+    if (guard.first()) guard.arrival.observe(event.seat,event.move.to,observe(s,s.to_move,visibility));
     if (private_players) private_players.observe({s.ply,event.seat,event.move,event.outcome,
                                                   event.revealed_mask,event.eliminated_mask,event.skipped_mask});
     log << (mode.records_decision() ? decision_frame(s,event,decision_record(scorer,m),visibility,
@@ -98,6 +98,7 @@ void simulate(uint64_t seed, const std::string& file, const std::string& rules_f
                  : frame_json(s,&event,visibility,rules.eliminate_exhausted_movers)) << '\n';
     if (history) history->advance(before,s,event,rules);
   }
+  if (search) { search->trace.flush(); expect_value(bool(search->trace),"V5 root trace write failed"); }
   log.flush(); if (!log) throw std::runtime_error("log write failed");
   std::cout << "seed=" << seed << " plies=" << s.ply << " result=" << int(s.result) << " log=" << file << '\n';
 }
@@ -235,7 +236,6 @@ void run_update_probe(int argc, char** argv) {
                  std::stoi(batch_text),baseline=="1",true,std::stoi(profile));
 }
 }
-
 namespace {
 bool dispatch_arena(int argc, char** argv) {
   if (argc>1 && std::string(argv[1])=="selfplay-arena") {
@@ -433,7 +433,6 @@ bool dispatch_replay(int argc, char** argv) {
   }
   return false;
 }
-
 bool dispatch_archive(int argc, char** argv) {
   if ((argc==4 || argc==5) && std::string(argv[1])=="export") {
     const auto body=jq::read_text(argv[2]);
@@ -468,9 +467,10 @@ bool dispatch_archive(int argc, char** argv) {
 }
 void run_simulation(int argc, char** argv) {
   const std::string command=argc>1 ? argv[1] : "";
+  auto search=jq::v5::Simulation::parse(argc,argv,command=="simulate-full");
   if ((argc<6 || argc>8) ||
       (command!="simulate" && command!="simulate-single" && command!="simulate-dual" && command!="simulate-full"))
-    throw std::runtime_error("Usage: junqi simulate|simulate-single|simulate-dual|simulate-full SEED OUTPUT RULES OBSERVATION [POLICY [PRIOR|PROOF_CONFIG]], or junqi ladder --help or junqi branch --help");
+    throw std::runtime_error("Usage: junqi simulate|simulate-single|simulate-dual|simulate-full SEED OUTPUT RULES OBSERVATION [POLICY [PRIOR|PROOF_CONFIG]] [--v5-team0|--v5-team1 V5_CONFIG], or junqi ladder --help or junqi branch --help");
   uint64_t seed = 0; std::string n = argv[2]; auto c = std::from_chars(n.data(), n.data() + n.size(), seed);
   if (c.ec != std::errc{} || c.ptr != n.data() + n.size()) throw std::runtime_error("invalid seed");
   const auto match=command=="simulate-single" ? jq::MatchKind::SouthNorth : jq::MatchKind::FourSeats;
@@ -480,7 +480,7 @@ void run_simulation(int argc, char** argv) {
   const std::string policy=argc>=7 ? argv[6] : "random";
   const auto proof=jq::is_proof_policy(policy) ? std::optional(jq::dark_proof::load_limits(argc==8 ? argv[7] : nullptr)) : std::nullopt;
   const auto prior=jq::load_opening_prior(argc==8 && !proof ? argv[7] : nullptr);
-  jq::simulate(seed,argv[3],argv[4],argv[5],policy,match,visibility,prior ? &*prior : nullptr,proof);
+  jq::simulate(seed,argv[3],argv[4],argv[5],policy,match,visibility,prior ? &*prior : nullptr,proof,search.team<0 ? nullptr : &search);
 }
 }  // namespace
 int main(int argc, char** argv) {

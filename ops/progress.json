@@ -1,11 +1,10 @@
 {
-  "current": "ib2-first-response",
+  "current": "hv4-expert-iteration",
   "status": "open",
-  "receipt": "docs/REPORTS/ib2-first-response.md",
+  "receipt": "docs/REPORTS/hv4.md",
   "next": [
-    "IB2: move the confirmed first-response intruder-bomb rule into the product (default off), synced against EV records.",
-    "Then: controller diagnoses the next stage-1 candidate on EV (search with quiescence on the v3 evaluation is the leading idea); only a checked mechanism becomes a ticket.",
-    "V0 cheap checks; PLAN_BELIEF_AND_AUDIT revision; belief grafting in stage 3."
+    "HV4: gate 0 public reply network; label/encoding v2; generation 0; isolation; network-guided search screens vs HV1/HV3.",
+    "Process: fresh dev indices for screens; committed pre-registrations; tripwires before the automatic loop."
   ],
-  "main": "84606b967cae1a902a499b9eac82ea17d7afcb1d"
+  "main": "dbb86ae417b65cf0f67cafb9861e1cbc1d918f27"
 }

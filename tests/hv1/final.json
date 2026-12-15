@@ -1,0 +1,56 @@
+{
+  "schema": "HV1-1",
+  "frozen_utc": "2026-12-14T03:21:00Z",
+  "base": "86a62dd906bf78ca0dfc71c63842f54c49b50c1e",
+  "inputs": "1b1a979fb96700132325c66cec13930079b2449df57df20f66f9ebabbbaab023",
+  "plan": "0aecfda64baadc5ff2e13731ed9553be0ba715fe0bc7f38b8e3e851e4edd4059",
+  "profiles": "79f6c482efe16073e09734faf959887383e6493988868bd93c17de8a1efac183",
+  "scripts": {
+    "run.py": "c96d805ca113e4beee9450e7d7ac708e2715bb4ade6b9dd37132bd296150a20e",
+    "freeze.py": "be14ceace1fb54eac9205d29f78109b09efc1c99ce20fc4677110c51a70e49eb",
+    "score.py": "284f6654baa2a47979bb585caca8cbc231be30b3ff6aefbd8516b30bb28baaa3",
+    "validate.py": "0eb82c9ee74e6b334948702c59cd1952ebbc45cf423f3d17a0b9dbfc2beb9692"
+  },
+  "profiles_fnv": "7906229389858462971",
+  "split": 2,
+  "first": 0,
+  "pairs": 448,
+  "block": 64,
+  "cases": 36,
+  "matched_stride": 5,
+  "serial_stride": 17,
+  "replay_start": 0,
+  "replay_pairs": 2,
+  "repeat_excluded": true,
+  "target_elo": 150,
+  "per_mode_alpha_ppm": 25000,
+  "resamples": 50000,
+  "score_units": [
+    2,
+    1,
+    0,
+    1
+  ],
+  "test": "paired bounded-mean 40-fraction uniform mixture",
+  "sensitivity": "charge every truncation and every native retry as a loss",
+  "double_open": {
+    "profile": "even_open",
+    "weights": "weight4",
+    "scale": 110,
+    "models": {
+      "weight4": "313a6465911c3f0f3740f057198fb2328ccf5c5466d38fdd2689f1835e7e0184"
+    },
+    "fnv": "5659094938224575248",
+    "calibration_fnv": "0"
+  },
+  "four_dark": {
+    "profile": "long_dark",
+    "weights": "weight3",
+    "scale": 110,
+    "models": {
+      "weight3": "05f7d3b0f8a21138b9fde2835bc2ab757c98ab9a2f9e97b9bf3f3f7930db7c1b"
+    },
+    "fnv": "17296888835799789749",
+    "calibration_fnv": "0"
+  }
+}

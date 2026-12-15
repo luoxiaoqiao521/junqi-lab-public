@@ -63,6 +63,7 @@ for f in files:
 dest=root/'dist/junqi-mvp'
 allowed={'junqi.exe','config/ruleset.json','config/ruleset-selfplay.json','config/observation.json','web/index.html','web/style.css','web/review.js','web/app.js','web/demo.js','Start-MVP.cmd','start-mvp.ps1','README.md'}
 allowed.update({'config/ruleset-cw.json','config/ruleset-selfplay-cw.json','config/ruleset-selfplay-reveal-cw.json','config/dp-practice.json'})
+allowed.update({'config/ruleset-cw-v2.json','config/ruleset-selfplay-cw-v2.json','config/observation-reveal.json'})
 actual={p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file()}
 if actual!=allowed:errors.append('package whitelist mismatch '+str(actual^allowed))
 sizes={str(p.relative_to(dest)):p.stat().st_size for p in dest.rglob('*') if p.is_file()}

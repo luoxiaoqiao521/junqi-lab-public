@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "id": "forge-full-diagnostic-2",
+  "ally_visibility": "all",
+  "own_identity_visible": true,
+  "enemy_identity_visible": true,
+  "collision": "result_only",
+  "marshal_reveals_flag": true,
+  "status": "offline_diagnostic_not_qq_confirmed"
+}

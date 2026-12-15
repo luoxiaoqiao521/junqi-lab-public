@@ -1,0 +1,27 @@
+{
+  "schema": "HV3-1",
+  "frozen_utc": "2026-12-14T14:52:25Z",
+  "tested_exe": "761ed5198312ed353d9a7bc8a894334b12d88cad2d6b9e10359e623f30c5fcbc",
+  "committed_arena_exe": "9543d34f7fa0ddf4b76f3ceb150d9fb72e1f91da677896507325a98b0a3d2f53",
+  "test": {
+    "split": 2,
+    "begin": 3000,
+    "cap": 200,
+    "looks": 8,
+    "elo0": 0,
+    "elo1": 60,
+    "alpha": 0.05,
+    "beta": 0.05
+  },
+  "four_dark": {
+    "model": "b3-1.bin",
+    "model_sha256": "584ea1cecbc42664d2b7f8b62391bf62aaed998a9c5d6e14002c72d8730771d9",
+    "fit": "tests/hv3/fit.py 1 500 (rows: dump g1 1 2000 2500 stride 3; development rows: dump h1 split-1 games 200-400)",
+    "hv1_share": 0
+  },
+  "double_open": {
+    "model": "b3-0.bin",
+    "model_sha256": "5c6699b77251ab8423bbdafd1ef2f923978dde5be3fe4250d647ac893d52d111",
+    "status": "development screen only (52.3%, 64 games); not tested"
+  }
+}

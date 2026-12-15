@@ -3,6 +3,8 @@
 #include "../v3m/native.h"
 #include "../full_information_fixtures.h"
 #include "overrides.h"
+#include "v5_cases.h"
+#include <chrono>
 #include <iostream>
 
 namespace ev {
@@ -103,21 +105,24 @@ struct Panel {
 struct Game {
   State state;
   v3m::NativeLineup players;
-  Arrival arrival;
+  intruder_guard::Arrival arrival;
   EndReason reason=EndReason::None;
+  uint64_t trajectory=14695981039346656037ull;
 
-  Game(State root,const Rules& rules) : state(root), players(true,rules) {}
+  Game(State root,const Rules& rules,bool native=true) : state(root), players(native,rules) {}
   Observation view() const { return observe(state,state.to_move,full); }
   End end() const { return {state.result,state.ply,reason}; }
 
   void play(Move move,const Rules& rules,Panel* panel=nullptr) {
     expect_value(is_legal(state,move),"EV illegal move");
+    const uint8_t bytes[]{move.from,move.to};
+    trajectory=fnv1a(bytes,sizeof(bytes),trajectory);
     const int rank=state.rank_at[move.from];
     const auto event=step(state,move,rules);
     players.observe(state.ply,event);
     reason=event.end_reason;
     const auto after=view();
-    arrival.observe(event,after);
+    arrival.observe(event.seat,event.move.to,after);
     if (panel && rank>=Brigade && event.outcome==Outcome::AttackerWins && state.result==Result::Ongoing) {
       // P17's legal landing-square reply classes, measured when the capture is chosen.
       std::vector<Move> legal;
@@ -143,7 +148,7 @@ struct Game {
     while (state.result==Result::Ongoing) {
       const auto observation=view();
       const auto old=players.choose(observation);
-      const auto bomb=first_bomb(observation,arrival.reply(observation));
+      const auto bomb=intruder_guard::first_bomb(observation,arrival.reply(observation));
       const Decision decision{observation,rules,bomb};
       const auto baseline=select(base,decision).value_or(old);
       const bool treated=observation.team(observation.turn)==team;
@@ -204,7 +209,7 @@ void divergence(const Opening& opening,const Rules& rules,const Arm& base,const 
   while (game.state.result==Result::Ongoing) {
     const auto view=game.view();
     const auto v3=game.players.choose(view);
-    const auto bomb=first_bomb(view,game.arrival.reply(view));
+    const auto bomb=intruder_guard::first_bomb(view,game.arrival.reply(view));
     const Decision d{view,rules,bomb};
     const auto old=select(base,d).value_or(v3);
     const bool counted=(teams & (1<<view.team(view.turn)))!=0;
@@ -238,7 +243,7 @@ void whole(const Opening& opening,const Rules& rules,const Arm& base,const Arm& 
     off.end().write();
     std::cout<<",\"on\":";
     on.end().write();
-    std::cout<<",\"panel\":";
+    std::cout<<",\"off_trajectory\":\""<<off.trajectory<<"\",\"on_trajectory\":\""<<on.trajectory<<"\",\"panel\":";
     panel.write();
     std::cout<<'}';
   }
@@ -262,6 +267,92 @@ Arm parse_arm(std::string text) {
   return arm;
 }
 
+struct MatchArm {
+  enum class Player { Native, Search, Zero } player;
+  Arm overrides;
+  v5::Config config;
+  bool native() const { return player==Player::Native; }
+};
+
+MatchArm match_arm(std::string_view arg,v5::Config cfg,int override_nodes=0) {
+  if (override_nodes) cfg.nodes=override_nodes;
+  if (arg=="v5-value") return {MatchArm::Player::Search,{},cfg};
+  if (arg=="v5-zero") return {MatchArm::Player::Zero,{},cfg};
+  constexpr std::string_view prefix="v3-native";
+  expect_value(!override_nodes && (arg==prefix || arg.substr(0,prefix.size()+1)=="v3-native,"),"invalid EV match player");
+  return {MatchArm::Player::Native,arg==prefix ? Arm{} : parse_arm(std::string(arg.substr(prefix.size()+1))),cfg};
+}
+
+bool same_choice(const v5::Choice& a,const v5::Choice& b) {
+  return a.move==b.move && a.depth==b.depth && a.nodes==b.nodes && a.value==b.value;
+}
+
+Move match_choice(Game& game,const Rules& rules,const MatchArm& arm,bool check,std::ostream* trace=nullptr) {
+  const auto view=game.view();
+  // Consume each seat's response on its real turn, including search turns.
+  const auto bomb=intruder_guard::first_bomb(view,game.arrival.reply(view));
+  const auto old=game.players ? game.players.choose(view) : Move{};
+  if (arm.native()) {
+    const Move move=select(arm.overrides,{view,rules,bomb}).value_or(old);
+    if (trace) v5::root_json(*trace,view.ply,view.turn,{move});
+    return move;
+  }
+  const bool zero=arm.player==MatchArm::Player::Zero;
+  const auto choice=v5::choose(view,rules,arm.config,zero);
+  expect_value(choice.nodes<=arm.config.nodes,"V5 exceeded the node budget");
+  if (check) expect_value(same_choice(choice,v5::choose(view,rules,arm.config,zero)),"V5 nondeterministic choice");
+  if (trace) v5::root_json(*trace,view.ply,view.turn,choice);
+  return choice.move;
+}
+
+void match_leg(State root,const Rules& rules,const MatchArm& base,const MatchArm& candidate,int team) {
+  Game game(root,rules,base.native() || candidate.native());
+  std::array<double,2> elapsed{};
+  std::array<int,2> moves{};
+  std::ostringstream trace;
+  trace<<'[';
+  while (game.state.result==Result::Ongoing) {
+    const bool focal=team_of(game.state.to_move)==team;
+    const auto start=std::chrono::steady_clock::now();
+    if (game.state.ply) trace<<',';
+    const Move move=match_choice(game,rules,focal ? candidate : base,false,&trace);
+    const auto end=std::chrono::steady_clock::now();
+    elapsed[focal]+=std::chrono::duration<double,std::milli>(end-start).count();
+    ++moves[focal];
+    game.play(move,rules);
+  }
+  std::cout<<"{\"team\":"<<team<<",\"trajectory\":\""<<game.trajectory<<"\",\"end\":";
+  game.end().write();
+  std::cout<<",\"move_ms\":["<<(moves[0] ? elapsed[0]/moves[0] : 0)<<','<<(moves[1] ? elapsed[1]/moves[1] : 0)
+           <<"],\"roots\":"<<trace.str()<<"]}";
+}
+
+void run_match(char** argv,const Rules& rules,bool check) {
+  const auto seed=std::stoull(argv[3]);
+  const auto config=v5::load(argv[6]);
+  const int budget=std::stoi(argv[7]);
+  expect_value(budget>=0 && budget<=20000000,"invalid EV match budget");
+  const auto base=match_arm(argv[4],config,budget), treatment=match_arm(argv[5],config);
+  const auto opening=v5::deal(config.library,seed,rules);
+  State root;
+  init_state(root,opening.ranks,opening.first,rules);
+  if (check) {
+    for (const auto* arm:{&base,&treatment}) {
+      Game game(root,rules,arm->native());
+      const Move move=match_choice(game,rules,*arm,true);
+      game.play(move,rules);
+    }
+    return;
+  }
+  std::cout<<"{\"layout\":";
+  array_json(std::cout,opening.indices.data(),kSeats);
+  std::cout<<",\"first\":"<<opening.first<<",\"games\":[";
+  match_leg(root,rules,base,treatment,0);
+  std::cout<<',';
+  match_leg(root,rules,base,treatment,1);
+  std::cout<<"]}\n";
+}
+
 void controls(const Rules& rules) {
   auto state=c5::known_win();
   c5::put(state,0,2,c5::point(0,4,0),Bomb);
@@ -277,13 +368,30 @@ void controls(const Rules& rules) {
                "EV product proof or override priority differs");
   expect_value(!select(parse_arm("intruder_bomb_first"),{view,rules,{}}),
                "EV first-response rule fired without an arrival");
-  Arrival arrival;
-  arrival.observe({*proof,1,Outcome::Move,0,0},view);
-  expect_value(arrival.reply(view)==-1,"EV unrelated move created an arrival");
-  const Move intrusion{proof->from,guard->to};
-  arrival.observe({intrusion,1,Outcome::Move,0,0},view);
-  expect_value(first_bomb(view,arrival.reply(view))==guard && arrival.reply(view)==-1,
-               "EV first response was not consumed once");
+  using intruder_guard::Mode;
+  expect_value(intruder_guard::mode(parse_json("{}"))==Mode::Off &&
+               intruder_guard::mode(parse_json(R"({"intruder_bomb":false})"))==Mode::Off &&
+               intruder_guard::mode(parse_json(R"({"intruder_bomb":true})"))==Mode::Broad &&
+               intruder_guard::mode(parse_json(R"({"intruder_bomb":"first"})"))==Mode::First,
+               "EV product mode parsing differs");
+  intruder_guard::Guard first{Mode::First};
+  first.arrival.observe(1,proof->to,view);
+  expect_value(first.arrival.reply(view)==-1,"EV unrelated move created an arrival");
+  const auto forward=c5::point(0,3,1);
+  auto outside=view;
+  outside.seats[forward]=1;
+  outside.ranks[forward]=Division;
+  first.arrival.observe(1,forward,outside);
+  expect_value(first.arrival.reply(outside)==-1,"EV arrival outside the back rows");
+  first.arrival.observe(1,guard->to,view);
+  auto enemy=view;
+  enemy.turn=1;
+  expect_value(first.arrival.reply(enemy)==-1,"EV opponent turn consumed first response");
+  expect_value(first.select(view,*proof,{})==*guard && first.select(view,*proof,{})==*proof,
+               "EV first response was not chosen exactly once");
+  first.arrival.observe(1,guard->to,view);
+  expect_value(first.select(view,*guard,proof)==*proof && first.select(view,*proof,{})==*proof,
+               "EV proof must precede the first-response bomb");
   const auto near=parse_arm("intruder_bomb_first_or_near");
   expect_value(select(near,{view,rules,{}})==guard,"EV missed the near-flag later response");
   auto no_flag=view;
@@ -297,6 +405,13 @@ void controls(const Rules& rules) {
 int main(int argc,char** argv) {
   using namespace ev;
   try {
+    if (argc==4 && std::string_view(argv[2])=="v5-controls") {
+      Rules rules;
+      std::string error;
+      expect_value(parse_rules(read_text(argv[1]),rules,error),"V5 controls rules failed");
+      v5_controls(rules,v5::load(argv[3]));
+      return 0;
+    }
     if (argc==3 && std::string_view(argv[2])=="controls") {
       Rules rules;
       std::string error;
@@ -310,6 +425,10 @@ int main(int argc,char** argv) {
     expect_value(parse_rules(read_text(argv[1]),rules,error) && !rules.ccw && !rules.marshal_reveals_flag,
                  "EV requires clockwise, no-reveal rules");
     const std::string_view mode=argv[2];
+    if (mode=="match" || mode=="match-check") {
+      run_match(argv,rules,mode=="match-check");
+      return 0;
+    }
     const auto seed=std::stoull(argv[3]);
     const auto repeats=std::stoi(argv[4]);
     const auto base=parse_arm(argv[5]), treatment=parse_arm(argv[6]);

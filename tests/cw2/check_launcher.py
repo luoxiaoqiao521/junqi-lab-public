@@ -51,9 +51,11 @@ New-Item -Path Function: -Name $engine -Value {
             if header['policy'] in PRIVATE:
                 assert all('decision' not in frame for frame in frames)
             assert rules['id'] == 'flag-practice-1'
-            suffix = '-cw' if direction == 'cw' else ''
+            suffix = '-cw-v2' if direction == 'cw' else ''
             profile = json.loads((package / f'config/ruleset-selfplay{suffix}.json').read_bytes())
             assert rules['evidence_status'] == profile['evidence_status']
+            assert rules['experimental'] == {**profile['experimental'], 'marshal_death.reveal_flag': True}
+            assert rules['evidence']['marshal_death.reveal_flag'] == 'user_defined_offline_practice'
             saved = json.loads(log.with_name('ruleset.json').read_bytes())
             assert saved == rules, 'saved launcher rules differ from the replay header'
         assert log.with_name('index.html').is_file() and log.with_name('demo.js').stat().st_size

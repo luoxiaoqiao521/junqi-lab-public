@@ -1,0 +1,12 @@
+{
+  "schema": 1, "names": ["Guard", "Bomb", "Rail"],
+  "opportunities": [38,32,26], "defendable": 153, "gain_elo": 400,
+  "guard_radius": 3, "bomb_radius": 3, "bomb_plies": 4, "bomb_percent": 10,
+  "rail_radius": 2, "race_first": 20, "futility_pairs": 20, "futility_elo": -20,
+  "screen_seed": 610001, "bundle_seed": 620001,
+  "seconds": {"ceiling": 120, "panel": 180, "controls": 600, "screen": 1100, "confirm": 1100, "sealed": 180},
+  "bank_sha256": "ec75259c8a1a1049523668c1a9d69401abbe584fecf462b248c0dd15e069e115",
+  "dev_sha256": "304c4e2d7d64ecb7458eef0739689324f0d8b16211eb150ce762be8c9ddb07db",
+  "sealed_sha256": "ff93d4342d9d65052077802d43e758c23d08368b0ae98628b487701a49ed960a",
+  "pilot_sha256": "8ff22be640e64bdde907e5ae623443950b8a81df1a60043f7f69117113a552ef"
+}

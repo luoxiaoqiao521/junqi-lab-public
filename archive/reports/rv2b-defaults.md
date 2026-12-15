@@ -1,0 +1,15 @@
+# RV2B 顺时针默认入口
+- 结论 通过，分支 `codex/rv2b-defaults`，对照基线 `cba2220`。本轮只切换规则和观察档，棋手、席序与冻结对照不变。
+- 原因 v2 规定司令阵亡亮旗、连续 71 手无碰撞判和。旧练习档已在启动时补亮旗。种子 42–46 的 `flag-route` 在 v2 下开关补丁 5/5 完整日志相同，发布包事件流与旧版只改判和上限的对照 5/5 逐字节相同。42、45 的终局分别从第 222、366 手延至第 223、367 手，静步 70 → 71。46 仍在第 123 手终局，事件流不变。
+- 做了什么 启动器和练习梯改用顺时针 v2。删除顺时针运行时强制亮旗的赋值，保留逆时针和归档补丁、练习标识及 `user_defined_offline_practice`。补齐打包、白名单、说明和回归检查，无删档。
+- 门槛 1 通过。黄金日志 `cb9ae7c4400fff3eed6baaa83fc45486b2628d2a91878c04b292aa043e07bc7d`，C1 四策略 240 局 `f45e039f00f67022c622fffa3805739072af411e70a5f1ddca2e64660fa1e910`，逐字节未变。配置目录无差异，静态检索命中 24 个旧档调用文件，其中 21 个原样保留，包括 arena、IB/DP/EG/FV/NB/RT/V3N/VF、EV（含 V5）、BC/FX/MR/SA/V3M 和 RV2 验证脚本。
+- 门槛 2 配置通过。发布清单从 16 项增至 19 项，保留所有旧档，新增 `ruleset-cw-v2.json`、`ruleset-selfplay-cw-v2.json`、`observation-reveal.json`，三者与源文件逐字节相同。原观察档关闭亮旗，与 v2 混用会被原生校验拒绝。
+- 门槛 2 运行通过。种子 42 的四暗／双明／全明练习规则指纹均为 `16911164571526809060`，普通模拟均为 `9303530919967508622`。单挑按对局类型分别为 `15040495200562725919`、`16911167870061693693`。逆时针练习、逆时针普通模拟、ArchiveFile 合成导入、ArchiveFlagReveal 和 ArchiveQQ 的 5 份日志均与旧版逐字节相同。
+- 门槛 3 通过。带票 Fast 143.213 秒、全量 158.699 秒，退出码均为 0。RV2B 专项 8/8，CW2 五门通过，含旧梯级 120,000 行与缩减器哈希。V5 仅运行 `--baseline`，补建 EV 后退出 0，显式旧档回放 4/4 逐字节一致。
+- 关键数 第 1 关 `1126451285578360830` → `9303530919967508622`，100 题原始输出 SHA-256 `c9513415c1a0e314179070408fbbecadff0cbcd15d919e224959aec3bbcf4dd9` → `2043c8e064417cb4f08d2eab002b4078030c167928be8dc1a16793b9ff63cdb6`。
+- 关键数 第 2 关 `4493495200050442548` → `16911164571526809060`，100 题原始输出 SHA-256 `1cfffddec2c447368231ba6bf74e6bcb6c7a74e4d233aa87a42d1dc4c39af4df` → `c0426d17009a98b909db6a69e2d6ca5e36a4e1ff706ba4667c7ec58c7eb3fae3`。
+- 关键数 顺时针练习 `evidence_status` 由「用户裁定 2026-12-11，人谱佐证，未经 QQ 实测」改为「用户裁定 2026-12-12，外部 QQ 格式棋谱佐证（10,840／10,840 亮旗；42 局 71 手），未经 QQ 实测」。四暗默认 `v3-native-proof` 日志 SHA-256 `88f7230b47261b3dd9a45a5ca67fe88145dd1032aaea01ce0af2fdfa1d3b40e7` → `46b8554dfa55455c17aa9d71b31e8be0dc55361ad7afb1bb202cd9f18d151615`。包 2,808,149 字节，吞吐与峰值内存未测。
+- 产物 `tests/verify/rv2b-defaults.py`。完整工程日志 `build/rv2b/check-fast.log`、`build/rv2b/check-full.log`。同目录 `step0.json`、`current-callers.txt`、`practice.log`、`rv2b.log`、`cw2.log`、`v5-explicit.log` 记录探针、哈希和运行结果。
+- 未确认 Fast 和全量检查均不调用 `tests/verify/rv2-rules.py` 与 `tests/verify/fx-v3-full-proof.py`。两者保留原锁，备齐对应资产可分别在 `9dae805`、`20fe683` 复跑。只核对其归档提交的文件差异门，未重跑历史实验。未验证 QQ 实机、独立拓扑或浏览器视觉效果，pending 不变。
+- 待决问题 无新增规则裁定。只读 `state.py --check --ticket rv2b-defaults` 通过冻结对照后因 `ops/state.json` 过期退出 1，见 `build/rv2b/state.log`。本分支现行指针仍指已归档 V5，保护文件未改。构建提示找不到 `vswhere.exe`，MSVC 编译链接成功。主控合并前需对齐已前移的 main。
+- 复盘 疏漏：最初专项断言漏掉单挑派生的两席元数据，也未提前构建 V5 汇总所需的 EV。不足：只核对了单挑哈希和回放入口，遗漏模式派生和独立工具的依赖。改进：专项已校验派生规则头，复用 V5 回放时先运行 `python tests/ev/build.py`。

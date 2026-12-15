@@ -1,0 +1,79 @@
+HV1 scoped checks. Repository-wide checks not run.
+
+$ python -B tests/hv1/test_stats.py
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.039s
+
+OK
+
+Training input and artifact hashes, completed-game headers, sample shape and fitting provenance
+cpu_lock: waiting (0s)
+cpu_lock: waiting (60s)
+cpu_lock: waiting (120s)
+cpu_lock: waiting (180s)
+Completed training games 640 plies 81361 including truncations 0
+four_dark source games 160 targets 71649 groups 85645 held groups 16289 trees 140 fit code, training files and frozen model hashes agree
+double_open source games 640 targets 300157 groups 354657 held groups 68463 trees 225 fit code, training files and frozen model hashes agree
+
+$ python tools/cpu_lock.py -- python -B tests/hv1/validate.py verify hv1e
+confirmed 39d7b914152b5275ac4c9046b3cb500213c4be4a95782d9b8d98865400b04be6
+double_open [768, 32, 96, 0] 338.04 [306.56, 372.42] 2.0982850521468497e-29 0.9841
+four_dark [782, 35, 78, 1] 368.33 [336.27, 403.44] 1.7569282500066238e-37 0.9516
+
+Independent recount of sealed ledgers, score, direct-product tests, elapsed time and event coverage
+double_open n 448 W/D/L/T [768, 32, 96, 0] score 0.875 elo 338.04 means [98.54, 100.13] pair-SE 0.010511 all checks passed
+four_dark n 448 W/D/L/T [782, 35, 78, 1] score 0.892857 elo 368.33 means [121.85, 128.04] pair-SE 0.00941 all checks passed
+
+Git checkout byte reproducibility
+Git clean/smudge byte comparison passed for all 35 HV1 code and JSON files. Temporary object directory only. No index changes.
+
+tools/agent_lint.py check_functions and check_commands for each new .py, .h and .cpp
+cpu_lock: waiting (0s)
+cpu_lock: waiting (60s)
+cpu_lock: waiting (120s)
+activity.h function at line 88 exceeds 60 lines
+activity.h function at line 156 exceeds 60 lines
+arena.cpp function at line 66 exceeds 60 lines
+controls.cpp function at line 89 exceeds 60 lines
+isolation.h unable to check clang-tidy could not parse changed C++ source
+late.cpp function at line 21 exceeds 60 lines
+package.cpp function at line 46 exceeds 60 lines
+reply.h function at line 159 exceeds 60 lines
+score.py function at line 119 exceeds 60 lines
+selective.h function at line 139 exceeds 60 lines
+Scoped check only: 30 files 9 findings 1 parse errors 46.81 seconds
+
+clang-tidy recheck of isolation.h, first standalone and then with panel.h as in the harness
+cpu_lock: waiting (0s)
+cpu_lock: waiting (60s)
+cpu_lock: waiting (120s)
+with panel header False exit 1
+:6:13: note: 3 lines including whitespace and comments (threshold 0)
+:14:13: note: 72 lines including whitespace and comments (threshold 0)
+:66:16: error: use of undeclared identifier 'ms' [clang-diagnostic-error]
+:71:25: error: use of undeclared identifier 'champion' [clang-diagnostic-error]
+:72:16: error: use of undeclared identifier 'ms' [clang-diagnostic-error]
+with panel header True exit 0
+:6:13: note: 3 lines including whitespace and comments (threshold 0)
+:14:13: note: 72 lines including whitespace and comments (threshold 0)
+
+Remaining source lint findings: 10 functions exceed 60 lines. The test-only inclusion order is documented in README.md.
+
+Post hoc development control build and verification (excluded from primary score)
+$ python tools/cpu_lock.py -- python -B tests/hv1/retry.py
+hv1retry.cpp
+development recovery only 65fb60a93d4ca3f9f530fd7024d65efc2e43eba3ff1f80d88e21b548bde03bd8
+$ python tools/cpu_lock.py -- python -B tests/hv1/run.py hv1retry_dark hv1retry play 1 long_dark 110 weight3 0 belief 110 1 608 24
+{'protocol': 'HV1-1', 'rules': '16911164571526809060', 'obs': ['9610815564032377144', '4760402718683205977'], 'priors': ['12098732333837744957', '378460541336134822'], 'training': [831, 371], 'rows': [1011, 177, 427], 'families': [1006, 174, 412]}
+hv1retry_dark 8 records, 28.6s
+hv1retry_dark 16 records, 42.5s
+hv1retry_dark 24 records, 58.9s
+hv1retry_dark 32 records, 79.2s
+hv1retry_dark 40 records, 90.1s
+hv1retry_dark 48 records, 110.5s
+hv1retry_dark 49 110.531 62f027d165ab55a066a92b9f34a2f7419b2f1625f75cd2d78f1ff3f39cdf3d11
+Original development control: unsupported route before horizon, reproduced at ply 75 of the second leg.
+Replayed 24 pairs. All 46 games from the incomplete attempt matched on results, trace, work and postgame fields. The other pair had one game with 10 depth-one retries by the diagnostic control. Pessimistic score 76.04%.
+New retry.py passed the scoped function-length, command and Python syntax checks. The guarded source diff had exactly the additional exception condition and the restriction to one development schedule.
+The registered primary experiment verified again after the supplement with the same evidence SHA-256.

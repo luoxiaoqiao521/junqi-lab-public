@@ -1,0 +1,38 @@
+{
+  "four_dark": {
+    "label": "hv3a-test-1",
+    "verdict": "H1 (HV3 stronger)",
+    "deals": 120,
+    "games": 240,
+    "score": 0.575,
+    "elo": 52.5,
+    "llr": 3.846,
+    "w_d_l": [
+      128,
+      20,
+      92
+    ],
+    "hv3_ms": 150.1,
+    "hv1_ms": 142.0,
+    "ledger_sha256": "f022d43082182066b9e0502d3bf06ab6d5d07573575e95f13ac4ff72864d3742"
+  },
+  "identity": {
+    "label": "identity-1",
+    "deals": [
+      3000,
+      3003
+    ],
+    "games": 8,
+    "identical": 8,
+    "fields": "result, plies, units, first_loss, moves and nodes per side"
+  },
+  "isolation": {
+    "four_dark": "36/36, 36 collision prefixes",
+    "double_open": "36/36, 36 collision prefixes"
+  },
+  "development": {
+    "four_dark_screen": "deals 100-131: 60.9% (64 games)",
+    "four_dark_confirm": "deals 132-231: 61.0% (200 games, +77.7 Elo)",
+    "double_open_screen": "deals 100-131: 52.3% (64 games)"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fg2-funnel-cycle5",
+  "baseline": "2656135",
+  "brief": "docs/TICKET_FG2.md",
+  "brief_format": 2,
+  "allowed": [
+    "config/forge.json",
+    "docs/FORGE.md",
+    "docs/REPORTS/fg2-funnel-cycle5.md",
+    "docs/TICKET_FG2.md",
+    "ops/tasks/fg2-funnel-cycle5.json",
+    "tests/forge",
+    "tests/verify/fg2-funnel-cycle5.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 0
+  },
+  "complexity_reason": "forge testing funnel and cycle-5 candidates under tests/"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "fg-forge",
+  "baseline": "eca6242",
+  "brief": "docs/TICKET_FG.md",
+  "brief_format": 2,
+  "allowed": [
+    "config/forge.json",
+    "docs/FORGE.md",
+    "docs/REPORTS/fg-forge.md",
+    "docs/TICKET_FG.md",
+    "ops/tasks/fg-forge.json",
+    "tests/forge",
+    "tests/verify/fg-forge.py",
+    "tools/build_targets/forge.target"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 0,
+    "tools_files": 1,
+    "tools_lines": 1
+  },
+  "complexity_reason": "forge 原生构建目标一行"
+}

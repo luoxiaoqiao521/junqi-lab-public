@@ -1,0 +1,16 @@
+{
+  "schema": "JQV50001",
+  "piece_values_centi": [0, 220, 760, 490, 115, 165, 245, 350, 480, 650, 920, 1220],
+  "flag_proximity_centi": [400, 200, 70],
+  "advance_centi": 6,
+  "strong_multiplier_centi": 150,
+  "threat_centi": 600,
+  "terminal_centi": 100000,
+  "terminal_ply_centi": 1,
+  "distance_decay": 12,
+  "table_bits": 20,
+  "quiet_depth": 6,
+  "max_depth": 16,
+  "nodes": 320000,
+  "layout_library": "data/derived/layout-lib/layouts.txt"
+}

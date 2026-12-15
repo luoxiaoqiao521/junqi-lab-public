@@ -1,0 +1,3 @@
+# Hash the Python measurement drivers identically on Windows after checkout.
+pilot.py text eol=lf
+probe.py text eol=lf

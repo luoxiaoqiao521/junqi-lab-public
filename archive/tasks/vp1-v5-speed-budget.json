@@ -1,0 +1,31 @@
+{
+  "id": "vp1-v5-speed-budget",
+  "baseline": "ca5b48e",
+  "brief": "docs/TICKET_VP1.md",
+  "brief_format": 2,
+  "allowed": [
+    "config/v5-search.json",
+    "docs/REPORTS/vp1-v5-speed-budget.md",
+    "docs/TICKET_VP1.md",
+    "ops/tasks/vp1-v5-speed-budget.json",
+    "sim/v5_search.h",
+    "start-mvp.ps1",
+    "tests/cs1/probe.cpp",
+    "tests/verify/cs1-core-step-speed.py",
+    "tests/verify/v5-search.py",
+    "tests/verify/vp1-v5-speed-budget.py",
+    "tests/vp1"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 160
+  },
+  "complexity_reason": "identical-play speed-ups ported from the forge into product V5, and a practice-launcher option"
+}

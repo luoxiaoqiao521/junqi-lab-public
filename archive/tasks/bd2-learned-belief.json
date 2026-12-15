@@ -1,0 +1,25 @@
+{
+  "id": "bd2-learned-belief",
+  "baseline": "3e659ff",
+  "brief": "docs/TICKET_BD2.md",
+  "brief_format": 2,
+  "allowed": [
+    "docs/REPORTS/bd2-learned-belief.md",
+    "docs/TICKET_BD2.md",
+    "ops/tasks/bd2-learned-belief.json",
+    "tests/bd2",
+    "tests/verify/bd2-learned-belief.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 0
+  },
+  "complexity_reason": "learned belief measurement under tests/; no product code"
+}

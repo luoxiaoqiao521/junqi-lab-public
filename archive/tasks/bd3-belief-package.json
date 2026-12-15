@@ -1,0 +1,25 @@
+{
+  "id": "bd3-belief-package",
+  "baseline": "aaf2532",
+  "brief": "docs/TICKET_BD3.md",
+  "brief_format": 2,
+  "allowed": [
+    "docs/REPORTS/bd3-belief-package.md",
+    "docs/TICKET_BD3.md",
+    "ops/tasks/bd3-belief-package.json",
+    "tests/bd3",
+    "tests/verify/bd3-belief-package.py"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 0
+  },
+  "complexity_reason": "experimental work under tests/; no product code"
+}

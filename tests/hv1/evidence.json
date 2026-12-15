@@ -1,0 +1,839 @@
+{
+  "checks": {
+    "priors": [
+      {
+        "event": 0,
+        "priors_verified": 2
+      }
+    ],
+    "verify": [
+      {
+        "event": 0,
+        "dark": 0,
+        "adapter_matches": 27
+      },
+      {
+        "event": 1,
+        "dark": 1,
+        "adapter_matches": 31
+      }
+    ],
+    "ctrl0": [
+      {
+        "event": 0,
+        "checks": 24,
+        "forced_routes": 24,
+        "cache_parity": 8,
+        "cache_hits": 1840,
+        "law_calls": 13040,
+        "public_invariance": 24,
+        "simultaneous_reveals": 1
+      }
+    ],
+    "ctrl1": [
+      {
+        "event": 0,
+        "checks": 24,
+        "forced_routes": 24,
+        "cache_parity": 8,
+        "cache_hits": 1830,
+        "law_calls": 13040,
+        "public_invariance": 24,
+        "simultaneous_reveals": 1
+      }
+    ],
+    "0_check": [
+      {
+        "model": "5659094938224575248",
+        "dark": 0,
+        "variant": "even_open",
+        "shrink": 1.1
+      },
+      {
+        "event": 0,
+        "isolation": 36,
+        "collision_prefix": 36,
+        "changed": 17,
+        "swaps": 72,
+        "ally_only": 0,
+        "enemies_only": 36,
+        "a_ms": 115.973419444,
+        "b_ms": 84.259425
+      }
+    ],
+    "0_late": [
+      {
+        "event": 0,
+        "roots": 32,
+        "enemy": 32,
+        "partner": 0,
+        "revealed": 32,
+        "reachable": 29,
+        "prefix_plies": 1949,
+        "contacts": 1116
+      }
+    ],
+    "0_time": [
+      {
+        "event": 0,
+        "mode": 0,
+        "workers": 8,
+        "matched": 374,
+        "reproduced": 374,
+        "changed": 250,
+        "timing": [
+          {
+            "amortized_ms": 94.3653,
+            "prefix_ms": 3.56387,
+            "peak_ms": 234.053
+          },
+          {
+            "amortized_ms": 106.058,
+            "prefix_ms": 0.0637852,
+            "peak_ms": 545.228
+          }
+        ],
+        "depths": [
+          0,
+          0,
+          0,
+          7,
+          68,
+          76,
+          106,
+          117
+        ]
+      }
+    ],
+    "0_serial": [
+      {
+        "event": 0,
+        "mode": 0,
+        "workers": 1,
+        "matched": 112,
+        "reproduced": 112,
+        "changed": 69,
+        "timing": [
+          {
+            "amortized_ms": 73.6633,
+            "prefix_ms": 2.63139,
+            "peak_ms": 151.362
+          },
+          {
+            "amortized_ms": 80.5483,
+            "prefix_ms": 0.0455314,
+            "peak_ms": 304.931
+          }
+        ],
+        "depths": [
+          0,
+          0,
+          0,
+          2,
+          26,
+          21,
+          35,
+          28
+        ]
+      }
+    ],
+    "0_decision": [
+      {
+        "roots": 374,
+        "plain_vs_champ": 242,
+        "different": 150,
+        "attacks": 75,
+        "scored": 73,
+        "transition": [
+          87,
+          40,
+          11,
+          12
+        ],
+        "models": [
+          {
+            "rank_nll": 1.90056,
+            "collision_nll": 0.852427,
+            "brier": 0.524514,
+            "one_step": [
+              40,
+              16,
+              2,
+              5
+            ]
+          },
+          {
+            "rank_nll": 1.53624,
+            "collision_nll": 0.617372,
+            "brier": 0.370402,
+            "one_step": [
+              11,
+              34,
+              7,
+              11
+            ]
+          }
+        ]
+      }
+    ],
+    "0_aa": [
+      {
+        "pairs": 4,
+        "plies": 1382
+      }
+    ],
+    "1_check": [
+      {
+        "model": "17296888835799789749",
+        "dark": 1,
+        "variant": "long_dark",
+        "shrink": 1.1
+      },
+      {
+        "event": 0,
+        "isolation": 36,
+        "collision_prefix": 36,
+        "changed": 14,
+        "swaps": 72,
+        "ally_only": 12,
+        "enemies_only": 12,
+        "a_ms": 161.418911111,
+        "b_ms": 132.762808333
+      }
+    ],
+    "1_late": [
+      {
+        "event": 0,
+        "roots": 32,
+        "enemy": 32,
+        "partner": 29,
+        "revealed": 32,
+        "reachable": 31,
+        "prefix_plies": 1927,
+        "contacts": 1121
+      }
+    ],
+    "1_time": [
+      {
+        "event": 0,
+        "mode": 1,
+        "workers": 8,
+        "matched": 366,
+        "reproduced": 366,
+        "changed": 203,
+        "timing": [
+          {
+            "amortized_ms": 118.776,
+            "prefix_ms": 3.72622,
+            "peak_ms": 326.602
+          },
+          {
+            "amortized_ms": 122.64,
+            "prefix_ms": 0.0668241,
+            "peak_ms": 414.408
+          }
+        ],
+        "depths": [
+          0,
+          0,
+          0,
+          55,
+          107,
+          81,
+          58,
+          65
+        ]
+      }
+    ],
+    "1_serial": [
+      {
+        "event": 0,
+        "mode": 1,
+        "workers": 1,
+        "matched": 110,
+        "reproduced": 110,
+        "changed": 63,
+        "timing": [
+          {
+            "amortized_ms": 95.3177,
+            "prefix_ms": 2.80708,
+            "peak_ms": 203.273
+          },
+          {
+            "amortized_ms": 92.7732,
+            "prefix_ms": 0.0495593,
+            "peak_ms": 306.412
+          }
+        ],
+        "depths": [
+          0,
+          0,
+          0,
+          19,
+          26,
+          30,
+          16,
+          19
+        ]
+      }
+    ],
+    "1_decision": [
+      {
+        "roots": 366,
+        "plain_vs_champ": 190,
+        "different": 156,
+        "attacks": 121,
+        "scored": 119,
+        "transition": [
+          66,
+          40,
+          19,
+          31
+        ],
+        "models": [
+          {
+            "rank_nll": 1.96612,
+            "collision_nll": 0.836906,
+            "brier": 0.51387,
+            "one_step": [
+              40,
+              25,
+              16,
+              9
+            ]
+          },
+          {
+            "rank_nll": 1.61514,
+            "collision_nll": 0.593692,
+            "brier": 0.363514,
+            "one_step": [
+              19,
+              47,
+              9,
+              15
+            ]
+          }
+        ]
+      }
+    ],
+    "1_aa": [
+      {
+        "pairs": 4,
+        "plies": 1464
+      }
+    ]
+  },
+  "coverage": {
+    "event": 0,
+    "pairs": 448,
+    "unique_deals": 448,
+    "rows": 423,
+    "families": 408,
+    "within_deal_family_reuse": 0,
+    "first": [
+      117,
+      111,
+      111,
+      109
+    ]
+  },
+  "reproduced": [
+    {
+      "games": 4,
+      "plies": 380
+    },
+    {
+      "games": 4,
+      "plies": 335
+    }
+  ],
+  "double_open": {
+    "pairs": 448,
+    "games": 896,
+    "w_d_l_t": [
+      768,
+      32,
+      96,
+      0
+    ],
+    "bins": [
+      5,
+      2,
+      85,
+      28,
+      328
+    ],
+    "score": 0.875,
+    "elo": 338.04,
+    "p": {
+      "0": 1.7755059115868863e-92,
+      "150": 2.0982850521468497e-29
+    },
+    "p_flip": 2.0484427167525366e-96,
+    "score_lower975": 0.840143,
+    "elo_lower975": 288.25,
+    "extremes": [
+      338.04,
+      338.04
+    ],
+    "plies": 104386,
+    "seconds": 1347.86,
+    "score95": [
+      0.853795,
+      0.895089
+    ],
+    "elo95": [
+      306.56,
+      372.42
+    ],
+    "elo975": [
+      302.7,
+      377.64
+    ],
+    "timing": {
+      "a": {
+        "n": 57380,
+        "choose_ms": 94.776,
+        "mean_ms": 98.537,
+        "p50_p95_p99_max_ms": [
+          89.909,
+          182.312,
+          213.077,
+          330.837
+        ],
+        "over500": 0,
+        "nodes_per_move": 1961.6,
+        "forecasts_per_move": 1803.2,
+        "max_forecasts": 2000,
+        "contacts": 25402,
+        "lost": 318,
+        "retired": 36,
+        "reveals": 1552,
+        "mean95": [
+          96.16,
+          100.878
+        ],
+        "depths": [
+          0,
+          0,
+          0,
+          841,
+          11347,
+          15654,
+          15244,
+          14294
+        ]
+      },
+      "b": {
+        "n": 47006,
+        "choose_ms": 100.042,
+        "mean_ms": 100.132,
+        "p50_p95_p99_max_ms": [
+          81.059,
+          260.077,
+          385.605,
+          909.867
+        ],
+        "over500": 128,
+        "nodes_per_move": 7264.3,
+        "forecasts_per_move": 0.0,
+        "max_forecasts": 0,
+        "contacts": 21311,
+        "lost": 1337,
+        "retired": 256,
+        "reveals": 1684,
+        "mean95": [
+          97.816,
+          102.494
+        ],
+        "depths": [
+          4,
+          47002,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "ratio": 0.9841,
+    "ratio95": [
+      0.9554,
+      1.0131
+    ],
+    "first_flag_lost": {
+      "-1": [
+        27,
+        22.5
+      ],
+      "0": [
+        177,
+        84.5
+      ],
+      "1": [
+        692,
+        677.0
+      ]
+    },
+    "exceptions": {
+      "games": 0,
+      "low_high_elo": [
+        338.04,
+        338.04
+      ],
+      "low_score": 0.875,
+      "low_p150": 2.0982850521468497e-29,
+      "low_elo_lower975": 288.25,
+      "fallback_calls": [
+        0,
+        0
+      ],
+      "unextended_calls": [
+        0,
+        0
+      ],
+      "end_reasons": {
+        "1": 864,
+        "2": 32
+      }
+    },
+    "native_pairs": {
+      "n": 448,
+      "score": 0.875,
+      "elo": 338.04
+    },
+    "by_team": [
+      0.890625,
+      0.859375
+    ],
+    "by_first": [
+      0.862723,
+      0.887277
+    ],
+    "post": [
+      {
+        "attacks": 25402,
+        "won": 18055,
+        "lost": 2416,
+        "mutual": 4931,
+        "survived": 37766,
+        "hit_next": 4290,
+        "lost_next": 3252,
+        "early": 17939,
+        "early_hits": 11908,
+        "early_cost": 66817.9
+      },
+      {
+        "attacks": 21311,
+        "won": 11621,
+        "lost": 4022,
+        "mutual": 5668,
+        "survived": 35373,
+        "hit_next": 4498,
+        "lost_next": 4157,
+        "early": 17891,
+        "early_hits": 10770,
+        "early_cost": 82812.75
+      }
+    ],
+    "ref_first": [
+      448,
+      397.5
+    ],
+    "bootstraps": 50000
+  },
+  "four_dark": {
+    "pairs": 448,
+    "games": 896,
+    "w_d_l_t": [
+      782,
+      35,
+      78,
+      1
+    ],
+    "bins": [
+      1,
+      2,
+      75,
+      32,
+      338
+    ],
+    "score": 0.892857,
+    "elo": 368.33,
+    "p": {
+      "0": 2.0746822289904983e-102,
+      "150": 1.7569282500066238e-37
+    },
+    "p_flip": 1.6231964555615056e-107,
+    "score_lower975": 0.862347,
+    "elo_lower975": 318.76,
+    "extremes": [
+      367.32,
+      369.34
+    ],
+    "plies": 106478,
+    "seconds": 1759.53,
+    "score95": [
+      0.873884,
+      0.910714
+    ],
+    "elo95": [
+      336.27,
+      403.44
+    ],
+    "elo975": [
+      331.92,
+      409.49
+    ],
+    "timing": {
+      "a": {
+        "n": 57829,
+        "choose_ms": 118.084,
+        "mean_ms": 121.847,
+        "p50_p95_p99_max_ms": [
+          116.273,
+          218.849,
+          270.108,
+          376.759
+        ],
+        "over500": 0,
+        "nodes_per_move": 2031.4,
+        "forecasts_per_move": 1783.3,
+        "max_forecasts": 1930,
+        "contacts": 25537,
+        "lost": 307,
+        "retired": 31,
+        "reveals": 1582,
+        "mean95": [
+          118.866,
+          124.616
+        ],
+        "depths": [
+          0,
+          0,
+          22,
+          7905,
+          16048,
+          12817,
+          10782,
+          10255
+        ]
+      },
+      "b": {
+        "n": 48649,
+        "choose_ms": 127.947,
+        "mean_ms": 128.038,
+        "p50_p95_p99_max_ms": [
+          104.312,
+          328.876,
+          476.402,
+          1352.98
+        ],
+        "over500": 404,
+        "nodes_per_move": 8628.7,
+        "forecasts_per_move": 0.0,
+        "max_forecasts": 0,
+        "contacts": 21059,
+        "lost": 1339,
+        "retired": 282,
+        "reveals": 1700,
+        "mean95": [
+          124.725,
+          131.364
+        ],
+        "depths": [
+          10,
+          48639,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "ratio": 0.9516,
+    "ratio95": [
+      0.9223,
+      0.9805
+    ],
+    "first_flag_lost": {
+      "-1": [
+        26,
+        22.0
+      ],
+      "0": [
+        183,
+        104.5
+      ],
+      "1": [
+        687,
+        673.5
+      ]
+    },
+    "exceptions": {
+      "games": 1,
+      "low_high_elo": [
+        367.32,
+        369.34
+      ],
+      "low_score": 0.892299,
+      "low_p150": 2.5927304661500282e-37,
+      "low_elo_lower975": 317.79,
+      "fallback_calls": [
+        0,
+        0
+      ],
+      "unextended_calls": [
+        0,
+        0
+      ],
+      "end_reasons": {
+        "1": 860,
+        "2": 35,
+        "4": 1
+      }
+    },
+    "native_pairs": {
+      "n": 448,
+      "score": 0.892857,
+      "elo": 368.33
+    },
+    "by_team": [
+      0.888393,
+      0.897321
+    ],
+    "by_first": [
+      0.876116,
+      0.909598
+    ],
+    "post": [
+      {
+        "attacks": 25537,
+        "won": 17918,
+        "lost": 2474,
+        "mutual": 5145,
+        "survived": 38479,
+        "hit_next": 4674,
+        "lost_next": 3387,
+        "early": 17923,
+        "early_hits": 11944,
+        "early_cost": 66538.9
+      },
+      {
+        "attacks": 21059,
+        "won": 11256,
+        "lost": 4213,
+        "mutual": 5590,
+        "survived": 36259,
+        "hit_next": 4526,
+        "lost_next": 4106,
+        "early": 17917,
+        "early_hits": 10657,
+        "early_cost": 83140.15
+      }
+    ],
+    "ref_first": [
+      448,
+      407.5
+    ],
+    "bootstraps": 50000
+  },
+  "schema": "HV1-1",
+  "design": "3a2b095bda62876f866b476288f2285877ff09e244a3c65fc877fb80e81f0eaf",
+  "panel": {
+    "protocol": "HV1-1",
+    "rules": "16911164571526809060",
+    "obs": [
+      "9610815564032377144",
+      "4760402718683205977"
+    ],
+    "priors": [
+      "12098732333837744957",
+      "378460541336134822"
+    ],
+    "training": [
+      831,
+      371
+    ],
+    "rows": [
+      1011,
+      177,
+      427
+    ],
+    "families": [
+      1006,
+      174,
+      412
+    ]
+  },
+  "scripts": {
+    "validate.py": "0eb82c9ee74e6b334948702c59cd1952ebbc45cf423f3d17a0b9dbfc2beb9692",
+    "test_stats.py": "4fc6b3700f3d28f6977f30c95494f5f54145f6d370461c0df3c70d4fa3dd267d"
+  },
+  "programs": {
+    "hv1e_package": {
+      "binary": "10bc9423fae772ebe36572b0bce2fc88e44f8f868ae456493f4a0bb049dfb322",
+      "compiler": "14.40.33807",
+      "build": "54528c724fc4dabac3c52190a746855315d2c4f7135b378e40d3f3656ee572bd"
+    },
+    "hv1e_controls": {
+      "binary": "5f836e25afa06583cb0f1a90d7c07a0ac3353615258891c468a8f20d0448f0fb",
+      "compiler": "14.40.33807",
+      "build": "1c4bae95bb22fb919d36375793e3fa467f60bb41bb939759cd110dda0ab0d0ce"
+    },
+    "hv1e_arena": {
+      "binary": "cbee90716cb02f2bff854ad19b9ade8fdd03a3cce2e04b31aeb7d88825a60d00",
+      "compiler": "14.40.33807",
+      "build": "96fbcbc23ddfe6abd858162f64cb1430b9fd7a9a96a458f5be56c4998f0a6995"
+    },
+    "hv1e_late": {
+      "binary": "a817568faaa9313f089599986bed4810fba5800bb1fb67c28b0829d9bc12515f",
+      "compiler": "14.40.33807",
+      "build": "a9ec9f617d192eab84f07d5a27f04dfedbb599a23d73c727669c271f819eb65e"
+    },
+    "hv1e_bench": {
+      "binary": "5e2ccd334b8e421736bf709ae3ae4df7c4c7982fbe46315bc320f83f64bd286e",
+      "compiler": "14.40.33807",
+      "build": "242a999c7b8b121e2e946864b405700a56c58694bce0e889e3fbc04910c808af"
+    }
+  },
+  "ledgers": {
+    "hv1e_priors": "34b11fbed5ce269b1f39b08560937b60d38a8174bfc847ae80fd5377ef391244",
+    "hv1e_verify": "50dd586db5c98f575172b12e7b25452e6c04c2ab63d89b60c8ac4d441b7fd61a",
+    "hv1e_ctrl0": "560c633ecd1a78450baa5be0e87975b3448e1f747b86fd0c10b3f2ed184dac75",
+    "hv1e_ctrl1": "c5f3addcca43f7911621e663420133c0e93e760229957f21e52bc00f3ea0e470",
+    "hv1e_0_check": "9bc182613ae3a53ba80da69a378e2772edcad7c9effac8c4731156de17d076d2",
+    "hv1e_0_late": "fc85718862168d7d52ff1f4c598d0a0d3dbe3453e365edddb8e2ef36307826e8",
+    "hv1e_0_time": "0232bc20f71b5964195f32a32cb4785c30e91622627dee53d1b9cfb10f14948f",
+    "hv1e_0_serial": "766d5796c25e7fa1d322e75688a713f777a65465b94a4305a5b5339680be170b",
+    "hv1e_0_decision": "e86a149b8f2309dbba1e27bc394c06c9c3f1621fe8b94b03a368b01c84e7c31c",
+    "hv1e_0_aa": "3eae45caf4c35fb7435b97e530c1fa6b23b7358e1b45a725b83086fa60dfb63f",
+    "hv1e_1_check": "ad8fd3e78ad985066cae59be37d475d736a8ad89bc6c997283b109798164f0a3",
+    "hv1e_1_late": "0e6b3363e0e837be88e8a0e8633931756d0afb3b2106459c26d5a98fbfdc782b",
+    "hv1e_1_time": "5d9bd14e95400f6befc5452fdc5bb41a80324087418d1692ad5a2e40f47bf580",
+    "hv1e_1_serial": "03bc530bfdc4a6e2d8731ac6b7d3826380b332baeea4a73cb6a73bce227c6a57",
+    "hv1e_1_decision": "e45d3e9cb8a7df6f6fb1a3196a820052fc471d7f700dfedf7f154f2f91770c9c",
+    "hv1e_1_aa": "92ae12a01a0586341df07c21b56c1e03d8401df0f449b6feeaacbbae04eee526",
+    "hv1e_0_0000": "b4920d935a15a42a8227946d67f79cae51c4cdf1af11902c0e35c7a1987907dc",
+    "hv1e_1_0000": "d83d3e46ae4589c42e9e92c0e7b4b8879e8fd7af4a614599ee0333154a40ae42",
+    "hv1e_1_0064": "8235447baf26d29fdd15c84307af6eda918a8d22deb06c2f115bae221cc5b040",
+    "hv1e_0_0064": "59b9a3482a85eecabda320f143215ae4f7748d372162be5eaa701e847c0017b3",
+    "hv1e_0_0128": "c6e2111d249c6ebcfe8ae9cd4793abf374ba5d71764fca83ff29362689bc67d0",
+    "hv1e_1_0128": "419e4c5b14ecfdd997bd9cbe48aefb7f52819b925ea291b4aeeaaad8083d19b7",
+    "hv1e_1_0192": "90ac72392d1c8eb3e28778ece9af8850c8a7053518985d0428382a4a7eb5e11f",
+    "hv1e_0_0192": "cdc7dd79839d6ee546c076b04b2d70164761850b9d0208ff794d97e2b2b6624b",
+    "hv1e_0_0256": "079d4ddc0f2610e47ddf9d420e83b9a76e51ee802c92ea5a77389e1b616d2e01",
+    "hv1e_1_0256": "c57557156c0665585490b8c1bd2428daebb7f45d2bc9d21cba4508ca144e32cc",
+    "hv1e_1_0320": "c465fc90d98060a8fd639b4e7a8ca0ba4e6130ac63ac846b4caa4cf35e43a41d",
+    "hv1e_0_0320": "c4167be88bebe14adf4729b38652fded3e4565291665c61acb81ae8a95ebfb22",
+    "hv1e_0_0384": "e7c4e5da5a903257c6adfbe950f9af4bb723389af6a9f08691ca064ba6e54b15",
+    "hv1e_1_0384": "0948187f12cd8bc7a2a06001651ffa8adb66e4321660a2b7ac32bdf775ccfe26",
+    "hv1e_coverage": "df612baa91ac6b182e61f74d2446b777fb2428f82e9d87dadd49c4927c65d797",
+    "hv1e_0_redo": "64777fe355a63c5faa8dc05980e64c4fe2ef2f987e037347b89e3a9f6f549f16",
+    "hv1e_1_redo": "3c3d33716593ceed37fc098e047d8440c4c6d7f72ca70ac1396fbddfa00a88b6"
+  }
+}
