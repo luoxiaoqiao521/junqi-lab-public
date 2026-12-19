@@ -48,6 +48,10 @@ bool require(const KV& kv, const char* key, const char* only, std::string& err) 
 }
 
 bool retirement_policy(const KV& kv, Rules& rules, std::string& err) {
+  if (kv.at("elim.no_legal_move") == "eliminated_all_stuck_after_move") {  // v3 (D08)
+    rules.eliminate_stuck_immediately = true;
+    return require(kv, "elim.flag_removed_eliminates", "true", err);
+  }
   if (kv.at("elim.no_legal_move") != "eliminated_no_movable_piece")
     return pick(kv, "elim.no_legal_move", "eliminated_after_involved_move", "eliminated",
                 rules.check_involved_no_move, err);
@@ -121,6 +125,9 @@ uint64_t rules_hash(const Rules& r, MatchKind match) {
   } else if (r.check_involved_no_move) {
     constexpr uint8_t involved = 1;
     hash = fnv1a(&involved, sizeof(involved), hash);
+  } else if (r.eliminate_stuck_immediately) {
+    constexpr uint8_t stuck = 3;
+    hash = fnv1a(&stuck, sizeof(stuck), hash);
   }
   return match == MatchKind::FourSeats ? hash : fnv1a(&match, sizeof(match), hash);
 }

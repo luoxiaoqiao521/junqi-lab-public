@@ -1,0 +1,20 @@
+{
+  "id": "pn3-time-curves",
+  "baseline": "8e426725",
+  "allowed": [
+    "tools/datapanel.py",
+    "tests/inv/data_panel.py",
+    "ops/tasks/pn3-time-curves.json"
+  ],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "tools_lines": 115
+  },
+  "complexity_reason": "User 2026-12-16: estimated time curves must be shown and annotated: live queue ETAs from measured progress (and early warning of line-count mistakes or dead jobs), bank growth curve with projection, projected finish times for the serial backlog."
+}

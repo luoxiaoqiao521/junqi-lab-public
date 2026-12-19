@@ -1,0 +1,25 @@
+{
+ "id": "bomb-info",
+ "kind": "probe",
+ "question": "On HV14 games under DJ rules, how many bits about enemy bomb locations does DJ belief v4 add over the rule-consistent prior, by ply bucket, moved status and distance to our marshal/general? Decides whether v4 is usable before any belief arm.",
+ "checkpoint": "build/djtrain/hv14-dj-pass.pt",
+ "checkpoint_sha256": "2dbea8373e1ca5f2b159ef736c2ae9aa80eef37b8ae3a1c1a90a982ea4360f5f",
+ "prior": "DJ belief v4 (four-dark-search.md: human-endgame identity hit 49% -> 61% over v3, almost no change on self-play endgames); our HV-engine BQ1/BD1 belief audits (nats vs prior, early bombs not identifiable). Script by junqi-lab-cf with Gemini (tests/p3b/bomb_info.py): CE in bits for prior q and v4 p over M=64 worlds, game-clustered bootstrap.",
+ "reference": "none",
+ "reference_reason": "offline diagnostic of DJ's own sampler and belief net on our games; no external configuration to copy",
+ "positive_control": "the 2-game smoke run already shows the harness separates predictors (IG -0.19 bits); a smoothed-truth predictor has IG equal to CE_q by construction",
+ "scoring_baseline": "rule-consistent prior q from the same information state (IG = 0 by definition)",
+ "expected_effect": 0.1,
+ "expected_source": "if v4 transfers to our games it should add about 0.05-0.2 bits per unresolved piece; the 2-game smoke run gave -0.19 (too small to NAME-026)",
+ "detectable_effect": 0.05,
+ "n": "200 games, about 6 decision points each, about 100+ unresolved pieces per point; game-clustered CI about +-0.03 bits",
+ "pilot_rate": "smoke: 2 games at 16 worlds in minutes on the GPU; 64 worlds about 4x the sampling cost",
+ "wall_hours": 2.5,
+ "stop_line": "none early; report IG and BSS with CIs overall and by bucket; if IG <= 0 overall, belief arms on v4 are not run until a belief retrained on our games exists",
+ "seeds": [
+  79000,
+  79199
+ ],
+ "started": "2026-12-19T15:09:11Z",
+ "design_sha256": "534ad9984ede9a0236846dad7f6e26c1f8db129a6c2e09d4662edad5d0400641"
+}

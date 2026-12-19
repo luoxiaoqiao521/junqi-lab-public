@@ -1,0 +1,10 @@
+{
+ "note": "N9 registered direct term (prereg rule): form S (gain +2.372% > O +2.273%), lambda_cal 22.6187 -> k = 0.5 x 22.6187 = 11.31; export build/n9/export.json; cap 1150 = time matching (prereg amendment 1; HV9 cap 1250 gave ms ratio 1.236 at equal nodes)",
+ "model": "n9-s1",
+ "model_sha256": "d2041bba61378d46c40002c0bb78ea0a1c88dd20d13714a91deb5e9d13076e7a",
+ "form": "S",
+ "a_hand": 0.050551195066735465,
+ "b_hand": 0.4391418633912661,
+ "k_centi": 1131,
+ "cap": 1150
+}

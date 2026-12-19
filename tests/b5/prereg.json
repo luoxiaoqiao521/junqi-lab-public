@@ -1,0 +1,38 @@
+{
+ "schema": "B5-0-prereg-1",
+ "candidate": "B5-0: HV5 (frozen, tests/b7/final.json) playing self-chosen layouts; opponent seats keep the library deal",
+ "baseline": "HV5 with library-dealt layouts (the champion as promoted)",
+ "question": "Does drawing both candidate seats' layouts uniformly from the top 10% of split-0 R1-R4 layouts (ranked on j0 HV3 self-play only) raise HV5's paired score against library-dealt HV5?",
+ "chooser": {
+  "script": "tests/b5/chooser.py",
+  "fit_data": "j0 split 0 deals 9400-17905 (8494 finished HV3 four-dark self-play games); nothing from split 1 or 2",
+  "rule_selection": "pre-stated in chooser.py: highest mean cross-fit (200 repeated game halves) top-10% gain, ties within 0.002 per seat to combined",
+  "rule": "combined (feature regression + EB-shrunk per-layout residual)",
+  "crossfit_two_seat": {"layout": 0.1529, "feature": 0.1336, "combined": 0.1629},
+  "candidates_R1_R4": 883,
+  "chosen": 89,
+  "chosen_txt_sha256": "6afcd285dd4a96e3dcc2b7f1802967b6efa9baa3b686bc8aebd8b3775bee433a",
+  "chosen_fnv1a": "12713175468586884660",
+  "draw": "per pair: Rng(mix_seed(0xB5000001, split*1000003+pair)) draws two distinct rows from the 89; the same two rows in both games of the pair; mirrors not used (P6 did not use them)"
+ },
+ "player": "tests/b5/arena.cpp WithTerm = byte-identical copy of tests/b7/fie/term.cpp WithTerm, cap 1496, same build flags and build-local headers as build/b7/mixadj.exe",
+ "expected_effect": {
+  "value": "+0.06 team score (score 0.56), plausible range 0.53-0.60",
+  "source": "P6 / chooser cross-fit on j0: +0.113 (P6 bootstrap, per-layout) to +0.163 (this chooser, repeated halves) two-seat gain vs HV3-style opponents in HV3 self-play; shrink about 0.4-0.5 for transfer to HV5 players and split-1 opponents (opponent belief and opening prior were fitted on split-0 layouts, which favours the opponent)",
+  "required": 0.53,
+  "detectable": "450 pairs, SE about 0.014: about +3 points at the final look"
+ },
+ "manipulation": "every game row lists the 4 library row ids; candidate rows must all be in chosen.txt, opponent rows in the split pool; report feature distribution of candidate vs opponent rows and R5 share; rules core valid_layout + init_state accept every chosen row",
+ "isolation": "arena 'check' stage: 48 truth swaps + 32 visible-change controls on WithTerm (HV5 harness); chooser depends on (split, pair) only, repeat-identical on 40000 picks",
+ "reproduction": "library/hv3 split 2 5000-5015 (16 pairs, used HV5 confirm deals) must reproduce build/b7/runs/confirm2 rows exactly in result, units, plies, moves and nodes for both sides; not a comparison",
+ "screen": {
+  "deals": "split 1 16000-16449 (ops/deals.json B5-0 allocation)",
+  "waves": [[16000, 150], [16150, 150], [16300, 150]],
+  "rule": "cumulative paired score; one-sided O'Brien-Fleming z >= 2.91 / 2.06 / 1.68 at 150 / 300 / 450 pairs crosses; futility 150 pairs < 0.50, 300 pairs < 0.515; otherwise continue; at 450 not crossed = fail"
+ },
+ "confirm": {"deals": "split 2 8000-8449", "pairs": 450, "rule": "score >= 0.53 and one-sided z >= 1.645", "only_if": "screen crossed"},
+ "anchor": {"deals": "split 1 15100-15249", "pairs": 150, "opponent": "HV3 (library deal, cap 1930)", "report": "score vs HV5's 0.55 vs HV3", "only_if": "screen crossed"},
+ "timing": "ms/move and nodes/move both sides from the same locked games; ratio <= 1.20 (both sides are the same program; layout choice is a table lookup)",
+ "promotion": "not decided here: self-chosen layouts as a promotion protocol is a user question; report library-dealt (baseline) and self-chosen (candidate) numbers",
+ "locks": "every game run through D:/junqi-lab/tools/cpu_lock.py"
+}

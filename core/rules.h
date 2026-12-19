@@ -21,6 +21,7 @@ struct Rules {
   int truncation_cap = 3000;          // sim.truncation_cap (guard, not a rule)
   bool eliminate_exhausted_movers = false; // selfplay: only intrinsically immobile seats retire
   bool check_involved_no_move = false; // elim.no_legal_move archive variant
+  bool eliminate_stuck_immediately = false; // elim.no_legal_move v3 (DeepJunqi four-dark-v1, D08): after every move all seats without a legal move retire at once
 };
 
 inline int next_seat(int seat, const Rules& rules) {

@@ -1,6 +1,6 @@
 # Windows 串行执行记录
 
-现役派票用 Muyu，入口见[现行规则](HANDOFF.md)。以下保留退役的 `junqi-serial` 合同与复验记录。
+**历史文件。** 现役入口是 [CONTINUE](CONTINUE.md)（由 `ops/forward.json` 生成），续跑先 `python tools/runq.py status`；现行做法见 [PRACTICES](PRACTICES.md)。以下保留退役的 `junqi-serial` 合同与复验记录。
 
 项目总览见 [PROJECT_GUIDE.md](../docs/PROJECT_GUIDE.md)。本目录旧 `*.draft.json`、旧 M1 和 Claude 登录脚本不是现役入口，不直接恢复，不修改认证或网络。
 

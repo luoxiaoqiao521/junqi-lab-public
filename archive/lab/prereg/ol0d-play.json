@@ -1,0 +1,32 @@
+{
+ "name": "ol0d-play",
+ "question": "Generate one more doubling of four-dark frozen-HV1 self-play (split 0, g3 indices 6200-9399) for OL0d",
+ "decides": {
+  "all 3,200 games written": "run ol0d-train",
+  "failure": "fix and resume (runq reruns the job; finished game files are overwritten deterministically)"
+ },
+ "power": {
+  "effect": 1,
+  "sd": 0,
+  "n": 1,
+  "note": "data generation, no test"
+ },
+ "budget_minutes": 50,
+ "threads": 32,
+ "jobs": [
+  {
+   "id": "selfplay-g3-1b",
+   "cmd": [
+    "data/derived/hv2/sp1.exe",
+    "g3",
+    "1",
+    "6200",
+    "9400",
+    "32"
+   ],
+   "out": "build/ol0/selfplay-g3-1b.jsonl",
+   "lines": 3200,
+   "threads": 32
+  }
+ ]
+}

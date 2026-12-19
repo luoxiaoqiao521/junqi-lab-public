@@ -54,7 +54,7 @@ GwanKei副本需一次引入授权；未获准则差分未验证，独立核心�
 
 **决策商议（2026-12-09 用户授权）**：涉及决策流程的事项（门槛设计与豁免、票序与拆分、返工裁定、机制增删、审计分歧）主控可直接与 Gemini 商议后裁定，不必先问用户。做法同审计：输入包只给证据、选项与约束，不给主控倾向；Gemini 意见属第 ③ 级，主控裁定并在 decisions 记"主控裁定，经 Gemini 商议"及双方要点；双方分歧证据判不了的仍报用户。仍须用户决定的：红线与其解释、全局配置、对外发布与推送、首次填充只读数据、第三方代码入 core、晋升替换练习台现役棋手；返工第 3 轮照旧上报用户。模板见 `docs/templates/CONSULT_BRIEF.md`（放入包内命名为 `AUDIT_BRIEF.md`，用 agent-cast 运行）。
 
-**agent-cast（2026-12-10 用户要求安装并试用）**：审计、商议、独立方案与小问题改用 `python ~/.claude/skills/agent-cast/cast.py run <check|plan|review|ask> <包目录> <任务文件> --to antigravity-full --me claude`（或 `--to codex` 作第二意见；审 Codex 工人的改动时不用 codex）。包目录仍按上文做成临时 git 仓并先过 `publish_check`，不得指向项目目录。长票、需要工作树、存活检查与合并工具的仍由 Muyu 派工。2026-12-10 SL 审查同包对照后采用，`audit_run.py` 已删；Gemini 成员用 `antigravity-full`（全部权限，用户裁定）。
+**agent-cast（2026-12-10 用户要求安装并试用）**：审计、商议、独立方案与小问题改用 `python ~/.claude/skills/agent-cast/cast.py run <check|plan|review|ask> <包目录> <任务文件> --to antigravity-full --me claude`（或 `--to codex` 作第二意见；审 Codex 工人的改动时不用 codex）。包目录仍按上文做成临时 git 仓并先过 `publish_check`，不得指向项目目录。长票、需要工作树、存活检查与合并工具的原由 Muyu 派工；2026-12-15 起不派 Codex 工人，主控自做（[做法登记](../ops/PRACTICES.md) P63）。2026-12-10 SL 审查同包对照后采用，`audit_run.py` 已删；Gemini 成员用 `antigravity-full`（全部权限，用户裁定）。
 
 **返工上限**：
 - 实现缺陷（代码不符设计）由工人自修，至多 2 轮；仍不过即停票报告。

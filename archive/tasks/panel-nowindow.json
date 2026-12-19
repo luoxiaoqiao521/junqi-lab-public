@@ -1,0 +1,14 @@
+{
+  "id": "panel-nowindow",
+  "baseline": "5be67f17",
+  "allowed": ["tools/datapanel.py", "tests/inv/data_panel.py", "ops/tasks/panel-nowindow.json"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {"tools_lines": 20},
+  "complexity_reason": "User-visible bug (fork f5ce4f root cause): under pythonw the panel's Python children had no console, so every git call opened a visible window (~150 per refresh). Children now use console python under CREATE_NO_WINDOW; the restart-entry check runs only when main moves and the self-check once a minute."
+}

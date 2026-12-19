@@ -1,0 +1,54 @@
+{
+ "schema": "HV10-1",
+ "name": "HV10 double-open champion = HV9 (HV6 + B5-DO chooser) with the N9 direct-win leaf term replacing the HV2 term",
+ "promoted": "2026-12-18",
+ "ruling": "controller under the user's standing default (items awaiting review go ahead with the controller recommendation; user may revoke)",
+ "replaces": "HV9 (double-open)",
+ "player": {
+  "base": "HV6 as tests/b5do/arena.cpp binds it (archive/lab/hv6/src restored by tests/b5do/build.py; b3-0)",
+  "hv2_term": "v1-0-gbdt at k 0 (off)",
+  "leaf_term": {
+   "model": "n9-s1",
+   "sha256": "d2041bba61378d46c40002c0bb78ea0a1c88dd20d13714a91deb5e9d13076e7a",
+   "form": "S",
+   "b_hand": 0.4391418633912661,
+   "k_centi": 1131,
+   "hook": "HV6 LeafHook (tests/n9/arena.cpp DirectHook)"
+  },
+  "cap": 1150
+ },
+ "layouts": "HV9 chooser unchanged (build/b5do/chosen.txt sha 97b8c195...), both teams draw 4 distinct rows per pair",
+ "binary": {
+  "arena": "tests/n9/arena.cpp",
+  "exe": "n9b",
+  "exe_sha256": "30d38870b77ba8e6755e5104f21bbb74c93a570672fbbdcb4dda8b58ee42cfe1",
+  "local_copy": "data/derived/hv10/"
+ },
+ "rule_hash": "09a84caa2d45d91998bd9a0a6b031f6e5d590eaa78e69fc5c02d71227acefe75",
+ "mode": "double-open",
+ "layout_protocol": "both teams chooser",
+ "evidence": {
+  "offline_gain_vs_v1_pct": [
+   2.372,
+   0.163
+  ],
+  "screen_vs_hv9_split1_18800": [
+   0.5517,
+   0.0166,
+   300
+  ],
+  "confirm_vs_hv9_split2_10450": [
+   0.62,
+   0.0138,
+   450
+  ],
+  "time_ratio": [
+   1.094,
+   1.087,
+   0.954
+  ],
+  "checks": "hook parity 256/256, C++ r parity 0.0, isolation 48/48, visible 31/32, mirror 16/16, fresh-process repro of 32 confirm games 32/32"
+ },
+ "known_weakness": "screen (0.552) and confirm (0.620) differ by 3.1 SE (pooled 0.593); fixed 89-layout set; no anchor vs HV6/HV1 yet",
+ "details": "tests/n9/LEDGER.md, build/n9/runs/{w1,w2,c2,repro1}.jsonl"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pn2-panel-selfcheck",
+  "baseline": "cf3fb00b",
+  "allowed": ["tools/datapanel.py", "tests/inv/data_panel.py", "ops/tasks/pn2-panel-selfcheck.json"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {"tools_lines": 72},
+  "complexity_reason": "User 2026-12-16: whatever the panel shows must be detected, corrected and updated together with the project files; self-check, safe fix, live-format test; smaller default batch so research queues wait little."
+}

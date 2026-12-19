@@ -1,0 +1,296 @@
+{
+ "name": "ol0",
+ "question": "Does a value fit to game outcomes (with/without a true-identity auxiliary head) predict held-out results better than HV1's hand evaluation, and is the learned identity head a better belief than the current rows?",
+ "decides": {
+  "net passes in a mode (dev log-loss >=2% below hand, 95% game-bootstrap CI excludes 0)": "OL1 for that mode: swap the outcome net into HV1's leaf (speed check first), powered screen vs the champion",
+  "aux beats value (CI excludes 0)": "keep the identity head in OL1",
+  "identity head nll below the belief rows' nll by >=0.02": "open a belief-replacement probe (D3: beliefs used at every move are the lever)",
+  "neither net passes in either mode": "close static outcome-value learning at this data size; move to the belief line (identity head as belief) or more self-play data (learning curve first)"
+ },
+ "power": {
+  "effect": 0.011,
+  "sd": 0.055,
+  "n": 200,
+  "note": "2% of ~0.55 nats; per-game sd is an assumption, checked post hoc as game_sd"
+ },
+ "budget_minutes": 60,
+ "threads": 32,
+ "jobs": [
+  {
+   "id": "dump-g1-0",
+   "cmd": [
+    "data/derived/hv2/ol1.exe",
+    "g1",
+    "0",
+    "2000",
+    "2500",
+    "3",
+    "8",
+    "build/ol0/g1-0"
+   ],
+   "out": "build/ol0/dump-g1-0.json",
+   "lines": 1,
+   "threads": 8
+  },
+  {
+   "id": "dump-g3-0",
+   "cmd": [
+    "data/derived/hv2/ol1.exe",
+    "g3",
+    "0",
+    "3500",
+    "5500",
+    "3",
+    "16",
+    "build/ol0/g3-0"
+   ],
+   "out": "build/ol0/dump-g3-0.json",
+   "lines": 1,
+   "threads": 16
+  },
+  {
+   "id": "dump-h2-0",
+   "cmd": [
+    "data/derived/hv2/ol1.exe",
+    "h2",
+    "0",
+    "600",
+    "800",
+    "3",
+    "4",
+    "build/ol0/h2-0"
+   ],
+   "out": "build/ol0/dump-h2-0.json",
+   "lines": 1,
+   "threads": 4
+  },
+  {
+   "id": "dump-g1-1",
+   "cmd": [
+    "data/derived/hv2/ol1.exe",
+    "g1",
+    "1",
+    "2000",
+    "2500",
+    "3",
+    "8",
+    "build/ol0/g1-1"
+   ],
+   "out": "build/ol0/dump-g1-1.json",
+   "lines": 1,
+   "threads": 8,
+   "env": {
+    "HV3_MODEL": "D:/junqi-lab/data/derived/hv3/b3-1.bin"
+   }
+  },
+  {
+   "id": "dump-g3-1",
+   "cmd": [
+    "data/derived/hv2/ol1.exe",
+    "g3",
+    "1",
+    "3500",
+    "5500",
+    "3",
+    "16",
+    "build/ol0/g3-1"
+   ],
+   "out": "build/ol0/dump-g3-1.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "HV3_MODEL": "D:/junqi-lab/data/derived/hv3/b3-1.bin"
+   }
+  },
+  {
+   "id": "dump-h2-1",
+   "cmd": [
+    "data/derived/hv2/ol1.exe",
+    "h2",
+    "1",
+    "600",
+    "800",
+    "3",
+    "4",
+    "build/ol0/h2-1"
+   ],
+   "out": "build/ol0/dump-h2-1.json",
+   "lines": 1,
+   "threads": 4,
+   "env": {
+    "HV3_MODEL": "D:/junqi-lab/data/derived/hv3/b3-1.bin"
+   }
+  },
+  {
+   "id": "train-value-0",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "0",
+    "value"
+   ],
+   "out": "build/ol0/train-value-0.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1"
+   },
+   "after": [
+    "dump-g1-0",
+    "dump-g3-0",
+    "dump-h2-0"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "train-aux-0",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "0",
+    "aux"
+   ],
+   "out": "build/ol0/train-aux-0.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1"
+   },
+   "after": [
+    "dump-g1-0",
+    "dump-g3-0",
+    "dump-h2-0"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "train-hand-0",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "0",
+    "hand"
+   ],
+   "out": "build/ol0/train-hand-0.json",
+   "lines": 1,
+   "threads": 1,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1"
+   },
+   "after": [
+    "dump-g1-0",
+    "dump-g3-0",
+    "dump-h2-0"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "train-value-1",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "value"
+   ],
+   "out": "build/ol0/train-value-1.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1"
+   },
+   "after": [
+    "dump-g1-1",
+    "dump-g3-1",
+    "dump-h2-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "train-aux-1",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "aux"
+   ],
+   "out": "build/ol0/train-aux-1.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1"
+   },
+   "after": [
+    "dump-g1-1",
+    "dump-g3-1",
+    "dump-h2-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "train-hand-1",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "hand"
+   ],
+   "out": "build/ol0/train-hand-1.json",
+   "lines": 1,
+   "threads": 1,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1"
+   },
+   "after": [
+    "dump-g1-1",
+    "dump-g3-1",
+    "dump-h2-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "report",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_report.py"
+   ],
+   "out": "build/ol0/report.json",
+   "lines": 2,
+   "threads": 1,
+   "after": [
+    "train-value-0",
+    "train-aux-0",
+    "train-hand-0",
+    "train-value-1",
+    "train-aux-1",
+    "train-hand-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_report.py"
+   ]
+  }
+ ]
+}

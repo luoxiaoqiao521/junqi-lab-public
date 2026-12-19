@@ -1,0 +1,24 @@
+{
+ "id": "a5-probe",
+ "kind": "probe",
+ "question": "When DJ search (rule-sampled worlds) changes HV14's greedy move, does the changed move score better? Two arms: 4 candidates x depth 16 (DJ's cheaper equal-time setting) and 8 x 8 (DJ reference).",
+ "checkpoint": "build/djtrain/hv14-dj.pt",
+ "checkpoint_sha256": "1d393539bc0fc1b3718018ee741eb48f61f119179a746daf2437d376ded8f5be",
+ "prior": "DeepJunqi position probes (docs/four-dark-search.md, adaptive sampling 2026-12-16 and budget tests): force each candidate's first move, then all four seats play the net's first choice on the original layouts to the end; whole-game search matches there were 24-189 games and never resolved, so DJ priced search per position. Ours: same scoring, HV14 weights, DJ random layouts, every 12th decision from ply 8.",
+ "expected_effect": 0.1,
+ "expected_source": "assumed +0.10 win-minus-loss per changed decision (search should pick better moves where it disagrees; Ataraxos reports search gains over the raw policy); 2-game pilot gave -0.07 on 14 decisions (uninformative)",
+ "detectable_effect": 0.09,
+ "n": "300 changed decisions per arm (paired outcome difference, sd about 0.8, SE 0.046)",
+ "pilot_rate": "GPU rocBLAS bf16, shared with djt1: about 1 s per searched position, 28 s per game, about 7 changed decisions per game (build/djs/gpu-pilot2.jsonl)",
+ "wall_hours": 1.0,
+ "stop_line": "after 150 changed decisions per arm: if both arms show mean difference <= 0, stop and record search as not priced positive at this budget; whole-game match only if an arm shows >= +0.09",
+ "seeds": [
+  76100,
+  76199
+ ],
+ "started": "2026-12-19T11:42:43Z",
+ "status": "closed",
+ "closed": "2026-12-19T11:53:23Z",
+ "observed_effect": "-0.17",
+ "note": "stopped at 105/130 changed decisions (stop line 150) because both arms were >2 SE below zero and the probe halved djt1 throughput: 4x16 -0.371+-0.100 (better 11, worse 31), 8x8 -0.169+-0.077 (13 vs 23); search changes 31% of decisions; 0.5-0.95 s/search on the GPU. Scoring (net-greedy continuation on true layouts) favours the net's own move, as in DJ's probes; even so, rule-sampled search is not priced positive. Next: belief-sampled worlds (DJ belief v4) or a smaller network KL before any whole-game match."
+}

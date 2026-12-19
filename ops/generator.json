@@ -1,0 +1,29 @@
+{
+ "note": "Data panel generator registry (PLAN_1219 P1; user 2026-12-19: generate and train only with the latest version). The panel refuses to start if the champion changed in ops/ladder.jsonl or any hash below no longer matches: rebuild the generator for the new champion and update this file in the same change.",
+ "champion": "HV11",
+ "mode": "four-dark",
+ "freeze": "archive/lab/hv11/final.json",
+ "freeze_sha256": "70018c3a7aa4a490f3e62a9c0315b92173567bad650ba29b665a67e46aa59303",
+ "exe": "D:/junqi-lab/build/fw1/mx1c.exe",
+ "exe_sha256": "75e88253cb43ea60fcbc303763728772edd9ac3f16e4d0e34b5195f019ee6b03",
+ "inputs": [
+  "data/derived/hv3/b3-1.bin",
+  "D:/junqi-lab/build/b7/runs/mixadj/net.bin",
+  "D:/junqi-lab/build/b5/chosen.txt"
+ ],
+ "league_config": "tests/ext/league_current.json",
+ "league_config_sha256": "93d5704ea4b5d26252a7dcfabd9c8761ca6d13d095eedce346a85ae7ce682600",
+ "split": 0,
+ "deals": [
+  50000,
+  69999
+ ],
+ "dir": "lc1",
+ "seed": 20261219,
+ "threads": 28,
+ "rest_minutes": 5,
+ "batch": 1000,
+ "cap": 20000,
+ "rate_per_hour": 3000,
+ "value": "MX1 (6,000 league games incl. older engines): +0.28% leaf win cross-entropy (RV1-0, lo95 +0.14); B7 belief curve 1.2k->4.6k games +0.018 nat, not saturated; B9 (GPU belief) value pending"
+}

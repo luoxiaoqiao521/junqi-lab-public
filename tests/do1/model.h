@@ -22,10 +22,22 @@ struct Settings {
       expect_value(x>0,"nonpositive search parameter");
       return x;
     };
+    // JUNQI_RULE_FILE (optional) replaces the plan's rule_file, e.g. config/ruleset-selfplay-cw-v3.json (D08 trial);
+    // the rule hash is printed in every record, so runs under different rules never mix silently.
+    const auto rule_file=[](const Json& p) {
+      std::string v;
+#ifdef _MSC_VER
+      char* e=nullptr; size_t n=0;
+      if (_dupenv_s(&e,&n,"JUNQI_RULE_FILE")==0 && e) { v=e; free(e); }
+#else
+      if (const char* e=std::getenv("JUNQI_RULE_FILE")) v=e;
+#endif
+      return v.empty() ? p.at("rule_file").str() : v;
+    };
     std::string error;
     expect_value(j.at("schema").str()=="DO1-B-1" &&
-      parse_rules(read_text(j.at("rule_file").str().c_str()),rules,error) &&
-      rules.eliminate_exhausted_movers && rules.flag_eliminates && rules.marshal_reveals_flag &&
+      parse_rules(read_text(rule_file(j).c_str()),rules,error) &&
+      (rules.eliminate_exhausted_movers || rules.eliminate_stuck_immediately) && rules.flag_eliminates && rules.marshal_reveals_flag &&
       !rules.ccw && rules.no_progress_limit==71,"expected v2 profile");
     const auto obs=match_observation_config(read_text(j.at("observation_file").str().c_str()),rules,dual);
     expect_value(validate_observation(obs,rules)==dual,"invalid double-open observation");

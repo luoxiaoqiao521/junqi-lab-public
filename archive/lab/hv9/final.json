@@ -1,0 +1,48 @@
+{
+  "schema": "HV9-1",
+  "name": "HV9 double-open champion = frozen HV6 + self-chosen layouts (B5-DO chooser, 89 R1-R4 library rows)",
+  "promoted": "2026-12-18",
+  "ruling": "controller under the user's 2026-12-18 default-execute instruction; protocol precedent: user ruled self-chosen layouts part of the protocol for HV7 (2026-12-17); user may revoke",
+  "replaces": "HV6 (double-open)",
+  "player": "HV6 unchanged (archive/lab/hv6/final.json), rebuilt from archive/lab/hv6/src as tests/b5do/arena.cpp; reproduction 32/32 incl. nodes",
+  "layouts": {
+    "chooser": "tests/b5do/chooser.py (B5-0 procedure; per-layout rule selected), fitted on split-0 double-open self-play only: g3 1,998 HV1 games + j2 5,992 HV6 games (30000-35999)",
+    "chosen_txt_sha256": "97b8c195b0d0c844b5d7b4c0d108069442165d3adb0ff0a18b5288e098f6f525",
+    "rows": 89,
+    "overlap_with_four_dark_list": 19,
+    "crossfit_two_seat_gain": [
+      0.142,
+      0.106,
+      0.18
+    ]
+  },
+  "binary": {
+    "exe_sha256": "b5d56d6a650411b451d00b5a8ca4395896cbb8ce315afa3e5ca3872a2ec53929",
+    "local_copy": "data/derived/hv9/"
+  },
+  "evidence": {
+    "screen_split1_16500": [
+      0.652,
+      0.026,
+      150
+    ],
+    "confirm_split2_8500": [
+      0.623,
+      0.015,
+      450
+    ],
+    "anchor_hv1_split1_15250": [
+      0.685,
+      0.025,
+      150
+    ],
+    "time_ratio": [
+      0.94,
+      0.92,
+      0.98
+    ],
+    "checks": "isolation 48/48, visible 30/32, chooser 40,000 repeats, manipulation all rows in lists"
+  },
+  "known_weakness": "opponents' beliefs fitted on library layouts (possible prior exploitation); fixed 89-layout set predictable; this rebuilt copy's ms/move rose ~6x within one long self-play batch at constant nodes (timing unreliable in long runs; results unaffected)",
+  "details": "tests/b5do/LEDGER.md, build/b5do/runs"
+}

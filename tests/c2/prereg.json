@@ -1,0 +1,30 @@
+{
+ "schema": "c2-prereg-1",
+ "written_utc": "2026-12-17T06:44:00Z",
+ "written_before": "any C2 dev-set dump, model fit or score was seen",
+ "question": "Does the B7 relational belief (a01vote recipe) beat b3-0 offline in double-open enough to convert, and does HV6 with only that root belief swapped beat HV6?",
+ "candidate": {
+  "recipe": "B7 a01vote unchanged: route A (Relation, d 64, 6 epochs, batch 128, lr 0.0025, project_steps 12), two seeds (1, 2) averaged, one global temperature + HV1 share chosen on the calibration block with the simultaneous 95% error bound (calibration.fit robust=True), then one equal b3-0 vote (2q+base)/3",
+  "single_candidate": "no route, seed, size or calibration search beyond the frozen b7 grid; one permutation-control fit as sentinel",
+  "train": "split 0, data/derived/hv2/g3 dark 0 (HV1 double-open self-play), games 3900-5499 (1600)",
+  "calibration": "split 0, g3 games 3500-3899 (400)",
+  "dev": "split 1, 13500-13899 (400 HV6 self-play games, C2 allocation), stride-8 roots, hidden live enemy pieces only",
+  "baseline": "b3-0 rows (columns 0-11 of the exported features = HV6 root after b3-0), HV1 rows reported as positive control"
+ },
+ "expected": {
+  "offline_gain_nat": 0.04,
+  "source": "B7 four-dark: A01 at 1600 games +0.0436 over b3-1 uncalibrated; a01vote at 4600 games +0.0587 (h5), +0.0598 (h6). Double-open hides only the enemy seats and b3-0 gained only 0.021 over HV1 (tests/hv3/NOTES.md), so the residual over b3-0 may be larger or smaller; 0.04 is a planning value, uncertain by about a factor 2",
+  "screen_points": "0.37 pt per 0.01 nat (b7 s1, belief alone, four-dark; one data point, its SE ~0.23 pt per 0.01 nat) -> about +1.5 pt at 0.04 nat"
+ },
+ "gates": {
+  "O1_port": "per-piece AND per-decision gain vs b3-0 >= 0.035 nat on dev (b7 floor), confident errors (max prob > 0.8 and wrong) <= 1.02 x b3-0, |permutation-control gain| <= 0.002 nat; ECE reported for both, not gated",
+  "O2_screen": "expected screen effect 0.37 x (per-piece gain / 0.01) >= 3.0 points, i.e. per-piece gain >= 0.081 nat (COMMON: do not screen below what 450 pairs can detect). O1 pass with O2 fail: do the C++ port and its checks, no screen; report and recommend",
+  "native": "max |prob diff| Python vs C++ <= 1e-4 on 192 dev roots (16 per viewer x third); isolation 48/48 enemy swaps + repeat identical, visible control > 0; HV6 clone reproduces its own dev self-play moves 256/256; zero candidate-path fallbacks",
+  "manipulation": "move change vs HV6 >= 5% on 256 dev decisions (64 games x 4)",
+  "timing": "32 locked pairs, split 1 13868-13899 (dev tail, not scored): ms/move ratio candidate/HV6 <= 1.20, nodes/move reported",
+  "screen": "vs HV6 clone (8/8 games identical to m1a.exe incl. nodes), split 1 14000-14449, waves 150/300/450 pairs, O'Brien-Fleming z 2.91/2.06/1.68, futility < 0.50 at 150, < 0.515 at 300",
+  "confirm": "split 2 7500-7949, 450 pairs fixed, z > 1.645 and score >= 0.53",
+  "anchor": "vs HV1, split 1 14950-15099, 150 pairs, pass if score >= 0.542 - 2 SE (HV6 vs HV1 screen 0.5422, archive/lab/hv6/final.json)",
+  "stats": "pair = both seatings of one deal; score = mean units/4; SE = sd(pair units)/(4 sqrt(n)); time ratio = ms/move candidate / HV6 over the same games (tests/b7/fie/match_stats.py)"
+ }
+}

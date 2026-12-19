@@ -1,0 +1,32 @@
+{
+ "name": "flywheel r1 (N11 per-seat part): HV8 self-play -> refit C1w leaf term, 37 features and 37 + per-seat",
+ "written": "2026-12-18, before any gate fit on j1 rows (controller c04150)",
+ "goal_quantity": "paired score vs HV8, both teams on chooser layouts (HV8 protocol)",
+ "rulings": "archive/lab/round-1218/review-5906f1.md D2/D3/D7; draw part (D1) not included until the user rules",
+ "data": {
+  "self_play": "split 0 j1 20000-27263 (smoke 20000-20063, batch b1 20064-23663, batch b2 23664-27263); HV8 = C1w cap 1496; tests/fw1/config.json: even index library deal, odd index chooser rows; 25% of games one team from {HV5, HV8 at half cap}; C1w seats explore with p 0.1 in their first 8 moves among shortlist moves within 2.0 leaf units of the best",
+  "extra_training_only": "j0 14400-17905 (HV3 self-play, the rows C1w was fitted on), same extractor, never scored",
+  "rows": "every ply (stride 1), both team perspectives, root belief = HV8's own (B7 a01vote over b3-1); 55 columns"
+ },
+ "baseline": "C1w = c1w-s1 fixed, r = 0.5*(D(us)-D(them)) - kB*hand/10; out of sample on j1 (fitted on j0 only)",
+ "candidates": {
+  "A37": "form S GBDT (leaves 31, rounds 400, min_leaf 200) on the 37 features, j1 training folds + all j0 rows",
+  "V2": "same on 37 + 10 per-seat features (tests/fw1/seat.h)",
+  "report_only": "A37 and V2 on j1 folds only; per-seat part = V2 vs A37; library vs chooser; pure vs mixed games"
+ },
+ "score": "HV2 win logistic win ~ 1 + hand/10 + r on side-to-move rows (in-sample 3 parameters, as the C1w gate) and the cross-fitted variant; draws 0.5; 5-fold OOF by game (HV2 fold seed); game-cluster bootstrap 2000",
+ "gate": {
+  "candidate": "V2 unless A37 has lower OOF win cross-entropy",
+  "pass": "gain vs C1w >= 1.4% relative win cross-entropy AND bootstrap lo95 > 0",
+  "why_1_4": "C1w: +1.81% vs v1 -> +3.9 points measured, about 2.2 points per 1%; +3 points needs about 1.4% (ruling D2)",
+  "expected": "unknown; sources: C1 learning curve (4x data bought +0.2..0.4% for the flag-risk term), per-seat features untested; rough pass chance 25%",
+  "fail": "no games; data kept for N6 (flywheel round 2); report the per-seat and refresh parts separately"
+ },
+ "after_pass": "export, C++ port with exact parity, change-rate and time checks (ratio <= 1.20), expected effect 2.2 x gain% points; screen vs HV8 both chooser split 1 18350-18799 (waves 150/300/450, OBF 2.91/2.06/1.68), confirm split 2 10000-10449 (450 pairs, >= 0.53 and z >= 1.645); also report library deals separately (D7)",
+ "amendment_1": {
+  "when": "2026-12-18, before any gate fit (user via copy session cd3f0a; EV order rule)",
+  "change": "gate rows = j1 20000-23663 only (smoke + batch b1, 3,664 games); batch b2 is not generated. Pass rule unchanged (>= 1.4% and lo95 > 0). Fail -> per-seat part closed, data kept for N6.",
+  "deviation": "exploration applies to C1w seats (codes 0, 2) only; HV5 neighbour seats never explore (B10 said each seat). Recorded, not fixed: exploration diversifies HV8 trajectories; HV5 seats are already the diversity source.",
+  "fits": "gate fits run under tools/cpu_lock.py only (a smoke fit under CPU contention was killed)"
+ }
+}

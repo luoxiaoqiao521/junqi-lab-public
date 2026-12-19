@@ -1,0 +1,32 @@
+{
+ "name": "N9 double-open C1w: direct win leaf term replaces HV6's HV2 term (v1-0-gbdt) in HV9",
+ "written": "2026-12-18, before any fit on j2 rows and before any game (controller c04150)",
+ "goal_quantity": "paired score vs HV9 (HV6 + B5-DO chooser), both teams on chooser layouts",
+ "rows": "j2 = HV6 self-play split 0 30000-35999 (B5-DO), HV6-aligned features (build/c1/exdo.exe = tests/c1/hv6/extract_do.cpp, b3-0 root belief), stride 1, both perspectives; 43 columns as C1",
+ "offline": {
+  "procedure": "tests/c1w/fit.py gate on the j2 rows with v1-0-gbdt as baseline (5-fold OOF by game, HV2 fold seed; forms O and S; game-cluster bootstrap)",
+  "form": "the form with the larger gain vs v1 (C1w rule)",
+  "pass": "gain vs v1 >= 0.64% (half of the C1 diagnosis +1.28%) AND lo95 > 0",
+  "export": "final fit on all j2 rows -> data/derived/hv2/n9-s1.model; k = 0.5 x lambda_cal (C1w and HV2 convention)"
+ },
+ "player": "HV6 exactly as HV9 binds it (tests/b5do/arena.cpp Parts: b3-0, cap 1250), except Value v1-0-gbdt with k = 0 (Value::term returns 0) and a leaf_factory hook returning u + k*r(direct); this equals C1w's eval form",
+ "checks_before_games": [
+  "term-off parity: the candidate with the hook disabled reproduces HV6 choices exactly on 256 decisions",
+  "Python vs C++ r on 20,000 row pairs: max abs diff < 1e-9",
+  "isolation: enemy truth swaps 48/48 identical and repeatable; visible control changes",
+  "change rate and time on 500 decisions from dev deals split 1 19250-19449 (no scored games)",
+  "both-chooser draw: four distinct rows per pair from the B5-DO chosen list (sha 97b8c195...), team 0 seats rows 0,1, team 1 seats rows 2,3; mirror games identical"
+ ],
+ "expected_effect": "E = min(2.2 x gain%, 0.096 x change%) points; sources: C1w measured +3.9 for +1.81% (2.2 per 1%), C1w change-rate rule 0.096 per % (E_b 4.3 vs measured 3.9)",
+ "screen_rule": "screen only if offline pass AND E >= 2.7 (detection limit of 450 pairs) AND time ratio <= 1.20",
+ "screen": "vs HV9 both chooser, split 1 18800-19249, waves 150/300/450, OBF z bounds 2.91/2.06/1.68; futility after wave 1 if score < 0.50, after wave 2 if < 0.515; each wave a separate process (HV9 rebuilt copy drifts in long batches; timing taken within each wave, both sides same process)",
+ "confirm": "split 2 10450-10899, 450 pairs fixed; pass = score >= 0.53 AND z >= 1.645",
+ "promotion": "confirm pass -> promote by the user's standing default (controller recommendation, user may revoke); ladder row with mode, layout_protocol, rule hash",
+ "fail": "offline fail or E < 2.7 -> no games, report; screen futile -> stop, report",
+ "amendment_1": {
+  "when": "2026-12-18, after the dev change-rate/time gate, before any scored game",
+  "finding": "at HV9's cap 1250 the candidate's ms ratio was 1.236 (nodes ratio 1.000; change 49.6%, SE 2.4) on 500 dev decisions; the n9-s1 model is larger than v1-0-gbdt",
+  "change": "time matching: candidate node cap set from config (first try 1150) and the dev gate re-run on the same 500 decisions; screen only if ratio <= 1.20 and E = min(2.2 x 2.372, 0.096 x change%) >= 2.7. Source for low cost of fewer nodes: N5b node scaling flat in hidden modes (+0.15 pt per doubling); HV6 itself runs cap 1250 < HV1's 2000.",
+  "rest": "unchanged"
+ }
+}

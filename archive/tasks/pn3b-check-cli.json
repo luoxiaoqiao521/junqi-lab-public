@@ -1,0 +1,14 @@
+{
+  "id": "pn3b-check-cli",
+  "baseline": "6175c419",
+  "allowed": ["tools/datapanel.py", "tests/inv/data_panel.py", "ops/tasks/pn3b-check-cli.json"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {"tools_lines": 0},
+  "complexity_reason": "Fix: PN3 inserted the chart call into the headless --check path; test now runs both command-line modes."
+}

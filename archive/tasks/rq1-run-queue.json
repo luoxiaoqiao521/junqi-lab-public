@@ -1,0 +1,14 @@
+{
+  "id": "rq1-run-queue",
+  "baseline": "7a87b3b",
+  "allowed": ["tools/runq.py", "tests/inv/run_queue.py", "tests/inv/verify.py", "ops/tasks/rq1-run-queue.json"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {"tools_files": 1, "tools_lines": 210},
+  "complexity_reason": "2026-12-15 time-leak review: interrupted sessions lost runs, partial results were logged, outputs had no executable hash, and runs used 16 of 32 threads. One resumable queue runner closes all four at the choke point where runs start."
+}

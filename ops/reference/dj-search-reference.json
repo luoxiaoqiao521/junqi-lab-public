@@ -1,0 +1,7 @@
+{
+ "name": "dj-search-reference",
+ "source": "D:/junqi-dj/docs/four-dark-search.md 当前取值建议 (DJ's search experiments; belief v4 used there)",
+ "config": {"rollouts": 64, "worlds": 16, "max_candidates": 8, "prior_floor": 0.01, "depth": 8, "network_kl": 0.05,
+            "search_beta": 1.0, "magnet_kl": 0.002, "greedy": true, "rollout_temperature": 0, "belief": "belief v4",
+            "material_filter": 0, "material_weight": 0, "stratify": false, "raptor": false}
+}

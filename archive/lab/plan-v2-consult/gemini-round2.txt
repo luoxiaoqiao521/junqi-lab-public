@@ -1,0 +1,18 @@
+[cast] 已交给 antigravity-full（各出一份方案，只看不改，模型 它的默认，深度 high），进度日志：C:\Users\Admin\AppData\Local\Temp\cast-plan.idbgjr8k.log
+[cast] 还在等 antigravity-full，已经 1 分钟（最多等 60 分钟），这是正常的，不用重派
+[cast] antigravity-full 答完了，用了 1 分 4 秒
+**(a) In-search behavioural belief probe — drop the truth-oracle version; run the realizable depth-1/2 check only if trivial (≤1h), otherwise skip for now.**
+Because contacts already update beliefs inside the tree, a per-node truth-override hook on simulated non-contact moves is **not** a tight oracle: inside the tree, opponent moves come from the search's own belief-averaged model rather than ground truth, so revealing true identities along hypothetical moves leaks unobtainable oracle information and overstates behavioural headroom. The only valid probe is realizable: call the existing HV3 behavioural belief inside the per-node hook at depth 1–2 (equal nodes, wall time ignored) against the root-only HV3 control. Since B0 now takes just 4.3 idle hours, do not delay B0→B7 for this—run the realizable check only if it wires cleanly in ≤1h; otherwise drop it and reserve search-structure work for genuine structural changes (e.g., world-conditioned opponent policies or PUCT).
+
+**(b) S2 — disagree with the 100-game ≥0.52 smoke gate; run a zero-game offline check first, then go straight to 220 pairs.**
+At 100 games, SE ≈ 4.8 pp: a true +30 Elo (+4.3 pp) winner fails a 0.52 cut ~32% of the time while a 0.50 null passes ~34%, and P28 forbids pooling those 100 games into the 220 pairs. Instead: (1) spend minutes computing `b3-0`'s offline log-loss on fresh double-open games (zero new games) plus a 10–20 game timing check; if `b3-0` gains <0.02 nat offline, drop S2 immediately (HV2 alone is +15.7 Elo < 0.53 and closed under D06). (2) Only if `b3-0` passes offline, run the 220-pair equal-node screen directly (reporting equal-time parity per P15), and confirm on fresh pairs only if it clears P36.
+
+**(c) Stall trigger — pick "3 consecutive non-promoted comparisons or 12 active compute hours" (excluding idle B0 generation).**
+Calendar days ("2 days") conflate off-keyboard time with compute burn: two quiet days trigger a false stall, while two busy days can burn 25 hours on tooling before firing. The dual trigger catches both actual failure modes from [PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L6-L9): 12 active compute hours halts overhead/diagnostic drift even at zero comparisons, and 3 consecutive non-promoted comparisons halts lever saturation or noise-chasing regardless of run speed.
+
+**(d) Reaching ~900 games across ≤60-min runs under P28 — yes, a pre-registered 3-look O'Brien-Fleming group-sequential design with non-binding futility is enough and is the cleanest P10+P28 fit.**
+Lock `N_max = 450 pairs` (900 games) across 3 disjoint fresh-deal waves (150 / 300 / 450 pairs, ≤60 min each) in `runq` before wave 1, with no topping up past 450 pairs. One-sided α=0.05 O'Brien-Fleming efficacy bounds (K=3: z ≈ 2.91, 2.06, 1.68) keep ~98% of fixed-sample power while giving every 60-min wave a valid verdict. Pair with a non-binding futility rule (e.g., stop and reject if <0.50 at 150 pairs or <0.515 at 300 pairs) to cut losers early without inflating α. (Even simpler if per-wave statistical verdicts aren't required: run all 3 waves blind and inspect once at 450 pairs.)
+
+[接下来] 它的依据逐条回代码核实；跟你自己那份对照，合成一份给用户，两份不一样的地方写明各自的理由。向用户汇报时，说清哪些出自 antigravity-full、哪些你核实过。
+[会话 ID：antigravity-full:c7c6075c-4c33-464c-aac3-d832c56034ff]
+[cast] 追问或复核请用 --resume antigravity-full:c7c6075c-4c33-464c-aac3-d832c56034ff（无需再加 --to）

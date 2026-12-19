@@ -1,0 +1,14 @@
+{
+  "id": "pn3c-summary-text",
+  "baseline": "56207e1f",
+  "allowed": ["tools/datapanel.py", "tests/inv/data_panel.py", "ops/tasks/pn3c-summary-text.json"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {"tools_lines": 10},
+  "complexity_reason": "Fix: the window text crashed on dead-job rows (no line counts); text building moved to a function the tests render headless."
+}

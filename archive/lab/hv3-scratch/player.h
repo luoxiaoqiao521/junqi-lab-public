@@ -306,7 +306,7 @@ struct Hv2 {
     static const char* ik=std::getenv("INFO_K");  // multiple of a platoon's value per nat
 #pragma warning(suppress:4996)
     static const char* ic=std::getenv("INFO_CONCEAL");
-    std::unique_ptr<NAME-020> info;
+    std::unique_ptr<Info> info;
 #pragma warning(suppress:4996)
     static const char* i2=std::getenv("INFO2_K");  // platoons per fully resolved top-or-not question at p=.16
     std::unique_ptr<Info2> info2;
@@ -364,7 +364,7 @@ struct Hv2 {
     }
     if (ik) {
       const double k=std::atof(ik)*fp.policy.cfg.value.values[Platoon];
-      info=std::make_unique<NAME-020>(root,team_of(h.view.viewer),h.view.viewer,k,ic && std::atoi(ic)!=0);
+      info=std::make_unique<Info>(root,team_of(h.view.viewer),h.view.viewer,k,ic && std::atoi(ic)!=0);
       search.info=info.get();
     }
     return search.choose(root);

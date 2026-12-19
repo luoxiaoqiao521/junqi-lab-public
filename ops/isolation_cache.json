@@ -1,0 +1,12 @@
+{
+ "21f34c86639d942192cca434eabb9f8bb243084fbd01d966e0513f1092c72c8f": {
+  "stage": "iso_swap",
+  "model": "data/derived/hv14/policy-djw1-seg3-ema.pt",
+  "games": 12,
+  "swaps": 35,
+  "compared": 4180,
+  "differences": 0,
+  "control": 1408,
+  "control_differences": 1408
+ }
+}

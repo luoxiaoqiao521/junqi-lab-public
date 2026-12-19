@@ -5,6 +5,7 @@ Test is the preregistered GSPRT: elo0=0, elo1=+60, alpha=beta=0.05, looks every 
 pair score = (HV2 units in both games)/4; the first look crossing a bound decides and later
 games are not counted; no crossing by the cap is inconclusive."""
 import json
+import os
 import math
 import subprocess
 import sys
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / "data/derived/hv2"
 BOUND = math.log((1 - 0.05) / 0.05)
 S0, S1 = 0.5, 1 / (1 + 10 ** (-60 / 400))
-WORKERS = 10
+WORKERS = int(os.environ.get("MATCH_WORKERS", "30"))  # node-budgeted games: results do not depend on it; 30 is 1.74x faster than 10 (rq3 probe)
 LOCK = [sys.executable, str(ROOT / "tools/cpu_lock.py"), "--"]
 
 
@@ -22,7 +23,8 @@ def play(label, tag, split, dark, model, k, begin, deals):
     exe = (WORK / f"{tag}.exe").resolve()
     args = [*LOCK, str(exe), "play", str(split), str(dark),
             model, str(k), str(begin), str(deals), str(WORKERS)]
-    out = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+    out = subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
+                         creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))  # output is captured; no pop-up
     if out.returncode:
         raise SystemExit(f"arena failed: {out.stderr[-500:]}")
     rows = [json.loads(line) for line in out.stdout.splitlines() if line.startswith("{")]

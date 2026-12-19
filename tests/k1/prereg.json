@@ -1,0 +1,10 @@
+{
+ "name": "K1 candidate: HV8 with leaf weight k = 0.75 x lambda_cal (k_centi 1560) instead of 0.5 x (1040)",
+ "written": "2026-12-18, after three diagnosis arms on dev deals and before any screen game (controller c04150)",
+ "diagnosis": {"0.35x (728)": [0.490, 0.022], "0.5x (1040)": "HV8 itself", "0.75x (1560)": [0.5467, 0.0231], "1.0x (2080)": [0.470, 0.021], "deals": "split 1 19600-20049, 150 pairs each, both chooser"},
+ "expected": "best of 3 arms; shrunk to about +2..+3 points (winner's curse); time ratio 0.99",
+ "screen": "vs HV8 both chooser, split 1 20050-20499, waves 150/300/450, OBF 2.91/2.06/1.68, futility 150 < 0.50, 300 < 0.515",
+ "confirm": "split 2 10900-11349, 450 pairs fixed; pass = score >= 0.53 AND z >= 1.645",
+ "promotion": "confirm pass -> four-dark champion HV11 by the user's standing default (user may revoke); ladder row with expected_pts 2.5",
+ "same_model": "c1w-s1 unchanged (fingerprint reg::kFingerprint); only k differs"
+}

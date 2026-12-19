@@ -1,0 +1,154 @@
+{
+ "name": "ol1-leaf",
+ "question": "OL1 step B: does a fast outcome-trained leaf value (flat sparse MLP, 3-seed mean, fixed 4 epochs), trained on real HV3 search leaves from the root mover's view, beat the per-phase hand logistic on dev search leaves?",
+ "decides": {
+  "ensemble below hand with CI excluding 0": "stage C: C++ leaf swap speed check (<= 2x decision time), then stage D screen vs HV3",
+  "not below hand": "record; the gain seen on mover rows does not carry to search leaves; stop OL1 (D14 stays capped)",
+  "h16 within 0.002 of h32": "use h16 for speed"
+ },
+ "power": {
+  "effect": 0.0107,
+  "sd": 0.07,
+  "n": 400
+ },
+ "budget_minutes": 45,
+ "threads": 32,
+ "jobs": [
+  {
+   "id": "leaf-g1",
+   "cmd": [
+    "data/derived/hv2/lf1.exe",
+    "g1",
+    "1",
+    "2000",
+    "2500",
+    "9",
+    "4",
+    "6",
+    "build/ol0/leaf-g1-1.pos"
+   ],
+   "out": "build/ol0/leaf-g1-1.json",
+   "lines": 1,
+   "threads": 6,
+   "env": {
+    "HV3_MODEL": "D:/junqi-lab/data/derived/hv3/b3-1.bin"
+   }
+  },
+  {
+   "id": "leaf-g3",
+   "cmd": [
+    "data/derived/hv2/lf1.exe",
+    "g3",
+    "1",
+    "3500",
+    "9400",
+    "9",
+    "4",
+    "20",
+    "build/ol0/leaf-g3-1.pos"
+   ],
+   "out": "build/ol0/leaf-g3-1.json",
+   "lines": 1,
+   "threads": 20,
+   "env": {
+    "HV3_MODEL": "D:/junqi-lab/data/derived/hv3/b3-1.bin"
+   }
+  },
+  {
+   "id": "leaf-h1",
+   "cmd": [
+    "data/derived/hv2/lf1.exe",
+    "h1",
+    "1",
+    "200",
+    "400",
+    "9",
+    "4",
+    "3",
+    "build/ol0/leaf-h1-1.pos"
+   ],
+   "out": "build/ol0/leaf-h1-1.json",
+   "lines": 1,
+   "threads": 3,
+   "env": {
+    "HV3_MODEL": "D:/junqi-lab/data/derived/hv3/b3-1.bin"
+   }
+  },
+  {
+   "id": "leaf-h2",
+   "cmd": [
+    "data/derived/hv2/lf1.exe",
+    "h2",
+    "1",
+    "600",
+    "800",
+    "9",
+    "4",
+    "3",
+    "build/ol0/leaf-h2-1.pos"
+   ],
+   "out": "build/ol0/leaf-h2-1.json",
+   "lines": 1,
+   "threads": 3,
+   "env": {
+    "HV3_MODEL": "D:/junqi-lab/data/derived/hv3/b3-1.bin"
+   }
+  },
+  {
+   "id": "fast-h32",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_fast.py",
+    "build/ol0/leaf-g1-1.pos,build/ol0/leaf-g3-1.pos",
+    "build/ol0/leaf-h2-1.pos,build/ol0/leaf-h1-1.pos",
+    "data/derived/hv4/ol1-h32.bin"
+   ],
+   "out": "build/ol0/fast-h32.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OF_SEEDS": "3",
+    "OF_EPOCHS": "4",
+    "OF_H1": "32",
+    "OF_H2": "16"
+   },
+   "after": [
+    "leaf-g1",
+    "leaf-g3",
+    "leaf-h1",
+    "leaf-h2"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_fast.py"
+   ]
+  },
+  {
+   "id": "fast-h16",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_fast.py",
+    "build/ol0/leaf-g1-1.pos,build/ol0/leaf-g3-1.pos",
+    "build/ol0/leaf-h2-1.pos,build/ol0/leaf-h1-1.pos",
+    "data/derived/hv4/ol1-h16.bin"
+   ],
+   "out": "build/ol0/fast-h16.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OF_SEEDS": "3",
+    "OF_EPOCHS": "4",
+    "OF_H1": "16",
+    "OF_H2": "16"
+   },
+   "after": [
+    "leaf-g1",
+    "leaf-g3",
+    "leaf-h1",
+    "leaf-h2"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_fast.py"
+   ]
+  }
+ ]
+}

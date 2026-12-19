@@ -1,0 +1,9 @@
+{
+ "chosen_txt_sha256": "97b8c195b0d0c844b5d7b4c0d108069442165d3adb0ff0a18b5288e098f6f525",
+ "rule": "layout",
+ "crossfit_two_seat": {"layout": 0.1425, "feature": 0.1045, "combined": 0.1334},
+ "fit_games": {"g3": 1998, "j2": 5992},
+ "candidates_R1_R4": 883,
+ "chosen": 89,
+ "pinned": "2026-12-18, after the fit, before any check or game"
+}

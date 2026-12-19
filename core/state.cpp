@@ -58,6 +58,13 @@ bool has_movable_piece(const State& state,int seat) {
   return false;
 }
 
+// v3 (D08): every seat without a legal move on the same board retires at once (DeepJunqi four-dark-v1).
+void retire_all_stuck(State& st, StepInfo& info) {
+  bool stuck[kSeats]{};
+  for (int s = 0; s < kSeats; ++s) stuck[s] = !st.out[s] && !has_legal_move(StateView{st}, s);
+  for (int s = 0; s < kSeats; ++s) if (stuck[s]) eliminate(st, s, info, ExitReason::NoLegalMove);
+}
+
 void retire_exhausted(State& state,int defender,StepInfo& info) {
   for(int seat:{defender,int(info.seat)})
     if(seat!=kNone && !state.out[seat] && !has_movable_piece(state,seat))
@@ -159,13 +166,17 @@ StepInfo step(State& st, Move m, const Rules& rules) {
   if (flag_owner != kNone && rules.flag_eliminates) eliminate(st, flag_owner, info, ExitReason::FlagRemoved);
   if (!team_lost(st, 0) && !team_lost(st, 1)) {
     if (rules.eliminate_exhausted_movers) retire_exhausted(st, defender, info);
+    else if (rules.eliminate_stuck_immediately) retire_all_stuck(st, info);
     else if (rules.check_involved_no_move) check_involved_no_move(st, defender, info);
   }
   const bool next_ready=!team_lost(st, 0) && !team_lost(st, 1) && advance_turn(st, rules, info);
   const bool team0_lost=team_lost(st, 0),team1_lost=team_lost(st, 1);
   const bool win = team0_lost || team1_lost;
   const bool draw = rules.no_progress_limit > 0 && st.no_progress >= rules.no_progress_limit;
-  if (rules.eliminate_exhausted_movers && team0_lost && team1_lost) {
+  if (rules.eliminate_stuck_immediately && team0_lost && team1_lost) {
+    st.result = Result::Draw;  // both teams retire on the same board: draw (DeepJunqi four-dark-v1)
+    info.end_reason = EndReason::SimultaneousExhaustion;
+  } else if (rules.eliminate_exhausted_movers && team0_lost && team1_lost) {
     st.result = Result::Truncated;
     info.end_reason = EndReason::SimultaneousExhaustion;
   } else if (win && !(draw && rules.draw_before_win)) {

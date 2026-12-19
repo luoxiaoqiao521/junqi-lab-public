@@ -1,0 +1,45 @@
+{
+  "schema": "HV7-1",
+  "name": "HV7 four-dark champion = frozen HV5 + self-chosen layouts (B5-0 chooser, 89 R1-R4 library rows)",
+  "promoted": "2026-12-17",
+  "ruling": "user, 2026-12-17 (AskUserQuestion: Promote as HV7; self-chosen layouts part of the protocol)",
+  "replaces": "HV5 (four-dark)",
+  "player": "HV5 unchanged (tests/b7/final.json: a01vote belief f2724a52..., HV2 term v1-1-gbdt k_centi 3022, cap 1496)",
+  "layouts": {
+    "chooser": "tests/b5/chooser.py (combined rule, fitted on split-0 j0 HV3 self-play 9400-17905 only)",
+    "chosen_txt_sha256": "6afcd285dd4a96e3dcc2b7f1802967b6efa9baa3b686bc8aebd8b3775bee433a",
+    "rows": 89,
+    "draw": "per pair Rng(mix_seed(0xB5000001, split*1000003+pair)) two distinct rows; same rows both games of the pair",
+    "local_copy": "data/derived/hv7/chosen.txt (local only)"
+  },
+  "binary": {
+    "arena": "tests/b5/arena.cpp",
+    "sha256": "f085265275881872373861bbd935073490df559b5804c7173d4d231898dfda04",
+    "local_copy": "data/derived/hv7/b5a.exe"
+  },
+  "evidence": {
+    "screen_split1_16000": [
+      0.6783,
+      0.0248,
+      150
+    ],
+    "confirm_split2_8000": [
+      0.6711,
+      0.0144,
+      450
+    ],
+    "anchor_hv3_split1_15100": [
+      0.695,
+      0.0246,
+      150
+    ],
+    "time_ratio_locked": [
+      0.974,
+      1.053
+    ],
+    "checks": "isolation 48/48, visible 27/32, reproduction 32/32 vs HV5 confirm2, chooser 40,000 repeats, fallbacks 0"
+  },
+  "known_weakness": "gain measured vs library-dealt opponents whose belief/opening prior is fitted on library layouts; fixed 89-layout set is predictable to adaptive opponents",
+  "protocol_note": "future four-dark candidates are compared against HV7; candidates that do not change layouts play with the same chooser",
+  "details": "tests/b5/RESULT.md, build/b5/runs/{w1,c1,a1}"
+}

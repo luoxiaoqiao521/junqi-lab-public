@@ -1,0 +1,53 @@
+{
+ "schema": "c1w-prereg-1",
+ "written": "2026-12-17, before any C1w fit, export or game",
+ "candidate": "C1w = HV5 (tests/b7/final.json) with the HV2 leaf term k*(g(them)-g(us)) replaced by k*r, r from a direct win GBDT on the same 37 features; screened together with JB=1 (tests/jb) if the combined time ratio allows",
+ "goal_quantity": "paired game score vs HV5 on library deals (same-difference proxy for HV7 = HV5 + self-chosen layouts; a pass is later confirmed under the chooser by the controller/user)",
+ "rows": {
+  "file": "D:/junqi-lab/build/c1/rows/fd_al.f32",
+  "sha256": "4787320ad7dc73b8dd85f0f1bcb58b572085b0436ac36240162d525f19eddf71",
+  "games": "four-dark j0 split 0 14400-17905 (3,506 games, HV5-aligned root belief; B7 net never saw them)",
+  "folds": "hv2fit.folds(game), 5 folds by game (seed 20261214)"
+ },
+ "model": "LightGBM cross_entropy GBDT, 31 leaves, 400 rounds, min_data_in_leaf 200, lr 0.05, feature/bagging fraction 0.8, lambda_l2 10, seed 7, deterministic (= tests/c1/ceiling.py direct win model); raw score clipped to +-12; exported in the HV2 .model tree format",
+ "leaf_forms": {
+  "O": "one-sided: D trained on side-to-move rows (label win in {0,.5,1}); r = D(x_us) - (a + b*hand/10); (a,b) = hand-only logistic on the training rows",
+  "S": "antisymmetric: D trained on both perspective rows (us: win, them: 1-win); r = 0.5*(D(x_us) - D(x_them)) - b*hand/10",
+  "hand": "x[35] = clamp(HV1 leaf evaluation u, -250, 250), the same feature the model sees",
+  "at_leaves": "x_us/x_them = hv2::both_features(p, team, viewer, u) exactly as HV2's term; ongoing positions only; leaf value = u + k*r",
+  "selection": "the form with the larger OOF gain vs v1 (in-sample HV2 win logistic); one choice, no other forms"
+ },
+ "sanity": "form O direct-probability OOF win xent must reproduce tests/c1 ceiling 0.53113 within 0.00002, else stop",
+ "offline_gate": {
+  "quantity": "OOF (held-out games per fold) r scored with HV2's win logistic win ~ 1 + hand/10 + r on side-to-move rows, relative win-xent gain vs v1-1-gbdt on the same rows (C1 convention: in-sample 3-parameter logistic)",
+  "pass": "gain vs v1 >= 0.89% (60% of the 1.482% direct-model gain) AND game-bootstrap one-sided lo95 > 0",
+  "also_reported": "strict variant (logistic cross-fitted by fold) and over-hand gain; not gates",
+  "fail": "stop: no player, no games; report"
+ },
+ "k": "lambda_cal = beta_r/(beta_hand/10) from the in-sample logistic on the OOF r of the selected form; k = 0.5 * lambda_cal (the multiple both champions use; HV2 dev chose 0.5x), k_centi = round(100*k). No other multiple.",
+ "final_model": "refit of the selected form on all 3,506 games; (a,b) hand logistic on all side-to-move rows",
+ "parity": "Python reader of the exported model vs C++ r on the first 20,000 row pairs of D:/junqi-lab/build/c1/rows/fd_h1_extra.f32 (games j0 9800-14399, not in training; sha 58919aa0...): max |diff| <= 1e-6. Also LightGBM vs reader on the training rows <= 1e-9.",
+ "player_checks": {
+  "search_parity": "the C1w search copy with direct=null, conserve=false is identical() to HV5 (hv2::Search) on the 256 champion activation decisions (h5 2400-2463, nodes 401858, 104 changes vs tape) and 450 more (2650-2799)",
+  "isolation": "48 truth swaps identical + repeat, positive control visible changes > 0, fallbacks 0, for the screened player",
+  "manipulation": "500 decisions: HV5 self-play games (all seats HV5) on split 1 deals 17400-17599 (dev, no scored games); even deals at plies len/4, len/2, 3len/4, odd deals at len/3, 2len/3. PASS iff move-change rate vs HV5 >= 5% AND changed decisions come from >= 2/3 as many distinct viewer layouts as changed decisions. Reported for C1w alone and C1w+JB.",
+  "timing": "ms/move ratio vs HV5 on those 500 decisions (same process under cpu_lock, order rotated per decision) <= 1.20 for the screened player; nodes ratio reported; repeated from the screen games"
+ },
+ "jb_combination": "screen candidate = C1w + JB=1 iff JB drops in cleanly (C1w search copy = tests/jb/search.h + direct term only) AND its gate ms ratio vs HV5 <= 1.20; otherwise C1w alone",
+ "expected_effect": {
+  "E_a": "C1 rule: 2.5 pts x (G_new - G_v1)/G_v1, G = over-hand gain on the aligned rows (G_v1 = 0.640%); source tests/c1/LEDGER.md G2 (whole v1 term worth +2.3 to +2.8 pts)",
+  "E_b": "change-rate rule: 0.096 pts per % of decisions changed vs HV5 (lower end of docs/REPORTS/b7.md: 23.0% -> +2.2, 40.6% -> +5.1); applied to the C1w-alone change rate",
+  "E_C1w": "min(E_a, E_b)",
+  "E_combined": "E_C1w + 1.6 (JB lower expected, tests/jb/LEDGER.md), additivity assumed",
+  "screen_iff": "E(screen candidate) >= +3.0 points (450 pairs detect ~+3, SE ~0.014)"
+ },
+ "screen": {
+  "opponent": "HV5 = verbatim WithTerm (tests/b7/fie/term.cpp) in the same binary",
+  "deals": "split 1 pairs 16950-17399 (library deals), waves 150/300/450 (16950, 17100, 17250)",
+  "boundaries": "one-sided O'Brien-Fleming z 2.91/2.06/1.68; futility 150 pairs < 0.50, 300 pairs < 0.515",
+  "score": "pair score = units of both seatings / 4, mean +- SE over pairs (tests/c1/screen.py)"
+ },
+ "confirm": "only if the screen crosses: split 2 pairs 9000-9449, 450 pairs fixed; pass = score >= 0.53 AND z >= 1.645",
+ "time_limit": "every run <= 60 minutes through tools/cpu_lock.py",
+ "deal_ranges": "ops/deals.json C1w: split 1 16950-17399 (screen), split 2 9000-9449 (confirm), split 1 17400-17599 (dev decisions)"
+}

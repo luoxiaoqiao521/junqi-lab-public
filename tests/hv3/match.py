@@ -6,6 +6,7 @@ looks every 8 deals, pair score = (HV3 units in both games)/4; the first look cr
 decides and later games are not counted; no crossing by the cap is inconclusive."""
 import importlib.util
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -17,14 +18,15 @@ _spec.loader.exec_module(hv2_match)
 BOUND, pairs, llr, elo = hv2_match.BOUND, hv2_match.pairs, hv2_match.llr, hv2_match.elo
 
 WORK = ROOT / "data/derived/hv3"
-WORKERS = 10
+WORKERS = int(os.environ.get("MATCH_WORKERS", "30"))  # node-budgeted games: results do not depend on it; 30 is 1.74x faster than 10 (rq3 probe)
 LOCK = [sys.executable, str(ROOT / "tools/cpu_lock.py"), "--"]
 
 
 def play(label, tag, split, dark, model, begin, deals):
     exe = (WORK / f"{tag}.exe").resolve()
     args = [*LOCK, str(exe), "play", str(split), str(dark), model, str(begin), str(deals), str(WORKERS)]
-    out = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+    out = subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
+                         creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))  # output is captured; no pop-up
     if out.returncode:
         raise SystemExit(f"arena failed: {out.stderr[-500:]}")
     rows = [json.loads(line) for line in out.stdout.splitlines() if line.startswith("{")]

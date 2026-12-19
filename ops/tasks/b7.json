@@ -1,0 +1,16 @@
+{
+  "id": "b7",
+  "baseline": "13e426052ef8cf79f9aed0d4adadfcdac357c130",
+  "brief": "archive/lab/b7/BRIEF.md",
+  "allowed": [
+    "archive/lab/b7",
+    "tests/b7",
+    "ops/tasks/b7.json",
+    "docs/REPORTS/b7.md"
+  ],
+  "promotion_allowed": false,
+  "behavior": false,
+  "design_rounds": 0,
+  "complexity_allowance": {"tools_lines": 3},
+  "complexity_reason": "Only the existing 13e42605 runq lines_per change (+5/-2) over the bp1-panel-single ratchet, required by the B7 brief. No new B7 tool or product lines. Verify git diff --exit-code 13e42605 -- tools ops/complexity.json."
+}

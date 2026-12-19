@@ -1,0 +1,26 @@
+{
+ "schema": "c1w-hv7-prereg-1",
+ "written": "2026-12-18, before any HV7-protocol game (controller brief after merge 8a9db786)",
+ "question": "Does C1w (c1w-s1, k_centi 1040, JB off, cap 1496) beat HV7 (= frozen HV5 player + B5-0 chooser layouts) when both teams play chooser layouts?",
+ "candidate": "C1w alone, binary from tests/c1w/arena.cpp (stage cplay), registered.h c1w-s1 k 1040, JB=0 enforced",
+ "opponent": "HV5 = HV7 player: verbatim WithTerm (tests/b7/fie/term.cpp) in the same binary, cap 1496",
+ "layouts": {
+  "chosen": "D:/junqi-lab/build/b5/chosen.txt, sha256 6afcd285dd4a96e3dcc2b7f1802967b6efa9baa3b686bc8aebd8b3775bee433a, 89 rows, fnv1a checked in-binary",
+  "draw": "per pair four distinct rows from Rng(mix_seed(0xB5000001, split*1000003+pair)); rows 0,1 -> team 0 seats 0,2; rows 2,3 -> team 1 seats 1,3; same rows both games, programs swap teams (layouts belong to seats, so neither side's draw depends on which program is the candidate); rows 0,1 = B5-0 pick(split,pair)",
+  "first_seat": "library deal (panel.deal(split,pair).first), as in every library comparison"
+ },
+ "checks_before_games": {
+  "reproduction": "draw: rows 0,1 equal B5-0 Chooser::pick on 40,000 (split,pair); mirror: HV5 vs HV5 with chooser layouts on dev deals split 1 17400-17415 (16 pairs, no scored games), swapped seatings give identical move sequence, result, plies, rows and per-seat nodes: 16/16",
+  "isolation": "stage isolation with JB=0 on the new binary: 48/48 identical + repeat, visible > 0, fallbacks 0",
+  "manipulation": "every row of both teams in every confirmation game is in chosen.txt; four distinct rows per game; both games of a pair carry the same rows by seat; all 89 rows reachable"
+ },
+ "expected_effect": {
+  "value": "score ~0.54 (range 0.525-0.545)",
+  "source": "C1w library confirm 0.5439 +- 0.0142 (split 2 9000-9449) and screen 0.539; assumption: the leaf-term gain is layout-independent. Risk: the chooser's 89 rows are a narrow, strong subset; the c1w-s1 model was trained on library-layout games, so its edge may shrink on chooser layouts (both sides face the same shift).",
+  "required": "0.53",
+  "detectable": "450 pairs, SE ~0.014"
+ },
+ "confirm": {"deals": "split 2 pairs 9500-9949 (ops/deals.json 'C1w + chooser vs HV7')", "pairs": 450, "fixed": true, "pass": "score >= 0.53 AND one-sided z >= 1.645", "score": "tests/c1/screen.py"},
+ "timing": "ms/move and nodes/move both sides from the same games",
+ "time_limit": "<= 60 min, tools/cpu_lock.py"
+}

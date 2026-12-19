@@ -1,0 +1,7 @@
+{
+ "goal": "four-dark champion: >= 0.58 (+56 Elo) vs current champion HV14 (DJ gen18118 + PPO fine-tune, since 2026-12-19), with score vs DJ gen18118 greedy as the external anchor; double-open frozen at HV10 (no DJ counterpart); later: practice advice vs humans (metric: replay top-k agreement, to be defined from DJ replay_agreement)",
+ "ladder": "ops/ladder.jsonl",
+ "plan": "docs/BACKLOG.md",
+ "stall_days": 3,
+ "current_marker": "**现在"
+}

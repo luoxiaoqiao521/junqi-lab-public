@@ -145,7 +145,7 @@ def cap_errors(root):
     constraints(root)
     refs = references(root)
     closed = closed_tickets(root)
-    capped = {'AGENTS.md': 30, 'ops/CONTINUE.md': 60}
+    capped = {'AGENTS.md': 20, 'ops/CONTINUE.md': 60}
     errors = []
     for path in sorted((root / TASK_DIR).glob('*.json')):
         task = read_json(path)

@@ -1,0 +1,14 @@
+{
+ "name": "PAC interim candidate: HV8 + principle root filter (tests/fw1/principles.h), two arms, no tuning",
+ "written": "2026-12-18, before any PAC game (controller c04150)",
+ "arms": {
+  "PAC-M": "mask 1: marshal does not attack hidden pieces before ply 60, except targets with p(flag) > 0.2",
+  "PAC-MP": "mask 5: PAC-M + non-engineers skip targets with p(mine) > 0.5 unless p(flag) >= 0.05"
+ },
+ "evidence": "PA1 (copy b130c0) dev arms 150 pairs: mask 1 0.555+-0.026, mask 5 not run alone, mask 15 0.567; best of 5 arms -> expect shrinkage",
+ "offline_gate": "pacgate on ~400 j1 games (decisions every 7 plies before ply 80): 0 illegal; 0 true flag captures blocked; marshal hidden attacks before ply 60 reduced >= 70%; ms ratio < 1.05",
+ "screen": "each arm vs HV8 both chooser, split 1 (PAC-M 22450-22899, PAC-MP 22900-23349), waves 150/300/450, OBF 2.91/2.06/1.68, futility 150 < 0.50, 300 < 0.515",
+ "confirm": "crossing arm only: split 2 (PAC-M 11350-11799, PAC-MP 11800-12249), 450 pairs; pass >= 0.53 and z >= 1.645; if both cross, confirm the higher screen score only",
+ "promotion": "pass -> four-dark champion HV11 by standing default (user may revoke); report also vs EXT1 marshal-holding opponent once it exists",
+ "multiplicity": "2 arms; arm choice by screen score is a selection -> the confirmation is the only promotion evidence"
+}

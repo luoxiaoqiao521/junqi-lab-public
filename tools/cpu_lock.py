@@ -1,7 +1,12 @@
 """Run a CPU-heavy command under one machine-wide lock shared by all worktrees (AGENTS.md §7: heavy runs queue serially).
 
-usage: python tools/cpu_lock.py -- <command> [args...]
+usage: JUNQI_EV_ROW=<row> python tools/cpu_lock.py -- <command> [args...]
        python tools/cpu_lock.py --report [--days N]
+
+Every locked run names the docs/BACKLOG.md "EV 排序" row it spends compute on (env JUNQI_EV_ROW): the row must be
+现在, or a probe row (类 starts with 探针) that is 现在/待. Builds and checks use JUNQI_EV_ROW=infra. The row is written
+to the hold log (standing build-track rows, 类 建造, may also run while 待), so the hours actually spent per item are measured (python tools/cpu_lock.py --report).
+JUNQI_EV_ROW=data is the B0 data panel (self-play data only when the CPU is otherwise idle).
 """
 import argparse, json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
@@ -71,18 +76,42 @@ def hold_report(path):
                     print(line.rstrip())
 
 
+def check_row():
+    """Choke point for spending compute (ops/PRACTICES P16): the run must belong to the current EV row or a probe."""
+    row = os.environ.get('JUNQI_EV_ROW', '')
+    if os.environ.get('JUNQI_CPU_LOCK_DIR') or row in ('infra', 'data'):  # lock tests; builds/checks; idle data
+        return row or 'test'
+    if not row:
+        raise SystemExit('cpu_lock: set JUNQI_EV_ROW to the docs/BACKLOG.md EV row this run serves (or infra)')
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import ev_rank
+    items = {r['id']: r for r in ev_rank.rows((Path(__file__).resolve().parents[1] / 'docs/BACKLOG.md')
+                                              .read_text(encoding='utf-8'))}
+    r = items.get(row)
+    ok = r is not None and (r['state'] == '现在' or (r['kind'].startswith(('探针', '建造')) and r['state'] == '待'))
+    if not ok:
+        raise SystemExit(f'cpu_lock: EV row {row!r} is not 现在 (or an open probe); run tools/ev_rank.py and fix the order first')
+    return row
+
+
 def main():
     if sys.argv[1:2] == ['--report']:
         hold_report(lock_dir().parent / 'cpu_lock_holds.jsonl')
         return
     if sys.argv[1:2] != ['--'] or len(sys.argv) < 3:
         raise SystemExit(__doc__)
+    ev_row = check_row()
     lock, waited = lock_dir(), 0
     queue = lock.parent / 'cpu.queue'
     queue.mkdir(exist_ok=True)
+    deadline = float(os.environ.pop('JUNQI_LOCK_DEADLINE', '0'))
     ticket = queue / f'{time.time_ns():020d}-{os.getpid()}'
     ticket.touch()
     while True:
+        pause = min(10, deadline - time.time()) if deadline else 10
+        if pause <= 0:
+            ticket.unlink(missing_ok=True)
+            raise SystemExit('BLOCK_EXPIRED: CPU lock wait exceeded queue budget')
         try:
             if not my_turn(queue, ticket):
                 raise FileExistsError
@@ -93,7 +122,7 @@ def main():
             if not lock.exists():  # waiting in the queue, not on a holder
                 if waited % 60 == 0:
                     print(f'cpu_lock: queued ({waited}s)', file=sys.stderr, flush=True)
-                time.sleep(10)
+                time.sleep(pause)
                 waited += 10
                 continue
             owner = lock / 'owner.json'
@@ -107,12 +136,12 @@ def main():
                 pass  # owner file not written yet; wait
             if waited % 60 == 0:
                 print(f'cpu_lock: waiting ({waited}s)', file=sys.stderr, flush=True)
-            time.sleep(10)
+            time.sleep(pause)
             waited += 10
-    run_locked(lock, sys.argv[2:])
+    run_locked(lock, sys.argv[2:], ev_row)
 
 
-def run_locked(lock, argv):
+def run_locked(lock, argv, ev_row=''):
     start = datetime.now(timezone.utc)
     started = time.monotonic()
     cwd = os.getcwd()
@@ -129,7 +158,7 @@ def run_locked(lock, argv):
             print(f'cpu_lock: warning: held for {seconds:.1f}s (limit {HOLD_LIMIT}s)',
                   file=sys.stderr, flush=True)
         row = dict(start=start.isoformat(), end=datetime.now(timezone.utc).isoformat(),
-                   seconds=seconds, command=command[:200], cwd=cwd)
+                   seconds=seconds, command=command[:200], cwd=cwd, ev_row=ev_row)
         try:
             with (lock.parent / 'cpu_lock_holds.jsonl').open('a', encoding='utf-8') as log:
                 log.write(json.dumps(row) + '\n')

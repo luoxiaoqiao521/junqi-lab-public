@@ -1,0 +1,92 @@
+{
+ "name": "s2zero",
+ "question": "S2 zero-game check: on fresh double-open HV1 games, does the b3-0 belief beat HV1's belief rows on hidden-piece identity log-loss by >= 0.02 nat?",
+ "decides": {
+  "b3-0 better by >= 0.02 nat, CI excluding 0": "run the S2 screen: HV1+b3-0(+HV2 term) vs HV1 in 3 OBF waves (150/300/450 pairs), equal nodes, time reported",
+  "improvement < 0.02 nat or CI including 0": "drop S2 (HV2 term alone is +15.7 Elo, below 0.53); double-open's second route is the realisable in-search belief check or B7 for double-open"
+ },
+ "power": {
+  "effect": 0.02,
+  "sd": 0.15,
+  "n": 300,
+  "source": "plan v2 / Gemini round 2: 0.02 nat ~ +2 points by the HV3 conversion; per-game sd of nll differences assumed 0.15 (to check)"
+ },
+ "budget_minutes": 30,
+ "threads": 32,
+ "jobs": [
+  {
+   "id": "games-h7",
+   "cmd": [
+    "data/derived/hv2/sd1.exe",
+    "h7",
+    "0",
+    "4800",
+    "5100",
+    "32"
+   ],
+   "out": "build/s2/games-h7.jsonl",
+   "lines": 300,
+   "threads": 32
+  },
+  {
+   "id": "dump-hv1",
+   "cmd": [
+    "data/derived/hv2/ol1.exe",
+    "h7",
+    "0",
+    "4800",
+    "5100",
+    "3",
+    "16",
+    "build/s2/h7-hv1"
+   ],
+   "out": "build/s2/dump-hv1.json",
+   "lines": 1,
+   "threads": 16,
+   "after": [
+    "games-h7"
+   ]
+  },
+  {
+   "id": "dump-b30",
+   "cmd": [
+    "data/derived/hv2/ol1.exe",
+    "h7",
+    "0",
+    "4800",
+    "5100",
+    "3",
+    "16",
+    "build/s2/h7-b30"
+   ],
+   "out": "build/s2/dump-b30.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "HV3_MODEL": "D:/junqi-lab/data/derived/hv3/b3-0.bin"
+   },
+   "after": [
+    "games-h7"
+   ]
+  },
+  {
+   "id": "check",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/s2_check.py",
+    "build/s2/h7-hv1",
+    "build/s2/h7-b30"
+   ],
+   "out": "build/s2/check.json",
+   "lines": 1,
+   "threads": 1,
+   "after": [
+    "dump-hv1",
+    "dump-b30"
+   ],
+   "inputs": [
+    "build/scratch_voi/s2_check.py"
+   ]
+  }
+ ]
+}

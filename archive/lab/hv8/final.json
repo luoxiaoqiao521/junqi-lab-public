@@ -1,0 +1,48 @@
+{
+  "schema": "HV8-1",
+  "name": "HV8 four-dark champion = C1w (HV5 with direct-win leaf term) + self-chosen layouts",
+  "promoted": "2026-12-18",
+  "ruling": "controller by the user's standing instruction of 2026-12-18 ('matters needing my approval: execute your recommended plan by default'); user may revoke",
+  "replaces": "HV7 (four-dark)",
+  "player": {
+    "base": "HV5 (tests/b7/final.json: a01vote belief, cap 1496)",
+    "leaf_term": {
+      "model": "c1w-s1",
+      "sha256": "9687657e0762fbb802eaf119f16ffc0ab71a2f996f029b7dbd257236f8eee313",
+      "k_centi": 1040,
+      "form": "antisymmetric 0.5*(D(us)-D(them)) - b*hand/10, replaces HV2 v1-1-gbdt"
+    },
+    "jb": "off"
+  },
+  "layouts": "HV7 chooser unchanged (archive/lab/hv7/final.json, chosen.txt sha 6afcd285...)",
+  "binary": {
+    "arena": "tests/c1w/arena.cpp",
+    "exe_sha256": "768560ac046f055eddac6f9aa881e85e9e9c693fa2f8e2e02ff2112190b5456f",
+    "local_copy": "data/derived/hv8/"
+  },
+  "evidence": {
+    "screen_vs_hv5_library_split1_16950": [
+      0.5392,
+      0.0171,
+      300
+    ],
+    "confirm_vs_hv5_library_split2_9000": [
+      0.5439,
+      0.0142,
+      450
+    ],
+    "confirm_vs_hv7_both_chooser_split2_9500": [
+      0.5911,
+      0.0136,
+      450
+    ],
+    "time_ratio": [
+      1.127,
+      1.14,
+      1.132
+    ],
+    "checks": "offline gate +1.812% win xent vs v1; C++ parity exact; isolation 48/48; term-off parity with HV5; draw reproduction 40,000/40,000; mirror 16 pairs identical"
+  },
+  "known_weakness": "gain larger on the chooser's 89 layouts (0.591) than on library deals (0.544), unexplained; fixed layout set predictable to adaptive opponents",
+  "details": "tests/c1w/LEDGER.md, build/c1w/runs/{w1,w2,c2,h7}.jsonl"
+}

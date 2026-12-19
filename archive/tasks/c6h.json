@@ -1,0 +1,21 @@
+{
+  "id": "c6h",
+  "baseline": "116c6c390935e5407ca7b4342a587d969c56afdf",
+  "brief": "archive/lab/codex-6h/BRIEF.md",
+  "allowed": [
+    "archive/lab/codex-6h/run",
+    "tools/runq.py",
+    "tools/cpu_lock.py",
+    "tests/inv/run_queue.py",
+    "tests/verify/c6h.py",
+    "ops/tasks/c6h.json",
+    "docs/REPORTS/c6h.md"
+  ],
+  "promotion_allowed": false,
+  "behavior": false,
+  "design_rounds": 0,
+  "complexity_allowance": {
+    "tools_lines": 45
+  },
+  "complexity_reason": "Per-checkout block admission and timeout for running waves including CPU lock wait. No product changes."
+}

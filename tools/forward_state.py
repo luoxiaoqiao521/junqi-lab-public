@@ -13,6 +13,39 @@ from task_scope import ROOT, TASK_DIR
 
 CONTINUE = 'ops/CONTINUE.md'
 PROGRESS = 'ops/progress.json'
+PRACTICES = 'ops/PRACTICES.md'
+STATUS = {'P': ('现行', '试行', '淘汰'), 'D': ('开放', '封顶', '关闭', '待用户')}
+NEEDS = {'试行': '复审：', '淘汰': '换：', '封顶': '重开：', '关闭': '重开：'}
+
+
+def practices(root):
+    """Validate the curated practice and direction register; return status counts for the entry file."""
+    lines = (root / PRACTICES).read_text(encoding='utf-8-sig').splitlines()
+    if len(lines) > 150:
+        raise ValueError(f'{PRACTICES} exceeds 150 lines: merge or drop retired entries first')
+    counts, seen = {}, set()
+    for number, line in enumerate(lines, 1):
+        entry = re.match(r'- ([PD])(\d{2,3}) \[([^\]]+)\] (.+)', line)
+        if not entry:
+            continue
+        kind, key, status, body = entry[1], entry[1] + entry[2], entry[3], entry[4]
+        fields = body.split(' | ')
+        has = lambda tag: any(field.startswith(tag) for field in fields[1:])
+        if key in seen or status not in STATUS[kind]:
+            raise ValueError(f'{PRACTICES}:{number}: duplicate id or bad status for {kind}')
+        if not (has('因：') and has('源：')) or (status in NEEDS and not has(NEEDS[status])):
+            raise ValueError(f'{PRACTICES}:{number}: {key} needs 因： and 源：' +
+                             (f' and {NEEDS[status]}' if status in NEEDS else ''))
+        for field in fields[1:]:
+            if field.startswith('源：'):
+                for ref in re.split(r'[，、, ]+', field[2:].strip()):
+                    if ref and not (root / ref.split(':')[0]).is_file():
+                        raise ValueError(f'{PRACTICES}:{number}: {key} source {ref} not found')
+        seen.add(key)
+        counts[status] = counts.get(status, 0) + 1
+    if not seen:
+        raise ValueError(f'{PRACTICES} has no entries')
+    return counts
 
 
 def render(root):
@@ -41,7 +74,10 @@ def render(root):
         raise ValueError('ops/forward.json current must select an open ticket with a brief')
     main = git(root, 'log', '-1', '--format=%H', 'main', '--', '.',
                f':(exclude){CONTINUE}', f':(exclude){PROGRESS}')
-    lines = ['# 串行续跑现役入口', '', f'Main {main}', '', plan['milestone']]
+    counts = practices(root)
+    summary = ' · '.join(f'{k} {counts.get(k, 0)}' for k in (*STATUS['P'], *STATUS['D']))
+    lines = ['# 串行续跑现役入口', '', f'Main {main}', '', plan['milestone'], '',
+             f'做法与方向登记 [{PRACTICES}](PRACTICES.md)：{summary}']
     if current:
         lines += ['', f'当前票 [{current}](../{pending[current]})']
     for heading, rows in [('下一步', steps), ('现行授权', approvals), ('暂停', paused)]:

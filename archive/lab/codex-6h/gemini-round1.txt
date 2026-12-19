@@ -1,0 +1,56 @@
+[cast] 已交给 antigravity-full（各出一份方案，只看不改，模型 它的默认，深度 high），进度日志：C:\Users\Admin\AppData\Local\Temp\cast-plan.6t9rnq_0.log
+[cast] 还在等 antigravity-full，已经 1 分钟（最多等 60 分钟），这是正常的，不用重派
+[cast] 还在等 antigravity-full，已经 2 分钟（最多等 60 分钟），这是正常的，不用重派
+[cast] antigravity-full 答完了，用了 2 分 35 秒
+结论：建议将 6 小时拆成**两段各 ≤3 小时（严守 P79）＋末尾 30 分钟收尾**：前 **2.5 小时收口 A（OL1/D14 端到端判定）**，后 **3.0 小时做“B+C 合并块”（先跑 D10/D11 分层真值余量探针，再沿上限最大分支做小原型）**，最后 **0.5 小时做复核与归档**。核心理由：OL1 已完成约八成工程且 45 分钟内就能出廉价早停信号，必须先过端到端检验（P78）避免半成品烂尾；而真正占 96% 上限的瓶颈在信念层（D10/D11），但直接造模型易重蹈 D09 覆辙，必须先用 1 小时分层神谕探针把 D11 联合信念与 D10 决策点/时序一致性拆清再动手。D23 被待裁定的 R1-R5 阻塞，D21 因果未证且 D05 历史全败，F 纯工程在隐藏模式收益平，均不进本次主线。
+
+建议：
+1. **时段 1（0.0–2.5h，上限 3.0h / ≤3 次运行）：完成 A（OL1 端到端判定）**
+   - 做什么：Run 1（≤45m）补完剩余 ~10m 叶子导出、核对训练/推理编码一致、训 3 种子（按布局族不相交验证早停）、测“编码+推理”耗时与 `do1::evaluate` 基线差；Run 2（≤55m）过隔离门（P56）与出手率门（P32 ≥5%），在全新牌号上跑固定样本 300 副配对快筛对 HV3（同时报同节点与同时间速度，P15）；Run 3（≤50m，仅快筛达标才跑）用另一组全新牌号跑 ~450 副确认。
+   - 预登记早停/切换与最廉价低收益信号：Run 1 若①布局族不相交验证集 log-loss 相对 `do1::evaluate` 改善 <1.5% 或单种子差于基线、②编码+2 种子推理 >29 µs（超 2 倍决策时间）且无 20m 内明确优化、③真实搜索局面改着率 <5%，立刻在 ~45m 终止 OL1 切换时段 2；Run 2 若 300 副快筛 <−1SE（约 <0.480）立刻关闭 D14，在 ±1SE 内且原始 <0.53 不做确认直接切换（P27/P36）。
+   - 依据：OL1 仅剩 ~10m 导出，C++ 稀疏 MLP 已对齐 PyTorch 至 `5e-7`、耗时 25.6 µs 逼近 29 µs 预算（查过，[EVIDENCE.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/EVIDENCE.md#L29)）；须先端到端再扩数据（查过，[EVIDENCE.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/EVIDENCE.md#L12) P78）；300 副（600 局）在 2x 耗时下约 22–45m 可塞进 60m 单次预算（推测，基于 400 局 10–20m 实测，[EVIDENCE.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/EVIDENCE.md#L6)）。
+   - 代价：若 OL1 刚过 Run 1 却在快筛折戟，会消耗 ~1.5–2h，压缩信念探索时间。
+
+2. **时段 2（2.5–5.5h，上限 3.0h / ≤3 次运行）：B+C 合并——先分层神谕探针，再分流 D11 或 D10 原型**
+   - 做什么：Run 1（≤50m，诊断类）在 D3 改着决策点上做分层真值替换探针（仅作标注诊断 P24，带次优着基线 P30），把 ~96% 上限拆成三项独立贡献：①四暗队友/按队联合真值（直测 D11 上限）、②跨着历史与搜索内传播信念一致性（根信念过期误差）、③决策点高影响棋子子集误差（D09 重开条件）。随后按预写分支二选一：若①贡献最大（如 5 着续局 ≥+0.03 或整局 ≥+0.04），Run 2–3（≤2h）做 D11 离线门（3 种子、布局族隔离、决策点准确度）+ 过门后 200 副快筛；否则针对②或③中最大项做 1h 可行性原型（P16），先过决策点准确度与改着率 ≥5% 门再考虑对局。
+   - 预登记早停/切换与最廉价低收益信号：Run 1 若①②③任一单机制在 5 着神谕下均 <+0.02（或与次优着基线跨零），说明无单一低成本杠杆，停止造模型，改为输出完整失误归因报告（P40 交付物）并转查 D19 本机人谱预训练可行性清单（只调研不扩算力）；Run 2 若离线只提平均准确度而决策点准确度无增益或改着率 <5%，立刻止损（防重蹈 D09）。
+   - 依据：D3 真值改着 63–65%、5 着 +0.096/+0.101（~3.7 SE）、整局 96%（查过，[EVIDENCE.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/EVIDENCE.md#L21)）；D07 证实真身份下现手写叶估值已 96–98%，余量核心在信念（查过，[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PRACTICES.md#L114)）；D09 证明平均准确度不等于决策点增益，D11 有交互消融信号 `0.480/0.500/0.610`（查过，[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PRACTICES.md#L116-L118)）。
+   - 代价：用掉 ~50m 做诊断而非直接写模型；若三项都小则本块无新棋手产出（但避免数小时沉没）。
+
+3. **时段 3（5.5–6.0h）：强制收口与零残局交接**
+   - 做什么：最后 35 分钟禁止启动任何新重算；跑 `tools/runq.py check`、核对 SHA-256 清单（P12）、在 `pwsh` 下跑 `check.ps1` 与隔离测试（P42/P56）、将临时脚本归入 `build/`（P03/P50）、在独立分支记录最终判定与续跑命令（P05/P06）。
+   - 依据：防中断丢结果、半截数入账、遗留死锁与 PS5 校验失败（查过，[EVIDENCE.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/EVIDENCE.md#L33-L44) Pitfalls 2/3/12，[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PRACTICES.md#L17-L20) P03–P06）。
+   - 代价：少 30 分钟算力，换取结果可信且可复现。
+
+4. **每小时自纠机制（固定 60m 边界检查表，防滑入 14 个坑）**
+   - 测量项与对照基准：①**方向累计预算**：当前方向已跑次数/小时 vs 上限（3 次 / 3h，P79）；②**CPU 利用率**：`runq` 并发线程 vs 32 线程（Pitfall 4）及是否存在孤儿进程/死锁（Pitfall 12）；③**统计检出力与数据卫生**：下一作业 `n >= (2·sd/效应)²`（P11/Pitfall 1）、样本是否全新不重叠（P26/Pitfall 11）、是否 3 种子且布局族隔离（Pitfall 10）；④**因果与分布对齐**：是否以 `do1::evaluate`/HV3 为基线（P34/Pitfall 6）、是否过编码一致与隔离测试（Pitfall 9/P56）、是否出现半截数或无“若 X 则 Y”分支的诊断链（Pitfalls 2/5）。
+   - 切换触发器：满足任一即强切——①方向达 3 次或 3h；②连续 2 个设计反例（P46）；③廉价早停门未过（速度 >29 µs、改着率 <5%、决策点准确度无增、或快筛 <−1SE）；④单次运行超 55m 仍无判定（立即 `taskkill /T` 清锁并按 P04 处理）。
+   - 依据：逐条对应 Pitfalls 1–14 与 P03/P06/P10–P13/P26–P28/P32/P46（查过，[EVIDENCE.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/EVIDENCE.md#L31-L45)，[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PRACTICES.md#L25-L67)）。
+   - 代价：每小时约 3–5 分钟检查开销。
+
+5. **明确禁止事项（Codex 红线与本题专属陷阱）**
+   - 禁止：在未过 OL1 端到端快筛前翻倍扩数据（Pitfall 14/P78）；未获批就用未定案的 GSPRT/两阶段早停或向已看结果的筛查追加局数（P28、[AUDIT_BRIEF.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/AUDIT_BRIEF.md#L27)）；未定 R1-R5 就做 D23 布阵优化；跳过因果探针直接写 D21 手写护搭档项（D05 已关）；用裁判一致率当棋力（P23）；复用旧 dev 局或同布局族早停（Pitfalls 10/11）；只测单种子或漏测编码耗时（Pitfalls 8/10）；用 `git add -A`、在 PS5 跑 `check.ps1`、用相对可执行路径、碰 `main`/他树/规则核心/上传 `data/`（Pitfalls 12/13、红线）。
+   - 依据：约束与 Pitfalls 6–14（查过，[AUDIT_BRIEF.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/AUDIT_BRIEF.md#L22-L27)，[EVIDENCE.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/EVIDENCE.md#L37-L45)）。
+   - 代价：无额外算力代价，只限制走捷径冲动。
+
+风险：
+- **最强反对意见与推翻条件（为什么可能不该先做 A）**：反对理由是“沉没成本陷阱”——D07 已证真身份下叶估值高达 96–98%，OL0d 四暗 3 种子仅 −3.54% 且边际递减（0.010→0.007），OL1 编码前已占 25.6/29 µs，就算过筛上限也远不如信念层；不如**直接跳过 A，把 6 小时全给“D11 端到端（3h）＋D10 分层探针/D19 本机人谱预训练探针（3h）”**。**推翻我推荐的实测条件**：若开工前已测得 OL1 特征编码本身 >5 µs（导致总耗时必然 >29 µs）、或暂停分支的训练/推理编码不一致尚未修完且修复需 >1h、或 Run 1 在 45m 内显示叶子集 log-loss 改善 <1.5%，就应立刻放弃 A，转入上述“全信念方案”。
+- **其他风险**：OL1 虽为 45m 廉价门，但若结果落在灰区（如 −1.8% log-loss、28 µs、快筛 0.525），容易诱发“再调一轮”的越界冲动，须靠预登记门硬锁；D11/D10 探针若依赖现代码缺失的真值注入钩子，实现探针本身可能超 50m；`P63`（不派 Codex 工人）与本次 6 小时 Codex 自主跑存在规则口径张力，需主控确认已获用户特批。
+
+要用户拍板的：
+1. **显著性筛选方案（两阶段提案 / Q3 的 GSPRT）**：可选（a）先按固定样本配对筛查（300 副快筛 + 全新 450 副确认，遵循 P11/P27/P28），（b）正式批准两阶段/GSPRT 方案并写进 PRACTICES。**推荐（a）用于本次 6 小时跑**（零等待、不踩未批准规则），会后再统一拍板（b）。
+2. **布阵规则 R1-R5（阻塞 D23）**：可选（a）先冻结 D23 不进本次跑，（b）跑前立刻拍板 R1-R5 并把 D23 纳入候补。**推荐（a）**，避免仓促定规导致算力白费。
+3. **本机人谱预训练（D19）与 Suphx 引导训练（D20）优先级**：可选（a）本次仅在信念探针无果时对 D19 做只读可行性核查，D20 继续挂起，（b）本轮即批准 D20 并在下轮优先测 D19。**推荐（a）**，先把现有在途 OL1 与 D10/D11 探针跑实。
+4. **规则口径核对（P63 与 P78/P79）**：确认本次 6 小时单代理运行属于 P20 明确授权（豁免 P63），并明确是否把 P78/P79 正式补录进 [PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PRACTICES.md)。**推荐确认豁免并补录**。
+
+没查到的：
+- 仅读了脱敏摘要包（[EVIDENCE.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/EVIDENCE.md)、[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PRACTICES.md)、[AUDIT_BRIEF.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/AUDIT_BRIEF.md)），未查真实代码库中的 `tools/runq.py`、`archive/lab/prereg/ol1-leaf.json` 及暂停中的 OL1 工作树状态。
+- 未查到 OL1 特征编码本身的单次耗时（25.6 µs 不含编码，无法确认总耗时是否 ≤29 µs）及训练/推理编码一致性是否已完全修好。
+- 未查到 D11 消融数字 `0.480/0.500/0.610`（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PRACTICES.md#L118)）各自对应的具体实验臂定义。
+- 未查到四暗配对发牌的实测单副得分标准差 `sd`（建议中的 300 副耗时与检出力按经验估算，上机前须由代码打印实测 `sd` 重算 `n`，遵循 P11/P22）。
+- 未查到 D19 已备人谱重放样本的规模、标签格式（是否含终局真身份）及现成训练脚本状态。
+- 未查到 `P78`/`P79` 的原文条款（[EVIDENCE.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/EVIDENCE.md#L12) 引用了编号，但 [PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PRACTICES.md) 当前只列到 P66）。
+
+[接下来] 它的依据逐条回代码核实；跟你自己那份对照，合成一份给用户，两份不一样的地方写明各自的理由。向用户汇报时，说清哪些出自 antigravity-full、哪些你核实过。
+[会话 ID：antigravity-full:7ec9b4ca-bcfd-442f-b85d-4315bd959bbd]
+[cast] 追问或复核请用 --resume antigravity-full:7ec9b4ca-bcfd-442f-b85d-4315bd959bbd（无需再加 --to）

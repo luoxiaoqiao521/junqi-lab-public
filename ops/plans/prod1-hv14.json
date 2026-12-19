@@ -1,0 +1,19 @@
+{
+ "id": "prod1-hv14",
+ "kind": "service",
+ "question": "Does continued PPO from HV14 with the djw1 recipe keep improving on the fixed panel?",
+ "checkpoint": "data/derived/hv14/policy-djw1-seg3-ema.pt",
+ "checkpoint_sha256": "1992f59922a5983dac1e61f3511b759fda7644a293822713d72692cd8e2b0fd2",
+ "prior": "djw1 (same recipe, 3,296 games from gen18118) gave +32.9 Elo vs HV13 (450 pairs); DJ trains by PPO with frozen-opponent mix then self-play and judges by a half-hourly fixed panel",
+ "expected_effect": "+0 to +3 points per 10k games; flat is plausible because the lr 1e-5 run degraded",
+ "expected_source": "djw1 result; prod1-lr1e5 degradation (0.426 vs HV14 at iteration 30)",
+ "pilot_rate": "about 3,700 games/h alone (prod1-lr1e5 log); about 1,800 with CPU contention",
+ "wall_hours": "service",
+ "stop_line": "panel score vs HV14 below 0.45 on two consecutive snapshots, or entropy below 1.4: stop and re-plan",
+ "panel_cadence": "each snapshot (10 iterations = 1,280 games): HV14 64 pairs, HV13 32, strong 16 (tests/p3b/panel.py)",
+ "started": "2026-12-19T10:59:20Z",
+ "status": "closed",
+ "closed": "2026-12-19T11:18:50Z",
+ "observed_effect": "none",
+ "note": "paused before its first snapshot; GPU moved to djt1 (DJ trainer, 2.5x throughput)"
+}

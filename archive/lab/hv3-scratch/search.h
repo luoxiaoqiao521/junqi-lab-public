@@ -12,7 +12,7 @@ namespace hv2 {
 // enemy rows since the root, weighted by root top-rank mass, and charge entropy
 // removed from the public rows of our team's pieces (what opponents learn),
 // weighted by whether the piece is top. Only rows whose support changed count.
-struct NAME-020 {
+struct Info {
   double kappa=0;  // value per nat
   int team=0;
   std::array<unsigned,kPieces> mask0{};
@@ -23,7 +23,7 @@ struct NAME-020 {
     for (double x:r) if (x>0) h-=x*std::log(x);
     return h;
   }
-  NAME-020(const Position& root,int our_team,int viewer,double k,bool conceal) : kappa(k),team(our_team) {
+  Info(const Position& root,int our_team,int viewer,double k,bool conceal) : kappa(k),team(our_team) {
     for (int n=0;n<kNodes;++n) {
       const int s=root.board.seat_at[n];
       if (s<0) continue;
@@ -165,7 +165,7 @@ struct Search {
   int viewer,team;
   bool dark;
   const Value* value=nullptr;
-  const NAME-020* info=nullptr;
+  const Info* info=nullptr;
   const Info2* info2=nullptr;
   const Info2* tie=nullptr;
   const Conceal* conceal=nullptr;

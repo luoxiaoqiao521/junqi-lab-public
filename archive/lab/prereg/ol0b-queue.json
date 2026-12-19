@@ -1,0 +1,359 @@
+{
+ "name": "ol0b",
+ "question": "After OL0 failed: (A) can game outcomes learn a correction on top of HV1's hand evaluation, and (B) is training data the constraint for outcome-only learning?",
+ "decides": {
+  "A passes in a mode (resid >=2% below hand, CI excludes 0)": "OL1 for that mode with the residual net in HV1's leaf (speed and encoder check first, then a ~900-game screen)",
+  "B: data is the constraint": "generate more self-play games (learning curve says how many) before any search swap",
+  "A fails and B not the constraint": "close outcome-value learning on HV1 games; next lever is belief quality used at every move (D3), not the static value"
+ },
+ "power": {
+  "effect": 0.0105,
+  "sd": 0.088,
+  "n": 400,
+  "note": "OL0 observed per-game sd 0.066-0.108; 400 dev games (h1+h2) covers sd <= 0.105"
+ },
+ "budget_minutes": 60,
+ "threads": 32,
+ "jobs": [
+  {
+   "id": "dump-h1-0",
+   "cmd": [
+    "D:/junqi-lab/data/derived/hv2/ol1.exe",
+    "h1",
+    "0",
+    "200",
+    "400",
+    "3",
+    "4",
+    "build/ol0/h1-0"
+   ],
+   "out": "build/ol0/dump-h1-0.json",
+   "lines": 1,
+   "threads": 4
+  },
+  {
+   "id": "dump-h1-1",
+   "cmd": [
+    "D:/junqi-lab/data/derived/hv2/ol1.exe",
+    "h1",
+    "1",
+    "200",
+    "400",
+    "3",
+    "4",
+    "build/ol0/h1-1"
+   ],
+   "out": "build/ol0/dump-h1-1.json",
+   "lines": 1,
+   "threads": 4,
+   "env": {
+    "HV3_MODEL": "D:/junqi-lab/data/derived/hv3/b3-1.bin"
+   }
+  },
+  {
+   "id": "hand-f100-0",
+   "cmd": [
+    "D:/junqi-lab/build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "0",
+    "hand"
+   ],
+   "out": "build/ol0/b-hand-f100-0.json",
+   "lines": 1,
+   "threads": 1,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1",
+    "OL_DEV": "h2,h1",
+    "OL_FRAC": "1.0",
+    "OL_TAG": "f100"
+   },
+   "after": [
+    "dump-h1-0"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py",
+    "build/ol0/h2-0.pos",
+    "build/ol0/g3-0.pos"
+   ]
+  },
+  {
+   "id": "resid-f100-0",
+   "cmd": [
+    "D:/junqi-lab/build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "0",
+    "resid"
+   ],
+   "out": "build/ol0/b-resid-f100-0.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1",
+    "OL_DEV": "h2,h1",
+    "OL_FRAC": "1.0",
+    "OL_TAG": "f100"
+   },
+   "after": [
+    "dump-h1-0"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py",
+    "build/ol0/h2-0.pos",
+    "build/ol0/g3-0.pos"
+   ]
+  },
+  {
+   "id": "value-f25-0",
+   "cmd": [
+    "D:/junqi-lab/build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "0",
+    "value"
+   ],
+   "out": "build/ol0/b-value-f25-0.json",
+   "lines": 1,
+   "threads": 8,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1",
+    "OL_DEV": "h2,h1",
+    "OL_FRAC": "0.25",
+    "OL_TAG": "f25"
+   },
+   "after": [
+    "dump-h1-0"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py",
+    "build/ol0/h2-0.pos",
+    "build/ol0/g3-0.pos"
+   ]
+  },
+  {
+   "id": "value-f50-0",
+   "cmd": [
+    "D:/junqi-lab/build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "0",
+    "value"
+   ],
+   "out": "build/ol0/b-value-f50-0.json",
+   "lines": 1,
+   "threads": 8,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1",
+    "OL_DEV": "h2,h1",
+    "OL_FRAC": "0.5",
+    "OL_TAG": "f50"
+   },
+   "after": [
+    "dump-h1-0"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py",
+    "build/ol0/h2-0.pos",
+    "build/ol0/g3-0.pos"
+   ]
+  },
+  {
+   "id": "value-f100-0",
+   "cmd": [
+    "D:/junqi-lab/build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "0",
+    "value"
+   ],
+   "out": "build/ol0/b-value-f100-0.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1",
+    "OL_DEV": "h2,h1",
+    "OL_FRAC": "1.0",
+    "OL_TAG": "f100"
+   },
+   "after": [
+    "dump-h1-0"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py",
+    "build/ol0/h2-0.pos",
+    "build/ol0/g3-0.pos"
+   ]
+  },
+  {
+   "id": "hand-f100-1",
+   "cmd": [
+    "D:/junqi-lab/build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "hand"
+   ],
+   "out": "build/ol0/b-hand-f100-1.json",
+   "lines": 1,
+   "threads": 1,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1",
+    "OL_DEV": "h2,h1",
+    "OL_FRAC": "1.0",
+    "OL_TAG": "f100"
+   },
+   "after": [
+    "dump-h1-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py",
+    "build/ol0/h2-1.pos",
+    "build/ol0/g3-1.pos"
+   ]
+  },
+  {
+   "id": "resid-f100-1",
+   "cmd": [
+    "D:/junqi-lab/build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "resid"
+   ],
+   "out": "build/ol0/b-resid-f100-1.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1",
+    "OL_DEV": "h2,h1",
+    "OL_FRAC": "1.0",
+    "OL_TAG": "f100"
+   },
+   "after": [
+    "dump-h1-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py",
+    "build/ol0/h2-1.pos",
+    "build/ol0/g3-1.pos"
+   ]
+  },
+  {
+   "id": "value-f25-1",
+   "cmd": [
+    "D:/junqi-lab/build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "value"
+   ],
+   "out": "build/ol0/b-value-f25-1.json",
+   "lines": 1,
+   "threads": 8,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1",
+    "OL_DEV": "h2,h1",
+    "OL_FRAC": "0.25",
+    "OL_TAG": "f25"
+   },
+   "after": [
+    "dump-h1-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py",
+    "build/ol0/h2-1.pos",
+    "build/ol0/g3-1.pos"
+   ]
+  },
+  {
+   "id": "value-f50-1",
+   "cmd": [
+    "D:/junqi-lab/build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "value"
+   ],
+   "out": "build/ol0/b-value-f50-1.json",
+   "lines": 1,
+   "threads": 8,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1",
+    "OL_DEV": "h2,h1",
+    "OL_FRAC": "0.5",
+    "OL_TAG": "f50"
+   },
+   "after": [
+    "dump-h1-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py",
+    "build/ol0/h2-1.pos",
+    "build/ol0/g3-1.pos"
+   ]
+  },
+  {
+   "id": "value-f100-1",
+   "cmd": [
+    "D:/junqi-lab/build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "value"
+   ],
+   "out": "build/ol0/b-value-f100-1.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1",
+    "OL_DEV": "h2,h1",
+    "OL_FRAC": "1.0",
+    "OL_TAG": "f100"
+   },
+   "after": [
+    "dump-h1-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py",
+    "build/ol0/h2-1.pos",
+    "build/ol0/g3-1.pos"
+   ]
+  },
+  {
+   "id": "report",
+   "cmd": [
+    "D:/junqi-lab/build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_report2.py"
+   ],
+   "out": "build/ol0/report2.json",
+   "lines": 2,
+   "threads": 1,
+   "after": [
+    "hand-f100-0",
+    "resid-f100-0",
+    "value-f25-0",
+    "value-f50-0",
+    "value-f100-0",
+    "hand-f100-1",
+    "resid-f100-1",
+    "value-f25-1",
+    "value-f50-1",
+    "value-f100-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_report2.py"
+   ]
+  }
+ ]
+}

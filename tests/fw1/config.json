@@ -1,0 +1,12 @@
+{
+ "note": "Flywheel r1 self-play values (B10 light, archive/lab/round-1218/review-5906f1.md D3, decisions 2026-12-18 F3). Scores in HV8 leaf units (hand units; about 23 per logit): delta 2.0 = about 0.09 logit.",
+ "self": {
+  "split": 0,
+  "dir": "j1",
+  "delta_centi": 200,
+  "explore_milli": 100,
+  "explore_moves": 8,
+  "mix_milli": 250,
+  "seed": 20261218
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "name": "ol0c-seeds",
+ "question": "Is OL0c's four-dark pass (outcome net -2.44% vs hand, seed 1) robust to the training seed?",
+ "decides": {
+  "both seeds >= 1.5% below hand on dev": "pass is robust: start OL1 (speed design first)",
+  "either seed < 1.5% below hand": "pass is fragile: one more self-play doubling before OL1"
+ },
+ "power": {
+  "effect": 0.0107,
+  "sd": 0.07,
+  "n": 400
+ },
+ "budget_minutes": 20,
+ "threads": 32,
+ "jobs": [
+  {
+   "id": "value-x200-s2",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "value"
+   ],
+   "out": "build/ol0/c-value-x200-s2.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "2",
+    "OL_DEV": "h2,h1",
+    "OL_TRAIN": "g1,g3x",
+    "OL_FRAC": "1.0",
+    "OL_TAG": "x200s2"
+   },
+   "after": [],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "value-x200-s3",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "value"
+   ],
+   "out": "build/ol0/c-value-x200-s3.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "3",
+    "OL_DEV": "h2,h1",
+    "OL_TRAIN": "g1,g3x",
+    "OL_FRAC": "1.0",
+    "OL_TAG": "x200s3"
+   },
+   "after": [],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  }
+ ]
+}

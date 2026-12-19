@@ -1,0 +1,14 @@
+{
+  "id": "bp1-panel-single",
+  "baseline": "65aa405e",
+  "allowed": ["tools/datapanel.py", "tests/inv/data_panel.py", "ops/tasks/bp1-panel-single.json"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {"tools_lines": 24},
+  "complexity_reason": "Backlog Bp1 (fork f5ce4f): with a desktop shortcut a second panel could start and both would pick the same next deal index; single-instance claim with dead-owner takeover."
+}

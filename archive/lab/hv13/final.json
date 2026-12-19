@@ -1,0 +1,22 @@
+{
+ "schema": "HV13-1",
+ "name": "HV13 four-dark champion = DeepJunqi policy gen18118 (greedy, no search) under rule v3 (= DeepJunqi four-dark-v1)",
+ "promoted": "2026-12-19",
+ "ruling": "controller (trunk junqi-lab-83) inside the user's window to 05:40Z; user approved building on DeepJunqi for non-commercial use (PLAN_DJBASE)",
+ "replaces": "HV12 (four-dark)",
+ "license_tag": "DJ-derived: weights CC BY-NC-SA 4.0 (non-commercial, attribution, share-alike); code Apache-2.0",
+ "player": {
+  "weights": "data/derived/hv13/junqi-policy-gen18118-obs256.pt (HF jimzhouzzy2006/DeepJunqi)",
+  "weights_sha256": "e784bda51dde76dc674e0ac0c87589bb35ce95fca10c77f47ba47d4938612b7f",
+  "code": "DeepJunqi CheckpointPolicy greedy via junqi.agent (build/quarantine/deepjunqi, zip sha256 e92d8d37...)"
+ },
+ "mode": "four-dark",
+ "layout_protocol": "DeepJunqi random layouts (judge.random_layouts)",
+ "rule": "v3 = DeepJunqi four-dark-v1 (user ruling 2026-12-19)",
+ "evidence": {
+  "confirm": "450 pairs seeds 8000-8449 (tests/p3b/eval_vs.py, DJ referee): HV13 0.9267 +- 0.0081 vs HV12 (z 52), 30 draws in 900 games",
+  "isolation": "tests/p3b/iso_swap_dj.py: 12 hidden-identity swaps, 1,080 comparisons by opponents and partner, 0 differences",
+  "panel": "vs HV11 0.97 (bridge v3, 100 games); vs EXT1a E4 marshal-holder 0.992, E5 bomb-bait (moves only) 0.942 (60 games each, build/p0b/exploit.jsonl); DJ search vs greedy pending"
+ },
+ "known_weakness": "not ours: improvement levers in PLAN_DJBASE (search pricing, warm-start PPO, inputs, belief-weighted search, layouts)"
+}

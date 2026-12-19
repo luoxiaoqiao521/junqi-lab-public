@@ -1,0 +1,306 @@
+{
+ "schema": "approved-1",
+ "rule": "One row per approved rule or build. status: enforced (enforced_by lists commands; each item needs at least one check that must FAIL on a bad input, so a check that never fails cannot count), pending (due date), judgment (reason it cannot be mechanized), retired (replaced_by). tools/approved.py verify runs the checks; tools/plan.py refuses new non-service plans while a pending item is past due unless the plan declares implements: <id>; the pre-commit hook refuses a decisions.md approval without a row here.",
+ "items": [
+  {
+   "id": "RL1-privacy",
+   "date": "2026-12-18",
+   "source": "AGENTS.md red line 1; P59-P62",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python tools/approved.py hooks-installed",
+     "expect": "pass"
+    }
+   ],
+   "note": "the git pre-push hook runs tools/publish_check.py (history scan for forbidden paths and denylisted names); keeping personal data out of conversation stays judgment"
+  },
+  {
+   "id": "RL4-isolation",
+   "date": "2026-12-19",
+   "source": "AGENTS.md red line 4; P24, P56",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "build/venv-train/Scripts/python.exe tools/promote.py --name T --weights data/derived/hv14/policy-djw1-seg3-ema.pt --vs HV13 --confirm build/p3b/djw1conf/w*.log --iso build/p3b/no-such-log --anchor a --lever b --license DJ-derived --prior c --lineage l --dry-run",
+     "expect": "fail"
+    },
+    {
+     "cmd": "build/venv-train/Scripts/python.exe tools/promote.py --name T --weights data/derived/hv14/policy-djw1-seg3-ema.pt --vs HV13 --confirm build/p3b/djw1conf/w*.log --iso build/p3b/iso-hv14.log --anchor a --lever b --license DJ-derived --prior c --lineage l --dry-run",
+     "expect": "pass"
+    }
+   ]
+  },
+  {
+   "id": "NET-scope",
+   "date": "2026-12-19",
+   "source": "decisions.md 2026-12-19 Linux/WSL/cloud scope",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python tools/guard.py --test",
+     "expect": "pass"
+    }
+   ]
+  },
+  {
+   "id": "C1-plan-gate",
+   "date": "2026-12-19",
+   "source": "decisions.md 2026-12-19 ~12:30Z; P11, P14, P16, P17, P26",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python tools/guard.py --test",
+     "expect": "pass"
+    },
+    {
+     "cmd": "python tools/plan.py check no-such-plan",
+     "expect": "fail"
+    }
+   ]
+  },
+  {
+   "id": "C2-overrun",
+   "date": "2026-12-19",
+   "source": "decisions.md 2026-12-19 ~12:30Z; replaces P10",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python tools/plan.py status",
+     "expect": "pass"
+    }
+   ]
+  },
+  {
+   "id": "C3-calibration",
+   "date": "2026-12-19",
+   "source": "decisions.md 2026-12-19 ~12:30Z; P16, P17",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python tools/plan.py close no-such-plan --observed 0",
+     "expect": "fail"
+    }
+   ]
+  },
+  {
+   "id": "C4-promote",
+   "date": "2026-12-19",
+   "source": "decisions.md 2026-12-19; P35, P36, P37 (H2 GSPRT), H4, H6",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "build/venv-train/Scripts/python.exe tools/promote.py --name T --weights data/derived/hv14/policy-djw1-seg3-ema.pt --vs HV13 --confirm build/p3b/djw1scr/w*.log --iso cache --anchor a --lever b --license DJ-derived --prior c --lineage l --dry-run",
+     "expect": "fail"
+    },
+    {
+     "cmd": "build/venv-train/Scripts/python.exe tools/promote.py --name T --weights data/derived/hv14/policy-djw1-seg3-ema.pt --vs HV13 --confirm build/p3b/djw1conf/w*.log --iso cache --anchor a --lever b --license DJ-derived --prior c --lineage l --dry-run",
+     "expect": "pass"
+    }
+   ]
+  },
+  {
+   "id": "P1-anchor",
+   "date": "2026-12-19",
+   "source": "decisions.md 2026-12-19 ~10:00Z P1; lineage label D4",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python tools/ladder_check.py",
+     "expect": "pass"
+    }
+   ],
+   "note": "negative case: promote.py requires --anchor (argparse refuses without it)"
+  },
+  {
+   "id": "P2-agents-short",
+   "date": "2026-12-19",
+   "source": "decisions.md 2026-12-19 ~10:00Z P2",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python tools/approved.py linecap AGENTS.md 20",
+     "expect": "pass"
+    },
+    {
+     "cmd": "python tools/approved.py linecap docs/BACKLOG.md 20",
+     "expect": "fail"
+    }
+   ]
+  },
+  {
+   "id": "R3a-approval-row",
+   "date": "2026-12-19",
+   "source": "junqi-lab-cf R1-R4 (user: approved content must become code)",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python tools/approved.py selftest-hook",
+     "expect": "pass"
+    }
+   ]
+  },
+  {
+   "id": "P13-kill-tree",
+   "date": "2026-12-16",
+   "source": "PRACTICES P13",
+   "kind": "rule",
+   "status": "judgment",
+   "reason": "how to stop a job (kill the whole tree) is an operator habit; no single choke point"
+  },
+  {
+   "id": "P23-own-evaluator",
+   "date": "2026-12-15",
+   "source": "PRACTICES P23",
+   "kind": "rule",
+   "status": "judgment",
+   "reason": "whether an evaluator is the arm's own needs reading the design; plans state it under prior"
+  },
+  {
+   "id": "P29-report-honestly",
+   "date": "2026-12-15",
+   "source": "PRACTICES P29; AGENTS 做法",
+   "kind": "rule",
+   "status": "judgment",
+   "reason": "wording of results"
+  },
+  {
+   "id": "P34-read-code",
+   "date": "2026-12-16",
+   "source": "PRACTICES P34, P51; AGENTS 做法",
+   "kind": "rule",
+   "status": "judgment",
+   "reason": "read the code before changing it cannot be mechanized"
+  },
+  {
+   "id": "P52-one-rule-core",
+   "date": "2026-12-19",
+   "source": "PRACTICES P52; user ruling rules = DJ four-dark-v1",
+   "kind": "rule",
+   "status": "pending",
+   "due": "2026-12-26",
+   "note": "C5: DJ-judge lockstep and QQ replay reproduction as fork tests"
+  },
+  {
+   "id": "C6-tools-cleanup",
+   "date": "2026-12-19",
+   "source": "junqi-lab-cf C6",
+   "kind": "build",
+   "status": "pending",
+   "due": "2026-12-26"
+  },
+  {
+   "id": "H1-adaptive-eval",
+   "date": "2026-12-19",
+   "source": "junqi-lab-cf H1 (partly)",
+   "kind": "build",
+   "status": "pending",
+   "due": "2026-12-22",
+   "note": "DJ adaptive_eval + rolling elo league sized from djt1 games/h"
+  },
+  {
+   "id": "H5-eval-layouts",
+   "date": "2026-12-19",
+   "source": "junqi-lab-cf H5; P38",
+   "kind": "build",
+   "status": "pending",
+   "due": "2026-12-29",
+   "note": "human layout library / setup policy alongside random layouts (A3/A4)"
+  },
+  {
+   "id": "STAT-noise-controls",
+   "date": "2026-12-19",
+   "source": "PRACTICES P28, P30, P32, P78 (restored, junqi-lab-cf E1); reference-config diff D1-D3 (junqi-lab-cf)",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python tools/plan.py selftest",
+     "expect": "pass"
+    }
+   ],
+   "note": "selftest proves refusals: probe without positive_control/scoring_baseline, candidate without change_rate, design changed after start; undeclared deviation from the reference, more than one probe deviation, and an unreproduced reference"
+  },
+  {
+   "id": "STAT-selection",
+   "date": "2026-12-19",
+   "source": "PRACTICES P27, P33 (restored)",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "build/venv-train/Scripts/python.exe tools/promote.py --name T --weights data/derived/hv14/policy-djw1-seg3-ema.pt --vs HV13 --confirm build/p3b/djw1scr/w*.log --iso cache --anchor a --lever b --license DJ-derived --prior c --lineage l --dry-run",
+     "expect": "fail"
+    }
+   ],
+   "note": "selection bias of screen winners (P27) is handled by the fresh-seed GSPRT confirmation in promote.py rather than by shrinkage; acceptance is only on paired whole games (P33)"
+  },
+  {
+   "id": "GAPMAP",
+   "date": "2026-12-19",
+   "source": "decisions.md 2026-12-19 ~14:30Z (junqi-lab-cf S1-S8, E2, E3)",
+   "kind": "build",
+   "status": "pending",
+   "due": "2026-12-23",
+   "note": "oracle/ceiling probes S2 (info), S3/S4 (search with true-world positive control), S5 (phase), S6 (setup), S7 (partner), S8 (humans) -> one table ranked by ceiling"
+  },
+  {
+   "id": "F2-findings",
+   "date": "2026-12-19",
+   "source": "junqi-lab-cf F2",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python tools/plan.py close djt2 --observed 0",
+     "expect": "fail"
+    }
+   ],
+   "note": "closing a plan without --topic/--finding is refused; with them it appends to docs/findings/<topic>.md"
+  },
+  {
+   "id": "F1-process-freeze",
+   "date": "2026-12-19",
+   "source": "junqi-lab-cf F1; user's global rule (process <= 1 item, about 1/5 of time)",
+   "kind": "rule",
+   "status": "judgment",
+   "reason": "until the next adoption no new process items unless a failure recurs; deciding what counts as recurrence needs judgment"
+  },
+  {
+   "id": "RULES-DJ",
+   "date": "2026-12-19",
+   "source": "decisions.md 2026-12-19 ~16:00Z user ruling: DeepJunqi rules as they are, passes included",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python tools/plan.py check djt3",
+     "expect": "pass"
+    },
+    {
+     "cmd": "python tools/plan.py selftest",
+     "expect": "pass"
+    }
+   ],
+   "note": "the reference config (allow_pass true) makes any plan that turns passes off list a reasoned deviation; eval_dj.py plays with passes unless --no-pass"
+  },
+  {
+   "id": "OLD-process",
+   "date": "2026-12-19",
+   "source": "PRACTICES P01-P07, P10, P12, P14, P15, P19-P22, P31, P39-P50, P53-P55, P57, P63, P66, P71-P74",
+   "kind": "rule",
+   "status": "retired",
+   "replaced_by": "AGENTS.md (short), C1-C4, red lines; the rest referred to the HV engine, Codex tickets, worktrees, runq/cpu_lock EV rows or the 60-minute rule (archive/process-1219)"
+  }
+ ]
+}

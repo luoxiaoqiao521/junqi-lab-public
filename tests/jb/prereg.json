@@ -1,0 +1,20 @@
+{
+ "schema": "jb-prereg-1",
+ "written": "2026-12-17, before any JB run",
+ "candidate": "C3 = HV5 + in-tree rank-count conservation (tests/jb, env JB=1)",
+ "champion": "HV5 (tests/b7/final.json), opponent code = verbatim WithTerm (term.cpp) in the same binary",
+ "steps": {
+  "unit": "U1 synthetic marshal .2/.4/.4: B+C marshal = 1 (+-1e-9) after 'A not marshal', .1 after tilt; U2 every branch child at 40 h5 roots (2650-2689) and their enemy-to-move children: seat totals conserved, supports unchanged, p within pub, rows sum 1, other seats untouched, no flag mass on a dead piece of a live seat; U3 quiet tilt: parent and child seat totals = T; U5 root unchanged.",
+  "parity": "JB off identical() to HV5 on 256 champion activation decisions (h5 2400-2463) with total nodes 401858 and 104 changes vs tape (numbers from build/b7/runs/mixadj/activation.json), plus 450 more decisions (2650-2799).",
+  "gate_P32": "500 decisions = h5 2400-2649 x plies len/4, 3len/4. Equal settings (cap 1496), JB on vs off. PASS iff changed/500 >= 0.05 AND changed decisions come from >= 2/3 as many distinct viewer layouts as changed decisions (not concentrated). Else STOP and record a negative.",
+  "manipulation": "conserved seat-streams per decision > 0 and tilts per decision > 0 with JB on, 0 with JB off.",
+  "timing": "ms ratio on/off on the 500 gate decisions (same lock, alternating order) <= 1.20; also from the screen games.",
+  "isolation": "48 truth swaps identical + repeat, positive control visible changes > 0, fallbacks 0 (JB=1).",
+  "screen": "vs HV5, four-dark, split 1 pairs 13000-13449, waves 150/300/450, OBF one-sided z 2.91/2.06/1.68, futility 150 pairs < 0.50, 300 pairs < 0.515.",
+  "confirm": "only if the screen crosses: split 2 7000-7449, 450 pairs fixed, pass at z >= 1.645.",
+  "anchor": "only if confirm passes: vs HV3 split 1 14800-14949, 150 pairs.",
+  "double_open": "only if four-dark passes and time remains (not built here)."
+ },
+ "expected_effect": "unknown before the gate; written after the gate from the measured change rate (see receipt).",
+ "required_effect": "+3 points (0.53) vs HV5; 450 pairs detect ~+3 at SE ~0.014."
+}

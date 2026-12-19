@@ -1,0 +1,11 @@
+{
+ "note": "MX1 league mix (tests/ext/pool.h league; controller brief 2026-12-19): 35% holder (E4/E1 vs E1/E2/E4/E5), 25% bait (E5 vs E2/E1/E4), 25% base (E2/E1 vs E3/E5), 15% E1 self-play with light exploration (values as tests/fw1/config.json self). Every key required.",
+ "holder_milli": 350,
+ "bait_milli": 250,
+ "base_milli": 250,
+ "current_milli": 0,
+ "self_milli": 150,
+ "delta_centi": 200,
+ "explore_milli": 100,
+ "explore_moves": 8
+}

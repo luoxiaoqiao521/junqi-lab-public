@@ -1,66 +1,80 @@
-# 军棋研究台 · 离线MVP
+# 军棋研究台 (junqi-lab)
 
-这是支持四人四暗、双明、全明和南北单挑暗棋的离线实验对局及回放工具。实验规则尚未通过 QQ 电脑端兼容性验证。
+军棋研究台是一个四国军棋**四暗**模式的 AI 研究项目：四人两队，开局各席只知道自己的布阵，之后靠走子、公开战果和司令阵亡后的亮旗推断暗子。目标有两个：一是棋力，以固定的外部标尺衡量；二是为真人对局提供练习建议，指标定为与强手着法的前 k 一致率。
 
-源码仓库内，接手或审查从 [项目结构与接手指南](docs/PROJECT_GUIDE.md) 开始：模块、数据流、学习器、真人资料、证据边界、已知不足和新窗口提示词集中在这里。执行前仍须读 [AGENTS.md](AGENTS.md)，唯一下一票见 [ops/CONTINUE.md](ops/CONTINUE.md) 末尾。这些开发文档不随运行包分发。
+现役最强棋手建立在开源项目 [DeepJunqi](https://github.com/JimZhouZZY/DeepJunqi) 之上（见[来源与致谢](#来源与致谢)）。本仓库存放评测、实验、诊断工具和全部决策记录；训练与推理代码在 DeepJunqi 的分叉中（`lab` 分支，见[项目架构](#项目架构)）。早期自研的规则核心、搜索引擎和离线复盘工具仍在仓库中，作为锁步校验与历史对照。
 
-## 直接试跑
-发布目录在源码仓库的 `dist\junqi-mvp`。双击其中 `Start-MVP.cmd`，生成种子 42 的夺旗练习局并由核心重放，再在默认浏览器打开复盘。
-也可直接打开 `web/index.html` 查看随包合成示例，不运行命令行。
-播放器支持播放／暂停、前后步、首尾、拖动进度、四座位视角和全明复盘。点兵力走势可跳到对应手，点“落子前的棋手视角”会切到当事席并把走势限制在该帧。点“回到原着”复核实际结果。数值采用在盘子数，按座显示当前视角可见的功能子和可动性。
+## 战力
 
-网页的“打开本机棋谱”读取 JSONL。旧棋谱可直接查看走势和交战，需要补算可走棋子数、被堵数和可见旗口路线时，用 `junqi.exe review game.jsonl review.jsonl` 生成新文件再打开。把真人 `.jgs` 拖到发布目录的 `Start-MVP.cmd` 即可运行。也可用命令打开：
+所有比较均为换边配对对局（同一布局、两队互换），得分按胜 1、和 0.5、负 0 计；晋升须在新种子上通过序贯检验（GSPRT，0 对 +20 Elo，α=β=0.05，上限 900 局）。
+
+| 版本 | 内容 | 对上一冠军 | 对外部锚 DeepJunqi gen18118（贪心） |
+| --- | --- | --- | --- |
+| HV11 | 自研：信念采样搜索 + 学得价值项 + 原则过滤 | — | 0.020 |
+| HV12 | 自研：从零训练的策略网络（PPO） | 0.605 ± 0.013（对 HV11） | 0.073 |
+| HV13 | DeepJunqi gen18118 原样（贪心） | 0.927 ± 0.008（+440.7 Elo） | 0.500（即锚本身） |
+| **HV14** | DeepJunqi gen18118 + 本项目微调（自有 PPO 循环 `tests/p3b/ppo.py`，3,296 局） | **0.547 ± 0.014（+32.9 Elo）** | **0.547** |
+
+完整阶梯见 [`ops/ladder.jsonl`](ops/ladder.jsonl)，各杠杆的累计收益与通过率见 [`docs/findings/`](docs/findings/)。
+
+**信息上限（诊断，非实战）**：裁判把敌方真实身份写入 HV14 的候选集后对原版 HV14，知道全部敌子得 0.962（约 +560 Elo），只知道敌方司令位置得 0.758（约 +199 Elo），只知道敌方炸弹位置得 0.752（约 +192 Elo），只知道军旗位置得 0.525（未检出）。这是完全信息的价值上限，其中只有一部分可由更好的推断取得；拆分方法见 [`docs/findings/belief.md`](docs/findings/belief.md)。
+
+## 项目架构
+
+| 位置 | 职责 |
+| --- | --- |
+| DeepJunqi 分叉 `lab` 分支（不在本仓库） | 规则裁判 `four-dark-v1`、行棋与布阵网络、训练器 `move_train`、信念网络与推理时搜索。本项目只在 `lab/` 下加座位接口、对局驱动与记录格式。 |
+| `tests/p3b/` | 基于 DeepJunqi 的评测与诊断：配对评测 `eval_dj.py`、面板 `panel.py`、信息上限钩子 `oracle.py`、信念信息审计 `bomb_info.py`、检查点转换 `dj_convert.py`。 |
+| `tools/` | 运行计划闸门 `plan.py`（预期效果、可检出效果、参考配置偏差、停止线）、晋升 `promote.py`（GSPRT、隔离测试、外部锚）、批准项登记与核验 `approved.py`、训练面板 `datapanel.py`、发布检查 `publish_check.py` / `publish_export.py`。 |
+| `ops/` | 阶梯 `ladder.jsonl`、运行计划 `plans/`、批准项 `approved.json`、预测对实测 `calibration.jsonl`、参考配置 `reference/`。 |
+| `docs/` | 分主题的发现页 `findings/`（现行取值、证据、失败记录）、决策记录 `decisions.md`、方向方案 `PLAN_DJBASE.md`、规则差异 `DIFFS.md`。 |
+| `core/` `observe/` `belief/` `strategy/` `sim/` | 早期自研 C++ 规则核心与搜索引擎（HV1–HV11）；现仅作锁步校验与历史对照，冻结不再开发。 |
+| `web/` `start-mvp.ps1` | 早期离线复盘与对局工具（见 [`docs/PROJECT_GUIDE.md`](docs/PROJECT_GUIDE.md)）。 |
+
+## 运行
+
+环境：Windows 10，AMD Radeon RX 7800 XT，ROCm 版 PyTorch 2.15（gfx1101）。ROCm 下须设 `TORCH_BLAS_PREFER_HIPBLASLT=0`，否则矩阵乘法落到低效内核（fp32 约 1.8 → 8.5 TFLOPS，bf16 可达 35–50 TFLOPS）。DeepJunqi 面向 CUDA 的 Python 代码在 ROCm 下可原样运行；其 CUDA 批量裁判未移植。
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\start-mvp.ps1 -ArchiveFile 'D:\Replays\game.jgs'
+# 训练面板（开始 / 暂停生产训练与面板评测）
+python tools\datapanel.py
+# 配对评测：候选对对手，各 N 副换边对局，DeepJunqi 规则（含跳过）
+python tests\p3b\eval_dj.py <candidate.pt> <pairs> <seed0> <opponent.pt>
+# 运行计划检查（后台长跑须先通过）与晋升
+python tools\plan.py check <plan-id>
+python tools\promote.py --help
 ```
 
-JGS 入口校验走子、碰撞、亮旗和原谱状态，按原谱的跳过、退场、退出及结束事件逐步重建。页面同时显示走棋手数与原谱序号。未解码的结束原因保留原始码；遇到结构损坏、陌生事件类型或规则冲突时会报出记录位置。输入文件留在原位置。
+后台或长时间运行须在 `ops/plans/<id>.json` 写明问题、参考配置与偏差、预期与可检出效果、实测吞吐、停止线，否则启动被拒（`tools/guard.py`）。
 
-## 自选种子与命令行
-发布目录PowerShell：`powershell -NoProfile -File .\start-mvp.ps1 -Seed 123`。
-练习和普通模拟默认顺时针。历史逆时针模拟可加 `-Direction ccw`，归档模式按各自的档案规则运行。
-不打开浏览器：增加 `-NoOpen`。
-手动生成：`.\junqi.exe simulate 123 game.jsonl config/ruleset-cw.json config/observation.json`。
-重放校验：`.\junqi.exe replay game.jsonl`；已有输出路径会被拒绝，不覆盖原文件。
-运行日志与回放保存在 `%LOCALAPPDATA%\JunqiLab\runs`；超过30份提示自行归档，不自动删除。
-完整日志含参赛方的真实布局，请仅在本机复盘。棋手按当前规则提供的观察落子，播放器的研究全明按钮只影响复盘显示。
+## 模型权重
 
-南北单挑：`pwsh -NoProfile -File .\start-mvp.ps1 -Mode single-dark -Seed 123`。命令行也可把 `simulate` 改为 `simulate-single`。只在南北各布 25 枚，东西两翼依旧按原规则走动。播放器提供南方、北方和研究全明视角。
+本仓库不含任何权重或检查点。DeepJunqi 的发布权重以 CC BY-NC-SA 4.0 授权，须从其[原仓库](https://github.com/JimZhouZZY/DeepJunqi)获取。HV13、HV14 及由其派生的检查点属于 DeepJunqi 权重的改编作品，只能在同一许可证（署名、非商业、相同方式共享）下使用与分享，本仓库不分发。
 
-四人双明使用 `-Mode four-dual`，己方与对家的身份在行动时可见。四人全明使用 `-Mode four-full`，行动时可见全盘。任何已有棋谱中的研究全明只切换显示。点击“落子前的棋手视角”会恢复该局实际给棋手的观察。
+## 来源与致谢
 
-添加 `-ArchiveFlagReveal` 会按 Teaonly 的旧 QQ 棋谱启用司令阵亡亮旗。生成记录会保存所用规则与观察配置，方便复验。判和与退出继续用当前实验裁判。
+| 部分 | 来源 | 许可 | 本项目的使用与改动 |
+| --- | --- | --- | --- |
+| 规则裁判、网络结构、训练器、信念网络、推理时搜索、评测工具 | [DeepJunqi](https://github.com/JimZhouZZY/DeepJunqi)，JimZhouZZY 等 | 代码 Apache-2.0 | 在分叉中原样使用；本项目只加 `lab/` 接口层，自有评测与诊断代码在本仓库，通过导入调用，不复制其源码 |
+| 行棋权重 gen18118、信念权重 v4 | DeepJunqi 发布权重 | CC BY-NC-SA 4.0 | HV13 为原样；HV14 为本项目在其上继续训练（改编） |
+| 方法：自博弈 RL、布阵网络、信念网络与测试时搜索 | Ataraxos（经典 Stratego）：[论文](https://www.nature.com/articles/s41586-026-11036-y)（DeepJunqi README 所引）及[补充材料 arXiv:2511.07312](https://arxiv.org/abs/2511.07312) | 论文 | DeepJunqi 的四暗设计参照其方法 |
+| 研究思路参考 | PerfectDou（[arXiv:2203.16406](https://arxiv.org/abs/2203.16406)）、KataGo（[arXiv:1902.10565](https://arxiv.org/abs/1902.10565)）、Maia（KDD 2020）、piKL（[arXiv:2112.07544](https://arxiv.org/abs/2112.07544)） | 论文 | 仅作方案依据，未使用其代码 |
+| 早期规则核心、搜索引擎、评测与流程工具 | 本项目 | 见[许可证](#许可证) | 自研 |
+| QQ 平台对局回放、人类布局库 | 本机资料 | 不公开 | 仅用于规则核验与本机研究，从不上传；玩家名与账号不出本机 |
+| 军棋教程书籍、勇芳军棋迷数据 | 第三方 | 受版权保护 | 不上传；勇芳军棋迷程序从不运行 |
 
-四人模式可用 `powershell -NoProfile -File .\start-mvp.ps1 -ArchiveQQ` 试用 QQ 档案规则。它启用司令阵亡亮旗、档案坐标下的走棋方向、连续 71 手静步判和，以及先检查本手走子方和被碰方是否无着。当前 QQ 房规则及档案例外仍待核实。
+部分代码与方案在 AI 助手（Claude、Gemini）协助下完成，全部经本项目的测试与评测检验。
 
-## 夺旗练习
+## 许可证
 
-四暗练习默认使用本机构建中的 `v3-native-proof`（原生 v3＋可证胜）。练习包的 `config/dp-practice.json` 将证明限制为深度 5、25 万节点，时间上限关闭。缺少证明策略时依次回落到 `v3-native`、有本机 C3 布阵先验时的 `flag-route-belief`、`flag-route`。可用 `-Policy v3-native` 或 `-Policy flag-route-belief` 显式选择。公开导出包从两个内置策略中选择。练习局沿用自训的退场方式，并启用司令阵亡亮旗。两种原生 v3 回放均显示结果与走法。占位、行营保护和碰撞由裁判结算。
+本仓库自有代码的许可证：**待定**（未选定前默认保留全部权利）。DeepJunqi 代码的许可见其仓库（Apache-2.0），其权重及派生权重适用 CC BY-NC-SA 4.0，不因本仓库的许可证而改变。
 
-在源码仓库根目录运行 `build\junqi.exe ladder --level 1 --generate 100` 生成顺时针练习题，第二关用 `--level 2`。历史对照可用 `--rules config/ruleset.json`（第一关）或 `--rules config/ruleset-selfplay.json`（第二关）。用 `--position` 校验自定义局面时，由文件的 `rules` 字段指定规则档。
+## 相关文档
 
-源码仓库的 `python tools/arena_runner.py 42` 默认用顺时针自训档，历史对照可加 `--rules config/ruleset-selfplay.json`。
-
-第六排的第二、第四格是大本营，其中一格放军旗。其余三格是普通兵站。沿画出的公路线一步进营，也可以从底排相邻普通格进营。两个大本营都锁子。夺旗或耗尽敌席可动子会使该席出局。四国须让两敌席出局，单挑只须让对手出局。临时堵住时由裁判顺延。练习局无投降和主动跳过，也无真实时间倒数。
-
-## 已验证与边界
-版本：junqi-mvp-1；拓扑：experimental-129-v1。规则与观察配置校验并记录哈希。同版本、配置和种子可复现。
-胜负/和棋与模拟截断分开；随机棋手仅用于运行验证。发布包无需Python/Node、无CDN、无外部模型图片、无服务端或QQ连接；Windows和系统浏览器为运行前提。
-核心日志重放严格拒绝缺失尾部、非法走法、事件/快照/配置/拓扑不匹配。页面只验证格式序号，不取代核心规则校验。
-开发校验：现有MSVC和Python/Node可用时，`powershell -NoProfile -File D:\junqi-lab\tools\check.ps1`。
-JSON支持本工具schema的整数及直接UTF-8，暂不支持浮点/Unicode转义；不声称通用格式兼容。
-
-## 研究能力与产品边界
-已有单席回报驱动学习、模型保存和续训、冻结对照、公开历史证据及真人棋谱诊断；入口主要在 sim/ 和 tools/。夺旗练习只加载上述棋手及其适用的配置。尚未证明稳定逐代变强或真实房间效果。
-Windows agent-autoloop 已支持一张声明票内的阶段自动接续。跨票的假设选择、开票和新触发仍由主控完成，见 [调度说明](ops/README.md)。不要重跑旧草稿或已完成计划。
-规则变动需新版本和回归，不能把不同规则成绩直接比较。研究日志包含真值；策略训练输入仍须重建为当时可见信息，不因可复盘全明而获得读取底牌的权限。
-
-## 实验启发式
-发布目录运行 `powershell -NoProfile -File .\start-mvp.ps1 -Seed 42 -Policy heuristic-ns`。仍可显式选 `random`、`heuristic-ns`（南北）、`heuristic-ew`（东西）、`heuristic-all`、`heuristic-south` 或 `heuristic-east` 使用原来的对照配置。
-
-碰撞感知启发式可用 `-Policy heuristic-2-all`，也支持 `heuristic-2-ns`、`heuristic-2-ew`、`heuristic-2-south` 和 `heuristic-2-east`。它按所选规则结算已经可见的接触，旧版启发式仍可用于历史回放和配对比较。
-
-全盘身份已知时，可以用 `-Mode four-full -Policy heuristic-3-all` 对照当手团队终局优先。任一在场身份未知时，3 版沿用 2 版的可见信息判断。出战席后缀同上。
-启发式只使用当前Observation，暂无历史记忆或概率推断。回放显示所选走法的分量评分，可跳至行动前的棋手视角；不是完整候选排名。
-早期启发式的冻结 160 局实验中，双启发式 64 局全和，混合队伍增益区间跨零。详见 `docs/REPORTS/R4-summary.json`。训练与近期诊断结论见 [接手指南](docs/PROJECT_GUIDE.md)。
+| 主题 | 文档 |
+| --- | --- |
+| 现行取值与证据 | [训练](docs/findings/training.md) · [搜索](docs/findings/search.md) · [信念](docs/findings/belief.md) · [布阵](docs/findings/setup.md) · [评测](docs/findings/eval.md) · [硬件](docs/findings/hardware.md) |
+| 方向与决策 | [基于 DeepJunqi 的方案](docs/PLAN_DJBASE.md) · [决策记录](docs/decisions.md) |
+| 规则 | [与 DeepJunqi / QQ 的规则差异](docs/DIFFS.md) |
+| 发布 | [上传前检查](docs/PUBLISHING.md) |
+| 早期离线工具 | [项目结构与接手指南](docs/PROJECT_GUIDE.md) |

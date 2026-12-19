@@ -1,0 +1,16 @@
+{
+ "name": "N7' prototype vs HV11: two arms of the root plan (tests/n7/search.h), both with HV11's PAC-MP root filter, no tuning",
+ "written": "2026-12-18, before any N7 game (session junqi-lab-32 / 0eb6fd; blocks and EV row N7B from trunk 8e8c10)",
+ "arms": {
+  "N7a": "skeleton: roots = best 4 by depth-2 value + best 2 of the rest by myopic VOI (enemy-row entropy drop); once our next own decision is inside the horizon (complete depth >= 6) no iteration predicted not to finish; leftover budget widens our next own decision by 1 per pass up to 8; in-tree conservation on",
+  "N7b": "as N7a with roots 8 + 2, and before ply 100 opponent and partner nodes keep 1 reply instead of 2 (depth first in the opening, N71)"
+ },
+ "config": "tests/n7/config.json arms.N7a / arms.N7b (missing key refuses to start); cap = HV11 cap 1496",
+ "evidence": "N71 (docs/REPORTS/n71-budget-by-phase.md): HV8 @1496 expands our next decision in 7% / 49% / >=91% of decisions (<40 / 40-99 / 100+), discards 26% of its budget; skeleton +0.7 / +0.5 ply in the opening, expands 29% / 77%, same move as HV8 in only 45-68%",
+ "expected": "+1 to +3 points each, sign uncertain (large move change, mostly from the root cut); p(screen crosses) 0.3 each (ops/forecasts.jsonl); required for promotion >= 0.53",
+ "offline_gate": "gate stage on the N71 decision set (j1 20000-23663, every 4th game, t mod 37 = game mod 37), cap 1496, arm vs HV11 on the same decisions: per phase completed depth and share expanding our next decision not below HV11; time per work unit <= 1.3x HV11; unit stage: plan off == HV8, plan off + filter == HV11, truth swap and repeat identical. An arm failing the gate plays no game.",
+ "screen": "each arm vs HV11, split 1 (N7a 40000-40449, N7b 40450-40899), waves 150/300/450 starting 40000/40150/40300 and 40450/40600/40750, OBF z 2.91/2.06/1.68, futility 150 < 0.50, 300 < 0.515; tests/c1/screen.py statistics",
+ "confirm": "crossing arm only: split 2 12250-12699, 450 pairs; pass >= 0.53 and z >= 1.645; if both cross, confirm the higher screen score only",
+ "promotion": "pass -> four-dark champion by standing default (user may revoke); trunk decides and merges",
+ "multiplicity": "2 arms; arm choice by screen score is a selection -> the confirmation is the only promotion evidence"
+}

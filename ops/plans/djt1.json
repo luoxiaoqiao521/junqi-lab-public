@@ -1,0 +1,27 @@
+{
+ "id": "djt1",
+ "kind": "service",
+ "question": "Does DeepJunqi's own trainer (unchanged, ROCm), continued from gen18118 with its late-stage settings, beat HV14 on the fixed panel?",
+ "checkpoint": "build/djtrain/gen18118-nopass.pt",
+ "checkpoint_sha256": "701665a5a86e07cc0cc84c765d474960f1539f030c464f587bd3e1e3bd1c1b8c",
+ "prior": "DeepJunqi four-dark long run: PPO, lr 3e-5 -> 1e-5, legal-prior KL 0.025 -> 0.005, sampling KL 0.1, entropy 0.004, 50% frozen old model then self-play, half-hourly fixed panel on held-out layouts (four-dark-titan-ataraxos.md). We copy the late-stage values, minibatch 128 on one GPU instead of 4x128, passes off (our rule). Warm start uses gen18118 without its learned pass head (DJ refuses warm-start with a pass head and passes off).",
+ "expected_effect": "+0 to +4 points vs HV13 per 50k games; reaching HV14 (+3.3 points over HV13) is the first milestone",
+ "expected_source": "djw1 gained +3.3 points in 3.3k games with our loop; DJ's Elo curve near gen 9000-18000 still rose slowly",
+ "pilot_rate": "8,000-11,500 games/h (2 updates x 128 games: 40 s and 56 s, CPU shared), build/djtrain/pilot",
+ "wall_hours": "service",
+ "stop_line": "panel vs HV14 below 0.45 on two consecutive snapshots, or entropy below 1.5: stop and re-plan",
+ "panel_cadence": "each 10-update snapshot (1,280 games): HV14 64 pairs, HV13 32, strong 16",
+ "started": "2026-12-19T11:17:55Z",
+ "stop_rule": {
+  "opponent": "HV14",
+  "below": 0.45,
+  "consecutive": 2,
+  "entropy_above": 2.2,
+  "entropy_below": 1.5,
+  "draw_rate_above": 0.3
+ },
+ "status": "closed",
+ "closed": "2026-12-19T12:18:04Z",
+ "observed_effect": "-0.10 vs HV14",
+ "note": "stop line met (vs HV14 0.394 and 0.398 at updates 20/30; training draws 0.55, entropy 1.81 -> 2.4) but nothing enforced it; cause: settings copied from the older Ataraxos doc instead of gen18118's own checkpoint config (1536 envs x 8 GPUs, minibatch 2048, pure self-play, quiet-draw penalty 0.5, length penalty, terminal material, opening weight). Stop lines are now machine-checked by tests/p3b/panel.py --plan."
+}

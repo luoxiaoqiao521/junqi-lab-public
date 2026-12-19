@@ -1,0 +1,24 @@
+{
+  "id": "hg1-human-games",
+  "baseline": "9e283c4",
+  "brief": "docs/TICKET_HG1.md",
+  "brief_format": 2,
+  "allowed": [
+    "docs/REPORTS/hg1-human-games.md",
+    "docs/TICKET_HG1.md",
+    "ops/tasks/hg1-human-games.json",
+    "tests/hg1"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 0
+  },
+  "complexity_reason": "tools under tests/hg1; no product code"
+}

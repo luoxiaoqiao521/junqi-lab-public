@@ -1,0 +1,51 @@
+{
+ "schema": "B5-DO-prereg-1",
+ "written": "2026-12-17, before any B5-DO game, self-play game, deals table or chooser fit was run or seen",
+ "candidate": "B5-DO: HV6 (frozen, archive/lab/hv6/final.json) playing self-chosen layouts in double-open; opponent seats keep the library deal",
+ "baseline": "HV6 with library-dealt layouts (the double-open champion as promoted)",
+ "question": "Does drawing both candidate seats' layouts uniformly from the top 10% of split-0 R1-R4 layouts (ranked on split-0 double-open self-play only) raise HV6's paired score against library-dealt HV6?",
+ "player": {
+  "arena": "tests/b5do/arena.cpp, built by tests/b5do/build.py (tag b5d1) from the 18 archived HV6 headers (archive/lab/hv6/src, each sha256-checked against data/derived/hv2/m1a.build.json) and tests/hv1 (checked against the same stamp); same flags as m1a.exe (FLAGS /O2 /MT, /I core)",
+  "hv6": "Hv2{fp(double-open), term v1-0-gbdt k 19.95, b3 = Belief3(b3-0.bin, keep 0) per instance, options = HV1 double-open profile with cap 1250 per instance}; equals m1a.exe with HV3_MODEL=b3-0.bin, OPT_CAP=1250; behaviour-changing env vars are refused by the exe and stripped by run.py",
+  "pins": {"b3-0.bin": "5c6699b77251ab8423bbdafd1ef2f923978dde5be3fe4250d647ac893d52d111", "v1-0-gbdt.model": "f5f684236d15a3e28b5034dd417ec107ad6d91bc3d2dc74b9184f336c39719bc", "exe": "build/b5do/b5d1.build.json"}
+ },
+ "data": {
+  "g3": "data/derived/hv2/g3 dark 0, split 0, 3500-5499 (HV1 double-open self-play, about 2,000 finished games); table via `arena table g3 3500 5500` (re-derives each deal, replays the record through the rules core, requires the recorded result)",
+  "j2": "HV6 double-open self-play, split 0, library deals, ops/deals.json j2 range 30000-39999; one game per deal (j0 convention); records saved to data/derived/hv2/j2, table rows printed by the exe",
+  "j2_plan": "calibration block 30000-30063 (64 games, kept as data) measures games/hour under the lock; then batches 30064.. of size floor(0.80 x 60 min x measured rate) each, until 30000-35999 (6,000 games) is reached or 3 batches are done, whichever first; each batch is one cpu_lock run of <= 60 min; no batch is sized after looking at any chooser result",
+  "pooling": "the chooser fits on g3 + j2 pooled (both symmetric double-open self-play on split-0 library deals); truncated games (result 4) dropped",
+  "never": "nothing from split 1 or 2 enters the chooser"
+ },
+ "chooser": {
+  "script": "tests/b5do/chooser.py (imports tests/b5/chooser.py model_parts/scores/top_set/realised/REPS/RNG unchanged)",
+  "rule_selection": "B5-0 procedure: rules layout / feature / combined; 200 repeated game halves (seed 20261218); highest mean cross-fit top-10% gain, ties within 0.002 per seat to combined; refit chosen rule on all fit games; keep ceil(10%) of the R1-R4 candidates seen in the fit data",
+  "stop_rule": "if the selected rule's cross-fit two-seat gain < +0.03 team score: stop, no games, report",
+  "pin": "after the fit and before any check or game, chosen.txt sha256 is committed in tests/b5do/pins.json; run.py refuses check/play without it; the exe prints the list fnv in every row",
+  "draw": "per pair: Rng(mix_seed(0xB5D00001, split*1000003+pair)) draws two distinct rows from the chosen list; same two rows in both games of the pair; candidate team = team `swap`; opponent seats keep their library rows"
+ },
+ "gates_before_screen": {
+  "reproduction": "arena repro 2 4000 16 (16 pairs = used HV6 confirm deals, m1a.exe build/s2/p.jsonl sha256 b279641f...) must match 32/32 games in result, units, plies, first_loss, moves and nodes of both sides; not a comparison. Fail = stop",
+  "isolation": "arena check: 48 enemy truth swaps (right enemy / left enemy / both, 16 each) behind identical double-open observation prefixes give identical choices incl. a repeat (any difference aborts); contacts > 0; 32 visible own-layout controls must change >= 1 move (report count)",
+  "chooser_determinism": "40,000 (split, pair) picks repeated identical and distinct; report rows used",
+  "manipulation": "every game row lists the 4 row ids: candidate rows 100% in chosen.txt, opponent rows 100% in the split pool; chosen_fnv identical in all rows; report candidate vs opponent feature distributions (mines_by_flag, marshal_row, big_front2, R5); rules core valid_layout + init_state accept every chosen row (exe aborts otherwise)",
+  "self_play_sanity": "j2 rows: nodes/move about 1,240 (HV6 cap 1250 profile, final.json timing 1,239); report ms/move and result counts"
+ },
+ "expected_effect": {
+  "planning_value": "+0.08 team score (score 0.58), plausible range 0.53-0.65",
+  "rule_written_now": "expected screen effect = 0.8 x the double-open cross-fit two-seat gain; recorded in LEDGER.md before the screen together with the computed value",
+  "source": "four-dark B5-0: cross-fit two-seat gain +0.163 on 8,494 j0 games; observed vs HV5 +0.178 (screen, 150 pairs) and +0.171 +- 0.014 (confirm, 450 pairs), i.e. observed/cross-fit about 1.05 (one data point). Shrink to 0.8 for: double-open (partner layouts visible to the partner, the exploitable part is the enemy's opening prior and b3-0 belief fitted on library-dealt g3 layouts, which also holds in double-open but is untested), and fewer HV6 games per layout than the four-dark fit if j2 falls short",
+  "required": 0.53,
+  "detectable": "450 pairs, SE about 0.014: about +3 points at the final look"
+ },
+ "screen": {
+  "opponent": "HV6 (same binary, same instance, library deal)",
+  "deals": "split 1 16500-16949 (ops/deals.json B5-DO allocation)",
+  "waves": [[16500, 150], [16650, 150], [16800, 150]],
+  "rule": "cumulative paired score (pair = both seatings of one deal, score = mean units / 4, SE = sd(pair units)/(4 sqrt n)); one-sided O'Brien-Fleming z >= 2.91 / 2.06 / 1.68 at 150 / 300 / 450 pairs crosses; futility 150 pairs < 0.50, 300 pairs < 0.515; otherwise continue; at 450 not crossed = fail"
+ },
+ "confirm": {"deals": "split 2 8500-8949", "pairs": 450, "rule": "score >= 0.53 and one-sided z >= 1.645", "only_if": "screen crossed"},
+ "anchor": {"deals": "split 1 15250-15399", "pairs": 150, "opponent": "frozen HV1 (hv::Bundle double-open, library deal)", "report": "score vs HV6's 0.542 vs HV1 (screen_split1_8000_cap1250)", "only_if": "screen crossed"},
+ "timing": "ms/move and nodes/move both sides from the same locked games (every wave, confirm, anchor); ratio candidate/opponent <= 1.20 (same program; layout choice is a table lookup)",
+ "promotion": "not decided here: self-chosen layouts as a protocol is the user's question (B5-0 awaits the same ruling); report library-dealt (baseline) and self-chosen (candidate) numbers",
+ "locks": "every exe run with games through D:/junqi-lab/tools/cpu_lock.py (tests/b5do/run.py arena); each run <= 60 min"
+}

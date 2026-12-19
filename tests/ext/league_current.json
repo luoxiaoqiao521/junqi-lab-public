@@ -1,0 +1,11 @@
+{
+ "note": "Panel generator (PLAN_1219 P1; user 2026-12-19: latest version only): every game has the current champion E1 (HV11). current = E1 vs one of {E1, E4 = E1 holding the marshal, E5 bomb-bait exploiter}; self = E1 vs E1 with light exploration (values as league.json). Every key required.",
+ "holder_milli": 0,
+ "bait_milli": 0,
+ "base_milli": 0,
+ "current_milli": 750,
+ "self_milli": 250,
+ "delta_centi": 200,
+ "explore_milli": 100,
+ "explore_moves": 8
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pr1-practice-register",
+  "baseline": "09354fe",
+  "allowed": [
+    "ops/PRACTICES.md",
+    "tools/forward_state.py",
+    "tests/ent/verify.py",
+    "ops/tasks/pr1-practice-register.json"
+  ],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "tools_lines": 40
+  },
+  "complexity_reason": "User 2026-12-16: small working decisions must be curated in place, not appended; after a restart nobody knew where to start. One register (ops/PRACTICES.md) whose format, sources and 150-line cap are checked where CONTINUE is generated, so a stale or malformed register shows up at every session start."
+}

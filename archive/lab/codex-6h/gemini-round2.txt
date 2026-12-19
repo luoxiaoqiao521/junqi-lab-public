@@ -1,0 +1,36 @@
+[cast] 已交给 antigravity-full（各出一份方案，只看不改，模型 它的默认，深度 high），进度日志：C:\Users\Admin\AppData\Local\Temp\cast-plan.t5dd9o83.log
+[cast] 还在等 antigravity-full，已经 1 分钟（最多等 60 分钟），这是正常的，不用重派
+[cast] antigravity-full 答完了，用了 1 分 24 秒
+Here are the answers to the five questions in [PLAN_V2.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PLAN_V2.md#L45-L50).
+
+### 1. Stratified probe: sufficiency, power, and missing arm
+- **Wrong denominator (selection distortion):** Scoring each arm on `"all changed decisions"` ([PLAN_V2.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PLAN_V2.md#L28)) evaluates masks on *different* subsets and inflates rare tactical masks over broad ones. Report **unconditional value over all 500 decisions** (`change_rate × delta_given_changed`, unchanged = 0) on the same paired deals, alongside `change_rate`.
+- **Power & P28 conflict:** On `enemy all` (~320 changed moves), SE was ~0.027 (`0.10 / 3.7`, [EVIDENCE.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/EVIDENCE.md#L21)). Partial masks changing 15–30% (75–150 moves) will have conditional SE ~0.04–0.05, making a raw `1.5×` ratio noisy (winner's curse, P29). Also, `"plus 500 more fresh decisions if needed for power"` violates **P28** if triggered after seeing outcomes: fix `N` upfront (or expand *only* based on `change_rate` with zero outcome peeking), and replace `1.5×` with a paired difference gate (`largest − second ≥ 1 SE` on the same deals).
+- **Missing arm:** Add **`1 + 2` (enemy all + partner all)**. [PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PRACTICES.md#L118) notes D11's gain comes from *interactions* (`0.480/0.500/0.610`). Testing `1` and `2` only in isolation misses super-additivity `(1+2) − (1) − (2)`.
+- **Branch-rule dead zones:** [PLAN_V2.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PLAN_V2.md#L29-L33) leaves three likely outcomes unspecified: largest arm in `[+0.02, +0.04)`, two strong arms `< 1.5×` apart, and prototype recipes if mask `6` or `3+4` wins. Specify fallback actions (e.g., pick the highest-SE arm above `+0.03` with a pre-written recipe, else report and stop). Also confirm the 500 cases are not over-used dev deals (Pitfall #11).
+
+### 2. Decision-point-weighted belief head: known failure modes
+It has **two serious failure modes**:
+1. **Label-dependent sampling bias (severe):** Whether a move changes under truth correlates with the *hidden identity itself* (a hidden Bomb or Commander flips moves far more often than a low rank). Upweighting training on `truth_changed == 1` corrupts the posterior: $P(\text{rank} \mid \text{obs}, \text{changed}=1) \neq P(\text{rank} \mid \text{obs})$, causing the model to hallucinate Bombs/top pieces during live play.
+2. **Off-slice regression:** Gating only on changed decisions lets calibration degrade on "unchanged" decisions, creating new blunders where HV3 was already right.
+
+**Fix:** Never weight training loss by *truth*-conditioned move flips. Train unweighted—or weight only by **observable-only** criticality (root value margin, or flip rate under samples drawn from the *current* belief). Keep `truth_changed` strictly as an **evaluation slice**, paired with a non-regression gate on unchanged decisions (`≤ +0.5%` loss) plus P32/P33 play gates.
+
+### 3. Single most likely 6-hour waste & cheapest mechanical guard
+- **Most likely waste:** Unbounded wall-clock coding/debugging *outside* `runq`—specifically Block 1's "20-minute optimization attempt" snowballing into 2 hours of C++/AVX2 tinkering, or Block 2 spending 2+ hours hacking an unspec'd prototype so no queued run finishes by 5:30. `runq` caps compute jobs, not agent editing time.
+- **Cheapest mechanical guard (~20 lines, zero prose):** Write a read-only `session_budget.json` at start (`b1_end = T0+150m`, `b2_end = T0+330m`, `hard_stop = T0+330m`). Make `tools/runq.py` reject any job where `now + budget_min > block_end`, returning exit code `BLOCK_EXPIRED` to force block switch/close-out. Before the 20-min optimization, run `git tag pre-opt` and wrap the benchmark command with a hard `now > opt_start + 20m` check that auto-reverts (`git reset --hard pre-opt`) and emits `GATE2_FAIL` if `us_per_leaf > 29`.
+
+### 4. Shortening Block 1 Run 1: cheaper first kill signal
+**Yes—add a 5-minute Step 0 before dumping or training.** `25.6 us` leaves only **`3.4 us`** for the unmeasured encoder ([PLAN_V2.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PLAN_V2.md#L7)). Immediately run:
+1. Live benchmark of `encode + 2×32 dummy-weight MLP` (`us/leaf`), plus C++/Python feature-parity check (Pitfall #9) on existing leaves.
+2. If `> 29 us`, run the single capped 20-min optimization *now* (shrinking width/passes *before* training). If still `> 29 us` at minute 25, **kill OL1 with zero dump/train wasted**.
+3. Ensure Gate 1 scores the **exact deployed seed count** (e.g., 2 seeds if only 2×32 fits `≤ 29 us`), not a 3-seed ensemble that cannot ship.
+
+### 5. Order changes
+Keep **Block 1 → Block 2 → Block 3** overall (Step 0 makes OL1 fail fast in 5–25 min if speed-dead). Make two targeted adjustments:
+1. **Inside Block 1 Run 1:** Put `parity + encode/infer benchmark (+ capped 20m opt)` **before** `leaf dump → train`.
+2. **Block 1 Run 2 branch gap ([PLAN_V2.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-c6h/PLAN_V2.md#L16-L18)):** Explicitly map `raw ∈ [0.53, 0.55)` with `shrunk < 0.53` to "record and switch, no confirmation."
+
+[接下来] 它的依据逐条回代码核实；跟你自己那份对照，合成一份给用户，两份不一样的地方写明各自的理由。向用户汇报时，说清哪些出自 antigravity-full、哪些你核实过。
+[会话 ID：antigravity-full:7ec9b4ca-bcfd-442f-b85d-4315bd959bbd]
+[cast] 追问或复核请用 --resume antigravity-full:7ec9b4ca-bcfd-442f-b85d-4315bd959bbd（无需再加 --to）

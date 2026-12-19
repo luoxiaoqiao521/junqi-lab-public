@@ -1,0 +1,164 @@
+{
+ "name": "ol0d-train",
+ "question": "Four-dark: with ~6,400 self-play games, is the outcome net robustly >= 2% below HV1's hand evaluation (3-seed ensemble, each seed >= 1.5%)?",
+ "decides": {
+  "passes": "OL1 four-dark: speed design for the net in HV3's leaf (the current net is ~3M MACs per evaluation, too slow for every leaf), then a ~900-game screen vs HV3",
+  "fails, gain per doubling >= 0.003": "more data needed beyond the local budget: cloud self-play is blocked until the user rules on Q6 (library layouts vs cloud)",
+  "fails, gain per doubling < 0.003": "close four-dark outcome value; belief quality per move (D10) is the next lever"
+ },
+ "power": {
+  "effect": 0.0107,
+  "sd": 0.07,
+  "n": 400
+ },
+ "budget_minutes": 40,
+ "threads": 32,
+ "jobs": [
+  {
+   "id": "dump-g3y-1",
+   "cmd": [
+    "data/derived/hv2/ol1.exe",
+    "g3",
+    "1",
+    "3500",
+    "9400",
+    "3",
+    "32",
+    "build/ol0/g3y-1"
+   ],
+   "out": "build/ol0/dump-g3y-1.json",
+   "lines": 1,
+   "threads": 32,
+   "env": {
+    "HV3_MODEL": "D:/junqi-lab/data/derived/hv3/b3-1.bin"
+   }
+  },
+  {
+   "id": "hand-x400",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "hand"
+   ],
+   "out": "build/ol0/d-hand-x400.json",
+   "lines": 1,
+   "threads": 1,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_DEV": "h2,h1",
+    "OL_TRAIN": "g1,g3y",
+    "OL_FRAC": "1.0",
+    "OL_SEED": "1",
+    "OL_TAG": "x400"
+   },
+   "after": [
+    "dump-g3y-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "value-x400-s1",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "value"
+   ],
+   "out": "build/ol0/d-value-x400-s1.json",
+   "lines": 1,
+   "threads": 10,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_DEV": "h2,h1",
+    "OL_TRAIN": "g1,g3y",
+    "OL_FRAC": "1.0",
+    "OL_SEED": "1",
+    "OL_TAG": "x400s1"
+   },
+   "after": [
+    "dump-g3y-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "value-x400-s2",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "value"
+   ],
+   "out": "build/ol0/d-value-x400-s2.json",
+   "lines": 1,
+   "threads": 10,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_DEV": "h2,h1",
+    "OL_TRAIN": "g1,g3y",
+    "OL_FRAC": "1.0",
+    "OL_SEED": "2",
+    "OL_TAG": "x400s2"
+   },
+   "after": [
+    "dump-g3y-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "value-x400-s3",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "value"
+   ],
+   "out": "build/ol0/d-value-x400-s3.json",
+   "lines": 1,
+   "threads": 10,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_DEV": "h2,h1",
+    "OL_TRAIN": "g1,g3y",
+    "OL_FRAC": "1.0",
+    "OL_SEED": "3",
+    "OL_TAG": "x400s3"
+   },
+   "after": [
+    "dump-g3y-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "report",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_report4.py"
+   ],
+   "out": "build/ol0/report4.json",
+   "lines": 1,
+   "threads": 1,
+   "after": [
+    "hand-x400",
+    "value-x400-s1",
+    "value-x400-s2",
+    "value-x400-s3"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_report4.py"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "note": "N7' skeleton values (peer brief 2026-12-18: keep 5-6 roots by value plus myopic VOI, widen own decision at ply 4). Not tuned.",
+ "plan": {
+  "keep_value": 4,
+  "keep_voi": 2,
+  "own_ply": 4,
+  "widen_step": 1,
+  "widen_max": 8,
+  "conserve": 1,
+  "opp_width": 0,
+  "phase_ply": 0
+ },
+ "unit": {
+  "seed": 718001,
+  "cases": 12,
+  "caps": [
+   1496,
+   3000,
+   6000
+  ]
+ },
+ "n71": {
+  "note": "N71 (trunk prereg on main acfbbbd4): real j1 decisions, phases <40/40-99/100-179/180+, caps from unit.caps",
+  "dir": "j1",
+  "begin": 20000,
+  "end": 23664,
+  "game_step": 4,
+  "ply_stride": 37,
+  "gate_caps": [
+   1496
+  ]
+ },
+ "arms": {
+  "N7a": {
+   "keep_value": 4,
+   "keep_voi": 2,
+   "own_ply": 4,
+   "widen_step": 1,
+   "widen_max": 8,
+   "conserve": 1,
+   "opp_width": 0,
+   "phase_ply": 0
+  },
+  "N7b": {
+   "keep_value": 8,
+   "keep_voi": 2,
+   "own_ply": 4,
+   "widen_step": 1,
+   "widen_max": 8,
+   "conserve": 1,
+   "opp_width": 1,
+   "phase_ply": 100
+  }
+ },
+ "arms_note": "Pre-registration draft (N71 follow-up, 2026-12-18): both arms carry HV11's PAC-MP root filter, cap = HV11 cap 1496; blocks to be allocated by the trunk."
+}

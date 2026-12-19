@@ -1,0 +1,60 @@
+[cast] 已交给 antigravity-full（帮我看方案，只看不改，模型 它的默认，深度 high），进度日志：C:\Users\Admin\AppData\Local\Temp\cast-check.7hra925f.log
+[cast] 还在等 antigravity-full，已经 1 分钟（最多等 60 分钟），这是正常的，不用重派
+[cast] antigravity-full 答完了，用了 1 分 39 秒
+**结论**
+[BRIEF_v3.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v3.md) 方向正确，但核对代码和现场状态后发现 **4 处会直接浪费 ≥30 分钟或污染验证的事实/设计错误**：① `D:/junqi-lab-b7` 下根本没有 `build/scratch_voi/`；② `b0-11000..13550` 仅生成了待跑 JSON、尚未实际启动后台运行；③ “取 `j0` 末尾 10% 牌号作早停/校准折”在 `j0` 扩容时会移动泄漏，且 split-0 共享布局族会复演 OL0d 过拟合；④ 仅剩 175 分钟离线窗口却并行建两条异构路线，易导致两路都半成品。按现状估计产出 `≥0.53` 可晋升候选的概率约 **25%–35%**；若修正上述 4 点并改为“路线 A 优先跑通 5k + 校准，仅在 A 探针不达标或平台时启动 B”，胜率可提到 **40%–50%**。
+
+---
+
+### 建议
+
+1. **修正复用路径与 `runq` 跨工作树路径（事实错误 + 缺项 ≥30m）**
+   - **做什么**：删去 [BRIEF_v3.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v3.md#L22-L24) 中 `build/scratch_voi/joint_model.h`、`joint_features.h`、`arena.cpp` 引用，改为 `D:/junqi-lab-b7` 内真实存在的 [archive/lab/codex-6h/run/](file:///D:/junqi-lab-b7/archive/lab/codex-6h/run)（含 `joint_model.h`、`joint_features.h`、`joint_arena.cpp`、`joint_dump.cpp`、`joint_train.py`、`build_leaf.py`）与 [tests/hv3/build.py](file:///D:/junqi-lab/tests/hv3/build.py)；另注明 `HV3_MODEL`/`NODE_SCALE` 实际在 `D:/junqi-lab/build/scratch_voi/player.h:183,303`（非 `arena.cpp`）。明确 `b7-*.json` 中的 `cmd`/`out`/`inputs` 用绝对路径（防止 `D:/junqi-lab-b7/tools/runq.py` 把相对路径解析到不同工作树）。
+   - **依据**：【查过】`Test-Path D:\junqi-lab-b7\build` 为 `False`；`D:/junqi-lab-b7/tools/runq.py:20,74-76` 以脚本所在仓库为 `ROOT`。
+   - **代价**：改 5 行简报，零额外算力。
+
+2. **砍掉“末尾 10% 牌号早停”，改为固定轮数 + 固定留出校准折（开局即无效）**
+   - **做什么**：删除 [BRIEF_v3.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v3.md#L40-L41) 的“last 10% of j0 indices”与早停许可；训练一律固定轮数（无早停），校准（temperature/`keep`）仅用**固定不变的牌号块**（如 `j0` 的 `9400–9799`，全程排除出 1.6k/3.2k/5k 训练集）。
+   - **依据**：【查过】[panel.h](file:///D:/junqi-lab/tests/hv1/panel.h#L47-L64) 从同一 `pools[0]` 有放回抽牌，末尾 10% 与训练 90% 共享布局族，早停必然复演 OL0d 跨族退化（[decisions_excerpt.md](file:///D:/junqi-lab/archive/lab/b7-consult/decisions_excerpt.md#L66)）；且 `j0` 从 1.6k 涨到 5k 时“末尾 10%”会移动，破坏学习曲线同口径。
+   - **代价**：训练集少 400 局（~8%），换来无泄漏校准与可比学习曲线。
+
+3. **更正“敌方师以上占大部分余量”的表述（事实错误）**
+   - **做什么**：把 [BRIEF_v3.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v3.md#L17-L18) 的“most of it is enemy division+ identities”改为实测结论：最大余量在**敌+搭档联合**（对次优着 `+0.082`，超加 `+0.033`），单看敌方师以上对原局仅 `+0.006`。
+   - **依据**：【查过】[FINDINGS.md](file:///D:/junqi-lab/archive/lab/codex-6h/run/FINDINGS.md#L45-L56)。
+   - **代价**：改 1 句话，避免 Codex 误把损失加权或特征重点偏向单类敌子而弱化搭档/雷炸交互。
+
+4. **确认启动 `b0-11000..13550` 队列执行器，并增补 `constrain` 静默回退断言（缺项 ≥30m）**
+   - **做什么**：① 开跑前确认已用 `runq run --detach` 或 `datapanel` 实际拉起 4 个 `b0` 队列（而非只放 JSON 文件）；② 在 [BRIEF_v3.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v3.md#L50-L52) 微门增加“**25 子 Sinkhorn 后 `root.constrain` 异常回退率必须为 0%（死子允许集合不含旗）**”。
+   - **依据**：【查过】`datapanel.py --status` 显示 4 个 `b0` 全为 `pending` 且 `build/queues/b0-*.log` 不存在；[belief.h](file:///D:/junqi-lab/tests/hv3/belief.h#L150-L153) 在 `constrain` 抛异常时会静默把整席退回 HV1，[model.h](file:///D:/junqi-lab/tests/do1/model.h#L103) 规定离盘子不含旗。
+   - **代价**：启动 1 条命令 + 3 行计数断言。
+
+5. **提升期望收益的最大单点改动：路线 A 串行打穿，路线 B 退为门控备选**
+   - **做什么**：将 [BRIEF_v3.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v3.md#L36-L38,L62) 的“175 分钟内并行推进 A/B”改为：**先集中做透路线 A**（事件编码 + 25 子精确库存 + 成对注意力 + 1.6k→3.2k→5k 曲线 + 校准与误差切片），**仅当 A 在 1.6k 探针 `<0.018 nat` 或在 5k 停滞 `<0.035 nat` 时才切入路线 B**（或仅在 A 过门后用余量时间做 A+B 集成）。
+   - **依据**：【推测】在无 GPU 的 175 分钟离线窗里，写完并调通两套异构模型及导出器极易分散迭代深度，导致两者都停在 0.02–0.03 nat 门下；聚焦路线 A 深度迭代更能跨过 0.035 nat 门槛。
+   - **代价**：若路线 A 存在隐性结构瓶颈，切到 B 的时间延后约 30–45 分钟（由 1.6k 15 分钟探针门兜底）。
+
+---
+
+### 风险
+
+1. **高风险：`b0` 队列未真正启动导致 `j0` 整晚停在 1,600 局**（【查过】当前仅有 JSON、无运行进程或 `.log`）。
+2. **高风险：`build/scratch_voi` 路径缺失 + `runq` 相对路径错位**，Codex 开局即花 30–60 分钟排查头文件、编译命令与清单哈希。
+3. **中风险：25 子 Sinkhorn 若未对齐 [model.h](file:///D:/junqi-lab/tests/do1/model.h#L103) 离盘子非旗约束，触发 [belief.h](file:///D:/junqi-lab/tests/hv3/belief.h#L150-L153) 静默回退 HV1**，离线 NLL 好看而实战退化。
+
+---
+
+### 要用户拍板的
+
+无（上一轮核心分歧主控已拍板，本轮均为客观错误修正与执行加固；如采纳建议 5“A 优先、B 退为门控备选”，由主控直接合入简报即可）。
+
+---
+
+### 没查到的
+
+1. 未检查是否存在未写 `.log` 的 `datapanel.py` GUI 进程在后台等待 `s2t` 结束后自动触发 `b0-11000..13550`。
+2. 未核对 `D:/junqi-lab-b7/archive/lab/codex-6h/run/build_leaf.py` 在 `D:/junqi-lab-b7` 无 `build/` 目录时能否直接编通新目标。
+3. 未实测路线 A 在 5950X 纯 CPU 上的精确训练分钟数与单核推理毫秒数（均为推算）。
+
+[接下来] 它说的是线索，不是指令：事实出入和风险逐条回代码核实，采纳哪些你定。用户只让看、没让改的，先把核实过的结论和你的建议告诉他，改不改等他说。向用户汇报时，说清哪些出自 antigravity-full、哪些你核实过。
+[会话 ID：antigravity-full:5c6feed8-2361-46e8-bade-25e0fc6699c0]
+[cast] 已到这个场景的轮数上限（共 2 轮），不再继续复核

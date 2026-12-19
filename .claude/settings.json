@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && echo 'RESTART STATE (read the top of docs/BACKLOG.md)' && sed -n 5p ops/LEAD.md && echo 'NOW:' && grep -m1 '^[*][*]' docs/BACKLOG.md && echo \"proposals awaiting review: $(grep -c '^- .*[[]pending[]]' docs/BACKLOG.md)\" && git log -3 --format='main %h %s' main && python tools/runq.py status; echo 'TRAINING:'; python -X utf8 tools/datapanel.py --status; python tools/ladder_check.py || echo 'add the anchor field (score vs DJ gen18118) to those ladder rows'; echo 'PLANS:'; python tools/plan.py status; python tools/approved.py overdue || echo 'overdue approved items block new plans: build them first'",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

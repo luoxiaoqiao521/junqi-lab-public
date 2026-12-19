@@ -1,0 +1,29 @@
+{
+ "id": "gap-s2d",
+ "kind": "probe",
+ "question": "How much of the bomb-information ceiling (truth, plies 0-39) does DeepJunqi belief v4 capture when its confident bomb judgements (abstaining hint) are given to HV14 the same way?",
+ "checkpoint": "build/djtrain/hv14-dj-pass.pt",
+ "checkpoint_sha256": "2dbea8373e1ca5f2b159ef736c2ae9aa80eef37b8ae3a1c1a90a982ea4360f5f",
+ "prior": "DJ belief v4 (human-endgame identity hit rate 49% -> 61% over v3; four-dark-search.md); our BD1 on the HV engine: a bomb detector reached 1.8% of the half-oracle gain. Same harness as gap-s2b, the hint comes from 16 belief worlds instead of the truth. Abstaining hint: 64 worlds, bomb at p>=0.85, not-a-bomb at p<=0.05, otherwise untouched; per-seat count guards. One-game check: belief never declared a bomb in plies 0-39, cleared 20-28 cells per decision with about 1 in 70 a true bomb.",
+ "reference": "none",
+ "reference_reason": "diagnostic arm of our own evaluator; no external configuration to copy",
+ "positive_control": "gap-s2b arm bomb40 (truth hint, same deals 78000-78149, paired)",
+ "scoring_baseline": "same net without hint on the same deals (0.5 by seat symmetry); paired difference to the truth arm per deal",
+ "paired_with": [
+  "gap-s2b",
+  "gap-s2c"
+ ],
+ "expected_effect": 0.06,
+ "expected_source": "belief clears most non-bomb cells confidently but never names bombs early; truth bomb40 arm is +0.128; expect belief to recover roughly half",
+ "detectable_effect": 0.055,
+ "n": "150 pairs (300 games); pair SE about 0.025-0.028",
+ "pilot_rate": "about 1.5 min per game on the GPU with 64 worlds per candidate move in plies 0-39 (shared with djt3)",
+ "wall_hours": 3.0,
+ "stop_line": "no early stop; report score, its difference to the truth bomb40 arm per deal, and the captured fraction",
+ "seeds": [
+  78000,
+  78149
+ ],
+ "started": "2026-12-19T14:55:27Z",
+ "design_sha256": "69cbdca5405a9be5d6b2c4a6858f5e4a13b5a43638b4747bcab7333063300a58"
+}

@@ -1,0 +1,37 @@
+{
+ "name": "c0p",
+ "item": "B3",
+ "question": "C0 positive control: from the same mid-game positions, does the probe detect a known large effect (the mover's team plays with the true identities, diagnosis only) against arm 0 of C0?",
+ "decides": {
+  "arm 9 minus arm 0 >= +0.15 per case (CI > 0)": "the probe can detect effects; read C0 normally",
+  "smaller or CI includes 0": "the probe cannot detect even a known large effect: C0's verdict is void (labelled 'probe insensitive'); fix the measurement before any coach decision"
+ },
+ "power": {
+  "effect": 0.15,
+  "sd": 0.45,
+  "n": 60,
+  "expected": 0.3,
+  "kind": "probe",
+  "source": "HV1 with true identities scores 96-98% (decisions.md 1309); 60 cases detect 0.15 at 2 SE"
+ },
+ "budget_minutes": 20,
+ "threads": 32,
+ "jobs": [
+  {
+   "id": "oracle",
+   "cmd": [
+    "data/derived/hv2/cp2.exe",
+    "D:/junqi-lab/data/derived/hv3/b3-1.bin",
+    "build/c0/control-cases.txt",
+    "32",
+    "9"
+   ],
+   "out": "build/c0/control.jsonl",
+   "lines_of": "build/c0/control-cases.txt",
+   "threads": 32,
+   "inputs": [
+    "build/c0/control-cases.txt"
+   ]
+  }
+ ]
+}

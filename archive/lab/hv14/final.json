@@ -1,0 +1,19 @@
+{
+ "schema": "HV14-1",
+ "name": "HV14 four-dark champion = DeepJunqi gen18118 fine-tuned by PPO (djw1 seg3, EMA 0.9), greedy, rule v3",
+ "promoted": "2026-12-19",
+ "ruling": "trunk junqi-lab-59: >= 0.53 on the locked 450-pair confirmation (promotion rule), isolation passed",
+ "replaces": "HV13 (four-dark)",
+ "license_tag": "DJ-derived: weights CC BY-NC-SA 4.0 (non-commercial); code Apache-2.0",
+ "player": {"weights": "data/derived/hv14/policy-djw1-seg3-ema.pt", "weights_sha256": "1992f59922a5983dac1e61f3511b759fda7644a293822713d72692cd8e2b0fd2",
+  "code": "tests/p3b/eval_vs.py ours_move (AtaraxosMoveNet 8x384, history 256, greedy argmax)"},
+ "training": "tests/p3b/ppo.py from build/gpu/p3b/dj/gen18118.pt (logit-identical conversion): 3 x 45 min, 3,296 games, lr 1e-6, batch 128, 1 epoch, draw penalty 0.5, 50% frozen pool (gen18118, HV12, snapshots), EMA 0.9, GAE 0.95, target KL 0.01 (build/gpu/p3b/djw1.cmd)",
+ "mode": "four-dark", "layout_protocol": "DeepJunqi random layouts", "rule": "v3 = DeepJunqi four-dark-v1",
+ "evidence": {
+  "screen": "150 pairs seeds 70000-70149 vs HV13: 0.572 +- 0.025 (build/p3b/djw1scr)",
+  "confirm": "450 pairs seeds 72000-72449 vs HV13: 0.5472 +- 0.0141 (z 3.3), 65 draws in 900 games (build/p3b/djw1conf)",
+  "external_anchor": "vs DeepJunqi gen18118 greedy = 0.547 (HV13 is the anchor itself)",
+  "isolation": "tests/p3b/iso_swap.py: 12 games, 35 hidden-identity swaps, 4,180 comparisons, 0 differences"
+ },
+ "caveats": "only measured vs HV13 greedy on DJ random layouts; gain may partly be fewer draws against a greedy opponent; human layouts and DJ+search untested"
+}

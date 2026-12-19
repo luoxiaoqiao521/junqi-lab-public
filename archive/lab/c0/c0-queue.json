@@ -1,0 +1,88 @@
+{
+ "name": "c0",
+ "question": "C0 coaching-layer headroom (four-dark, frozen HV3 opponents): is choosing among 4 coaching intents (attack/focus, retreat/risk-averse, recover/risk-seeking, coordinate/protect partner) per game state worth more than chaos (best of 4 null intents), and does a simple public-state rule capture it out of sample?",
+ "decides": {
+  "passes (H >= 0.05, CI > 0, rule CV gain >= 0.03)": "build the coach: contextual bandit over intents from public state, with a screen sized from H and R (expected effect = R)",
+  "H >= 0.05 but rule gain < 0.03": "headroom exists but is not predictable from simple state: one richer-feature probe (state classifier) before any build",
+  "H < 0.05 or CI includes 0": "pause the coaching line (PRACTICES \u5c01\u9876 with reopen condition: new intent types or deeper search)",
+  "arm 0 reproduces < 0.99": "probe broken (non-determinism): fix before reading any result"
+ },
+ "power": {
+  "effect": 0.05,
+  "sd": 0.45,
+  "n": 400,
+  "source": "probe: expected effect unknown (this measures it); 0.05 is the smallest headroom worth building on; sd from D3 continuations"
+ },
+ "budget_minutes": 60,
+ "threads": 32,
+ "jobs": [
+  {
+   "id": "games-h6",
+   "cmd": [
+    "data/derived/hv2/c6_dev_play.exe",
+    "D:/junqi-lab/data/derived/hv3/b3-1.bin",
+    "h6",
+    "4400",
+    "4800",
+    "32"
+   ],
+   "out": "build/c0/games-h6.jsonl",
+   "lines": 400,
+   "threads": 32
+  },
+  {
+   "id": "sample",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/c0_tools.py",
+    "sample",
+    "h6",
+    "4400",
+    "4800",
+    "build/c0/cases.txt"
+   ],
+   "out": "build/c0/sample.json",
+   "lines": 1,
+   "threads": 1,
+   "after": [
+    "games-h6"
+   ],
+   "inputs": [
+    "build/scratch_voi/c0_tools.py"
+   ]
+  },
+  {
+   "id": "probe",
+   "cmd": [
+    "data/derived/hv2/cp1.exe",
+    "D:/junqi-lab/data/derived/hv3/b3-1.bin",
+    "build/c0/cases.txt",
+    "32"
+   ],
+   "out": "build/c0/probe.jsonl",
+   "lines_of": "build/c0/cases.txt",
+   "threads": 32,
+   "after": [
+    "sample"
+   ]
+  },
+  {
+   "id": "report",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/c0_tools.py",
+    "report",
+    "build/c0/probe.jsonl"
+   ],
+   "out": "build/c0/report.json",
+   "lines": 1,
+   "threads": 1,
+   "after": [
+    "probe"
+   ],
+   "inputs": [
+    "build/scratch_voi/c0_tools.py"
+   ]
+  }
+ ]
+}

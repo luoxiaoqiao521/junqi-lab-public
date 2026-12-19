@@ -1,0 +1,9 @@
+{
+  "id": "rq2-exe-path",
+  "baseline": "7f9e439",
+  "allowed": ["tools/runq.py", "tests/inv/run_queue.py", "ops/tasks/rq2-exe-path.json"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "complexity_allowance": {"tools_lines": 8},
+  "complexity_reason": "first real queue (OL0) failed: Windows ignores cwd for a relative program path, and a start error left a dangling running manifest"
+}

@@ -1,0 +1,12 @@
+{
+  "outputs": 74,
+  "receipts_and_plans": "abf131c4a50fec64178336fcef301c6aedaedff7b7f197cac4ec7a287da74ca1",
+  "ledger": "dda543e5cf5b11555f2dabfa6c60423681ceee78d85bb9e8d3174307f131b887",
+  "budget": "8cdd65b7a2665516b0e51c3fb39708dd93aaa1b44aa5869e87bbf00b1f0f99ba",
+  "leaf": "83e065c4097a8fbbaa12f06f09a31f0222979742fafb69dc1431b721369c119d",
+  "diagnosis": "6381ba30507efb41acc9f3792303905b73d13df9aaebe5f6a66f4e7fd977e6a3",
+  "joint_gate": "94ce3f176b83c7662229a926dccbfb09463a1aa3382da0378939b7f529b47a91",
+  "joint_model": "11703d28cb1b82d56a7b0afaad6a9e38e902e19668dcb69537e8cc73e500832f",
+  "champion": "584ea1cecbc42664d2b7f8b62391bf62aaed998a9c5d6e14002c72d8730771d9",
+  "candidate": "ece6cddb9a953612e7b2d245556926d2cce4ed2e3e099da79ebe04e5a9820cb0"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pn1-data-panel",
+  "baseline": "436820f3",
+  "allowed": ["tools/datapanel.py", "tests/inv/data_panel.py", "tests/inv/verify.py", "ops/tasks/pn1-data-panel.json"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {"tools_files": 1, "tools_lines": 175},
+  "complexity_reason": "User 2026-12-16: a simple local panel with a start button for the B0 data bank (champion self-play only while the CPU lock is free), recording its actions; later replaced by a client."
+}

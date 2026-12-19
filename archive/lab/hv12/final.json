@@ -1,0 +1,25 @@
+{
+ "schema": "HV12-1",
+ "name": "HV12 four-dark champion = P3B PPO segment 3: our own AtaraxosMoveNet 6x256 policy (greedy, no search), trained from scratch (imitation of HV11 league games lc1, then DirectML self-play PPO)",
+ "promoted": "2026-12-19",
+ "ruling": "controller (trunk junqi-lab-83) inside the user's 7-hour window to 05:40Z (review items proceed as recommended; user may revoke)",
+ "replaces": "HV11 (four-dark)",
+ "license_tag": "clean (trained from scratch with DeepJunqi Apache-2.0 code structure; no DeepJunqi weights or outputs used for training)",
+ "player": {
+  "net": "DeepJunqi AtaraxosMoveNet structure, 6 layers x 256, history 64; DirectML shims tests/p3b/bench0b.py",
+  "weights": "data/derived/hv12/policy-seg3.pt (= build/gpu/p3b/ppo2/hv-seg3.pt)",
+  "weights_sha256": "4ec9df9d026fd1f4b4e2512274d11b5f7336a05850ec9ba694c9e9d9bcc35c23",
+  "training": "tests/p3b/imitate_*.py on lc1 50000-57687 (HV11 league), tests/p3b/ppo.py segments 1-3 (build/gpu/p3b/ppo2.log)"
+ },
+ "layouts": "library deals (no layout chooser yet)",
+ "mode": "four-dark",
+ "layout_protocol": "both teams library deals",
+ "rule": "matches under v2 with D08 exclusions (bridge tests/p0b/bridge.py, our referee authoritative); training referee = DeepJunqi four-dark-v1 = our v3",
+ "evidence": {
+  "confirm": "450 pairs split 1 61000-61449 (waves 1-2, build/p3b/hv/conf-*.jsonl): 900 games, 797 clean; score vs HV11 0.6054 +- 0.0134 (z 7.88); conservative with all 103 D08-diverged games as losses 0.536 (>= 0.53); draws 38.5%",
+  "time": "24 ms/move vs HV11 142 ms (ratio 0.17)",
+  "isolation": "tests/p3b/iso_swap.py on DJ observation path: 13 hidden-identity swaps, 1,179 comparisons by opponents and partner, 0 differences; negative control (swapped seat itself) 141/141 differ",
+  "external": "HV11 vs DJ gen18118 0.020 (library, bridge); HV12 vs DJ gen18118 greedy 0.072 +- 0.018 (200 games, 100 pairs random DJ layouts, DJ referee = v3, seeds 9200/9300, build/p3b/hv12dj-*.log)"
+ },
+ "known_weakness": "library-deal protocol only (HV11's own protocol is chooser layouts, where HV11 is stronger: 0.550 vs 0.508 vs HV8); 38% draws; far below DeepJunqi; human layouts untested"
+}

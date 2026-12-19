@@ -1,0 +1,42 @@
+{
+ "name": "m1",
+ "item": "M1",
+ "question": "M1 yardstick: what is HV3's real margin over HV1 in four-dark on fresh deals (450 pairs, split 1, deals 5200-5649, teams swapped)? HV3 was promoted at 0.575 on 120 pairs (about +-4.5 points).",
+ "decides": {
+  "score within 2 SE of 0.575": "keep the belief conversion (about +1 point per 0.01 nat) and the yardstick",
+  "score clearly below 0.575": "refit the conversion with this point; lower expected effects in the backlog accordingly; record HV3's true margin on the ladder",
+  "score below 0.53": "HV3 would not pass today's promotion line on fresh deals: record, and review the four-dark champion choice with the user"
+ },
+ "power": {
+  "effect": 0.032,
+  "sd": 0.45,
+  "n": 900,
+  "expected": 0.075,
+  "kind": "probe",
+  "source": "HV3 promotion 0.575 (decisions.md 1316); per-game sd ~0.45"
+ },
+ "budget_minutes": 40,
+ "threads": 32,
+ "jobs": [
+  {
+   "id": "pairs",
+   "cmd": [
+    "data/derived/hv2/m1a.exe",
+    "play",
+    "1",
+    "1",
+    "v1-1-gbdt",
+    "0",
+    "5200",
+    "450",
+    "32"
+   ],
+   "out": "build/m1/pairs.jsonl",
+   "lines": 900,
+   "threads": 32,
+   "env": {
+    "HV3_MODEL": "D:/junqi-lab/data/derived/hv3/b3-1.bin"
+   }
+  }
+ ]
+}

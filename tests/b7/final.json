@@ -1,0 +1,44 @@
+{
+  "schema": "HV5-1",
+  "name": "HV5 four-dark champion (B7 a01vote root belief + HV2 flag-risk term, cap 1496)",
+  "promoted": "2026-12-17",
+  "ruling": "user, 2026-12-17 (AskUserQuestion: Promote)",
+  "replaces": "HV3 (four-dark)",
+  "branch": "codex/b7-belief 40fd18e5, merged 4d1bf351",
+  "binary_sha256": "94cb45d023ec71c86a181cefc04ee0fd5b76c3d204484a089c5d1fe5a5b19732",
+  "belief_model_sha256": "f2724a527b986365e3e5c403f1b37d78e06b41bba549ab98ceceb0e42af3048e",
+  "belief_selection": "a01vote",
+  "leaf_term": {
+    "model": "v1-1-gbdt",
+    "sha256": "dcaed02a223b7b028836128448260f0c501c595b3984972b52330236489bf8e0",
+    "k_centi": 3022
+  },
+  "search": {
+    "profile": "long_dark",
+    "cap": 1496
+  },
+  "evidence": {
+    "screen_split1_7500": [
+      0.5506,
+      0.0143,
+      450
+    ],
+    "confirm_split2_5000": [
+      0.55,
+      0.0143,
+      450
+    ],
+    "anchor_hv1_split1_8500": [
+      0.5883,
+      0.0249,
+      150
+    ],
+    "time_ratio_locked": [
+      1.07,
+      1.09
+    ],
+    "checks": "isolation 48/48, parity 3.99e-7, fallbacks 0, activation passed",
+    "known_weakness": "belief ECE 0.007 -> 0.027 on h6 (calibration worse while loss and confident errors improved)"
+  },
+  "details": "docs/REPORTS/b7.md, archive/lab/b7/FINDINGS.md, build/b7/runs/{mixadj,confirm2,anchor2}"
+}

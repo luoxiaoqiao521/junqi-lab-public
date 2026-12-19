@@ -1,0 +1,24 @@
+{
+  "id": "dg1-diagnostics",
+  "baseline": "24e0d96",
+  "brief": "docs/TICKET_DG1.md",
+  "brief_format": 2,
+  "allowed": [
+    "docs/REPORTS/dg1-diagnostics.md",
+    "docs/TICKET_DG1.md",
+    "ops/tasks/dg1-diagnostics.json",
+    "tests/diag"
+  ],
+  "promotion_allowed": false,
+  "behavior": true,
+  "design_rounds": 0,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "product_lines": 0
+  },
+  "complexity_reason": "tools under tests/diag; no product code"
+}

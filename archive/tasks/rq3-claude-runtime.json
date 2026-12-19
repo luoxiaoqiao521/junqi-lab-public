@@ -1,0 +1,23 @@
+{
+  "id": "rq3-claude-runtime",
+  "baseline": "3b2eaf5",
+  "allowed": [
+    "tools/runq.py",
+    "tests/inv/run_queue.py",
+    "tests/hv2/match.py",
+    "tests/hv3/match.py",
+    "ops/PRACTICES.md",
+    "ops/tasks/rq3-claude-runtime.json"
+  ],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {
+    "tools_lines": 40
+  },
+  "complexity_reason": "Claude runtime fixes (user 2026-12-16): runs died with the session (runq --detach), console pop-ups from cpu_lock children when the agent shell has no console (hidden console flag), match workers hard-coded at 10 of 32 threads (MATCH_WORKERS)."
+}

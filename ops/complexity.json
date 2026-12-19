@@ -2,8 +2,8 @@
   "note": "Ratchet; only tools/complexity.py --accept <ticket> (controller) rewrites this. See docs/COMPLEXITY_RULES.md.",
   "metrics": {
     "product_lines": 13101,
-    "tools_files": 128,
-    "tools_lines": 19051,
+    "tools_files": 130,
+    "tools_lines": 19769,
     "policy_names": 13,
     "policy_flags": 6,
     "shortcut_without_trigger": 0
@@ -961,6 +961,193 @@
         "product_lines": 13101,
         "tools_files": 128,
         "tools_lines": 19051,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "publish-update-4",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 128,
+        "tools_lines": 19051,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "hg1-human-games",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 128,
+        "tools_lines": 19051,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "ar1-archive-plan",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 128,
+        "tools_lines": 19051,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "dg1-diagnostics",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 128,
+        "tools_lines": 19051,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "rq1-run-queue",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 129,
+        "tools_lines": 19259,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "rq2-exe-path",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 129,
+        "tools_lines": 19265,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "pr1-practice-register",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 129,
+        "tools_lines": 19301,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "c6h",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 129,
+        "tools_lines": 19341,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "rq3-claude-runtime",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 129,
+        "tools_lines": 19369,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "pn1-data-panel",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 130,
+        "tools_lines": 19533,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "pn2-panel-selfcheck",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 130,
+        "tools_lines": 19603,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "pn3-time-curves",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 130,
+        "tools_lines": 19717,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "pn3b-check-cli",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 130,
+        "tools_lines": 19716,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "pn3c-summary-text",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 130,
+        "tools_lines": 19726,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "panel-nowindow",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 130,
+        "tools_lines": 19737,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "pn4-bank-gate",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 130,
+        "tools_lines": 19746,
+        "policy_names": 13,
+        "policy_flags": 6,
+        "shortcut_without_trigger": 0
+      }
+    },
+    {
+      "ticket": "bp1-panel-single",
+      "metrics": {
+        "product_lines": 13101,
+        "tools_files": 130,
+        "tools_lines": 19769,
         "policy_names": 13,
         "policy_flags": 6,
         "shortcut_without_trigger": 0

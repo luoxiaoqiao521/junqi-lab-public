@@ -1,0 +1,90 @@
+[cast] antigravity-full 答完了，用了 3 分 52 秒
+**结论**
+本次 6 小时 Codex 长跑要把全部算力压在**单杠杆（四暗根部信念）的“新信息源 + 关系模型类”**上，绝不重复 c6h 的静态摘要特征网络。核对代码发现两个关键事实：其一，[BRIEF_v2.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v2.md#L22) 误把 c6h 原型写成了 GBDT，实际它已是 314 列静态特征的 3 种子 PyTorch 均值池化网络（[FINDINGS.md](file:///D:/junqi-lab/archive/lab/codex-6h/run/FINDINGS.md#L74-L88)），仅降 0.019 nat 且高置信误判 85→92；其二，默认 `python` 无 `torch`，须用 `D:/junqi-lab/build/venv-train/Scripts/python.exe`。最优结构是**开跑前由主控先把 `j0` 补满 5,000 局**，6 小时内按“事件序列+25子全席特征导出 → 3 小时 Python 离线内部冠军梯队（2 异构轻量模型 + 校准集成）→ 过硬门后 1 小时 C++ 移植与隔离/时延门 → 1 小时 3 波 OBF 实战筛选 → 末 30 分钟封箱”推进。核心突破点在于引入**观察侧着法/碰撞事件序列**、**跨席成对交互注意力**以及**含已阵亡暗子的 25 子精确库存 Sinkhorn**，把离线增益推过 `≥0.035 nat` 且高置信误判不增再进实战。
+
+---
+
+### 建议
+
+1. **6 小时总结构与时间围栏（含检查点/续跑）**
+   - **做什么**：划四段硬围栏：`T0~T0+35m` 复现 `b3-1` 基线并导出序列/成对数据；`T0+35m~T0+210m` 纯 Python 跑内部离线冠军梯队（每轮更新 `build/b7/ledger.jsonl` 中的 `internal_best`）；`T0+210m~T0+270m` 仅把唯一优胜者移植 C++ 并过对齐/隔离/时延门；`T0+270m~T0+330m` 跑 3 波 OBF 实战筛选（若提前过门，留出二轮校准版在 `7500+` 新牌复测）；`T0+330m~T0+360m` 禁新重算，跑 `pwsh tools/check.ps1` 与收尾报告。每个重作业必须走 `tools/runq.py`（≤60 分钟/队列），模型每 2 轮原子写盘 `.pt` 与指标 JSON，并在 `tests/b7/` 放轻量墙钟检查脚本（不改 `tools/runq.py`）。
+   - **依据**：【查过】[decisions_excerpt.md](file:///D:/junqi-lab/archive/lab/b7-consult/decisions_excerpt.md#L84-L87) 显示 c6h 因早停无备选仅跑 81.6 分钟；[b7.json](file:///D:/junqi-lab/ops/tasks/b7.json#L5-L10) 白名单不含 `tools/runq.py`；[runq.py](file:///D:/junqi-lab/tools/runq.py#L38-L50) 仅读 `build/c6h/session_budget.json` 且支持断点续跑。
+   - **代价**：离线探索限在 3 小时内，限制超参网格深度；但确保至少 1 个完整候选走到实战门。
+
+2. **主控（Claude）在开跑前 1 小时与 6 小时并行期做什么**
+   - **做什么**：① 等当前 `s2t`（实查进度 244/900，约 8 分钟完）释放 `cpu_lock` 后，主控立刻跑 `b0-11000` 补齐 3,400 局（约 44 分钟），让 `j0` 在 T0 前达到 5,000 局；② 开跑前修正 [BRIEF_v2.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v2.md) 三处实操信息（写明 `venv-train` 解释器路径、更正 c6h 为静态特征 NN、核实 `split 1` 7000+ 未用）；③ 6 小时内主控**绝不抢 `cpu_lock`**，只做只读巡检、收尾 `s2t`/B5 零新局分析、监督死锁或超时进程。
+   - **依据**：【查过】`datapanel.py --status` 显示 `j0` 已有 1,600 局（`9400–10999`），32 线程 4,600 局/小时，距 5,000 局仅需 0.7 小时；默认 `python` 缺 `torch`，`D:/junqi-lab/build/venv-train/Scripts/python.exe` 为 `torch 2.4.1+cpu`。
+   - **代价**：主控 6 小时内推迟重算型待办；换回 Codex 净增 ~45 分钟有效研发时间且零锁冲突。
+
+3. **模型类、输入表示与规模（CPU 训练 + ≤25 ms/手推理）**
+   - **做什么**：严格**只在根部推理**，设两条异构轻量路线（总参 `≤600k`、`d≤128`、`L≤3`、按棋子建 token `N≤100` 而非按步建长序列）：
+     - **路线 A（主线）**：**25 子全席关系 Transformer + 逐子事件编码器 + 25 子精确库存 Sinkhorn**。每席 25 子（含已阵亡子 + 己方 25 明子作锚点）作为 token，融合每子最近 K=8–12 条观察侧着法/接触事件摘要与成对交互边偏置（攻击/被攻/兑子/相邻/铁路威胁），残差叠加于 `log(HV1)` 或 `log(HV3)`；利用每席 25 子总库存恒定的精确先验做 Sinkhorn，训练期对阵亡暗子加辅助交叉熵损失，再接 `root.constrain` 与温度/`keep` 校准（在 split-0 留出折拟合，禁碰 `h6`）。
+     - **路线 B（对照与集成源）**：**1D-CNN/GRU 逐子事件序列 + 跨席双线性成对 GNN**，参数 `≤400k`，检验时序 vs 注意力谁主导增益。
+     - 最终可做 2–3 种子（或 A+B 跨族）校准集成，要求单核 AVX2 推理总耗时 `≤20 ms/手`（单种子 `≤7 ms`）。
+   - **依据**：【查过】[belief.h](file:///D:/junqi-lab/tests/hv3/belief.h#L21-L65) 仅含标量统计且 Sinkhorn 强制贴齐 HV1 估计的存活库存（忽略死子身份不确定性）；[dump.cpp](file:///D:/junqi-lab/tests/hv3/dump.cpp#L20-L40) 与 [model.h](file:///D:/junqi-lab/tests/do1/model.h#L54-L62) 证实每局 `.bin` 存完整着法且 `Seat::advance` 实时可见每步 `(obs,move,outcome)`；[FINDINGS.md](file:///D:/junqi-lab/archive/lab/codex-6h/run/FINDINGS.md#L43-L56) 证实敌+搭档联合超加 +0.033。【推测】5950X 单核 AVX2 下 `N=100, d=128, L=3` 约 27M FLOPs，单种子推理 2–5 ms、PyTorch 16 线程 5k 局单轮 20–40 秒，在 60 分钟队列内可控。
+   - **代价**：需新写 1 个观察侧事件记录器/导出器（约 30 分钟）；但这是唯一能突破 c6h 静态特征天花板的机制。
+
+4. **数据量、是否破 5,000 上限与混池规则**
+   - **做什么**：主训使用 `j0` 5,000 局纯 HV3 自对弈（`stride=12–13`，约 6 万决策），固定做 `1.6k / 3.2k / 5.0k` 三点学习曲线；划分 split-0 末尾 10% 牌号（按布局族隔离）作内部校准/早停折，`h6`（400 局）只作最终离线门。**仅当 `3.2k→5k` 边际增益仍 `≥0.008 nat` 且饱和拟合上限 `≥0.040 nat` 时**，才允许追加 1 批 3,000–4,000 局（~45 分钟）；**本轮不做混合对手池**。
+   - **依据**：【查过】[datapanel.py](file:///D:/junqi-lab/tools/datapanel.py#L24-L27) 规定 5,000 局软上限需 3 点曲线解锁；[decisions_excerpt.md](file:///D:/junqi-lab/archive/lab/b7-consult/decisions_excerpt.md#L19) 显示盲目加数边际极低；本轮目标为打败冻结 HV3，混池会耗研发与产数时间并稀释对 HV3 匹配度（【推测】）。
+   - **代价**：模型会一定程度贴合 HV3 风格，普适性留待晋升后按 [PLAN_v2.md](file:///D:/junqi-lab/archive/lab/b7-consult/PLAN_v2.md#L39-L43) 补齐。
+
+5. **离线门、C++ 移植时机、止损线与实战筛选规模**
+   - **做什么**：
+     - **离线门（基于 M1 换算 `+0.7~1.0 分 / 0.01 nat`）**：在 `h6` 400 局上，同时满足 ① 逐子与逐决策对数损失相对 `b3-1` 均下降 **`≥0.035 nat` 且局聚类 95% 区间下界 `≥0.030 nat`**；② 高置信误判（`p>0.8` 猜错数）**不高于 `b3-1`（容忍 ≤+2%）**；③ 估算单核时延 `≤20 ms`。
+     - **止损线**：任何新路线在 `1.6k` 局 1 种子快探（≤15 分钟）上若降幅 `<0.018 nat`、或落后当前 `internal_best` 超过 `0.010 nat`、或连续 2 轮改进 `<1 SE`，立刻放弃。
+     - **C++ 移植时机**：**绝不提前移植**；仅在 `internal_best` 通过离线门（或到 `T0+210m` 经校准集成跨过 `0.035 nat`）时才移植唯一优胜者。移植后先过 3 分钟微门：数值对齐（C++ vs PyTorch 最大概率差 `<1e-4`）、P56 隔离测试（48/48 换真值一致 + 正对照改着）、P32 改着率 `≥5%` 且 32 路单手耗时比 `≤1.20×` HV3。
+     - **实战筛选**：按 [BRIEF_v2.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v2.md#L34-L35) 在未用新牌 `split 1, 7000+` 跑固定 3 波 OBF（150/300/450 对，换队等节点，单侧 α=0.05，z≈2.91/2.06/1.68，无望早停 150 对 `<0.50` / 300 对 `<0.515`）。实测 900 局仅需 ~12–20 分钟。
+   - **依据**：【查过】[decisions_excerpt.md](file:///D:/junqi-lab/archive/lab/b7-consult/decisions_excerpt.md#L116) M1 450 对复测确定 `+0.7~1.0 分/0.01 nat`；[FINDINGS.md](file:///D:/junqi-lab/archive/lab/codex-6h/run/FINDINGS.md#L92-L115) 显示 200 对 SE=2.27 分不足以识别 3 分，450 对 SE≈1.5 分且 400 局仅耗时 4.4 分钟；`s2t` 900 局预计 ~11 分钟。
+   - **代价**：若最高离线增益停在 0.025–0.032 nat 会触发零筛选收口；但避免浪费算力产出不可判定的噪声对局。
+
+6. **空闲 CPU 利用策略**
+   - **做什么**：PyTorch 在 `venv-train` 默认占 16 线程（物理核），训练时**同队列 2 种子并行（各设 `OMP_NUM_THREADS=16`）**打满 32 逻辑核；C++ 数据导出与对局筛选均按 32 路切片并行。Codex 写代码或分析日志超过 10 分钟时，**不在后台抢跑额外 B0**（避免与下一队列争 `cpu_lock` 拖慢主线），只在学习曲线明确要求扩容时显式入队产数。
+   - **依据**：【查过】实测 `venv-train` `torch.get_num_threads()==16`；[FINDINGS.md](file:///D:/junqi-lab/archive/lab/codex-6h/run/FINDINGS.md#L27) 证明 32 路切片比单进程线程池吞吐更稳。【推测】2×16 线程并行训练比单进程 32 线程更少 L3 缓存争用。
+   - **代价**：单队列并行 2 种子增加约 2× 内存占用（约 2–4 GB，主机可承受）。
+
+7. **“开局即无效”审查与剪枝清单**
+   以下内容在 [BRIEF_v2.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v2.md) 或常见方案中已有明确反证，**全部砍掉**：
+   - **砍静态特征 GBDT / 静态 314 列均值池化 NN**：【查过】HV3 GBDT 拟合极限 ~0.069 nat（[decisions_excerpt.md](file:///D:/junqi-lab/archive/lab/b7-consult/decisions_excerpt.md#L19)），c6h 静态 NN 仅 −0.019 nat 且误判上升（[FINDINGS.md](file:///D:/junqi-lab/archive/lab/codex-6h/run/FINDINGS.md#L88-L92)）。
+   - **砍 `<0.035 nat` 候选进实战筛选**：【查过】按 M1 换算预期 `<+3 分` 且 450 对下检出力不足（[decisions_excerpt.md](file:///D:/junqi-lab/archive/lab/b7-consult/decisions_excerpt.md#L86-L116)）。
+   - **砍搜索树内部重算神经信念**（BRIEF 中“how the belief is used in search”）：【查过】每手 ~3,100 叶/~1,967 节点（[decisions_excerpt.md](file:///D:/junqi-lab/archive/lab/b7-consult/decisions_excerpt.md#L71)、[FINDINGS.md](file:///D:/junqi-lab/archive/lab/codex-6h/run/FINDINGS.md#L110)），树内每节点哪怕 20 µs 也会超 1.2× 时延红线。
+   - **砍盲目扩数超 5,000 与本轮混合对手池**：【查过】缺曲线支撑即扩数违背 [datapanel.py](file:///D:/junqi-lab/tools/datapanel.py#L24-L27)；混池耗工时且稀释对 HV3 增益。
+   - **砍全盘逐手长序列大模型（`T≈200, d≥256, L≥6`）与 >3 种子大集成**：【查过】纯 CPU 训练 + 60 分钟队列上限 + ≤25 ms/手单核推理约束。
+   - **砍在 `h6` 上早停/调参及改动 `tools/runq.py`**：【查过】OL0d 证明跨划分早停过拟合布局族（[decisions_excerpt.md](file:///D:/junqi-lab/archive/lab/b7-consult/decisions_excerpt.md#L66)）；`b7.json` 禁止改 `tools/`。
+
+---
+
+### 风险（最可能浪费 6 小时的 Top 3 及最廉价早期检查）
+
+1. **环境/锁/文档失真白耗前 1–2 小时**（缺 `torch` 路径、主控抢 `cpu_lock`、Codex 误信 BRIEF 以为 c6h 是 GBDT 而重做一遍静态 NN）
+   - **最廉价检查（T0 前 2 分钟）**：主控确认 `s2t` 结束、`cpu_lock` 空闲、`j0` 已达 5,000，并把 `venv-train` 路径、c6h 实为静态 NN、已核未用牌号段写入简报后再启动 Codex。
+2. **离线 NLL 微降但高置信误判上升（复演 c6h：−0.019 nat 却 0.4875）**
+   - **最廉价检查（T0+45m，5 分钟）**：路线 A 首个 1,600 局 1 种子快探立刻同时打印 `ΔNLL`、`p>0.8` 误判数与已动敌子/搭档分切片；若降幅 `<0.020 nat` 或误判上升，立刻排查事件编码与温度/`keep` 校准，绝不扩训或移植。
+3. **C++ 移植对齐/时延踩坑或超时导致 6 小时结束零筛选**
+   - **最廉价检查（T0+210m 强制冻结 + 3 分钟微门）**：离线探索到点即冻；移植后先跑 100 根数值对齐 + 48 例隔离 + 64 局 32 路时延微测，确认 `≤1.20×` 再启动第 1 波筛选；同时核对 `runq` 预期 `lines` 数（防复演 C0 报错）。
+
+---
+
+### 要用户拍板的
+
+1. **开跑前是否让主控立刻补满 `j0` 到 5,000 局、修正简报 3 处实操信息，并在 6 小时内暂停主控重算？**
+   - 可选：(A) 是，等 `s2t` 完（~8 分钟）立刻补满 5,000 局 + 补简报注记 + 6 小时让出 `cpu_lock`；(B) 原样直接启动 Codex。
+   - **推荐**：**(A)**，净省 Codex ~45–60 分钟且避免最大启动坑。
+2. **若到 T0+3.5h 离线最佳结果落在 `0.025–0.034 nat`（未达 0.035 硬门但误判未升），是否严格禁止进实战筛选？**
+   - 可选：(A) 严格止损，不筛选，转用剩余时间做跨族集成/误差归因与封箱；(B) 破例跑 1 波 150 对探针。
+   - **推荐**：**(A)**，低于 0.030 nat 在 150–450 对上检出力不足，强筛只会重演 c6h 不可判定。
+3. **是否确认允许 25 子全席建模（把已阵亡暗子的真值身份作训练期辅助标签，推理期严格只读 `Observation/History` 并过 P56 隔离）？**
+   - 可选：(A) 允许，用精确 25 子库存 Sinkhorn 取代 HV1 估计存活库存；(B) 仅监督存活暗子，沿用 HV1/HV3 期望库存。
+   - **推荐**：**(A)**，完全符合红线 5 且直接消除 HV1 死子库存误差。
+
+---
+
+### 没查到的
+
+1. 未读取 `archive/lab/codex-6h/run/` 下 c6h 的 Python 训练与 C++ 推理源码（仅核对了 [FINDINGS.md](file:///D:/junqi-lab/archive/lab/codex-6h/run/FINDINGS.md)、[JOINT.md](file:///D:/junqi-lab/archive/lab/codex-6h/run/JOINT.md) 与 `joint-fit.json`）。
+2. 未逐一检索 `build/` 与 `docs/` 确认 `split 1` 从 `7000` 起是否被其他分支或历史队列占用（仅查到 `s2t` 用至 `6399`）。
+3. 未实测 5950X 单核 AVX2 下 `d=128, L=3` 关系 Transformer 的精确毫秒时延及 2×16 线程并行训练的缓存争用（文中耗时为基于 FLOPs 与 c6h 实测的推算）。
+4. 未查 `f5ce4f` 分叉 B7-0 粒子后验的当前进展，也未查 `s2t` 最终结果（查时运行至 244/900 行）。
+
+[接下来] 它的依据逐条回代码核实；跟你自己那份对照，合成一份给用户，两份不一样的地方写明各自的理由。向用户汇报时，说清哪些出自 antigravity-full、哪些你核实过。
+[会话 ID：antigravity-full:5c6feed8-2361-46e8-bade-25e0fc6699c0]

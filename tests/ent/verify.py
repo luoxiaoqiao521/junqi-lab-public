@@ -41,10 +41,36 @@ def seed(root):
     put(root, 'tools/fixture.py', "TICKET = 'closed'\nload_task(ROOT, TICKET)\n"
         "STEM = Path('docs') / 'REPORTS' / TICKET\nreport = ROOT / f'{STEM}.status.json'\n")
     put(root, 'ops/forward.json', dict(milestone='fixture', next=['next'], authorizations=['local']))
+    put(root, forward_state.PRACTICES, PRACTICE_OK)
     put(root, 'ops/constraints.json', dict(constraints=[dict(id='C01', paths=['sim/'], rule='Fixture',
         why='Fixture reason', reopen='Fixture condition', anchor='AGENTS.md:1')]))
     commit(root, 'fixture inputs')
     commit_marker(root)
+
+
+PRACTICE_OK = ('# fixture\n- P01 [现行] rule | 因：why | 源：AGENTS.md:1\n'
+               '- P02 [试行] rule | 因：why | 源：AGENTS.md | 复审：after 3 uses\n'
+               '- D01 [关闭] lever | 因：measured | 源：AGENTS.md | 重开：new evidence\n')
+
+
+def verify_practices(root):
+    assert forward_state.practices(root) == {'现行': 1, '试行': 1, '关闭': 1}
+    assert '现行 1 · 试行 1 · 淘汰 0' in (root / forward_state.CONTINUE).read_text(encoding='utf-8')
+    bad = {'- P03 [试行] rule | 因：why | 源：AGENTS.md\n': '复审：',
+           '- P03 [淘汰] rule | 因：why | 源：AGENTS.md\n': '换：',
+           '- P03 [现行] rule | 源：AGENTS.md\n': '因：',
+           '- P01 [现行] rule | 因：why | 源：AGENTS.md\n': 'duplicate',
+           '- D02 [现行] lever | 因：x | 源：AGENTS.md\n': 'bad status',
+           '- P03 [现行] rule | 因：why | 源：docs/missing.md:4\n': 'not found',
+           '- P03 [现行] r | 因：w | 源：AGENTS.md\n' * 151: 'exceeds'}
+    for extra, message in bad.items():
+        put(root, forward_state.PRACTICES, PRACTICE_OK + extra)
+        try:
+            forward_state.practices(root)
+        except ValueError as exc:
+            assert message in str(exc), (message, str(exc))
+        else:
+            raise AssertionError(f'invalid register passed: {message}')
 
 
 def commit_marker(root):
@@ -123,7 +149,7 @@ def verify_constraints(root):
 def main():
     gates = {}
     for name, test in [('forward', verify_forward), ('archive', verify_archive),
-                       ('constraints', verify_constraints)]:
+                       ('constraints', verify_constraints), ('practices', verify_practices)]:
         with TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
             root = Path(directory).resolve()
             seed(root)

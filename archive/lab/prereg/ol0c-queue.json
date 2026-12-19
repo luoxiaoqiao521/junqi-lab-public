@@ -1,0 +1,154 @@
+{
+ "name": "ol0c",
+ "question": "Four-dark only (OL0b: outcome-value loss still falling, 0.6% below hand at 1,614 games): does one doubling of HV1 self-play games (~3,200) bring the outcome net >= 2% below HV1's hand evaluation?",
+ "decides": {
+  "value or resid passes (>=2% below hand, CI excludes 0)": "OL1 four-dark: speed and encoder check of the net in HV3's leaf, then a ~900-game screen vs HV3",
+  "gain from the doubling < 0.003": "close outcome-value learning (curve flat); belief quality per move (D3) is the next lever",
+  "gain >= 0.003 but no pass": "one more doubling only if the trend reaches -2% within it; otherwise close"
+ },
+ "power": {
+  "effect": 0.0107,
+  "sd": 0.07,
+  "n": 400,
+  "note": "OL0b four-dark per-game sd 0.042 (resid) to ~0.08"
+ },
+ "budget_minutes": 60,
+ "threads": 32,
+ "jobs": [
+  {
+   "id": "selfplay-g3-1",
+   "cmd": [
+    "data/derived/hv2/sp1.exe",
+    "g3",
+    "1",
+    "4614",
+    "6200",
+    "32"
+   ],
+   "out": "build/ol0/selfplay-g3-1.jsonl",
+   "lines": 1586,
+   "threads": 32
+  },
+  {
+   "id": "dump-g3x-1",
+   "cmd": [
+    "data/derived/hv2/ol1.exe",
+    "g3",
+    "1",
+    "3500",
+    "6200",
+    "3",
+    "32",
+    "build/ol0/g3x-1"
+   ],
+   "out": "build/ol0/dump-g3x-1.json",
+   "lines": 1,
+   "threads": 32,
+   "env": {
+    "HV3_MODEL": "D:/junqi-lab/data/derived/hv3/b3-1.bin"
+   },
+   "after": [
+    "selfplay-g3-1"
+   ]
+  },
+  {
+   "id": "hand-x200",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "hand"
+   ],
+   "out": "build/ol0/c-hand-x200.json",
+   "lines": 1,
+   "threads": 1,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1",
+    "OL_DEV": "h2,h1",
+    "OL_TRAIN": "g1,g3x",
+    "OL_FRAC": "1.0",
+    "OL_TAG": "x200"
+   },
+   "after": [
+    "dump-g3x-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "value-x200",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "value"
+   ],
+   "out": "build/ol0/c-value-x200.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1",
+    "OL_DEV": "h2,h1",
+    "OL_TRAIN": "g1,g3x",
+    "OL_FRAC": "1.0",
+    "OL_TAG": "x200"
+   },
+   "after": [
+    "dump-g3x-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "resid-x200",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_train.py",
+    "1",
+    "resid"
+   ],
+   "out": "build/ol0/c-resid-x200.json",
+   "lines": 1,
+   "threads": 16,
+   "env": {
+    "OL_LAMBDA": "0.5",
+    "OL_EPOCHS": "20",
+    "OL_SEED": "1",
+    "OL_DEV": "h2,h1",
+    "OL_TRAIN": "g1,g3x",
+    "OL_FRAC": "1.0",
+    "OL_TAG": "x200"
+   },
+   "after": [
+    "dump-g3x-1"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_train.py"
+   ]
+  },
+  {
+   "id": "report",
+   "cmd": [
+    "build/venv-train/Scripts/python.exe",
+    "build/scratch_voi/ol_report3.py"
+   ],
+   "out": "build/ol0/report3.json",
+   "lines": 1,
+   "threads": 1,
+   "after": [
+    "hand-x200",
+    "value-x200",
+    "resid-x200"
+   ],
+   "inputs": [
+    "build/scratch_voi/ol_report3.py"
+   ]
+  }
+ ]
+}

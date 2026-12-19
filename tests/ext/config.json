@@ -1,0 +1,6 @@
+{
+ "note": "EXT1a opponent pool values (tests/ext/pool.h). Bonuses are added to every root score of the action, in HV8 leaf units x100 (hand units, about 23 per logit; a marshal is 12.2 in the hand table, VAL1' 15.4). Every key is required: tests/fw1/run.py and the arena refuse to start if one is missing. Written before any EXT1a game; E5 may get one written revision after the validity gate.",
+ "e4": {"hold_ply": 100000},
+ "e5": {"bomb_adjacent_centi": 300, "bomb_toward_centi": 150, "toward_radius": 3, "layout_seed": 20261218},
+ "e6": {"probe_centi": 200, "big_min_rank": 9}
+}

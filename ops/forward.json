@@ -1,17 +1,17 @@
 {
-  "milestone": "Practice engine: v3-native-proof (four-dark, proof budget 250k kept). Stage 1: product V5 ported speed-ups at 320k nodes (beats old 20k; puzzles 0/35 -> 29/35); hand-made full-visibility changes at a bottleneck. Stage 2: double-open D1 beats the practice engine (~88-91%); oracle ceiling 92.4% (beliefs are the bottleneck).",
-  "next": [
-    "DO2: four-dark partner model (public-belief chance nodes) against the practice engine; BL2: beliefs accurate at decision points (sensitivity-weighted), then a D1 play check.",
-    "TB1: the 320k V5 strength at one tenth of the time (adaptive budget, table kept between moves, identical speed-ups; non-inferiority at -30 Elo); headroom doubling to 640k.",
-    "Then: first persistent Codex round on an objective target (identical-play speed or held-out puzzles); D1 double-open product ticket."
-  ],
-  "authorizations": [
-    "Local four-dark review, training and self-play only; red lines in AGENTS.md.",
-    "Gemini audits (full permissions, user exception) and decision consultation (agent-cast, member antigravity-full, on scrubbed packets); user-reserved decisions per docs/TASK_AMENDMENTS.md.",
-    "Merges via tools/merge_ticket.py; heavy compute via tools/cpu_lock.py, jobs over 20 minutes split into run_job blocks."
-  ],
-  "paused": [
-    "tools/qq_shim (QQ client DLL injection): set aside by the user; do not run, commit or delete."
-  ],
-  "current": "do2-fourdark-partner"
+ "milestone": "Champions (2026-12-18): HV11 four-dark (archive/lab/hv11/final.json = HV8 + PAC-MP principle filter), HV10 double-open (archive/lab/hv10/final.json). Work order: docs/BACKLOG.md section EV 排序 (python tools/ev_rank.py).",
+ "next": [
+  "Restart: read the top of docs/BACKLOG.md (现在 line, EV 排序 table, 提议), then python tools/runq.py status and ops/LEAD.md; update 现在 before each next step.",
+  "Next items come only from the EV table (LR1 -> DR1 -> K1 -> N7 -> N6 -> R10 -> N14); cpu_lock needs JUNQI_EV_ROW; review asks the four questions in docs/REPORTS/retro-1218-root-causes.md.",
+  "Standing default (user 2026-12-18): items awaiting user review go ahead with the controller recommendation, user may revoke. D1 = root-gated probe PD1; JB = step 1 only if P11 passes (build/consult/d1-jb-1218/ruling.md)."
+ ],
+ "authorizations": [
+  "Local four-dark review, training and self-play only; red lines in AGENTS.md.",
+  "Gemini audits (full permissions, user exception) and decision consultation (agent-cast, member antigravity-full, on scrubbed packets); user-reserved decisions per docs/TASK_AMENDMENTS.md.",
+  "Merges via tools/merge_ticket.py; heavy compute via tools/runq.py queues (cpu_lock inside, 32 threads per wave); Codex workers not dispatched (user); up to 3 own subagents."
+ ],
+ "paused": [
+  "tools/qq_shim (QQ client DLL injection): set aside by the user; do not run, commit or delete."
+ ],
+ "current": "hv4-expert-iteration"
 }

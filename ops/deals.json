@@ -1,0 +1,917 @@
+{
+ "schema": "deals-1",
+ "rule": "Every game-playing run takes its deals from an 'allocated' entry; append a 'used' entry when it runs. Never reuse a used range for a new comparison. Split 0 = training, 1 = selection/screens, 2 = promotion confirmations.",
+ "used": [
+  {
+   "split": 0,
+   "name": "g3",
+   "begin": 3500,
+   "end": 9399,
+   "note": "HV1-era training games"
+  },
+  {
+   "split": 0,
+   "name": "j0",
+   "begin": 9400,
+   "end": 17905,
+   "note": "B0 HV3 four-dark self-play (9400-9799 calibration block)"
+  },
+  {
+   "split": 1,
+   "name": "h1",
+   "begin": 200,
+   "end": 399,
+   "note": "HV3 dev"
+  },
+  {
+   "split": 1,
+   "name": "h2",
+   "begin": 600,
+   "end": 799,
+   "note": "dev"
+  },
+  {
+   "split": 1,
+   "name": "c6h",
+   "begin": 1600,
+   "end": 1899,
+   "note": "c6h screen"
+  },
+  {
+   "split": 1,
+   "name": "h4/h5",
+   "begin": 2000,
+   "end": 2799,
+   "note": "HV3 dev (h5 = b7 probe dev)"
+  },
+  {
+   "split": 1,
+   "name": "h6",
+   "begin": 4400,
+   "end": 4799,
+   "note": "C0 / b7 final offline gate"
+  },
+  {
+   "split": 1,
+   "name": "h7",
+   "begin": 4800,
+   "end": 5099,
+   "note": "s2zero double-open"
+  },
+  {
+   "split": 1,
+   "name": "M1",
+   "begin": 5200,
+   "end": 5649,
+   "note": "M1"
+  },
+  {
+   "split": 1,
+   "name": "S2",
+   "begin": 5650,
+   "end": 6849,
+   "note": "S2 waves/s2t/s2t2"
+  },
+  {
+   "split": 1,
+   "name": "S2 timing",
+   "begin": 6850,
+   "end": 6881,
+   "note": "HV6 timing"
+  },
+  {
+   "split": 1,
+   "name": "b7",
+   "begin": 7000,
+   "end": 7949,
+   "note": "b7 screens"
+  },
+  {
+   "split": 1,
+   "name": "s2c",
+   "begin": 8000,
+   "end": 8449,
+   "note": "S2c"
+  },
+  {
+   "split": 1,
+   "name": "b7 anchor",
+   "begin": 8500,
+   "end": 8649,
+   "note": "HV1 anchor"
+  },
+  {
+   "split": 1,
+   "name": "rq3",
+   "begin": 9000,
+   "end": 9239,
+   "note": "rq3"
+  },
+  {
+   "split": 1,
+   "name": "JB",
+   "begin": 9500,
+   "end": 9949,
+   "note": "reserved JB screen"
+  },
+  {
+   "split": 1,
+   "name": "b7 reserve",
+   "begin": 10000,
+   "end": 10449,
+   "note": "reserved by Codex, unused"
+  },
+  {
+   "split": 2,
+   "name": "HV1 test",
+   "begin": 0,
+   "end": 447,
+   "note": ""
+  },
+  {
+   "split": 2,
+   "name": "HV2 test",
+   "begin": 2000,
+   "end": 2199,
+   "note": ""
+  },
+  {
+   "split": 2,
+   "name": "HV3 test",
+   "begin": 3000,
+   "end": 3199,
+   "note": ""
+  },
+  {
+   "split": 2,
+   "name": "HV6 confirm",
+   "begin": 4000,
+   "end": 4449,
+   "note": ""
+  },
+  {
+   "split": 2,
+   "name": "HV5 confirm",
+   "begin": 5000,
+   "end": 5449,
+   "note": ""
+  },
+  {
+   "split": 1,
+   "name": "C2 dev",
+   "begin": 13500,
+   "end": 13899,
+   "note": "C2 HV6 self-play dev games (offline gate)"
+  },
+  {
+   "split": 1,
+   "name": "B5-0 w1",
+   "begin": 16000,
+   "end": 16149,
+   "note": "B5-0 screen wave 1 (crossed; 16150-16449 unused, retired)"
+  },
+  {
+   "split": 2,
+   "name": "B5-0 confirm",
+   "begin": 8000,
+   "end": 8449,
+   "note": "B5-0 confirm 0.671"
+  },
+  {
+   "split": 1,
+   "name": "B5-0 anchor",
+   "begin": 15100,
+   "end": 15249,
+   "note": "B5-0 vs HV3 0.695"
+  },
+  {
+   "split": 1,
+   "name": "C1w gate",
+   "begin": 17400,
+   "end": 17599,
+   "note": "C1w gate decisions (no scored games)"
+  },
+  {
+   "split": 1,
+   "name": "C1w screen",
+   "begin": 16950,
+   "end": 17249,
+   "note": "C1w waves 1-2, crossed at 300 pairs 0.539; 17250-17399 unused"
+  },
+  {
+   "split": 2,
+   "name": "C1w confirm",
+   "begin": 9000,
+   "end": 9449,
+   "note": "C1w vs HV5 library 0.544"
+  },
+  {
+   "split": 1,
+   "name": "C1w mirror",
+   "begin": 17400,
+   "end": 17415,
+   "note": "dev mirror check (gate range)"
+  },
+  {
+   "split": 2,
+   "name": "C1w vs HV7",
+   "begin": 9500,
+   "end": 9949,
+   "note": "0.591 both chooser"
+  },
+  {
+   "split": 0,
+   "name": "j2 (part)",
+   "begin": 30000,
+   "end": 35999,
+   "note": "HV6 double-open self-play for B5-DO chooser"
+  },
+  {
+   "split": 2,
+   "name": "B5-DO repro",
+   "begin": 4000,
+   "end": 4015,
+   "note": "reproduction only (used HV6 confirm deals)"
+  },
+  {
+   "split": 1,
+   "name": "B5-DO w1",
+   "begin": 16500,
+   "end": 16649,
+   "note": "0.652 crossed; 16650-16949 unused"
+  },
+  {
+   "split": 2,
+   "name": "B5-DO confirm",
+   "begin": 8500,
+   "end": 8949,
+   "note": "0.623"
+  },
+  {
+   "split": 1,
+   "name": "B5-DO anchor",
+   "begin": 15250,
+   "end": 15399,
+   "note": "vs HV1 0.685"
+  },
+  {
+   "split": 1,
+   "name": "N5b cap750",
+   "begin": 17600,
+   "end": 17749,
+   "note": "0.485"
+  },
+  {
+   "split": 1,
+   "name": "N5b cap3000",
+   "begin": 17750,
+   "end": 17899,
+   "note": "0.487"
+  },
+  {
+   "split": 1,
+   "name": "N15 HV8-HV5 lib",
+   "begin": 17900,
+   "end": 18049,
+   "note": "0.567"
+  },
+  {
+   "split": 1,
+   "name": "N15 HV8-HV3 lib",
+   "begin": 18050,
+   "end": 18199,
+   "note": "0.542"
+  },
+  {
+   "split": 1,
+   "name": "N15 HV8-HV3 chooser",
+   "begin": 18200,
+   "end": 18349,
+   "note": "0.633"
+  },
+  {
+   "split": 0,
+   "name": "flywheel r1 j1 HV8 self-play (smoke + b1)",
+   "begin": 20000,
+   "end": 23663,
+   "note": "3,664 games; P11 offline gate FAIL"
+  },
+  {
+   "split": 1,
+   "name": "N9 screen vs HV9 waves 1-2",
+   "begin": 18800,
+   "end": 19099,
+   "note": "0.5517/300 crossed"
+  },
+  {
+   "split": 1,
+   "name": "N9 dev decisions (change rate, timing, mirror)",
+   "begin": 19250,
+   "end": 19449,
+   "note": "no scored games"
+  },
+  {
+   "split": 2,
+   "name": "N9 confirm vs HV9",
+   "begin": 10450,
+   "end": 10899,
+   "note": "0.620/450 -> HV10"
+  },
+  {
+   "split": 1,
+   "name": "FH1 flag oracle diagnosis",
+   "begin": 19450,
+   "end": 19599,
+   "note": "0.495/150 closed"
+  },
+  {
+   "split": 1,
+   "name": "K1 diagnosis arms 0.75x/0.35x/1.0x",
+   "begin": 19600,
+   "end": 20049,
+   "note": "0.547 / 0.490 / 0.470 (150 pairs each, dev)"
+  },
+  {
+   "split": 1,
+   "name": "K1 screen waves 1-2",
+   "begin": 20050,
+   "end": 20349,
+   "note": "0.4992/300 futile"
+  },
+  {
+   "split": 1,
+   "name": "BO1 bomb oracle diagnosis",
+   "begin": 20500,
+   "end": 20649,
+   "note": "0.7367/150, +179 Elo headroom"
+  },
+  {
+   "split": 1,
+   "name": "BO2 arms a/b/c",
+   "begin": 20650,
+   "end": 21099,
+   "note": "opening-only 0.693, near-top-pieces 0.755, half-way 0.670 (150 pairs each)"
+  },
+  {
+   "split": 1,
+   "name": "PA1 principle-filter arms (masks 1/2/4/8/15)",
+   "begin": 21100,
+   "end": 21849,
+   "note": "0.555 / 0.507 / 0.527 / 0.493 / 0.567 (150 pairs each, copy b130c0)"
+  },
+  {
+   "split": 1,
+   "name": "N70 node sweep (bomb oracle 750/3000/6000; plain 6000)",
+   "begin": 21850,
+   "end": 22449,
+   "note": "0.733 / 0.762 / 0.772; plain 0.532 (nodes used ~4,200-4,400 at cap 6000)"
+  },
+  {
+   "split": 1,
+   "name": "PAC-M screen wave 1",
+   "begin": 22450,
+   "end": 22599,
+   "note": "0.5133/150 (arm not continued: PAC-MP crossed)"
+  },
+  {
+   "split": 1,
+   "name": "PAC-MP screen wave 1",
+   "begin": 22900,
+   "end": 23049,
+   "note": "0.5933/150 z 3.77 CROSSED"
+  },
+  {
+   "split": 2,
+   "name": "PAC-MP confirm vs HV8",
+   "begin": 11800,
+   "end": 12249,
+   "note": "0.5489/450 -> HV11"
+  },
+  {
+   "split": 1,
+   "name": "N7a screen wave 1",
+   "begin": 40000,
+   "end": 40149,
+   "note": "0.468/150 futile"
+  },
+  {
+   "split": 1,
+   "name": "N7b screen waves 1-2",
+   "begin": 40450,
+   "end": 40749,
+   "note": "0.498/300 futile"
+  },
+  {
+   "split": 1,
+   "name": "EXT1a smoke (E5 vs HV8 library 8 pairs; HV11 vs HV3 chooser 8 pairs)",
+   "begin": 23900,
+   "end": 23915,
+   "note": "timing only; not scored"
+  },
+  {
+   "split": 1,
+   "name": "EXT1a gate E5 bomb-bait vs HV8 (library)",
+   "begin": 24000,
+   "end": 24149,
+   "note": "0.6067+-0.0276/150: teeth"
+  },
+  {
+   "split": 1,
+   "name": "EXT1a gate E6 prober vs HV8 (library)",
+   "begin": 24150,
+   "end": 24299,
+   "note": "0.4967+-0.0058/150: no teeth (bonus picked 9 of 27,164 decisions)"
+  },
+  {
+   "split": 1,
+   "name": "EXT1a yardstick HV11 vs E2..E6 (library)",
+   "begin": 24500,
+   "end": 24999,
+   "note": "E2 0.5075 E3 0.570 E4 0.535 E5 0.495 E6 0.4925 (100 pairs each)"
+  },
+  {
+   "split": 1,
+   "name": "EXT1a yardstick HV11 vs E2/E4 (chooser)",
+   "begin": 25000,
+   "end": 25199,
+   "note": "E2 0.550 E4 0.560 (100 pairs each)"
+  },
+  {
+   "split": 0,
+   "purpose": "P1 smoke: lc1 50000-50031 (current-champion league, mx1b)",
+   "begin": 50000,
+   "end": 50031
+  },
+  {
+   "split": 1,
+   "purpose": "P3B-0A HV11 vs DJ heuristics strong 60100-60149, railguard 60200-60249",
+   "begin": 60100,
+   "end": 60249
+  },
+  {
+   "split": 1,
+   "purpose": "Strong-play lockstep under v3: HV11 vs DJ gen18118 (bridge match, 0-diff gate) 60300-60349",
+   "begin": 60300,
+   "end": 60349
+  },
+  {
+   "split": 1,
+   "purpose": "DJ exploiter stress test (v3): E4 vs DJ 60400-60429, E5 vs DJ 60450-60479",
+   "begin": 60400,
+   "end": 60479
+  }
+ ],
+ "allocated": [
+  {
+   "split": 1,
+   "purpose": "C1 four-dark screen vs HV5",
+   "begin": 12000,
+   "end": 12449
+  },
+  {
+   "split": 2,
+   "purpose": "C1 four-dark confirm",
+   "begin": 6000,
+   "end": 6449
+  },
+  {
+   "split": 1,
+   "purpose": "C1 double-open screen vs HV6",
+   "begin": 12500,
+   "end": 12949
+  },
+  {
+   "split": 2,
+   "purpose": "C1 double-open confirm",
+   "begin": 6500,
+   "end": 6949
+  },
+  {
+   "split": 1,
+   "purpose": "JB screen vs HV5 (moved from 9500)",
+   "begin": 13000,
+   "end": 13449
+  },
+  {
+   "split": 2,
+   "purpose": "JB confirm",
+   "begin": 7000,
+   "end": 7449
+  },
+  {
+   "split": 1,
+   "purpose": "C2 double-open belief dev games",
+   "begin": 13500,
+   "end": 13899
+  },
+  {
+   "split": 1,
+   "purpose": "C2 screen vs HV6",
+   "begin": 14000,
+   "end": 14449
+  },
+  {
+   "split": 2,
+   "purpose": "C2 confirm",
+   "begin": 7500,
+   "end": 7949
+  },
+  {
+   "split": 1,
+   "purpose": "anchor pool (150-pair blocks)",
+   "begin": 14500,
+   "end": 15399
+  },
+  {
+   "split": 1,
+   "purpose": "P1 compute return",
+   "begin": 15500,
+   "end": 15949
+  },
+  {
+   "split": 0,
+   "purpose": "j1 HV5 four-dark self-play",
+   "begin": 20000,
+   "end": 29999,
+   "status": "used 20000-23663 only; 23664-29999 released"
+  },
+  {
+   "split": 0,
+   "purpose": "j2 HV6 double-open self-play",
+   "begin": 30000,
+   "end": 39999
+  },
+  {
+   "split": 1,
+   "purpose": "B5-0 self-chosen layouts screen vs HV5",
+   "begin": 16000,
+   "end": 16449
+  },
+  {
+   "split": 2,
+   "purpose": "B5-0 confirm",
+   "begin": 8000,
+   "end": 8449
+  },
+  {
+   "split": 1,
+   "purpose": "B5-0 anchor vs HV3 (fifth anchor block)",
+   "begin": 15100,
+   "end": 15249
+  },
+  {
+   "split": 1,
+   "purpose": "B5-DO double-open self-chosen layouts screen vs HV6",
+   "begin": 16500,
+   "end": 16949
+  },
+  {
+   "split": 2,
+   "purpose": "B5-DO confirm",
+   "begin": 8500,
+   "end": 8949
+  },
+  {
+   "split": 1,
+   "purpose": "B5-DO anchor vs HV1 (sixth anchor block)",
+   "begin": 15250,
+   "end": 15399
+  },
+  {
+   "split": 1,
+   "purpose": "C1w four-dark direct-win leaf term (+JB) screen vs HV5 library",
+   "begin": 16950,
+   "end": 17399
+  },
+  {
+   "split": 2,
+   "purpose": "C1w confirm",
+   "begin": 9000,
+   "end": 9449
+  },
+  {
+   "split": 1,
+   "purpose": "C1w dev / P32 decisions (no scored games)",
+   "begin": 17400,
+   "end": 17599
+  },
+  {
+   "split": 2,
+   "purpose": "C1w + chooser vs HV7 (both sides chooser) confirm",
+   "begin": 9500,
+   "end": 9949
+  },
+  {
+   "split": 1,
+   "purpose": "N5b HV8 cap 750 vs HV8 (both chooser), diagnosis",
+   "begin": 17600,
+   "end": 17749
+  },
+  {
+   "split": 1,
+   "purpose": "N5b HV8 cap 3000 vs HV8 (both chooser), diagnosis",
+   "begin": 17750,
+   "end": 17899
+  },
+  {
+   "split": 1,
+   "purpose": "N15 HV8 vs HV5, library deals both sides",
+   "begin": 17900,
+   "end": 18049
+  },
+  {
+   "split": 1,
+   "purpose": "N15 HV8 vs HV3, library deals both sides",
+   "begin": 18050,
+   "end": 18199
+  },
+  {
+   "split": 1,
+   "purpose": "N15 HV8 vs HV3, chooser both sides",
+   "begin": 18200,
+   "end": 18349
+  },
+  {
+   "split": 0,
+   "purpose": "flywheel r1 HV8 self-play (j1, B10-light mix)",
+   "begin": 20000,
+   "end": 29999,
+   "status": "used 20000-23663 only; 23664-29999 released"
+  },
+  {
+   "split": 1,
+   "purpose": "flywheel r1 v2 screen vs HV8 (both chooser)",
+   "begin": 18350,
+   "end": 18799,
+   "status": "released (P11 failed; never played)"
+  },
+  {
+   "split": 2,
+   "purpose": "flywheel r1 v2 confirm",
+   "begin": 10000,
+   "end": 10449,
+   "status": "released (P11 failed; never played)"
+  },
+  {
+   "split": 1,
+   "purpose": "N9 double-open C1w screen vs HV9 (both chooser)",
+   "begin": 18800,
+   "end": 19249,
+   "status": "used 18800-19099; wave 3 19100-19249 never played (stays unused, not reallocated)"
+  },
+  {
+   "split": 1,
+   "purpose": "N9 dev decisions (change rate, timing; no scored games)",
+   "begin": 19250,
+   "end": 19449
+  },
+  {
+   "split": 2,
+   "purpose": "N9 confirm vs HV9",
+   "begin": 10450,
+   "end": 10899
+  },
+  {
+   "split": 1,
+   "purpose": "FH1 flag-location oracle diagnosis vs HV8 (both chooser; measurement only)",
+   "begin": 19450,
+   "end": 19599
+  },
+  {
+   "split": 1,
+   "purpose": "K1 diagnosis k 0.75x lambda vs HV8 (both chooser)",
+   "begin": 19600,
+   "end": 19749
+  },
+  {
+   "split": 1,
+   "purpose": "K1 diagnosis k 0.35x lambda vs HV8 (both chooser)",
+   "begin": 19750,
+   "end": 19899
+  },
+  {
+   "split": 1,
+   "purpose": "K1 diagnosis k 1.0x lambda vs HV8 (both chooser)",
+   "begin": 19900,
+   "end": 20049
+  },
+  {
+   "split": 1,
+   "purpose": "K1 candidate k 0.75x screen vs HV8 (both chooser)",
+   "begin": 20050,
+   "end": 20499,
+   "status": "used 20050-20349; 20350-20499 never played"
+  },
+  {
+   "split": 2,
+   "purpose": "K1 candidate k 0.75x confirm vs HV8",
+   "begin": 10900,
+   "end": 11349,
+   "status": "released (K1 futile; never played)"
+  },
+  {
+   "split": 1,
+   "purpose": "BO1 bomb-identity oracle diagnosis vs HV8 (both chooser; measurement only)",
+   "begin": 20500,
+   "end": 20649
+  },
+  {
+   "split": 1,
+   "purpose": "BO2a bomb oracle opening only (ply<40), diagnosis",
+   "begin": 20650,
+   "end": 20799
+  },
+  {
+   "split": 1,
+   "purpose": "BO2b bomb oracle near own top pieces (<=2 steps), diagnosis",
+   "begin": 20800,
+   "end": 20949
+  },
+  {
+   "split": 1,
+   "purpose": "BO2c half-way bomb oracle (p -> (p+truth)/2), diagnosis",
+   "begin": 20950,
+   "end": 21099
+  },
+  {
+   "split": 1,
+   "purpose": "PA1 principle filter diagnosis vs HV8 (copy b130c0, claude/pa-copy): mask 1 marshal no hidden attack before ply 60",
+   "begin": 21100,
+   "end": 21249
+  },
+  {
+   "split": 1,
+   "purpose": "PA1 principle filter diagnosis vs HV8 (copy b130c0, claude/pa-copy): mask 2 big pieces skip P(bomb)>0.15",
+   "begin": 21250,
+   "end": 21399
+  },
+  {
+   "split": 1,
+   "purpose": "PA1 principle filter diagnosis vs HV8 (copy b130c0, claude/pa-copy): mask 4 non-engineers skip P(mine)>0.5",
+   "begin": 21400,
+   "end": 21549
+  },
+  {
+   "split": 1,
+   "purpose": "PA1 principle filter diagnosis vs HV8 (copy b130c0, claude/pa-copy): mask 8 no immediate undo",
+   "begin": 21550,
+   "end": 21699
+  },
+  {
+   "split": 1,
+   "purpose": "PA1 principle filter diagnosis vs HV8 (copy b130c0, claude/pa-copy): mask 15 all four",
+   "begin": 21700,
+   "end": 21849
+  },
+  {
+   "split": 1,
+   "purpose": "N70 bomb-oracle node sweep cap 750 vs HV8 (diagnosis)",
+   "begin": 21850,
+   "end": 21999
+  },
+  {
+   "split": 1,
+   "purpose": "N70 bomb-oracle node sweep cap 3000 vs HV8 (diagnosis)",
+   "begin": 22000,
+   "end": 22149
+  },
+  {
+   "split": 1,
+   "purpose": "N70 bomb-oracle node sweep cap 6000 vs HV8 (diagnosis)",
+   "begin": 22150,
+   "end": 22299
+  },
+  {
+   "split": 1,
+   "purpose": "N70 plain HV8 cap 6000 vs HV8 (diagnosis)",
+   "begin": 22300,
+   "end": 22449
+  },
+  {
+   "split": 1,
+   "purpose": "PAC-M screen vs HV8 (both chooser)",
+   "begin": 22450,
+   "end": 22899,
+   "status": "used 22450-22599 only"
+  },
+  {
+   "split": 1,
+   "purpose": "PAC-MP screen vs HV8 (both chooser)",
+   "begin": 22900,
+   "end": 23349,
+   "status": "used 22900-23049 only (crossed wave 1)"
+  },
+  {
+   "split": 2,
+   "purpose": "PAC-M confirm vs HV8",
+   "begin": 11350,
+   "end": 11799,
+   "status": "released (PAC-M not confirmed)"
+  },
+  {
+   "split": 2,
+   "purpose": "PAC-MP confirm vs HV8",
+   "begin": 11800,
+   "end": 12249
+  },
+  {
+   "split": 1,
+   "purpose": "N7a screen vs HV11 (waves 40000/40150/40300)",
+   "begin": 40000,
+   "end": 40449
+  },
+  {
+   "split": 1,
+   "purpose": "N7b screen vs HV11 (waves 40450/40600/40750)",
+   "begin": 40450,
+   "end": 40899
+  },
+  {
+   "split": 2,
+   "purpose": "N7' confirm vs HV11 (better crossing arm only)",
+   "begin": 12250,
+   "end": 12699,
+   "status": "released (N7 futile)"
+  },
+  {
+   "split": 1,
+   "purpose": "EXT1a smoke/timing (yard, <=8 pairs per call)",
+   "begin": 23900,
+   "end": 23949,
+   "status": "used 23900-23915 only"
+  },
+  {
+   "split": 1,
+   "purpose": "EXT1a validity gate E5 bomb-bait vs HV8 (library deals)",
+   "begin": 24000,
+   "end": 24149
+  },
+  {
+   "split": 1,
+   "purpose": "EXT1a validity gate E6 prober vs HV8 (library deals)",
+   "begin": 24150,
+   "end": 24299
+  },
+  {
+   "split": 1,
+   "purpose": "EXT1a validity gate E5 revision vs HV8 (library deals; only if E5 < 0.54)",
+   "begin": 24300,
+   "end": 24449,
+   "status": "released (E5 passed; no revision)"
+  },
+  {
+   "split": 1,
+   "purpose": "EXT1a yardstick HV11 vs E2 HV8 (library)",
+   "begin": 24500,
+   "end": 24599
+  },
+  {
+   "split": 1,
+   "purpose": "EXT1a yardstick HV11 vs E3 HV3 (library)",
+   "begin": 24600,
+   "end": 24699
+  },
+  {
+   "split": 1,
+   "purpose": "EXT1a yardstick HV11 vs E4 marshal-holder (library)",
+   "begin": 24700,
+   "end": 24799
+  },
+  {
+   "split": 1,
+   "purpose": "EXT1a yardstick HV11 vs E5 bomb-bait (library)",
+   "begin": 24800,
+   "end": 24899
+  },
+  {
+   "split": 1,
+   "purpose": "EXT1a yardstick HV11 vs E6 prober (library)",
+   "begin": 24900,
+   "end": 24999
+  },
+  {
+   "split": 1,
+   "purpose": "EXT1a yardstick HV11 vs E2 HV8 (chooser)",
+   "begin": 25000,
+   "end": 25099
+  },
+  {
+   "split": 1,
+   "purpose": "EXT1a yardstick HV11 vs E4 marshal-holder (chooser)",
+   "begin": 25100,
+   "end": 25199
+  },
+  {
+   "split": 0,
+   "purpose": "MX1 league records (EXT1a pool E1-E5, tests/ext/league.json; data/derived/fw1/mx1)",
+   "begin": 40000,
+   "end": 49999
+  },
+  {
+   "split": 0,
+   "purpose": "Data panel generator (extended to 69999 on 2026-12-19, mx1c; MX1 regression 32/32): current-champion league (ops/generator.json, tests/ext/league_current.json; data/derived/fw1/lc1)",
+   "begin": 50000,
+   "end": 69999
+  }
+ ]
+}

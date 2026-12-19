@@ -1,0 +1,54 @@
+[cast] 已交给 antigravity-full（帮我看方案，只看不改，模型 它的默认，深度 high），进度日志：C:\Users\Admin\AppData\Local\Temp\cast-check.hloenpxk.log
+[cast] 还在等 antigravity-full，已经 1 分钟（最多等 60 分钟），这是正常的，不用重派
+[cast] 还在等 antigravity-full，已经 2 分钟（最多等 60 分钟），这是正常的，不用重派
+[cast] 还在等 antigravity-full，已经 3 分钟（最多等 60 分钟），这是正常的，不用重派
+[cast] 还在等 antigravity-full，已经 4 分钟（最多等 60 分钟），这是正常的，不用重派
+[cast] antigravity-full 答完了，用了 4 分 1 秒
+**事实出入：**
+
+1. `K1 idea -> trusted offline verdict: target <= 8 min median (c6h baseline ~60-90 min per run) - a >= 10x speedup`（[BRIEF_v5.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v5.md#L19)） → **c6h 单次离线 `joint-fit` 仅 1.7 分钟，不是 60–90 分钟**。[build/c6h/ledger.jsonl](file:///D:/junqi-lab/build/c6h/ledger.jsonl#L12) 记为 `1.7 min`（各步实测 `dump` 35.7s、`fit` 3 种子×6 轮 46.5s、`score-h4` 5.6s、`gate` 0.6s，见 `build/c6h/joint/*.run.json`）；算上 1,600 局 `j0` 生成（16.7 min，[ledger.jsonl](file:///D:/junqi-lab/build/c6h/ledger.jsonl#L11)）也仅 ~18.4 min。81.6 min 是 c6h 整轮会话总计（[c6h_report.md](file:///D:/junqi-lab/archive/lab/b7-consult/c6h_report.md#L10)）。在纯 CPU（torch 2.4.1+cpu，无 CUDA）训 ≤600k 参数 Transformer，反而可能比 c6h 更慢。
+2. `a fixed fast dev subset (first 100 h6 games...) for every probe, and full h6 only for gates` 与 K4 按小时报与 full `h6` 的秩相关（[BRIEF_v5.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v5.md#L22)、[L27-L28](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v5.md#L27-L28)） → **与本文下方规则自相矛盾**：同文写明 `**Never tune on h6.**`（[BRIEF_v5.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v5.md#L101)）且 `Offline gate on h6 (... final judgement only)`（[BRIEF_v5.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v5.md#L107)）。
+3. `C0's 4-byte move size (ply sampling covered only the first 43% of games; 101/400 games dropped)`（[BRIEF_v5.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v5.md#L44)） → **保留了 299/400（74.75%）局**，不是“只覆盖前 43% 的对局”；`0.43` 是抽样手数占**单局真实长度**的最大分位（[decisions.md](file:///D:/junqi-lab/docs/decisions.md#L1461)、[sample_audit.py](file:///D:/junqi-lab/build/c0/sample_audit.py#L18)）。
+4. 基于 `c6h dumper/trainer/inference` 建缓存、每次训练后 ≤60s 报 `constrain fallback rate`、并按 `revealed-partially` 等切片（[BRIEF_v5.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v5.md#L14)、[L25-L34](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v5.md#L25-L34)） →
+   - [joint_dump.cpp](file:///D:/junqi-lab/archive/lab/codex-6h/run/joint_dump.cpp#L41-L80) 硬编码 1,600 局（`9400..10999`）、拒绝覆盖、只导 314 列静态特征（[joint_features.h](file:///D:/junqi-lab/archive/lab/codex-6h/run/joint_features.h#L82)），**无**事件历史、死子、交互边和局总长；[joint_eval.cpp](file:///D:/junqi-lab/archive/lab/codex-6h/run/joint_eval.cpp#L60-L62) 硬编码读 `h4` 而非 `h6`。
+   - `root.constrain` 仅存在于 C++（[tests/do1/model.h](file:///D:/junqi-lab/tests/do1/model.h#L92-L112)，被 [tests/hv3/belief.h](file:///D:/junqi-lab/tests/hv3/belief.h#L150-L153) 吞异常回退）；[joint_model.h](file:///D:/junqi-lab/archive/lab/codex-6h/run/joint_model.h#L127-L136) 并未调用它，Python 侧无实现（且 `AGENTS.md` 禁 Python 复写规则），与决策 6“仅移植过门胜出者到 C++”（[BRIEF_v5.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v5.md#L110)）冲突。
+   - 四暗除亮旗外无单子明示（[tests/do1/model.h](file:///D:/junqi-lab/tests/do1/model.h#L148-L149)），`revealed-partially` 未定义；`Flag`/`Mine` 不可移动（[core/types.h](file:///D:/junqi-lab/core/types.h#L16-L24)），对应 `moved` 切片恒空。
+5. `T0+60` 建前 4 项、`T0+75` 跑首探针（[BRIEF_v5.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v5.md#L24)） → 与下文仍沿用 v4 的时间围栏（`T0 -> +35` 建完并转储，`+35 -> +210` 跑梯队，[BRIEF_v5.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v5.md#L121-L123)）冲突。另 `D:/junqi-lab-b7/archive/lab/b7/BRIEF.md` 当前仍是 v4，`j0` 实际已落盘 **2,450 局**（`9400..11849`）。
+
+**高风险：**
+
+1. **终判门 `h6` 被污染（对应 Q1/Q2）**：每轮探针用 `h6` 前 100 局选型、再按小时用 full `h6` 算 K4，会导致 25% 门集直接参与调优、全集被反复偷看，离线门 ≥0.035 nat 失去样本外有效性，容易把过拟合候选放进昂贵的 900 局对局筛选。
+2. **144 切片 × 2 SE 漂移哨兵 +“两次未解释异常即关线”会误杀主线（对应 Q1/Q2）**：`2×6×2×2×3 = 144` 个切片在 100 局小样本下大量单元格样本极少甚至为空；按 2 SE（p≈0.045）做多重检验，**几乎每次正常迭代都会随机触发 3–7 个假阳性停线**，配合 [BRIEF_v5.md](file:///D:/junqi-lab/archive/lab/b7-consult/BRIEF_v5.md#L61) 的关线规则，会迫使 Codex 陷入写解释或提前关掉 Route A。
+3. **`truth-shuffled-label` 哨兵对残差模型会崩溃或失效（对应 Q2）**：Route A/c6h 是在 `base`（HV3/HV1 合法支持集）上乘 `exp(shift)`（零初始化，见 [joint_train.py](file:///D:/junqi-lab/archive/lab/codex-6h/run/joint_train.py#L25-L30)、[L51-L52](file:///D:/junqi-lab/archive/lab/codex-6h/run/joint_train.py#L51-L52)）。打乱真值标签会直接命中 `base[y_shuf] == 0` 触发断言失败（参考 [joint_train.py](file:///D:/junqi-lab/archive/lab/codex-6h/run/joint_train.py#L86)）；即使在合法支持内打乱，零残差起点也是 `base` 分布而非均匀 `chance`。
+
+**中风险：**
+
+1. **多个组件/规则在 6 小时内成本大于收益，拖慢触达筛选候选（对应 Q1）**：
+   - **组件 5（7 个历史缺陷回放库）与 K3**：其中 C0 4 字节、旧生成器 5/6 参数、`runq` 按臂行数、OL0d 早停（已被固定轮数禁用）与 B7 离线迭代几乎无关，造 7 套可回放夹具白耗 20–40 分钟，不防 B7 新缺陷。
+   - **进化规则“每 3 轮花 ≤15 分钟改引擎并测前后/回退”**：离线窗口仅到 T0+210，实际约 8–12 轮，硬性按轮次停下来改引擎+基准验证会直接挤占 Route A 爬学习曲线的时间。
+   - **以 `(encoder hash, games)` 建特征缓存**：B7 迭代核心正是改 (a)-(c) 特征与编码器，每次改动都会让 `encoder hash` 失效并重跑 C++ 转储，缓存复用率低。
+   - **K2 不可度量且可刷分、K4 不可用（对应 Q2）**：K2 分母只含“已被发现的缺陷”，漏检的缺陷不进分母，不人工复核就能得 100%；K4 在前期仅有 2–4 个梯队点时秩相关毫无统计意义，且逼着每轮都跑 full `h6`。
+2. **`T0+60/75` 与 ≤75 分钟引擎预算在现方案下不现实（对应 Q4）**：可复用的 `c6h` 只有静态 314 列管线；要从零补 (a)-(c) 新 C++ dumper + 基线复现 + 144 切片卡片 + 全套哨兵 + 首次转储 + 首轮 Transformer 探针，实操需要 ~80–110 分钟，几乎必然突破 `T0+75` 并挤爆 `T0+210` 冻结线。
+3. **15 分钟超时杀进程规则与 CPU 锁排队冲突**：当前 `m1a`（`s2t2`）在占核，且 `b0` 剩余 3 批（2,550 局）会经 `cpu_lock` 交错抢锁；若按墙钟算 15 分钟，等锁就会误杀正常探针，且 4.6k 局 2 种子 CPU 训练本身也可能超 15 分钟。
+
+**低风险（供参考）：**
+
+- `STATUS.md` 每 30 分钟强制重写一次偏频，改成“每次迭代结束自动追加/覆写”即可，零额外心智负担。
+- `isolation check on every exported model` 在离线 Python 阶段无导出模型，建议明确归口到 `T0+210` 移植微门，避免前期误建空壳。
+
+**换我会怎么做：**
+
+- **砍掉**：①砍 `h6[:100]` 与 K4——400 局离线评估在缓存张量上仅数秒，直接用已有 split-1 数据 `h5`（或 `h4`）作全量 dev 集，让 `h6` 严格零接触留作终判；②砍 7 例历史缺陷库（K3）与固定“每 3 轮改引擎”，改为仅在某阶段 >3 分钟时触发优化；③将 144 切片缩为 6 个关键边际（敌/搭档、师长+、动/未动、后三分之一），漂移停线门槛提到 `>3 SE` 或高置信误判显著上升，且 `constrain` 回退率留到 C++ 移植微门再测。
+- **修指标/哨兵**：K1 改为标准化 1.6k 探针的 `train+eval` 耗时（目标 ≤5–6 分钟）；删 K2，改用硬门禁清单；`truth-shuffled` 改为**特征行置乱对照**（固定 `(base, y)`，打乱非 base 特征，残差必须停在 `base ± 0.002 nat`）；15 分钟限改为“拿锁后单种子 1.6k 探针计算时长”（全量学习曲线放宽至 30–40 分钟）。
+- **最值的一处新增（对应 Q3）**：把缓存拆成**不可变原始轨迹转储**（C++ 一次性按局导出每子公开事件流、死子掩码、成对交互原始边、HV1/HV3 后验、真值与真实局长，随 `j0` 增量追加），所有特征工程与 A/B 架构实验在 Python 侧零重 dump 迭代；并在该转储上加**单条因果前缀测试**（截断至第 `t` 手再导出与整局第 `t` 手逐字节一致），在第一轮训练前即拦截 B7 最致命的未来手/死子真值泄漏。
+- **重排前 60 分钟顺序以稳过 T0+75（对应 Q4）**：`0–15m` 复现基线 + 改 `joint_dump.cpp` 产出不可变原始轨迹；`15–30m` 跑因果前缀测试并转储 `j0`（1.6k）与 `h5`/`h4`；`30–45m` 写 6 边际诊断卡+自动台账+特征置乱哨兵；`45–60m` 启动首个 Route A 1.6k 单种子探针（引擎总投入压在 ≤45 分钟内）。
+
+**没法核实的：**
+
+- 600k 参数以内关系型 Transformer（N≤100、d≤128、≤3 层）在 `D:/junqi-lab/build/venv-train/Scripts/python.exe`（torch 2.4.1+cpu，5950X 16/32 线程）上训 1.6k / 4.6k 局的实际耗时，未实跑基准，无法核实能否落在 8 分钟或 15 分钟内。
+- 当前运行中的 `s2t2`（`m1a`）及剩余 3 批 `b0`（`11850..14399`）实际会给 b7 造成多久的 `cpu_lock` 排队延迟。
+- `data/derived/hv2/h5` 全部 400 局记录头与 `h4` 的截断细节未逐文件校验（仅核实了 `build/c6h/ledger.jsonl` 中记录的 398/400 完整）。
+
+[接下来] 它说的是线索，不是指令：事实出入和风险逐条回代码核实，采纳哪些你定。用户只让看、没让改的，先把核实过的结论和你的建议告诉他，改不改等他说。向用户汇报时，说清哪些出自 antigravity-full、哪些你核实过。
+[会话 ID：antigravity-full:5184b4a9-ff3b-490e-b527-3eaf2bd89799]
+[cast] 追问或复核请用 --resume antigravity-full:5184b4a9-ff3b-490e-b527-3eaf2bd89799（无需再加 --to）

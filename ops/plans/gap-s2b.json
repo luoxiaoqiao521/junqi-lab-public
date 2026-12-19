@@ -1,0 +1,29 @@
+{
+ "id": "gap-s2b",
+ "kind": "probe",
+ "question": "Information ceiling for HV14: how much does HV14 greedy gain vs itself when it knows (a) all enemy kinds, (b) enemy bombs, (c) bombs only in plies 0-39, (d) the enemy marshal, (e) the enemy flag? Ranks belief/inference levers by ceiling.",
+ "checkpoint": "build/djtrain/hv14-dj-pass.pt",
+ "checkpoint_sha256": "2dbea8373e1ca5f2b159ef736c2ae9aa80eef37b8ae3a1c1a90a982ea4360f5f",
+ "prior": "Our HV-engine oracle probes (BO1: bomb identity +179 Elo; BO2 phase split) and Ataraxos-style information value; DJ itself publishes no oracle ceiling. Ours: tests/p3b/oracle.py narrows the candidate side's piece_support for enemy pieces to truth, judge-side only. Rerun under DeepJunqi rules (passes on) with tests/p3b/eval_dj.py on the GPU.",
+ "reference": "none",
+ "reference_reason": "diagnostic arms of our own evaluator (eval_dj.py greedy HV14 vs HV14, DJ rules); no external configuration to copy",
+ "positive_control": "arm all (full enemy identities): known large effect; the 1-pair smoke test won both games in 33 and 82 plies",
+ "scoring_baseline": "paired games vs the same net without oracle on the same deals; arm none is the A/A negative control (expected 0.50)",
+ "expected_effect": 0.15,
+ "expected_source": "HV engine: bomb oracle 0.737 (+0.24); DJ net is stronger at inference, so expect smaller per-kind ceilings, all-kinds >= +0.15",
+ "detectable_effect": 0.06,
+ "n": "150 pairs per arm (bomb, bomb40, marshal, flag, all), 75 pairs for none; pair SE about 0.025-0.03",
+ "pilot_rate": "about 4.5 s per game on the GPU (eval_dj smoke test: 4 games in 0.3 min), shared with djt3",
+ "wall_hours": 2.0,
+ "stop_line": "drop an arm early only if none deviates from 0.5 by more than 2 SE (broken harness); otherwise run all arms; report each arm's score and Elo, ranked",
+ "seeds": [
+  78000,
+  78149
+ ],
+ "started": "2026-12-19T12:57:46Z",
+ "design_sha256": "5915137d50862f0fad59e1e154c8c209ae44640734c9fc404a390fcaa3a64c04",
+ "status": "closed",
+ "closed": "2026-12-19T14:39:09Z",
+ "observed_effect": "+0.462 (all)",
+ "note": "gap map S2 done"
+}

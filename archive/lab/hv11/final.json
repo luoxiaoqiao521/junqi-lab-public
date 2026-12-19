@@ -1,0 +1,43 @@
+{
+ "schema": "HV11-1",
+ "name": "HV11 four-dark champion = HV8 + PAC-MP root filter (marshal holds hidden attacks before ply 60; non-engineers skip likely mines; flag exceptions)",
+ "promoted": "2026-12-18",
+ "ruling": "controller under the user's standing default (items awaiting review go ahead with the controller recommendation; user may revoke)",
+ "replaces": "HV8 (four-dark)",
+ "player": {
+  "base": "HV8 (archive/lab/hv8/final.json: C1w leaf term c1w-s1, k_centi 1040, cap 1496, HV7 chooser)",
+  "filter": "tests/fw1/principles.h mask 5 with flag_exception: marshal does not attack hidden pieces before ply 60 unless target p(flag) > 0.2; non-engineers skip targets with p(mine) > 0.5 unless p(flag) >= 0.05; if every legal move is filtered, all are kept",
+  "note": "hand rule, interim scaffold; the learned evaluation (RV1') and league must beat it"
+ },
+ "layouts": "HV7/HV8 chooser unchanged (build/b5/chosen.txt sha 6afcd285...)",
+ "binary": {
+  "arena": "tests/fw1/arena.cpp stage pac",
+  "exe": "pac1",
+  "exe_sha256": "36c5422bded72d9b8c09c7a7964858f42de81fb893bac55de4a43b3f205e09d3",
+  "local_copy": "data/derived/hv11/"
+ },
+ "rule_hash": "09a84caa2d45d91998bd9a0a6b031f6e5d590eaa78e69fc5c02d71227acefe75",
+ "mode": "four-dark",
+ "layout_protocol": "both teams chooser",
+ "evidence": {
+  "PA1_dev_arms": "mask 1 0.555, mask 15 0.567 (copy b130c0, 150 pairs each)",
+  "offline_gate": "4,795 replayed decisions: 0 illegal, 0 true flag captures blocked, marshal hidden attacks before ply 60 432 -> 3, ms ratio 1.00",
+  "screen_split1_22900": [
+   0.5933,
+   0.0248,
+   150
+  ],
+  "confirm_split2_11800": [
+   0.5489,
+   0.014,
+   450
+  ],
+  "other_arm": "PAC-M (mask 1 only) wave 1 0.5133/150, not continued",
+  "time_ratio": [
+   1.01,
+   1.016
+  ]
+ },
+ "known_weakness": "hand rule (0/3 lever history before this); best of 2 pre-registered arms; not yet measured vs marshal-holding or exploiter opponents (EXT1); fixed 89-layout chooser",
+ "details": "tests/pac/prereg.json, build/fw1/runs/pac_MP_w1, pac_MP_c2, pacgate_m/mp"
+}

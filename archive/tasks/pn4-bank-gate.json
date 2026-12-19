@@ -1,0 +1,14 @@
+{
+  "id": "pn4-bank-gate",
+  "baseline": "1504477c",
+  "allowed": ["tools/datapanel.py", "tests/inv/data_panel.py", "ops/tasks/pn4-bank-gate.json"],
+  "promotion_allowed": false,
+  "behavior": false,
+  "preexisting_untracked": [
+    "docs/REPORTS/l2a-run9-blocked.md",
+    "ops/claude-login.ps1",
+    "ops/claude-review.rules.draft.json"
+  ],
+  "complexity_allowance": {"tools_lines": 12},
+  "complexity_reason": "Fork f5ce4f review of B0 (user question): cap the bank at 5,000 until B7 learning-curve evidence and the mixed pool exist; hash the champion model, rules, protocol, profiles and layout library into every batch manifest."
+}

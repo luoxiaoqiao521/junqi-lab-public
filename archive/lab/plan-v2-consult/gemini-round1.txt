@@ -1,0 +1,95 @@
+[cast] 已交给 antigravity-full（各出一份方案，只看不改，模型 它的默认，深度 high），进度日志：C:\Users\Admin\AppData\Local\Temp\cast-plan.6cy99hd9.log
+[cast] 还在等 antigravity-full，已经 1 分钟（最多等 60 分钟），这是正常的，不用重派
+[cast] 还在等 antigravity-full，已经 2 分钟（最多等 60 分钟），这是正常的，不用重派
+[cast] antigravity-full 答完了，用了 2 分 53 秒
+**结论**：计划 v2 抓住了“训练器没循环”和“流程吞工时”两大病根，但在候选排序、搜索结构优先级和双明路线上仍偏重根部信念。建议立即按 **B5 零新局检验 → S2 双明（先核离线与同时间）→ 搜索内更新信念的 1 小时神谕探针 → 后台 B0 喂 B7（严守离线门）→ 暂缓 S1+S3** 推进；若 C0 相对噪声意图确有余量，先做手写意图的学得选择器而非直接学连续参数。循环数据应从“纯确定性冠军自对弈”改为“冠军加轻度探索 + 强邻池”防信念死记确定性破绽；开销配额保留 1/5 上限，但把 1 小时余量探针和候选阻塞基建从纯流程开销中剥离；G2 应以“独立全明裁判（V5）标定真失误 + 固定每局建议额度下的精准率/挽回期望胜率/误导率”度量。
+
+---
+
+### 建议
+
+1. **候选排序（争议点 1）：`B5 零新局检（≤0.5h）` + 后台空闲跑 `B0` → `S2 双明（~1h，先 5 分钟查 b3-0 离线 log-loss）` → `搜索内更新信念 1h 神谕探针` → 达离线门再跑 `B7`；暂缓 `S1+S3`**
+   - **依据**：
+     - `[查过]` 历史采纳增益 96% 来自搜索结构（4 次共 +1,432 Elo），学得信念仅 1 次（+52.5 Elo），学得叶项全未过线（[LADDER.jsonl](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/LADDER.jsonl#L1-L11)）。
+     - `[查过]` 隐藏模式加算力无效且受限于搜索结构不变（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L118) D01），但搜索内逐层更新信念从未测过余量，而 P16 要求先做 1 小时神谕探针（[PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L18)、[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L39)）。
+     - `[查过]` B5 零新局检验零对局成本（[PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L27)）；S2 部件齐备且双明自 HV1 停滞，但 b3-0 仅 64 局（SE≈6 分）且 HV2 耗时 1.59 倍（[PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L24)）。
+     - `[查过]` S1+S3 违背已关闭的 D06、叶估值上限 D07（真身份已 96–98%）及预期低于检出线不跑的纪律（[PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L14)、[PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L25-L26)、[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L123-L124)）。
+     - `[推测]` 根部冻结信念在搜索树内模拟碰撞/移动后即过时，正是 D01 加深无效的主因之一，1h 探针的期望信息增益远高于盲投 B7 或 S3。
+   - **代价与最强反驳**：S2 可能因 b3-0 只是 64 局噪声或同时间劣势白花 1 小时；最强反驳是“应跳过 S2/搜索探针，全力加速 B0+B7 让训练器尽快完成第一圈闭环”。但 B0 本就放空闲后台不阻塞前景，前景先花 ~2.5 小时排雷高杠杆项严格占优。
+   - **推翻条件**：若搜索内信念更新 1h 神谕余量 < +4 分，或 B7 在新布局族开发集上离线 log-loss 改善直接 ≥ 0.05 nat，则立刻将 B7 提至第一优先；若 S2 的 b3-0 离线改善 ≈ 0，直接跳过 S2。
+
+2. **教练层 C0 后续（争议点 2）：若 `手写意图 − 噪声意图 ≥ +3–4 分`，先做手写意图的学得选择器（第 1 阶段），暂不直接学连续参数**
+   - **依据**：
+     - `[查过]` 梯级表淘汰的是“全局静态手写规则”（[LADDER.jsonl](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/LADDER.jsonl#L8-L10)），而非以低维离散意图为动作空间的学得状态选择器（[PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L20)）；局势切换信号强（如护搭档防首出局，对手胜率 87–89%，[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L138) D21）。
+     - `[查过]` 单步混沌翻转率 1/4–1/3（[AUDIT_BRIEF.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/AUDIT_BRIEF.md#L14-L15)），高维学习系统如 DMC/学得叶残差曾多次失败（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L123) D06、[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L135) D18）。
+     - `[推测]` 4 分类离散选择器的样本效率远高于状态到连续搜索参数的直接学习，且语义意图可直接复用为 G2 人类建议。
+   - **代价与最强反驳**：手写意图集合可能封顶于低天花板；最强反驳是“手写选项仍带人为先验，不如端到端连续参数”。
+   - **推翻条件**：若 C0 中**噪声意图与手写意图同样涨分（手写 − 噪声 < +2 分）**，说明增益来自打破确定性（D24）或搜索多样性而非意图语义——立即放弃手写意图，改测随机化/直接参数化；或离散选择器收割完 C0 余量后仍达不到目标再切连续参数。
+
+3. **训练循环的数据分布与种子稳定性（争议点 3）：采用“75% 冠军（开局/近优轻度探索）+ 25% 强邻池”替代纯确定性自对弈；固定轮数 + ≥3 种子离线看方差，线上守时间比**
+   - **依据**：
+     - `[查过]` 现有棋手全部确定性且未测可利用度（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L141) D24），而 [PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L31) 计划纯冠军自对弈 2 万局；P39 提醒过旧弱算法（如低 700 Elo 的 v3）会引入噪声（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L68)）。
+     - `[查过]` OL0d 证明按训练划分早停会过拟合布局族（[PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L32)），P26 要求筛选/确认布局族隔离（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L53)），Q3 拟限时间比 ≤ 1.2（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L146)）。
+     - `[推测]` 隐藏信息下，确定性自对弈会让信念模型背诵 HV3 的“固定出招暗号”，换对手或人谱即失效；混入强邻（HV1、降预算 HV3、近期晋升/微扰版本）可在不引垃圾着的前提下防分布坍缩。
+   - **代价与最强反驳**：混池稀释约 20–25% 针对现冠军的同分布样本，3 种子推理若在树内调用会超时间比；最强反驳是“先做纯冠军最小闭环，等锚点报警再加池”。若 3 种子超 1.2 倍耗时，须用权重平均（SWA）或蒸馏回单模型上阵。
+   - **推翻条件**：若纯冠军训出的模型在**锚点（HV1）和本地人谱留出集**上 log-loss 同样提升且与混池模型差距 < 0.005 nat，可退回纯冠军+轻度探索；若 3 种子间方差导致单种子跨零，不得靠集成强过离线门，须先改训练正则/数据规模。
+
+4. **开销配额与停滞机制（争议点 4）：保留流程开销 ≤ 1/5，但把“1h P16 探针”和“候选阻塞基建”剥离出开销项，并将“2 天”改为“按计算工时/运行次数触发”**
+   - **依据**：
+     - `[查过]` 已有 79 条做法（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L15-L115)）且 HV3 后 2 天仅 4 次冠军对比（[PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L7)），说明当前痛点是流程膨胀而非缺流程工具。
+     - `[查过]` [PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L40) 在停滞时禁止加“诊断与流程项”，但这与 P16（新杠杆先测 1h 上限，[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L39)）冲突。
+     - `[推测]` 停滞恰常源于当前杠杆饱和，此时禁做 1h 探针、强推低质量候选只会复刻 12 次失败的 HV4 筛选（[LADDER.jsonl](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/LADDER.jsonl#L9)）；而“2 天”随机器开机/人值守波动，改“累计 10–12 算力小时或连续 3 次非晋升运行”更稳。
+   - **代价与最强反驳**：三分类（候选 / 1h 探针 / 纯流程开销）可能被钻空子把重构伪装成候选基建；反驳是“硬一刀切 1/5 才管得住手痒”。用明确定义封堵：仅直接绑定某单一候选票的最小数据/推理代码算候选预算，其余工具与文档均算纯开销（≤ 15–20%）。
+   - **推翻条件**：若连续 2 周出现两次因缺基础设施导致候选超时或实验数据作废，临时将纯开销配额上调至 1/3 直到补齐单一瓶颈。
+
+5. **G2 人类练习建议度量（争议点 5）：用 600 局本地严格重放人谱（400 开发 / 200 留出，仅报聚合）建三指标组合——独立全明裁判（V5）标定失误下的 `Top-K 精准/召回`、`挽回期望胜率 ΔV`、`误导率`**
+   - **依据**：
+     - `[查过]` 候选 (b)（与胜方着法一致率）受 1/4–1/3 混沌和 4 人搭档混杂，属弱代理；候选 (a)（只看召回率）未限报错率，乱报一通也能高召回（[PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L13)、[AUDIT_BRIEF.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/AUDIT_BRIEF.md#L14-L15)）。
+     - `[查过]` P23 禁自评（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L50)）、P24 许真值作事后诊断而建议仅用当时可见信息（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L51)）、P25 须按局自助法（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L52)）、已有独立全明冠军 V5（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L149) Q7）。
+     - `[推测]` 固定每局至多报 Top-K（如 K=3）失误，由 V5 全明裁判对人着与冠军建议着做真值事后打分，同时报 `Precision@3 / Recall@3`、被标出着法的平均 `V5(建议) − V5(人着)`、以及 `V5(建议) < V5(人着) − 0.10` 的**误导率**，并以 HV1/v3 作对照哨兵，可彻底避免自评和刷屏。
+   - **代价与最强反驳**：离线胜率增量不能证明人类“看得懂、学得会”；反驳是“V5 全明裁判把依赖对手明牌的着法当最优，会误判信息隐藏下的合理保守着”。故须用**条件期望（跨合理隐藏世界或过滤掉强依赖偷看真值的着）**并加小样本人工可读性抽检（20–30 局）。
+   - **推翻条件**：若留出 200 局上 HV3 相对 v3/HV1 在该指标上无显著优势（按局自助 CI 跨零），或人工抽检 30 条高分建议中 >30% 属“事后诸葛亮（依赖不可知暗牌）”，说明全明裁判口径偏严，改用“多隐藏世界采样后的全明期望评估”。
+
+6. **计划仍有的盲区与补漏动作（争议点 6）**：
+   - **盲区 A（双明无后手）**：`[查过]` 目标要求双明也达 ≥0.58（[PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L12)），但 §3 训练循环的 B7（队级联合信念）核心杠杆在搭档隐藏的四暗（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L128) D11），双明搭档已明，若 S2 达不到 0.58，计划对双明没有第二条路线。**动作**：把搜索内信念更新探针和对手残余暗牌建模同时在双明测余量。
+   - **盲区 B（检出力、60 分钟上限与 0.53 晋升线打架）**：`[查过]` +3 分需 ~900 局（[PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L34)），但 P10 限 60 分钟、P37 限 ≤200 副（400 局 SE=2.4 分）、P27/P36 又做经验贝叶斯收缩（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L33)、[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L54)、[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L65-L66)），真实 +3.5 分的好候选在 400 局初筛有高概率落进 ±1SE 被误杀；Q3 拟议的 300/450/600 三次偷看未写 α 消耗边界，会膨胀假阳性（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L146)）。**动作**：用 `runq` 分波跑满检出样本（每波 ≤60 分钟），并给多次查看配正式序贯边界（如 Pocock/O'Brien-Fleming 或保留 GSPRT 但提高上限至 500 副）。
+   - **盲区 C（信念线性换算外推过度 + 平均 log-loss≠决策点）**：`[查过]` “0.01 nat ≈ +1 分”仅来自 HV3 单点外推（[AUDIT_BRIEF.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/AUDIT_BRIEF.md#L15-L16)），且 D09 已踩过“平均更准但决策点不更好”的坑（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L126)）。**动作**：B7 离线门同时报全着 log-loss 与**高价值/关键决策点加权 log-loss**，且在 2 万局前先按 P78 于 3k/10k 局验端到端转化斜率是否递减（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L43)）。
+   - **盲区 D（B0 本机产局算力缺账与规则冲突未解）**：`[查过]` Q6 指出 P60 禁止布局库上云，导致 B0 2 万局只能本机跑，但 [PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md) 未写本机每小时产局数及与前景对局争抢 `cpu_lock`（P13）的调度口径（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L36)、[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L148)）。**动作**：先实测 1 小时本机产局吞吐再定 B0 分批节奏，避免 2 万局拖成多周隐性阻塞。
+
+---
+
+### 风险
+- **单杠杆押宝风险**：若 B7 换模型类后仍在决策点收益递减（重复 c6h 失败），而未提前测出搜索内信念更新余量，四暗和双明将同时断档。
+- **确定性回声室风险**：纯 HV3 自对弈 + 固定用户布局库（P38）会导致 2 万局有效独立样本远小于名义局数，信念过拟合冠军惯例、在人谱或新搜索下退化。
+- **同时间门失守风险**：S2（HV2 1.59× 耗时）与 B7（3 种子集成）若只看同节点胜率、忽视同时间比，可能引入负性价比负担。
+- **统计误判风险**：400 局小筛配经验贝叶斯收缩易漏杀 +3 分级真实改进，而 Q3 无 α 修正的 3 次查看又易放过噪声。
+
+---
+
+### 要用户拍板的
+1. **G2（人类练习建议）正式度量口径**
+   - 可选：A. 采用上文三指标组合（V5 独立全明裁判标定 + 固定每局 Top-3 精准/召回、挽回期望胜率、误导率 + 20–30 局人工抽检）；B. 仅用 [PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md#L13) 的单一失误召回率 (a)；C. 继续冻结 G2 直到 G1 双模式达 0.58。
+   - **推荐**：**A**（零算力泄露风险、避免自评与刷屏；可先只花 1 次离线运行建立基线）。
+2. **晋升检验协议与时间比门（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L146) Q3）**
+   - 可选：A. 批准两级固定样本（初筛 300 副、复核 600 副新牌、时间比 ≤1.2、双轨研发自动/练习台审批），但给 300/450/600 多次查看加上正式 α 消耗边界；B. 维持现行 P37（GSPRT 上限 200 副）。
+   - **推荐**：**A（加 α 消耗边界）**，否则现行 200 副对 0.53 线检出力不足。
+3. **B5 自选布局是否可计入晋升面板（[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md#L67) P38 / D23）**
+   - 可选：A. 先做零新局检查，若四暗换算 ≥+3 分再放开“双轨评估（固定布局库 + 自选布局）”；B. 严格锁定固定用户布局库，B5 仅作辅助研究不进晋升。
+   - **推荐**：**A**（先零成本看数据再决定是否建布局搜索）。
+4. **训练期真值引导（D20 Suphx 式）与本机/上云算力边界（Q6）**
+   - 可选：A. 明确批准 D20 在训练期可用真值逐步撤去（符合 P24），并在 B0 仅本机跑的约束下接受较低批量（如先 5k→10k 曲线验收）；B. 禁止 D20 或放开脱敏合成布局上云产局。
+   - **推荐**：**A**（最省算力且不碰布局库隐私红线 P59/P60）。
+
+---
+
+### 没查到的
+- 本目录仅含 4 份摘要文档（[AUDIT_BRIEF.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/AUDIT_BRIEF.md)、[LADDER.jsonl](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/LADDER.jsonl)、[PLAN.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PLAN.md)、[PRACTICES.md](file:///C:/Users/Admin/AppData/Local/Temp/consult-v2/PRACTICES.md)），**未查到**主仓库源码、`docs/decisions.md`、`docs/BACKLOG.md`、`archive/reports/c6h.md`、`tools/runq.py`。
+- **未查到** B0 在本机 32 线程下的每小时实际产局吞吐，以及 60 分钟单次运行能完成多少对局（仅能由 400 局 SE≈2.4 分与 S2 估 1 小时反推）。
+- **未查到** b3-0 在双明模式下的离线 log-loss 精确改善值（仅有 64 局开发胜率 52.3%）。
+- **未查到** C0 正在运行的四手写意图具体定义、评估协议（是否用单局配对/神谕选择）及当前中间进展。
+- **未查到** 搜索内逐层更新信念（例如仅做确定性碰撞/排雷规则更新 vs 神经更新）在 C++ 核心中的改造成本与单节点开销。
+- **未查到** 600 局本地人谱的棋手水平分布、双明/四暗占比，以及全明冠军 V5 对其逐着复盘的本机耗时。
+
+[接下来] 它的依据逐条回代码核实；跟你自己那份对照，合成一份给用户，两份不一样的地方写明各自的理由。向用户汇报时，说清哪些出自 antigravity-full、哪些你核实过。
+[会话 ID：antigravity-full:c7c6075c-4c33-464c-aac3-d832c56034ff]
+[cast] 追问或复核请用 --resume antigravity-full:c7c6075c-4c33-464c-aac3-d832c56034ff（无需再加 --to）

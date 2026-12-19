@@ -125,6 +125,8 @@ if($Fast -and $PublicPolicyValueOnly){throw '-Fast requires the standard check'}
 if(!$PublicPolicyValueOnly){
     & $python -X utf8 (Join-Path $PSScriptRoot 'agent_lint.py') @scopeArgs
     if($LASTEXITCODE -ne 0){throw 'Agent lint failed'}
+    & $python -X utf8 (Join-Path $PSScriptRoot 'ev_rank.py')
+    if($LASTEXITCODE -ne 0){throw 'EV order rules failed (docs/BACKLOG.md EV 排序)'}
 }
 $plan=if(!$PublicPolicyValueOnly){Join-Path $root ('build/fast-check/plan-'+[guid]::NewGuid()+'.json')}
 $jobs=@()

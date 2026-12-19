@@ -1,0 +1,53 @@
+{
+  "schema": "HV6-1",
+  "name": "HV6 double-open champion (S2-cap1250: HV1 + b3-0 root belief + HV2 flag-risk term, cap 1250)",
+  "promoted": "2026-12-17",
+  "ruling": "user, 2026-12-17 (AskUserQuestion: Promote after timing); locked 64-game timing 1.026x",
+  "replaces": "HV1 (double-open)",
+  "binary": "data/derived/hv2/m1a.exe",
+  "binary_sha256": "f1d32dab073ce4683dff3cca6bff799ab14ad37e45de9c9801d2d24cf3d9812f",
+  "sources": "archive/lab/hv6/src (31 files, all sha256-verified against data/derived/hv2/m1a.build.json)",
+  "run": {
+    "cmd": "m1a.exe play <split> 0 v1-0-gbdt 1995 <begin> <pairs> <workers>",
+    "env": {
+      "HV3_MODEL": "data/derived/hv3/b3-0.bin",
+      "OPT_CAP": "1250"
+    }
+  },
+  "belief_model_sha256": "5c6699b77251ab8423bbdafd1ef2f923978dde5be3fe4250d647ac893d52d111",
+  "leaf_term": {
+    "model": "v1-0-gbdt",
+    "sha256": "f5f684236d15a3e28b5034dd417ec107ad6d91bc3d2dc74b9184f336c39719bc",
+    "k_centi": 1995
+  },
+  "evidence": {
+    "screen_split1_8000_cap1250": [
+      0.5422,
+      0.014,
+      450
+    ],
+    "confirm_split2_4000": [
+      0.5483,
+      0.0142,
+      450
+    ],
+    "equal_settings_split1_pooled": [
+      0.5348,
+      0.0085,
+      1200
+    ],
+    "timing_locked_64_games": {
+      "ratio": 1.026,
+      "ms": [
+        92.4,
+        90.1
+      ],
+      "nodes": [
+        1239,
+        1831
+      ]
+    },
+    "isolation": "m1b SKIP_PARITY combined check 32/32"
+  },
+  "note": "Scratch build, not a tests/ player: port into tests/ before any product use (P66 needs user consent)."
+}
