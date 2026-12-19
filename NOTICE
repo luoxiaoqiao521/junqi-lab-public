@@ -1,0 +1,8 @@
+junqi-lab
+Copyright 2026 junqi-lab contributors
+
+This product uses DeepJunqi (https://github.com/JimZhouZZY/DeepJunqi),
+licensed under the Apache License, Version 2.0.
+
+DeepJunqi model weights and weights derived from them (including HV13 and HV14)
+are licensed under CC BY-NC-SA 4.0 and are not included in this repository.

@@ -59,7 +59,7 @@ python tools\promote.py --help
 | 行棋权重 gen18118、信念权重 v4 | DeepJunqi 发布权重 | CC BY-NC-SA 4.0 | HV13 为原样；HV14 为本项目在其上继续训练（改编） |
 | 方法：自博弈 RL、布阵网络、信念网络与测试时搜索 | Ataraxos（经典 Stratego）：[论文](https://www.nature.com/articles/s41586-026-11036-y)（DeepJunqi README 所引）及[补充材料 arXiv:2511.07312](https://arxiv.org/abs/2511.07312) | 论文 | DeepJunqi 的四暗设计参照其方法 |
 | 研究思路参考 | PerfectDou（[arXiv:2203.16406](https://arxiv.org/abs/2203.16406)）、KataGo（[arXiv:1902.10565](https://arxiv.org/abs/1902.10565)）、Maia（KDD 2020）、piKL（[arXiv:2112.07544](https://arxiv.org/abs/2112.07544)） | 论文 | 仅作方案依据，未使用其代码 |
-| 早期规则核心、搜索引擎、评测与流程工具 | 本项目 | 见[许可证](#许可证) | 自研 |
+| 早期规则核心、搜索引擎、评测与流程工具 | 本项目 | Apache-2.0 | 自研 |
 | QQ 平台对局回放、人类布局库 | 本机资料 | 不公开 | 仅用于规则核验与本机研究，从不上传；玩家名与账号不出本机 |
 | 军棋教程书籍、勇芳军棋迷数据 | 第三方 | 受版权保护 | 不上传；勇芳军棋迷程序从不运行 |
 
@@ -67,7 +67,8 @@ python tools\promote.py --help
 
 ## 许可证
 
-本仓库自有代码的许可证：**待定**（未选定前默认保留全部权利）。DeepJunqi 代码的许可见其仓库（Apache-2.0），其权重及派生权重适用 CC BY-NC-SA 4.0，不因本仓库的许可证而改变。
+本仓库自有代码以 [Apache License 2.0](LICENSE) 授权（Copyright 2026 junqi-lab contributors，致谢见 [NOTICE](NOTICE)）。
+DeepJunqi 代码按其仓库的 Apache-2.0 授权；DeepJunqi 发布权重及由其派生的权重（HV13、HV14 等）适用 CC BY-NC-SA 4.0（署名、非商业、相同方式共享），不在本仓库，也不因本仓库的许可证而改变。QQ 对局回放、人类布局库、教程书籍与其他第三方资料不在本仓库，不受本许可证覆盖。
 
 ## 相关文档
 

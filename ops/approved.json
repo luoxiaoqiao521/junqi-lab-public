@@ -295,6 +295,24 @@
    "note": "the reference config (allow_pass true) makes any plan that turns passes off list a reasoned deviation; eval_dj.py plays with passes unless --no-pass"
   },
   {
+   "id": "LICENSE-apache",
+   "date": "2026-12-20",
+   "source": "decisions.md 2026-12-20 user ruling \"Confirm using Apache-2.0\"",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python -c \"import hashlib,sys;sys.exit(0 if hashlib.sha256(open('LICENSE','rb').read()).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30' else 1)\"",
+     "expect": "pass"
+    },
+    {
+     "cmd": "python -c \"import hashlib,sys;sys.exit(0 if hashlib.sha256(open('NOTICE','rb').read()).hexdigest()=='cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30' else 1)\"",
+     "expect": "fail"
+    }
+   ],
+   "note": "LICENSE must stay the canonical Apache-2.0 text; DJ weights and derivatives stay CC BY-NC-SA 4.0 and out of the repo (publish_check)"
+  },
+  {
    "id": "OLD-process",
    "date": "2026-12-19",
    "source": "PRACTICES P01-P07, P10, P12, P14, P15, P19-P22, P31, P39-P50, P53-P55, P57, P63, P66, P71-P74",
