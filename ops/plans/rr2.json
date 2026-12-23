@@ -1,0 +1,29 @@
+{
+ "id": "rr2",
+ "kind": "probe",
+ "question": "Same round robin on the user's human layouts (held-out 10% of the 11,012 human-game layouts, never trained on): HV16, HV15, gen18118, gen11916",
+ "checkpoint": "data/derived/hv16/dj-soup-cool.pt",
+ "checkpoint_sha256": "55d39b36f793d91d348a22fd1cf31068cc8e0ab4a02596edfcb62ec5ce4f59f0",
+ "prior": "user 2026-12-21: use the >10,000 human layouts for realistic tests; DJ HumanLayoutPolicy pool format",
+ "reference": "none",
+ "reference_reason": "measurement only (no training); eval protocol = tests/p3b/eval_dj.py --batch",
+ "positive_control": "gen18118 vs gen11916 must favour gen18118 (DeepJunqi reports a later generation is stronger)",
+ "scoring_baseline": "0.5 by seat symmetry on paired deals",
+ "expected_effect": 0.1,
+ "expected_source": "HV16 vs gen18118 0.621 on seeds 79400-79599",
+ "detectable_effect": 0.04,
+ "n": "200 pairs (400 games) per network matchup, 50 pairs vs strong; pair se about 0.02",
+ "pilot_rate": "batched eval: 200 pairs in about 1.5 min alone on the GPU",
+ "wall_hours": 0.5,
+ "stop_line": "none",
+ "seeds": [
+  82000,
+  82199
+ ],
+ "started": "2026-12-21T02:10:08Z",
+ "design_sha256": "5622b5c7df0f63b41ed3dc2a0d650523eef378ed2f4f5fb318fe3f0c6b6cd1d5",
+ "status": "closed",
+ "closed": "2026-12-21T04:32:24Z",
+ "observed_effect": "-0.015",
+ "note": ""
+}

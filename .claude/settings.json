@@ -22,6 +22,17 @@
           }
         ]
       }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'ASK CHECK: if this message asks for something that must hold beyond this turn (a run property, a rule, a promise to do X), add or update its row in ops/approved.json this turn (status pending + due, or enforced + a check that proves it); cross-session handoffs cite those ids instead of paraphrasing.'",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   }
 }

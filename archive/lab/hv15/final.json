@@ -1,0 +1,34 @@
+{
+ "schema": "HV15-1",
+ "name": "HV15",
+ "promoted": "2026-12-20",
+ "replaces": "HV14",
+ "license_tag": "DJ-derived",
+ "player": {
+  "weights": "data/derived/hv15/policy-djt4-0044.pt",
+  "weights_sha256": "daa330582e06e3581565336d0baf1b76e12686b110932f17573b81b0039cdee6"
+ },
+ "evidence": {
+  "confirm": "build/djtrain/djt4-screen-logs/confirm-*.log",
+  "confirm_result": {
+   "games": 900,
+   "score": 0.5905555555555555,
+   "se": 0.014630203900740374,
+   "files": 3,
+   "llr": 10.255
+  },
+  "isolation": {
+   "stage": "iso_swap",
+   "model": "data/derived/djt4/policy-0044.pt",
+   "games": 12,
+   "swaps": 42,
+   "compared": 4966,
+   "differences": 0,
+   "control": 1653,
+   "control_differences": 1653
+  },
+  "external_anchor": "vs DeepJunqi gen18118 greedy = 0.676 +- 0.021 (200 pairs, seeds 73650-73849)"
+ },
+ "prior": "DeepJunqi move_train with the gen18118 checkpoint config | 1 GPU instead of 8, lr/8, minibatch 512 | 44 updates (67.6k games) from gen18118",
+ "note": "djt4 checkpoint_0044 (DJ format: data/derived/hv15/dj-checkpoint_0044.pt); screen 200 pairs 73000-73199: ckpt42 0.566, ckpt44 0.571; confirm vs HV14 in DJ format with passes (build/djtrain/hv14-dj-pass.pt); user approved 2026-12-20"
+}

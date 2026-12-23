@@ -1,0 +1,30 @@
+{
+ "id": "tac-hvm",
+ "kind": "probe",
+ "question": "On held-out human positions, in which kinds of decision does the human's different move beat djh1's own first choice when both are played out? Decides which human positions seed the tactical-opening training (TACTICS-openings).",
+ "checkpoint": "build/djtrain/djh1/checkpoint_0014.pt",
+ "checkpoint_sha256": "4ccae030de044dfcaf9de7a3aee15bf8767a1b6cbabe45a2ab07843f3b9a7d0d",
+ "prior": "DeepJunqi position probes (four-dark-search.md): force the first move, then all four seats play the net's first choice on the true layouts to the end",
+ "reference": "none",
+ "reference_reason": "offline diagnostic on human records; no external configuration to copy",
+ "expected_effect": 0.12,
+ "expected_source": "guess: if humans are better at a class, +0.1 or more win-minus-loss per differing decision",
+ "detectable_effect": 0.1,
+ "n": "up to 300 differing decisions per class and side, 369 held-out human games; SE about 0.05",
+ "positive_control": "random legal move vs the model move on the same positions: must be clearly negative",
+ "scoring_baseline": "continuation is the model's own play for both arms; it favours the model's move, so a positive human score is conservative",
+ "pilot_rate": "24 games replay 11 s, 96+96 playouts about 15 s on the GPU",
+ "wall_hours": 0.25,
+ "stop_line": "none early; one pass",
+ "seeds": [
+  95001,
+  95001
+ ],
+ "implements": "TACTICS-openings",
+ "started": "2026-12-22T03:32:36Z",
+ "design_sha256": "7052337a45559bbfe2356e35edbfc56967382fda8f8de8f92eff3bb299ed7c63",
+ "status": "closed",
+ "closed": "2026-12-22T04:33:45Z",
+ "observed_effect": "0.003",
+ "note": "control failed"
+}

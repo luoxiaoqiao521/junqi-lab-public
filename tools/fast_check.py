@@ -21,7 +21,7 @@ FLAGS = ('/nologo', '/std:c++17', '/EHsc', '/W4', '/WX', '/utf-8')
 OBJECT = (*FLAGS, '/O2', '/MT', f'/I{ROOT / "core"}', '/c')
 PROBE = (*FLAGS, '/Zs')
 CORE = tuple(ROOT / 'core' / f'{name}.cpp' for name in ('board', 'rules', 'state', 'layout'))
-HYPOTHESIS = {name: ROOT / 'tests' / f'{name}.cpp' for name in ('hypothesis_archive', 'deadline_opening')}
+HYPOTHESIS = {'hypothesis_archive': ROOT / 'tests/hypothesis_archive.cpp'}
 NATIVE_DIRS = ('core', 'observe', 'belief', 'strategy', 'sim')
 
 
@@ -137,12 +137,11 @@ def stage_inputs(targets):
     }
     stages.update(
         policy=(['junqi', 'core_smoke'], config),
-        hypothesis=(HYPOTHESIS, config + sorted((ROOT / 'tools').glob('*.py'))),
+        hypothesis=(HYPOTHESIS, config + [ROOT / 'tools/verify_hypothesis_archive.py']),
         integration=(['junqi', 'decision_tie_audit'], config + [ROOT / p for p in (
             'tools/integration.py', 'tests/golden_seed42.sha256', 'docs/review_inputs/c1-audit-baseline.jsonl')]),
         web=(['junqi'], config + web + [ROOT / 'tests/web_logic.cjs']),
         guard=([], [ROOT / 'tests/check_guard.py', ROOT / 'tools/check_engineering.py']),
-        serial=([], [ROOT / 'tests/serial_worker_test.py', *sorted((ROOT / 'tools').glob('*.py'))]),
         inv=(['inv_invariants', 'w1_immediate_win', 's0_tactical_search'],
              config + sorted((ROOT / 'tests/inv').glob('*.py')) + [ROOT / 'tools/publish_check.py', ROOT / 'tools/cpu_lock.py']),
     )
@@ -204,14 +203,11 @@ def build(plan):
 
 
 def hypothesis():
-    import measure_deadline_opening as teacher
     import verify_hypothesis_archive as archive
 
     # Reuse the preflight's original verification with binaries from the shared build.
     archive.build = lambda directory: CACHE / 'hypothesis_archive.exe'
-    teacher.build = lambda directory: shutil.copyfile(
-        CACHE / 'deadline_opening.exe', Path(directory) / 'deadline_opening.exe')
-    sys.argv[1:] = ['--preflight']
+    sys.argv[1:] = ['--fixtures-only']
     archive.main()
 
 

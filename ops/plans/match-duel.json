@@ -1,0 +1,29 @@
+{
+ "id": "match-duel",
+ "kind": "candidate",
+ "question": "Does the searching player win more whole games when it guesses with library matching and the expectation check instead of belief v4?",
+ "checkpoint": "data/derived/n1223/move.pt",
+ "checkpoint_sha256": "647b7676973ecb3824edb76390cc53a76bd9f020c2ecf7e2f89c410c2cf849eb",
+ "prior": "arXiv 1905.10911 (Skat): better inference in the same search won more; here: true boards 0.965 and belief v4 0.615 against the network without search",
+ "reference": "none",
+ "reference_reason": "no published match of two guessers for four-dark Junqi",
+ "expected_effect": 0.08,
+ "expected_source": "between belief v4 (about 26% of the hidden pieces right, 0.615) and the true board (0.965): the control showed 47% right at moves 60-130 and 75% later",
+ "detectable_effect": 0.06,
+ "n": "100 deals of library layouts, each twice with the teams swapped; SE about 0.03",
+ "change_rate": "every searched decision uses other boards",
+ "pilot_rate": "mode run with 2 deals before",
+ "wall_hours": 2.5,
+ "stop_line": "none early; stops at the time limit, resumable. Pass: score minus 1.645 SE above 0.5",
+ "seeds": [
+  240000,
+  240999
+ ],
+ "implements": "LAYOUT-library-matching",
+ "started": "2026-12-23T02:44:04Z",
+ "design_sha256": "f02d3f7f4bb248795999e699d5cfc0b4f76f52bd4b85f0b86981b93f18268b8f",
+ "status": "closed",
+ "closed": "2026-12-23T05:45:32Z",
+ "observed_effect": "0.4225",
+ "note": ""
+}

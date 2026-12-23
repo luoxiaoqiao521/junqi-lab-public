@@ -1,0 +1,30 @@
+{
+ "id": "info-value",
+ "kind": "probe",
+ "question": "Is one enemy identity, told for free, worth anything to djh1, and what does it cost when the enemy sees one of ours? Decides whether the scouting line trains probing or first teaches the network to use information (TRAIN-scouting).",
+ "checkpoint": "build/djtrain/djh1/checkpoint_0014.pt",
+ "checkpoint_sha256": "4ccae030de044dfcaf9de7a3aee15bf8767a1b6cbabe45a2ab07843f3b9a7d0d",
+ "prior": "StrangeFish (Reconnaissance Blind Chess): information counts only if it changes the move; our gap-s2b (all enemy identities known: 0.962)",
+ "reference": "none",
+ "reference_reason": "diagnostic with the judge's truth; nothing published for four-dark",
+ "expected_effect": 0.045,
+ "expected_source": "gap-s2b: knowing the marshal +0.258 score; one random target is worth far less, guess 0.02-0.07 on the -1..1 scale",
+ "detectable_effect": 0.03,
+ "n": "750 deals, up to 4 positions each, five conditions per position; SE about 0.015",
+ "positive_control": "all enemy identities told must be at least 3 SE above none",
+ "scoring_baseline": "same network at all seats in every condition",
+ "pilot_rate": "24 positions x 5 conditions in 124 s with per-move verification, sharing the GPU with training; without verification much faster, not measured",
+ "wall_hours": 1.0,
+ "stop_line": "none early; one pass",
+ "seeds": [
+  99000,
+  99749
+ ],
+ "implements": "TRAIN-scouting",
+ "started": "2026-12-22T09:45:42Z",
+ "design_sha256": "d748bb6a065c890ecf9e282d2147aded6394f191cf384be8c7b60bfe5623688f",
+ "status": "closed",
+ "closed": "2026-12-22T10:08:46Z",
+ "observed_effect": "0.0203",
+ "note": "UNRESOLVED for random targets; strong effect for the top piece"
+}

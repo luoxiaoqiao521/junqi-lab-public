@@ -7,7 +7,7 @@ import subprocess
 from tempfile import mkdtemp
 
 from audit_qq_archive import LIMIT, ROOT, decode
-from compare_qq_rules import VC
+from fast_check import VCVARS as VC
 
 SLOTS, RANKS = 25, 12
 OUTPUT = ROOT / "data/derived/c3-human-layout-prior"

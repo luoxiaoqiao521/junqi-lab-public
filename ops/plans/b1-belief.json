@@ -1,0 +1,33 @@
+{
+ "id": "b1-belief",
+ "kind": "probe",
+ "question": "Does DeepJunqi's belief model, retrained on HV15 self-play (warm start v4, DJ rules with passes), carry positive bomb information over the rule-consistent prior on our games, where v4 is negative (-0.144 bits/piece)?",
+ "checkpoint": "data/derived/hv15/dj-checkpoint_0044.pt",
+ "checkpoint_sha256": "59654c5a3ae15ddedeffde54bc16db8722ab3876cb95b725445e5ecbb6c6d793",
+ "prior": "Ataraxos (Sokota et al., arXiv 2511.07312 / Nature 2026): a separate belief network trained on self-play trajectories of the final policy, used to sample worlds for test-time search. Ours: DJ junqi.belief_train unchanged (default architecture, lr 1e-4, 64 games per round), warm start v4, games by HV15, one GPU for 6 h instead of 4 H100 x 4 days.",
+ "reference": "none",
+ "reference_reason": "DJ belief_train command-line defaults are used unchanged; only checkpoint, initial, allow-pass, rounds 0 and device are set (see deviations)",
+ "deviations": {
+  "rounds": "0 (continuous) bounded by a 6 h wall budget",
+  "initial": "warm start from v4 instead of from scratch (compute)"
+ },
+ "positive_control": "v4 on the closed bomb-info run (seeds 79000-79199): the same harness measured IG -0.144 (CI -0.165..-0.124), so it detects a negative IG; the gate compares b1 with the rule prior on fresh seeds",
+ "scoring_baseline": "rule-consistent prior q (junqi.search.sample_worlds), IG = CE_q - CE_p",
+ "expected_effect": 0.15,
+ "expected_source": "v4 is overconfident on our games (mean bomb rate closer to truth than the prior, CE worse); retraining on the target policy removes the mismatch; expect IG to rise from -0.14 to about 0",
+ "detectable_effect": 0.05,
+ "n": "50 games on fresh seeds, about 4,800 unresolved pieces; game-bootstrap CI half-width about 0.03",
+ "pilot_rate": "CPU smoke test 2026-12-20: 4 games + 2 validation in about 11 min sharing the CPU with djt4; bomb-info: 200 games in about 9 h on a GPU shared with djt4",
+ "wall_hours": 8.0,
+ "stop_line": "none early; gate: IG_b1 > 0 with CI above 0 -> P-c judge calibration with belief worlds; IG_b1 <= 0 -> belief line paused, report",
+ "seeds": [
+  79200,
+  79249
+ ],
+ "started": "2026-12-20T11:44:41Z",
+ "design_sha256": "2251f2abbd8992da623e7628bf417f4a02ed4c7f5496d3ad5997f66443413699",
+ "status": "closed",
+ "closed": "2026-12-22T15:49:03Z",
+ "observed_effect": "not measured",
+ "note": "closed late, no result on disk"
+}

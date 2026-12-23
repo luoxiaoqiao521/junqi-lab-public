@@ -95,7 +95,7 @@ def collect(args):
 def _rows(g, gi, sampler, sample_worlds, information_state, rng, dist, m):
     mover = int(g.turn)
     snap = judge.snapshot(g)
-    owners, kinds, moved = snap["board"][:, 0], snap["board"][:, 1], snap["moved"]
+    owners, kinds, moved = snap["board"][:, 0], snap["board"][:, 1], snap["moved"][::-1]  # bitset text: last square first
     support = np.asarray(judge.observe_for(g, mover, history_limit=1, canonical=False)["piece_support"]).astype(np.int64)
     enemies = ((mover + 1) % 4, (mover + 3) % 4)
     cells = [int(c) for c in np.flatnonzero(np.isin(owners, enemies)) if support[c] & BIT and support[c] & ~BIT]

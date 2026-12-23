@@ -22,7 +22,8 @@ def queue(name, model, opp, lo, hi, per=10):
                          inputs=[EV, model]))
     q = dict(name=name, item="P3B-0C", ev_row="P3B-0C", question=f"{model} vs {opp}, pairs seeds {lo}-{hi - 1} (DJ referee, greedy)",
              decides={"OBF bound crossed": "next stage (confirm / report)", "futile (z<0)": "stop"},
-             power=dict(effect=0.05, sd=0.5, n=max(1, hi - lo), expected=0.05, kind="screen", source="20-pair score vs HV12"),
+             power=(dict(effect=0.05, sd=0.5, n=hi - lo, expected=0.05, kind="screen", source="20-pair score vs HV12") if hi - lo >= 400
+                    else dict(effect=1, sd=0, n=1, expected=1, kind="probe", source="selection probe / sequential-screen wave")),
              budget_minutes=60, threads=28, jobs=jobs)
     json.dump(q, open(f"build/queues/{name}.json", "w"), indent=1)
     print(f"build/queues/{name}.json jobs {len(jobs)}")

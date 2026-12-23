@@ -21,6 +21,8 @@ import sys
 import time
 from pathlib import Path
 
+from safe_file import write_json
+
 ROOT = Path(__file__).resolve().parent.parent
 PLANS = ROOT / 'ops/plans'
 CAL = ROOT / 'ops/calibration.jsonl'
@@ -73,6 +75,10 @@ def problems(pid):
     if p.get('started') and p.get('design_sha256') and p['design_sha256'] != digest:
         out.append('design changed after start (P28): write a new plan on fresh seeds instead of extending this one')
     out += reference_problems(p)
+    if p.get('implements') and p['implements'] != 'selftest':  # a direction without a finish test gets no compute
+        r = subprocess.run([sys.executable, str(ROOT / 'tools/approved.py'), 'ready', p['implements']], capture_output=True, text=True)
+        if r.returncode:
+            out.append(r.stdout.strip())
     if p.get('kind') != 'service' and not p.get('implements'):
         late = subprocess.run([sys.executable, str(ROOT / 'tools/approved.py'), 'overdue'], capture_output=True, text=True)
         if late.returncode:
@@ -150,7 +156,7 @@ def check(pid):
         p['started'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
         frozen = {k: p.get(k) for k in ('n', 'seeds', 'expected_effect', 'detectable_effect', 'stop_line', 'stop_rule')}
         p['design_sha256'] = hashlib.sha256(json.dumps(frozen, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
-        (PLANS / f'{pid}.json').write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding='utf-8')
+        write_json(PLANS / f'{pid}.json', p)
     print(f'PLAN {pid}: ok')
     return 0
 
@@ -163,7 +169,8 @@ def status_lines():
             continue
         hours = (time.time() - time.mktime(time.strptime(p['started'], '%Y-%m-%dT%H:%M:%SZ')) + time.timezone) / 3600
         if p.get('kind') == 'service':
-            lines.append(f'{f.stem}: service, {hours:.1f} h, panel {p.get("panel_cadence")}')
+            # time since the plan was registered, not training time (that is in the run's metrics; see datapanel)
+            lines.append(f'{f.stem}: service, plan registered {hours:.1f} h ago, panel {p.get("panel_cadence")}')
             continue
         ratio = hours / max(1e-6, float(p['wall_hours']))
         flag = 'OVERRUN: stop or re-plan' if ratio > 2 else ('OVERRUN' if ratio > 1.5 else 'ok')
@@ -177,7 +184,7 @@ def close(pid, observed, note):
     hours = None
     if p.get('started'):
         hours = round((time.time() - time.mktime(time.strptime(p['started'], '%Y-%m-%dT%H:%M:%SZ')) + time.timezone) / 3600, 2)
-    (PLANS / f'{pid}.json').write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding='utf-8')
+    write_json(PLANS / f'{pid}.json', p)
     with open(CAL, 'a', encoding='utf-8') as f:
         f.write(json.dumps(dict(plan=pid, kind=p['kind'], predicted_effect=p['expected_effect'], observed_effect=observed,
                                 predicted_hours=p['wall_hours'], observed_hours=hours, note=note), ensure_ascii=False) + '\n')
@@ -201,6 +208,8 @@ def selftest():
         t.update(started='2026-01-01T00:00:00Z', design_sha256=hashlib.sha256(json.dumps(frozen, sort_keys=True, ensure_ascii=False).encode()).hexdigest(), n=99)
         path.write_text(json.dumps(t), encoding='utf-8')
         changed = bool(problems(pid))
+        path.write_text(json.dumps(dict(t, implements='no-such-direction')), encoding='utf-8')
+        no_finish = any('not in ops/approved.json' in x for x in problems(pid))
         t.update(kind='candidate')
         path.write_text(json.dumps(t), encoding='utf-8')
         no_rate = any('change_rate' in x for x in problems(pid))
@@ -217,7 +226,7 @@ def selftest():
         path.unlink(missing_ok=True)
     res = dict(refuses_missing_control=no_control, accepts_complete=ok, refuses_changed_design=changed,
                refuses_missing_change_rate=no_rate, refuses_undeclared_deviation=undeclared,
-               refuses_two_probe_deviations=two_devs, refuses_unreproduced_reference=no_repro)
+               refuses_direction_without_finish_test=no_finish, refuses_two_probe_deviations=two_devs, refuses_unreproduced_reference=no_repro)
     print(res)
     return 0 if all(res.values()) else 1
 

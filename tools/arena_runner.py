@@ -10,8 +10,6 @@ import sys
 from threading import Thread
 from time import perf_counter
 
-from serial_arena_development_turn import ints, validate_development_card
-
 ROOT = Path(__file__).resolve().parents[1]
 RULES = ROOT / "config/ruleset-selfplay.json"
 OBSERVATION = ROOT / "config/observation.json"
@@ -19,6 +17,37 @@ SDK_PLAYER = ROOT / "public_sdk/player.py"
 MESSAGES = 262_144
 NATIVE = ("random", "heuristic-1", "heuristic-2", "heuristic-3", "flag-route")
 PLAYERS = ("first-legal", *NATIVE)
+FIELDS = {"version","episode","actor","ply","quiet","visible_flags","seats","ranks","legal","events"}
+
+
+def ints(row, ranges):
+    return isinstance(row,list) and len(row)==len(ranges) and all(
+            type(n) is int and low<=n<=high for n,(low,high) in zip(row,ranges,strict=True))
+
+
+def validate_development_card(card, cohort, recipient):
+    if (cohort!="dev" or not isinstance(card,dict) or set(card)!=FIELDS or
+            type(card["actor"]) is not int or card["actor"]!=recipient or not 0<=recipient<4):
+        raise ValueError("card has a disallowed cohort, recipient or field")
+    if not ints([card[k] for k in ("version","episode","actor","ply","quiet","visible_flags")],
+                ((1,1),(1,2**31-1),(0,3),(0,3000),(0,3000),(0,15))):
+        raise ValueError("invalid header")
+    if not ints(card["seats"],[(-1,3)]*129) or not ints(card["ranks"],[(-1,11)]*129):
+        raise ValueError("invalid observation arrays")
+    for owner,rank in zip(card["seats"],card["ranks"],strict=True):
+        if owner!=recipient and rank!=-1 and (owner<0 or rank!=0 or not (card["visible_flags"]&(1<<owner))):
+            raise ValueError("another seat has a nonpublic rank")
+    legal,events=card["legal"],card["events"]
+    if (not isinstance(legal,list) or not 1<=len(legal)<=2500 or
+            any(not ints(a,[(0,128)]*2) or a[0]==a[1] or card["seats"][a[0]]!=recipient for a in legal) or
+            len({tuple(a) for a in legal})!=len(legal)):
+        raise ValueError("invalid legal action rows")
+    if not isinstance(events,list) or len(events)>min(8,card["ply"]):
+        raise ValueError("invalid event window length")
+    for n,e in enumerate(events,card["ply"]-len(events)+1):
+        if not ints(e,[(n,n),(0,3),(0,128),(0,128),(0,3),(0,15),(0,15),(0,15)]):
+            raise ValueError("invalid or nonpublic event fields")
+    return {field:card[field] for field in sorted(FIELDS)}
 
 
 class PeerFault(Exception):

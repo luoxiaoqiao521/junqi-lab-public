@@ -1,0 +1,29 @@
+{
+ "id": "rr1",
+ "kind": "probe",
+ "question": "Where do HV16 and HV15 stand against DeepJunqi's two released move networks (gen18118, gen11916) and the 'strong' heuristic, on one common set of deals (round robin, Elo ladder anchored at gen18118 = 0)?",
+ "checkpoint": "data/derived/hv16/dj-soup-cool.pt",
+ "checkpoint_sha256": "55d39b36f793d91d348a22fd1cf31068cc8e0ab4a02596edfcb62ec5ce4f59f0",
+ "prior": "DeepJunqi's own Elo protocol (arena paired games with team swap, random layouts); user request 2026-12-21",
+ "reference": "none",
+ "reference_reason": "measurement only (no training); eval protocol = tests/p3b/eval_dj.py --batch",
+ "positive_control": "gen18118 vs gen11916 must favour gen18118 (DeepJunqi reports a later generation is stronger)",
+ "scoring_baseline": "0.5 by seat symmetry on paired deals",
+ "expected_effect": 0.1,
+ "expected_source": "HV16 vs gen18118 0.621 on seeds 79400-79599",
+ "detectable_effect": 0.04,
+ "n": "200 pairs (400 games) per network matchup, 50 pairs vs strong; pair se about 0.02",
+ "pilot_rate": "batched eval: 200 pairs in about 1.5 min alone on the GPU",
+ "wall_hours": 0.5,
+ "stop_line": "none",
+ "seeds": [
+  81000,
+  81199
+ ],
+ "started": "2026-12-21T01:33:07Z",
+ "design_sha256": "e3b249ab5323b5e36c95165c2cc07dfd66375114cdecc9a3717de677fea95797",
+ "status": "closed",
+ "closed": "2026-12-21T04:32:24Z",
+ "observed_effect": "0.1275",
+ "note": ""
+}

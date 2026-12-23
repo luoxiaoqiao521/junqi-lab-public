@@ -115,7 +115,7 @@ def decisions(g, mode, ply, tracker, seed):
     team = mover % 2
     board = judge.snapshot(g)["board"]
     owners, kinds = board[:, 0], board[:, 1]
-    moved = judge.snapshot(g)["moved"]
+    moved = judge.snapshot(g)["moved"][::-1]  # bitset text: last square first
     support = np.asarray(judge.observe_for(g, mover, history_limit=1, canonical=False)["piece_support"]).astype(np.int64)
     enemies = ((mover + 1) % 4, (mover + 3) % 4)
     cells = [int(c) for c in np.flatnonzero(np.isin(owners, enemies)) if _unresolved(int(support[c]))]

@@ -1,0 +1,29 @@
+{
+ "id": "attack-library",
+ "kind": "candidate",
+ "question": "Does djh1 win more games when an attack found by the solver is played only if it also wins more when both moves are played to the end on guessed boards, with all four seats on layouts of the local library (user 2026-12-23: verify with the existing local layout library first)?",
+ "checkpoint": "build/djtrain/djh1/checkpoint_0014.pt",
+ "checkpoint_sha256": "4ccae030de044dfcaf9de7a3aee15bf8767a1b6cbabe45a2ab07843f3b9a7d0d",
+ "prior": "Proposal by a deep narrow search, decision by win rate, as in chess engines that verify a mate-threat line with the main search",
+ "reference": "none",
+ "reference_reason": "nothing published for four-dark",
+ "expected_effect": 0.03,
+ "expected_source": "library layouts: pieces guessed right 87 to 94% after ply 130, so attacks and play-outs are judged on nearly true boards; on unseen layouts 8 switches gave about +0.02 per proposal with the check, about one proposal per game; guess 0.01 to 0.04",
+ "detectable_effect": 0.022,
+ "n": "200 deals, all seats random layouts of human-train.json, each twice with the teams swapped, against djh1; SE about 0.011 (0.016 at 81 deals in attack-screen, because games without a change are identical)",
+ "change_rate": "about 0.6 to 1 proposal per game, roughly 4 in 10 played after the check (8 positions)",
+ "pilot_rate": "19 s per game in 4 processes, plus 9 to 33 s per proposal",
+ "wall_hours": 1.0,
+ "stop_line": "none early; gate: score at least 1.645 SE above 0.5, then the same on unseen layouts and against gen18118; otherwise the solver stays out of the player. An upper limit, not normal play",
+ "seeds": [
+  135000,
+  135199
+ ],
+ "implements": "ATTACK-solver",
+ "started": "2026-12-22T15:42:34Z",
+ "design_sha256": "afea93034d5ff057115aa609db1e68e591a4d5a8b721240e071f907f627f2681",
+ "status": "closed",
+ "closed": "2026-12-22T16:01:28Z",
+ "observed_effect": "not measured",
+ "note": "stopped after 25 of 200 deals: invalid, the win check read half of the winners backwards; not restarted, because the corrected check at 16 switches gives +0.005 per proposal, below what 200 deals can detect"
+}

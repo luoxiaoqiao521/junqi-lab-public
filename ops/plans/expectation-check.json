@@ -1,0 +1,30 @@
+{
+ "id": "expectation-check",
+ "kind": "probe",
+ "question": "Does weighting every library layout that still fits by how likely a PERSON holding it would have made the opponent's observed moves (Skat's policy-based inference) read hidden pieces better than plain elimination? Decides whether the matching player for whole games uses it.",
+ "checkpoint": "data/derived/n1223/move.pt",
+ "checkpoint_sha256": "647b7676973ecb3824edb76390cc53a76bd9f020c2ecf7e2f89c410c2cf849eb",
+ "prior": "Rebstock, Solinas, Buro, Sturtevant 2019 (arXiv 1905.10911): possible deals weighted by the product of the move probabilities of a policy trained on human games; Stankiewicz 2009 for Stratego",
+ "reference": "none",
+ "reference_reason": "no published result for four-dark Junqi",
+ "expected_effect": 0.15,
+ "expected_source": "bits per hidden living enemy piece at moves 60-130 for opponents whose layout is in the library; between 142 and 3 layouts are left there; the own network as move model gave 0.00 on human games, self-play 0.024 per piece",
+ "detectable_effect": 0.08,
+ "n": "369 unseen human games, both enemies of one random viewer, three moments each; moves of the human model trained on the other 3,253 games; library = layouts of those games only",
+ "positive_control": "network games with library layouts, the network itself as the move model: the weighting must gain there",
+ "scoring_baseline": "exact elimination, layouts weighted by how often the training games used them",
+ "pilot_rate": "training 1,333 samples per second, 657,011 human moves; elimination 6 s for 5,563 seats",
+ "wall_hours": 2.5,
+ "stop_line": "none early. Pass: log-loss per hidden living enemy piece at moves 60-130 better by at least 2 SE (clustered by game) for opponents in the library, and not worse for all opponents together; the strength of the weighting (beta) is chosen on training games only",
+ "seeds": [
+  231000,
+  231999
+ ],
+ "implements": "LAYOUT-library-matching",
+ "started": "2026-12-23T01:49:47Z",
+ "design_sha256": "cb447e89489bb5560fc9699e1ee905693621050c4fa2e8c1fac882bf4b8c4aef",
+ "status": "closed",
+ "closed": "2026-12-23T02:38:57Z",
+ "observed_effect": "0.535",
+ "note": ""
+}

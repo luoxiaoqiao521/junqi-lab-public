@@ -1,0 +1,24 @@
+{
+ "checkpoint": "build/djtrain/djh1/checkpoint_0014.pt",
+ "checkpoint_sha256": "4ccae030de044dfcaf9de7a3aee15bf8767a1b6cbabe45a2ab07843f3b9a7d0d",
+ "reference": "none",
+ "reference_reason": "share-of-truth worlds are our diagnostic",
+ "id": "tell-sure",
+ "kind": "probe",
+ "question": "Best case for layout recognition without search: all layouts from the library, the network is told through its candidate mask only what the match is sure of (build/tactics/tell_sure.py). Does it win games? Below 0.52 layout recognition stops as a playing aid.",
+ "prior": "info_value.py: truth about all enemy pieces in the same input +0.412 on the -1..1 scale from a random position on",
+ "expected_effect": 0.04,
+ "expected_source": "from ply 130 about half of the known layouts are recognised; a share of the +0.2 (0..1 scale) that full knowledge gives",
+ "detectable_effect": 0.03,
+ "n": "600 deals, teams swapped, per arm; SE about 0.012",
+ "positive_control": "arm all (the truth) at least 3 SE above 0.5",
+ "scoring_baseline": "the same network told nothing, 0.5 exactly by construction",
+ "pilot_rate": "estimate 5 minutes per arm of 1,200 games; measured on the control arm first",
+ "wall_hours": 0.5,
+ "stop_line": "if the control arm fails, nothing else is run",
+ "seeds": [
+  140000,
+  140599
+ ],
+ "implements": "MAINLINE-guess-search"
+}

@@ -1,4 +1,4 @@
-param([switch]$PublicPolicyValueOnly,[string]$Ticket,[switch]$Fast)
+param([switch]$PublicPolicyValueOnly,[switch]$Fast)
 $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot -Parent
 $python='C:\Users\Admin\AppData\Local\Programs\Python\Python312\python.exe'
@@ -119,12 +119,8 @@ function Invoke-PublicPolicyValueCheck {
 }
 
 $timer=[Diagnostics.Stopwatch]::StartNew()
-$scopeArgs=@()
-if($Ticket){$scopeArgs=@('--ticket',$Ticket)}
 if($Fast -and $PublicPolicyValueOnly){throw '-Fast requires the standard check'}
 if(!$PublicPolicyValueOnly){
-    & $python -X utf8 (Join-Path $PSScriptRoot 'agent_lint.py') @scopeArgs
-    if($LASTEXITCODE -ne 0){throw 'Agent lint failed'}
     & $python -X utf8 (Join-Path $PSScriptRoot 'ev_rank.py')
     if($LASTEXITCODE -ne 0){throw 'EV order rules failed (docs/BACKLOG.md EV 排序)'}
 }
@@ -166,18 +162,10 @@ try {
     & (Join-Path $PSScriptRoot 'package.ps1')
     & $python (Join-Path $PSScriptRoot 'check_engineering.py')
     if($LASTEXITCODE -ne 0){throw 'Engineering check failed'}
-    & $python (Join-Path $PSScriptRoot 'complexity.py') @($(if($Ticket){@('--ticket',$Ticket)}else{@()}))
-    if($LASTEXITCODE -ne 0){throw 'Complexity ratchet failed'}
     if(!$Fast -or 'guard' -in $run){
         & $python (Join-Path $root 'tests\check_guard.py')
         if($LASTEXITCODE -ne 0){throw 'Negative fixture failed'}
     }
-    if(!$Fast -or 'serial' -in $run){
-        & $python (Join-Path $root 'tests\serial_worker_test.py')
-        if($LASTEXITCODE -ne 0){throw 'Serial receipt fixtures failed'}
-    }
-    & $python (Join-Path $PSScriptRoot 'check_scope.py') @scopeArgs
-    if($LASTEXITCODE -ne 0){throw 'Task scope failed'}
     [IO.File]::Move($plan,(Join-Path $root 'build/fast-check/passed.json'),$true)
     $timer.Stop()
     Write-Output ('CHECK PASS elapsed_seconds='+$timer.Elapsed.TotalSeconds)

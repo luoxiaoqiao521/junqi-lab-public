@@ -24,11 +24,11 @@
    "status": "enforced",
    "enforced_by": [
     {
-     "cmd": "build/venv-train/Scripts/python.exe tools/promote.py --name T --weights data/derived/hv14/policy-djw1-seg3-ema.pt --vs HV13 --confirm build/p3b/djw1conf/w*.log --iso build/p3b/no-such-log --anchor a --lever b --license DJ-derived --prior c --lineage l --dry-run",
+     "cmd": "build/venv-train/Scripts/python.exe tools/promote.py --name T --weights data/derived/hv14/policy-djw1-seg3-ema.pt --vs HV13 --confirm build/p3b/djw1conf/w*.log --iso build/p3b/no-such-log --anchor a --lever b --license DJ-derived --prior c --lineage l --dry-run --history",
      "expect": "fail"
     },
     {
-     "cmd": "build/venv-train/Scripts/python.exe tools/promote.py --name T --weights data/derived/hv14/policy-djw1-seg3-ema.pt --vs HV13 --confirm build/p3b/djw1conf/w*.log --iso build/p3b/iso-hv14.log --anchor a --lever b --license DJ-derived --prior c --lineage l --dry-run",
+     "cmd": "build/venv-train/Scripts/python.exe tools/promote.py --name T --weights data/derived/hv14/policy-djw1-seg3-ema.pt --vs HV13 --confirm build/p3b/djw1conf/w*.log --iso build/p3b/iso-hv14.log --anchor a --lever b --license DJ-derived --prior c --lineage l --dry-run --history",
      "expect": "pass"
     }
    ]
@@ -97,11 +97,11 @@
    "status": "enforced",
    "enforced_by": [
     {
-     "cmd": "build/venv-train/Scripts/python.exe tools/promote.py --name T --weights data/derived/hv14/policy-djw1-seg3-ema.pt --vs HV13 --confirm build/p3b/djw1scr/w*.log --iso cache --anchor a --lever b --license DJ-derived --prior c --lineage l --dry-run",
+     "cmd": "build/venv-train/Scripts/python.exe tools/promote.py --name T --weights data/derived/hv14/policy-djw1-seg3-ema.pt --vs HV13 --confirm build/p3b/djw1scr/w*.log --iso cache --anchor a --lever b --license DJ-derived --prior c --lineage l --dry-run --history",
      "expect": "fail"
     },
     {
-     "cmd": "build/venv-train/Scripts/python.exe tools/promote.py --name T --weights data/derived/hv14/policy-djw1-seg3-ema.pt --vs HV13 --confirm build/p3b/djw1conf/w*.log --iso cache --anchor a --lever b --license DJ-derived --prior c --lineage l --dry-run",
+     "cmd": "build/venv-train/Scripts/python.exe tools/promote.py --name T --weights data/derived/hv14/policy-djw1-seg3-ema.pt --vs HV13 --confirm build/p3b/djw1conf/w*.log --iso cache --anchor a --lever b --license DJ-derived --prior c --lineage l --dry-run --history",
      "expect": "pass"
     }
    ]
@@ -196,17 +196,21 @@
    "date": "2026-12-19",
    "source": "junqi-lab-cf C6",
    "kind": "build",
-   "status": "pending",
-   "due": "2026-12-26"
+   "status": "done",
+   "due": "2026-12-26",
+   "done_when": [
+    "python tools/codebase.py half"
+   ],
+   "finished": "2026-12-22T16:11:17Z"
   },
   {
    "id": "H1-adaptive-eval",
    "date": "2026-12-19",
    "source": "junqi-lab-cf H1 (partly)",
    "kind": "build",
-   "status": "pending",
-   "due": "2026-12-22",
-   "note": "DJ adaptive_eval + rolling elo league sized from djt1 games/h"
+   "status": "retired",
+   "note": "DJ adaptive_eval + rolling elo league sized from djt1 games/h",
+   "reason": "replaced 2026-12-22 by the fixed three-opponent gain in tools/generation.py; the rolling Elo league was not built"
   },
   {
    "id": "H5-eval-layouts",
@@ -250,9 +254,9 @@
    "date": "2026-12-19",
    "source": "decisions.md 2026-12-19 ~14:30Z (junqi-lab-cf S1-S8, E2, E3)",
    "kind": "build",
-   "status": "pending",
-   "due": "2026-12-23",
-   "note": "oracle/ceiling probes S2 (info), S3/S4 (search with true-world positive control), S5 (phase), S6 (setup), S7 (partner), S8 (humans) -> one table ranked by ceiling"
+   "status": "retired",
+   "note": "oracle/ceiling probes S2 (info), S3/S4 (search with true-world positive control), S5 (phase), S6 (setup), S7 (partner), S8 (humans) -> one table ranked by ceiling",
+   "reason": "answered in parts: information (info_value.py), search on true and guessed boards (accuracy_curve.py, running); setup, partner and human ceilings were NOT measured and wait until after 2026-12-29 (one main line)"
   },
   {
    "id": "F2-findings",
@@ -284,7 +288,7 @@
    "status": "enforced",
    "enforced_by": [
     {
-     "cmd": "python tools/plan.py check djt3",
+     "cmd": "python -c \"import sys,json;sys.path.insert(0,'tools');import s16,nine_hours;sys.exit(0 if json.load(open('ops/reference/dj-gen18118-train.json'))['config']['allow_pass'] and '--allow-pass' in s16.COMMON and '--allow-pass' in nine_hours.arguments() else 1)\"",
      "expect": "pass"
     },
     {
@@ -292,7 +296,7 @@
      "expect": "pass"
     }
    ],
-   "note": "the reference config (allow_pass true) makes any plan that turns passes off list a reasoned deviation; eval_dj.py plays with passes unless --no-pass"
+   "note": "the reference config (allow_pass true) makes any plan that turns passes off list a reasoned deviation; eval_dj.py plays with passes unless --no-pass 2026-12-23: the first check named the plan djt3, which is now closed; it now reads the reference config and the arguments every training run uses."
   },
   {
    "id": "LICENSE-apache",
@@ -313,12 +317,455 @@
    "note": "LICENSE must stay the canonical Apache-2.0 text; DJ weights and derivatives stay CC BY-NC-SA 4.0 and out of the repo (publish_check)"
   },
   {
+   "id": "RUN-awake-rests",
+   "date": "2026-12-20",
+   "source": "user 2026-12-19 overnight request (computer may stay awake; short GPU/CPU rests) and 2026-12-20 'Set it to 24 hours'",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python -c \"import sys;s=open(sys.argv[1],encoding='utf-8').read();sys.exit(0 if 'keep_awake(True)' in s and 'SetThreadExecutionState' in s and 'rest_every' in s else 1)\" tools/djservice.py",
+     "expect": "pass"
+    },
+    {
+     "cmd": "python -c \"import sys;s=open(sys.argv[1],encoding='utf-8').read();sys.exit(0 if 'keep_awake(True)' in s and 'SetThreadExecutionState' in s and 'rest_every' in s else 1)\" tests/p3b/panel.py",
+     "expect": "fail"
+    },
+    {
+     "cmd": "python -c \"import subprocess,sys,re;o=subprocess.run(['powercfg','/q','SCHEME_CURRENT','SUB_SLEEP','STANDBYIDLE'],capture_output=True).stdout.decode('ascii','ignore');v=re.findall(r'0x[0-9a-f]{8}',o);sys.exit(0 if len(v)>=2 and int(v[-2],16) in (0,86400) else 1)\"",
+     "expect": "pass"
+    }
+   ],
+   "note": "unattended training holds a system-required power request for the whole session (djservice keep_awake) and rests per session.json; AC idle sleep 24 h (0x15180). 2026-12-19 the machine slept at 21:45Z after 5 h without input because neither existed"
+  },
+  {
+   "id": "NEXT-id-probes",
+   "date": "2026-12-20",
+   "source": "user 2026-12-20 chose 'Probes, then decide' (shadow mode / piece profiles discussion, Gemini consulted)",
+   "kind": "item",
+   "status": "retired",
+   "note": "Revised by trunk 2026-12-20 (Ataraxos order): bomb-info closed negative for v4 (IG -0.144 bits). Next: B1 retrain DJ belief on HV15 self-play (junqi.belief_train --checkpoint HV15 --initial v4 --allow-pass; human replays may join later via --replays, belief only per 2026-12-19 ruling); gate bomb_info IG>0 vs rule prior; then P-c judge calibration (rule vs belief worlds), then A5 with --belief. Policy-internal identity head is second choice. GPU after the djt4 session (ends 2026-12-20 23:30Z).",
+   "reason": "replaced 2026-12-22 by the main line: read-out, layout library, intent and clue tests are done (docs/findings/belief.md)"
+  },
+  {
+   "id": "PARAM-review",
+   "date": "2026-12-20",
+   "source": "user 2026-12-20: review djt4 training parameters (lr, clip, entropy, minibatch, opponents) in depth with Gemini; explain first, do not start until the user confirms",
+   "kind": "item",
+   "status": "enforced",
+   "due": "2026-12-21",
+   "note": "Done 2026-12-20/21: Gemini review + f8 review; s16/s16b/s16c ran; results in decisions.md 2026-12-21.",
+   "enforced_by": [
+    {
+     "cmd": "python -c \"import sys,os;sys.exit(0 if os.path.exists('docs/REPORTS/param-review-mine.md') else 1)\"",
+     "expect": "pass"
+    },
+    {
+     "cmd": "python -c \"import sys,os;sys.exit(0 if os.path.exists('docs/REPORTS/param-review-missing.md') else 1)\"",
+     "expect": "fail"
+    }
+   ]
+  },
+  {
    "id": "OLD-process",
    "date": "2026-12-19",
    "source": "PRACTICES P01-P07, P10, P12, P14, P15, P19-P22, P31, P39-P50, P53-P55, P57, P63, P66, P71-P74",
    "kind": "rule",
    "status": "retired",
    "replaced_by": "AGENTS.md (short), C1-C4, red lines; the rest referred to the HV engine, Codex tickets, worktrees, runq/cpu_lock EV rows or the 60-minute rule (archive/process-1219)"
+  },
+  {
+   "id": "EVAL-human-layouts",
+   "date": "2026-12-21",
+   "source": "user 2026-12-21 (raised many times since 2026-12-11): use the >10,000 human layouts instead of random layouts",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python -c \"import json,sys;d=json.load(open('data/derived/layouts-dj/human-eval.json'));sys.exit(0 if len(d['layouts'])>1000 else 1)\"",
+     "expect": "pass"
+    },
+    {
+     "cmd": "python -c \"import sys;s=open('tests/p3b/eval_dj.py',encoding='utf-8').read();sys.exit(0 if '--layouts' in s else 1)\"",
+     "expect": "pass"
+    },
+    {
+     "cmd": "python -c \"import sys;sys.path.insert(0,'tools');import promote;promote.selftest_layouts()\"",
+     "expect": "pass"
+    },
+    {
+     "cmd": "python -c \"import sys;sys.path.insert(0,'tools');import datapanel as p;p.PLAN='djh1';sys.exit(1 if p.layout_refusal() else 0)\"",
+     "expect": "pass"
+    },
+    {
+     "cmd": "python -c \"import sys;sys.path.insert(0,'tools');import datapanel as p;p.PLAN='djt4';sys.exit(1 if p.layout_refusal() else 0)\"",
+     "expect": "fail"
+    }
+   ],
+   "note": "Done 2026-12-21: tools/layouts_dj.py exports 11,012 human-game layouts (9,895 train / 1,117 held-out) + 1,615 library layouts to DJ format, all valid; eval_dj --layouts; rr2 runs on held-out human layouts. Still to do (due 12-22): panel and promotion confirmations deal held-out human layouts (random kept as a second number for history), and training mixes human-train layouts (move_train --setup-policy human-train.json with random_setup_fraction). | 2026-12-22: the earlier checks only proved the file and the option exist. Now eval_dj writes the layout pool's hash on every game row, promote.py refuses any confirmation not played on human-eval.json, and the desktop panel refuses to start a plan that does not train on human-train.json (djt4 is refused). Not covered: search_truth.py, search_probe.py, bomb_info.py still deal random layouts and must be converted before reuse."
+  },
+  {
+   "id": "CONSULT-gemini-cli",
+   "date": "2026-12-21",
+   "source": "user 2026-12-21: switch Gemini consults to Gemini CLI by default, or whatever is more suitable",
+   "kind": "rule",
+   "status": "judgment",
+   "reason": "user 12-21 asked for Gemini CLI by default 'or whatever is more suitable'. Gemini CLI now launches (launcher fixed to gemini.cmd) but Google refuses it for individual accounts ('no longer supported for Gemini Code Assist for individuals; migrate to Antigravity'), and headless antigravity fails on an mcp permission, so agent-cast lists antigravity-full first for plan/check/ask/review; switch back to gemini if that account changes"
+  },
+  {
+   "id": "HANDOFF-expert-proxy",
+   "date": "2026-12-21",
+   "source": "user 2026-12-21 (session junqi-lab-af): organize the expert-heuristics / snowball discussion and hand it to the mainline for review",
+   "kind": "handoff",
+   "status": "retired",
+   "enforced_by": [
+    {
+     "cmd": "python -c \"import sys;l=[x for x in open('docs/BACKLOG.md',encoding='utf-8') if 'expert-proxy-proposal' in x];sys.exit(0 if l and '[pending]' not in l[0] else 1)\"",
+     "expect": "pass"
+    }
+   ],
+   "note": "Proposal docs/REPORTS/expert-proxy-proposal.md + BACKLOG proposal row; audit script tests/p3b/adv_audit.py (synthetic-tested, not run on GPU). Done when trunk junqi-lab-1d rules on the BACKLOG row (adopt -> plan rows, or reject with reason). | 2026-12-21 trunk: probe A collect done (build/advaudit/hv16.npz, 512 envs); analyze not yet run (paused by user). M deferred to a human-layout A/B; E patch merged (junqi-dj lab 14ab27e); rule (4) not adopted pending A/M.",
+   "reason": "ruled 2026-12-22: audit A gave 2.2% flips, under the 3% gate, so candidate M is skipped; the exploiter ran in generation 1 (0.515 +- 0.021, no weakness found)"
+  },
+  {
+   "id": "COMPUTE-this-pc-only",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22: 'I'll only use this PC'; the trainer must be able to iterate; human testing to be refined later",
+   "kind": "rule",
+   "status": "judgment",
+   "reason": "no cloud or rented GPU for training, search or evaluation until the user says otherwise; the open cloud-budget question of 2026-12-19 is closed as no. Not machine-checkable beyond the existing red line 5 (ask before spending)."
+  },
+  {
+   "id": "TACTICS-no-bonus",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22 (session f09af6): do not award extra points for tactics, let them prove themselves by winning; put whole-plan search, tactical openings, real confrontation and tactics in the panel into practice, not just talk",
+   "kind": "rule",
+   "status": "judgment",
+   "reason": "No tactic (mine clearing, bait, partner support, bombs) gets a reward term, leaf bonus or permanent move filter; a tactic candidate is kept only if it wins more games."
+  },
+  {
+   "id": "TACTICS-plan-search",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22 (session f09af6): do not award extra points for tactics, let them prove themselves by winning; put whole-plan search, tactical openings, real confrontation and tactics in the panel into practice, not just talk",
+   "kind": "todo",
+   "status": "retired",
+   "note": "Search over whole own-seat plans (several own moves, cancelled when they stop being legal), compared by win value; first a position probe, then games on held-out human layouts. 2026-12-22: tests/p3b/plan_search.py written; probe tac-plan running. Probe result: overrides -0.126 +- 0.097, no gain; not taken to games. Reopen with better guessed boards or with plans that branch on what a probe reveals.",
+   "reason": "fixed-script version tested 2026-12-22, no gain; probe-then-branch plans not tested"
+  },
+  {
+   "id": "TACTICS-openings",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22 (session f09af6): do not award extra points for tactics, let them prove themselves by winning; put whole-plan search, tactical openings, real confrontation and tactics in the panel into practice, not just talk",
+   "kind": "todo",
+   "status": "done",
+   "due": "2026-12-25",
+   "note": "A share of training games starts from human mid-game positions just before a tactic; needs replay starts in the CPU sampler of move_train. 2026-12-22: CPU replay starts on junqi-dj exp/tactic-openings (tests pass), library data/derived/human-dj/openings.npz (1,819 human attacks), A/B runner tools/tac_ab.py, plan tac-openings; training not started. Runs as the openings branch of tools/generation.py generation 1 (plan gen-loop). 2026-12-23 SETTLED: trained and tested in generations 2 and 3. On layouts outside the training set the openings branch gained +0.0226 +- 0.0118 over the three opponents but +0.001 against the outside models: not adopted. Whole-plan search -0.126 +- 0.097. The tactic table is in the panel. No bonus was given.",
+   "done_when": [
+    "python -c \"import json,sys;h=json.load(open('build/generations/state.json'))['history'];sys.exit(0 if any('clean_check' in x for x in h) and any('screen-attack' in x for x in h) else 1)\"",
+    "python -c \"import json,sys;sys.exit(0 if len(json.load(open('data/derived/human-dj/tactics.json',encoding='utf-8')))>=2 else 1)\""
+   ],
+   "finished": "2026-12-22T15:48:43Z"
+  },
+  {
+   "id": "TACTICS-exploiter",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22 (session f09af6): do not award extra points for tactics, let them prove themselves by winning; put whole-plan search, tactical openings, real confrontation and tactics in the panel into practice, not just talk",
+   "kind": "todo",
+   "status": "done",
+   "due": "2026-12-25",
+   "note": "Train an exploiter against the frozen best model on human layouts (--opponent-greedy), then add it to the opponent pool if it scores >= 0.55. 2026-12-22: exploiter and league branches are in tools/generation.py; first exploiter trains at the end of generation 1.",
+   "done_when": [
+    "python -c \"import json,sys;h=json.load(open('build/generations/state.json'))['history'];sys.exit(0 if any('exploit' in x for x in h) else 1)\""
+   ],
+   "finished": "2026-12-22T11:24:49Z"
+  },
+  {
+   "id": "TACTICS-panel",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22 (session f09af6): do not award extra points for tactics, let them prove themselves by winning; put whole-plan search, tactical openings, real confrontation and tactics in the panel into practice, not just talk",
+   "kind": "todo",
+   "status": "enforced",
+   "note": "tests/p3b/tactics.py writes data/derived/human-dj/tactics.json; tools/datapanel.py shows humans plus the last three measured models. Each new generation still has to be measured by hand (tactics.py model <checkpoint> <name>).",
+   "enforced_by": [
+    {
+     "cmd": "python -c \"import sys;sys.path.insert(0,'tools');import datapanel as p;t=p.tactics_text();sys.exit(0 if '真人' in t and 'djh1' in t and '%' in t else 1)\"",
+     "expect": "pass"
+    },
+    {
+     "cmd": "python -c \"import sys,pathlib;sys.path.insert(0,'tools');import datapanel as p;p.ROOT=pathlib.Path('build/no-such-dir');t=p.tactics_text();sys.exit(0 if '真人' in t and 'djh1' in t else 1)\"",
+     "expect": "fail"
+    }
+   ]
+  },
+  {
+   "id": "LOOP-self-iteration",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22: how do we achieve self-iteration, each generation stronger than the last, not overspecialized on one algorithm; push to get these fixed",
+   "kind": "todo",
+   "status": "retired",
+   "note": "tools/generation.py: competing branches, full-game selection, outside-model guard, exploiter pool, resumable. Done when generation 2 runs from the result of generation 1 without manual steps.",
+   "reason": "the loop works and generation 3 started from generation 2 without manual steps, but it has not produced a stronger model; no generation 4 without the user"
+  },
+  {
+   "id": "PROBE-payoff",
+   "date": "2026-12-22",
+   "source": "session f09af6 and deep-minsky, from the user request to fix the root causes (is a probe worth the piece it costs?)",
+   "kind": "todo",
+   "status": "retired",
+   "note": "tests/p3b/probe_payoff.py reviewed, rule fixed before any GPU data. Run after generation 1 on the base it leaves: new --out per checkpoint, TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1, own plan with seeds 98000-98999. CANDIDATE: build plans that branch on the outcome. DROP: stop the probing line for this network. UNRESOLVED or NO DECISION: claim nothing.",
+   "reason": "run 2026-12-22: NO DECISION (control 1.95 SE, 2 needed). No claim either way; probe-then-branch plans are not being built, because nothing supports them. A rerun needs a stronger control fixed beforehand and fresh deals."
+  },
+  {
+   "id": "PROBE-by-target",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22: small pieces probe for a purpose (find a bomb, catch an engineer); user assigned this question to session f09af6",
+   "kind": "todo",
+   "status": "retired",
+   "note": "After generation 2 frees the GPU: on held-out human positions, compare how often humans and the current base take each kind of small-piece attack (target has won a fight / moved without fighting / unmoved front row / rows 2-4 / rows 5-6). A forced paired test follows only for kinds where they differ clearly, with its rule and a stronger control fixed beforehand and fresh deals. Human reference: build/tactics/rows.py, 11,526 attacks in 1,500 games.",
+   "reason": "folded into MAINLINE-guess-search (user 2026-12-22: only one main line)"
+  },
+  {
+   "id": "TRAIN-scouting",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22: explore reconnaissance and offense separately, draw on ideas from other games, game outcomes are the teacher, human games only as starting points",
+   "kind": "todo",
+   "status": "retired",
+   "note": "Separate line. Gate first: on fresh positions reveal one probe target for free (tests/p3b/oracle.py style, diagnostic only) and measure the win-rate gain for the base; if free knowledge is not worth more than the piece a probe costs, train the network to use information (hidden-piece second task) before training it to probe. Idea sources: StrangeFish (scout where the answer would change the move), KataGo (auxiliary targets). Same start model and GPU minutes as its control; judged by the three-opponent gain in tools/generation.py; one change at a time. Updated: 2x2 check, we see one target / the enemy sees one of our attackers, with tracking and inventory propagation, so the price of being seen is measured too. Passive first (user 2026-12-22: like Minesweeper; surroundings, profiles and staying still are information too): the scouting line covers deduction before probing, for enemies and the partner. Evidence, 1,500 human games (build/tactics/still.py), pieces that never fought: ran from a proven attacker = engineer 40% vs 20-25% of moved pieces; front row still at move 60 = engineer 31% (17% at setup), division or higher 16% (27% at setup); rows 5-6 beside a proven attacker and still = mine 44% vs 33% at move 120. Guessing gap (user 2026-12-22: with the right method an expert knows almost every remaining piece, and corrects on surprise): held-out human games, open enemy pieces after ply 200: role right 59%, sure of 12-15%; belief v4 no better on the same pieces (57%). Next tests: (a) human baseline on the same positions, if the user agrees; (b) opponent-intent inference: weigh whole hypotheses by how likely that player would have made each past move with those pieces, updated move by move, more boards and tempering than the 32-board try that collapsed. Layout library (user idea 2026-12-22, build/tactics/match_lib.py, held-out human games): role right for open enemy pieces by library matching at plies 60-130 / 130-200 / 200+: 70 / 82 / 94% when the layout is in the library (21% of opponents), 62 / 70 / 84% with one swap (3%, few seats), no gain over setup habits otherwise (72%). Build next: tolerant matching with an estimate of whether the opponent is in the library, falling back to the network read-out. Test only against layouts whose source games are held out. Quiz for the user: build/quiz/index.html (answers scored from truth-do-not-open.json).",
+   "reason": "folded into MAINLINE-guess-search (user 2026-12-22: only one main line)"
+  },
+  {
+   "id": "TRAIN-offense",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22: explore reconnaissance and offense separately, draw on ideas from other games, game outcomes are the teacher, human games only as starting points",
+   "kind": "todo",
+   "status": "done",
+   "due": "2026-12-26",
+   "note": "Separate line. Several real endings from the same human attack position, credit = own result minus the mean of the sibling endings, no tactic bonus; starts move backward from near the capture. Baseline: g2-openings (one ending per position). Idea sources: Backplay, VinePPO. Same start model and GPU minutes as its control; judged by the three-opponent gain in tools/generation.py; one change at a time. Updated after two Gemini rounds: starts only from visible facts (openings-visible.npz); sibling endings (4, not 8) only if a value-error gate says they are needed, else a longer return; adoption also checks a mixed partner and defence. See build/consult/scout-attack-1222/synthesis.md. 2026-12-22 09:40Z: the value-error gate is dropped by arithmetic: with 4 siblings the baseline adds about a third of the outcome variance, so siblings only win if the value estimate is off by more than about 0.5 on the -1..1 scale. The longer return (lambda 0.8) is tested directly instead, in generation 3. 2026-12-23 SETTLED: offense was trained from human attack positions with a longer return (generation 3, attack): gain +0.0078 +- 0.0145, 0.503 +- 0.015 against the same training without attack positions: no gain. Sibling endings were dropped by arithmetic. Reconnaissance: a random identity is worth +0.020 +- 0.017 (not proven), so scouting is folded into the guess-and-search line.",
+   "done_when": [
+    "python -c \"import json,sys;h=json.load(open('build/generations/state.json'))['history'];sys.exit(0 if any('attack-direct' in x and 'adopted' in x for x in h) else 1)\""
+   ],
+   "finished": "2026-12-22T15:48:43Z"
+  },
+  {
+   "id": "AGENTS-when-efficient",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22: multi-agent collaboration only to increase efficiency, not to waste quota; clarified: this means invoking multiple agents of itself",
+   "kind": "rule",
+   "status": "judgment",
+   "reason": "Delegate only when it saves time or repeated context; prefer a running session that has the context; one owner per question and file. Not machine-checkable."
+  },
+  {
+   "id": "CONTINUOUS-takeover",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22: 'If there is no better option, just proceed with the current one ... You can take over and carry out the continuous task'; raise efficiency",
+   "kind": "rule",
+   "status": "judgment",
+   "reason": "Session f09af6 runs the training line continuously: next step starts when the last one ends, one change at a time, no idle GPU between steps. Red lines, publishing and champion promotion still go to the user."
+  },
+  {
+   "id": "REPORT-local-time",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22: finish times should follow this computer's time zone",
+   "kind": "rule",
+   "status": "judgment",
+   "reason": "Replies to the user give local time (UTC+9); internal records may keep UTC. Not machine-checkable."
+  },
+  {
+   "id": "MAINLINE-guess-search",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22 (copy of session f09af6): bet on only one main line, predict the hidden pieces and use search to turn that into good moves; no need for 100% accuracy, keep adjusting dynamically; high accuracy plus the right bet is enough",
+   "kind": "rule",
+   "status": "pending",
+   "due": "2026-12-29",
+   "note": "After generation 3, the last fine-tuning round. Order: (1) accuracy curve: search on boards where a set share of the open pieces is true and the rest rule-sampled, score per share on human layouts, to learn how accurate is accurate enough; (2) guessing by opponent intent, updated after every move; (3) search on those boards, whole games against the base and the outside models. No new direction before 2026-12-29; without a whole-game gain by then, report that this PC is at its limit. Owners (agreed 2026-12-22): f121c8 has the accuracy curve and opponent intent; f09af6 has generation 3, the user quiz, and tolerant layout-library matching combined with the network read-out. No generation 4 without the user. Finish tests (done_when) written before the code: guesses react to quiet moves (IP1, proposed by the user 2026-12-18 and never coded), the player uses a scout's result and considers the follow-up (N7, 2026-12-18, built only in the retired engine), whole games on human layouts exist. All code goes into tests/p3b/mainline.py. Steps, pass marks and what follows a failure: python tools/next_steps.py (reads the result files). Reading is not playing (user 2026-12-22): a better guess counts only through whole-game wins; how much to stake must follow how sure the guess is. If the curve shows no gain at realistic accuracy, search on guessed boards stops and the next form is a network that receives probabilities as input and learns what to do with them from wins. Human bias: fit a human-move model on the 3,253 training games, first test = does it predict held-out human moves better than djh1 (26.6% same move) and does intent inference then help on human games; if yes it also serves as a training opponent. Idea source: human-regularized self-play (Diplomacy, arXiv 2210.05492). Review with Gemini and web sources: build/consult/layout-match-1222/synthesis.md.",
+   "done_when": [
+    "build/venv-rocm/Scripts/python.exe -W ignore -X utf8 tests/p3b/mainline_check.py guesser mainline:guesser",
+    "build/venv-rocm/Scripts/python.exe -W ignore -X utf8 tests/p3b/mainline_check.py player mainline:player",
+    "build/venv-rocm/Scripts/python.exe -W ignore -X utf8 tests/p3b/mainline_check.py games build/mainline/games.json"
+   ]
+  },
+  {
+   "id": "OVERHAUL-fast-half-props",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22: overhaul the entire project: 100x faster, cut the codebase in half but don't break anything, turn every bug we've fixed into a property test; may be split into subtasks as long as they are viewed from the whole; maximize stability and performance of the system and all modules, more than 100 times, and check in detail for other places to optimize",
+   "kind": "rule",
+   "status": "done",
+   "due": "2026-12-26",
+   "note": "Baseline 2026-12-22: 169,620 code lines in 1,258 files (snapshot refs/backup/pre-overhaul). Work on branches overhaul/half, overhaul/properties and D:/junqi-dj-fast exp/fast-search; the running main line is not touched. Speed is reported per module as measured old/new time on the same input with identical output; GPU inference is the hardware limit and is reported separately, never folded into a 100x claim. Merge into main only after the user has said yes to it (not given yet, asked 2026-12-22 23:10 local), no GPU job is running, and all checks pass before and after. 2026-12-23 01:15: approved and merged locally (user 2026-12-23 about 01:07 local: 'It can be merged into the local home directory; DeepJunqi's model is tested as a hybrid entry for the win rate of the latest local models'); main aa05e6c8, junqi-dj lab 45c533c.",
+   "done_when": [
+    "python tools/codebase.py half",
+    "python tools/codebase.py properties",
+    "python tools/codebase.py speed"
+   ],
+   "finished": "2026-12-22T16:11:40Z"
+  },
+  {
+   "id": "STRONGEST-deepjunqi",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22: not only beat the previous generation; each generation must also compete with DeepJunqi's strongest algorithm, and follow their GitHub updates",
+   "kind": "rule",
+   "status": "enforced",
+   "enforced_by": [
+    {
+     "cmd": "python tools/dj_watch.py selftest",
+     "expect": "pass"
+    },
+    {
+     "cmd": "python -c \"import sys;sys.path.insert(0,'tools');import next_steps as n;sys.exit(0 if n.step6(dict(gain=.03,se=.01,outside=.01,direct=dict(gen18118=[.56,.015]))) else 1)\"",
+     "expect": "pass"
+    },
+    {
+     "cmd": "python -c \"import sys;sys.path.insert(0,'tools');import next_steps as n;sys.exit(0 if n.step6(dict(gain=.03,se=.01,outside=.01,direct=dict(gen18118=[.51,.015]))) else 1)\"",
+     "expect": "fail"
+    }
+   ],
+   "note": "tools/dj_watch.py compares GitHub branches and Hugging Face models with ops/reference/deepjunqi-upstream.json and runs with tools/next_steps.py. Strongest published player: gen18118; whether gen18118 WITH their search and belief v4 is stronger than its bare network still has to be calibrated here."
+  },
+  {
+   "id": "REVIEW-loss-causes",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22: play the game first with the best moves, then review it to find the root cause of the errors",
+   "kind": "todo",
+   "status": "done",
+   "due": "2026-12-25",
+   "note": "After generation 3, before the DeepJunqi calibration. Fast games without search, lost games only; at key moves each alternative is played to the end about 30 times (one replay is mostly luck). Causes: clue missed by our guess / wrong even with the pieces known / unknowable, not an error / slow decline. Decides which candidate comes next. Needs a finish test and a plan before compute. 2026-12-22: search with our guesses failed its mark in normal play (682 positions) and with all layouts from the library (543 positions, cut short by a driver crash). Tool: tests/p3b/loss_review.py (self-test passes); it separates judgement from hidden information, but not yet 'clue missed' from 'nobody could know', which needs a better guesser. Next: short GPU pilot after the generation 3 confirmation, then the plan file. 2026-12-22 (user asked why search does not read an open side through to the flag): 3,622 human games, 2,589 flag captures, capturer's final run median 12 plies, 39% within 8 plies, 89% within 24 (build/tactics/raid_length.py; the set-up by other pieces is not counted). So also count, on the real board, how many lost games had a flag attack the enemy could not stop, ours missed or theirs unseen; that count decides whether an attack solver (attacker's moves against the best replies of the pieces that can arrive in time, one plan tested on many guessed boards) is the next candidate. CORRECTED 2026-12-23: the first result was wrong (winner bug); recomputed it reaches NO DECISION.",
+   "done_when": [
+    "python -c \"import sys;sys.exit(0 if sum(1 for _ in open('build/tactics/loss-review.jsonl'))>=300 else 1)\"",
+    "python -c \"import sys;sys.exit(0 if 'loss_review.py' in open('docs/findings/search.md',encoding='utf-8').read() else 1)\""
+   ],
+   "finished": "2026-12-22T15:20:50Z"
+  },
+  {
+   "id": "ATTACK-solver",
+   "date": "2026-12-22",
+   "source": "user 2026-12-22: when no enemy piece on a side can counter us, why can the search not go deeper and see the capture all the way to their headquarters",
+   "kind": "todo",
+   "status": "retired",
+   "due": "2026-12-25",
+   "note": "tests/p3b/raid.cpp (solver) and attack_player.py (player; uses only the seat's own information, selftest swaps hidden truth). No tactic bonus: judged by whole games. Order: 200 deals against djh1, then directly against gen18118 (STRONGEST-deepjunqi). 2026-12-23: without a win check it LOSES (0.457 +- 0.016, 81 deals). With --verify the attack is only a proposal and win rate decides; user 2026-12-23: verify first with the local layout library (plan attack-library), layouts drawn at random; layouts each model likes come later. CORRECTED 2026-12-23: match attack-library was invalid (winner bug) and is not restarted: the corrected win check gives only +0.005 +- 0.004 per proposal. Stays out of the player unless WIN-chain-never-missed shows certain wins that are missed.",
+   "done_when": [
+    "build/venv-rocm/Scripts/python.exe -W ignore -X utf8 tests/p3b/attack_player.py selftest",
+    "python -c \"import json,glob,sys;sys.exit(0 if sum(1 for f in glob.glob('build/raid/library?.jsonl') for _ in open(f))>=400 else 1)\"",
+    "python -c \"import sys;sys.exit(0 if 'attack_player.py' in open('docs/findings/search.md',encoding='utf-8').read() else 1)\""
+   ],
+   "replaced_by": "WIN-chain-never-missed",
+   "reason": "tested and not worth it: without a win check it loses (0.457 +- 0.016, 81 deals); with the corrected check +0.005 +- 0.004 per proposal (16 switches). The certain wins live on in WIN-chain-never-missed, better routes in section 6 of docs/handoff-2026-12-23.md"
+  },
+  {
+   "id": "EDGE-selective-search",
+   "date": "2026-12-23",
+   "source": "user 2026-12-23 00:10 local: like card counting in blackjack, the edge is only there at times; do not give up searching over the guessed board, find an appropriate way to solve it; if nothing ready-made exists, take ideas from mathematics, finance or other fields",
+   "kind": "todo",
+   "status": "pending",
+   "due": "2026-12-27",
+   "note": "Reopens the search line. The marks of steps 3 and 3b (2 SE per position on 400-700 positions) could not see an edge of the size that DeepJunqi measured: network alone against search on guessed boards -8.92 per 1000 decisions [-14.76, -3.25] (2,832 decisions, upstream docs/four-dark-search.md); ours was +9 +- 22 per 1000. The old results stay on record as 'not shown', not as 'no gain'. Size: their next sample gave -2.84 [-8.40, +2.50], so plan for 3 to 9 per 1000, about 6 +- 2 together. Method: many guessed boards per position kept as a table (candidate x board x depth), every decision rule tested on the same table by games it was not fitted on, low-noise outcome (network value on the true board after 60 plies) beside the final result; then whole games. Ideas: bet only with an edge (card counting), stake by certainty (Kelly, Black-Litterman), shrink the best-looking candidate (optimiser's curse), learn from outcomes when the proposal pays (meta-labelling).",
+   "done_when": [
+    "python -c \"import json,sys;d=json.load(open('build/mainline/edge.json'));sys.exit(0 if d['heldout_gain']>=2*d['heldout_se'] else 1)\"",
+    "python -c \"import json,sys;d=json.load(open('build/mainline/edge-games.json'));sys.exit(0 if d['score']-1.645*d['se']>=0.5 and d['pairs']>=300 else 1)\""
+   ]
+  },
+  {
+   "id": "TRAIN-nine-hours",
+   "date": "2026-12-23",
+   "source": "user 2026-12-23: first verify with the existing local layout library (layouts each model likes, or drawn at random); then prepare a 9-hour training run, first assess how to arrange it; later: errors outside the layout check, and using known information to enlarge an advantage. RELEASED 2026-12-23 01:18 local: \"Review whether this is efficient work for 9 hours and whether the results will largely have real effect; if there are no problems, start the work, and make decisions directly on my behalf for anything that needs confirmation during this period.\"",
+   "kind": "todo",
+   "status": "pending",
+   "due": "2026-12-29",
+   "note": "Released by the user on condition of a review (see the handoff, section 3). Session junqi-lab-3c decides on the user's behalf during this period; pushing and changing the champion are left to the user. tools/nine_hours.py rewritten 2026-12-23: opponents gen18118 and the frozen djh1, chosen layouts only for our two seats against frozen opponents (trainer option --learner-setup-policy; the pool loader removes duplicates, so the half-and-half file of the handoff would have given the chosen layouts 0.5%), layouts chosen again after each round, early stop on gen11916. NOT started: the user asked for an assessment first and has not said go (no training round without asking, 2026-12-22). Proposal: one branch from djh1 in four blocks of 2 h, half of the games against itself, a quarter against gen18118, a quarter against older own models; gen11916 is never trained against and only examines; exam after each block; stop after 4 h if the gain on gen18118 is not visible. Layouts: library drawn at random, a share of layouts the models win with, a share random. Tool: tools/nine_hours.py (self-test passes; refuses to start without the user's words); plan ops/plans/nine-hours.json. 2026-12-23 01:10: paused by the user; due date moved from 12-24 because it waits for the user's word. The old plan is superseded by DJ-design-first step 3 (moves and layouts trained in turns, if chosen layouts pass). Before any use change tools/nine_hours.py: replace the reverted g1-selfplay in the opponent pool by the frozen djh1, and let the early stop look at gen11916, which is never trained against. 2026-12-23: DeepJunqi's models serve as mixed-in opponents (FIELD-mixed-opponents); still not released.",
+   "done_when": [
+    "python tools/nine_hours.py selftest",
+    "python -c \"import json,sys;s=json.load(open('build/nine/state.json',encoding='utf-8'));sys.exit(0 if 'result' in s else 1)\""
+   ]
+  },
+  {
+   "id": "HANDOFF-1223",
+   "date": "2026-12-23",
+   "source": "user 2026-12-23 about 00:40 local: tell the main trunk to check, in light of tonight's content, what else needs attention, and summarise it into the plan; the next agent must be able to pick up all execution items and details, review them and start work right away",
+   "kind": "todo",
+   "status": "done",
+   "due": "2026-12-23",
+   "note": "Written by f121c8: docs/handoff-2026-12-23.md. The trunk (f09af6) reviews it, adds what is missing, and makes the first line of docs/BACKLOG.md and the trunk line of ops/LEAD.md current, because the session-start hook prints both.",
+   "done_when": [
+    "python -c \"import re,sys;t=open('docs/BACKLOG.md',encoding='utf-8').read();m=[l for l in t.splitlines() if l.startswith('**')][0];sys.exit(0 if 'handoff-2026-12-23' in m else 1)\"",
+    "python -c \"import sys;l=open('ops/LEAD.md',encoding='utf-8').read().splitlines()[4];sys.exit(1 if 'junqi-lab-1d' in l else 0)\""
+   ],
+   "finished": "2026-12-22T16:11:40Z"
+  },
+  {
+   "id": "WIN-chain-never-missed",
+   "date": "2026-12-23",
+   "source": "user 2026-12-23 about 01:00 local: 'you must not miss the blow that can win. You must not miss the chance to launch an unbroken chain of attacks that is certain to achieve victory.' Before: launching an attack means finding a more suitable attack route, not attacking constantly",
+   "kind": "rule",
+   "status": "pending",
+   "due": "2026-12-26",
+   "note": "Two cases, kept apart. (1) Certain: an unbroken chain that wins the GAME against every defence on every board the public record allows: always played, no win-rate comparison may veto it. (2) Promising: a capture that wins a flag but not surely the game: only a proposal, decided by win rate (attack_player.py --verify). Finish test: on a fixed set of positions where such a chain exists the player plays it every time, and where the chain fails on one possible board it is not treated as certain.",
+   "done_when": [
+    "build/venv-rocm/Scripts/python.exe -W ignore -X utf8 tests/p3b/attack_player.py winchain"
+   ]
+  },
+  {
+   "id": "DJ-design-first",
+   "date": "2026-12-23",
+   "source": "user 2026-12-23 about 00:55 local: tonight's work did not apply our latest model, which breaks the continuity; DeepJunqi's design and later optimisation ideas seem better than ours: optimise our overall model by referencing them, and run small-scale validation",
+   "kind": "todo",
+   "status": "done",
+   "due": "2026-12-26",
+   "note": "Every step must change the player built on the latest model (djh1) and be compared in whole games with djh1 and gen18118. Parts of DeepJunqi's design we do not use on djh1, in this order: (1) chosen layouts: they train a layout policy for the frozen move network (docs/four-dark-training.md); our own ladder has +123.9 Elo for HV5 -> HV7 from self-chosen layouts, never carried over to the DJ-derived models. tests/p3b/layout_choice.py, plan layout-choice. (2) their own search exactly as they play it (8 plies, 64 rollouts, 16 boards, belief v4) on djh1 in whole games, with the merged version. (3) if (1) passes: train moves on the chosen layouts and choose layouts again, in turns, as their next round does with --setup-policy. 2026-12-23 01:03: PAUSED by the user; step 1 stopped after 2,048 exploring games (kept, resumable), no result yet; step 2 is ready and has not run.",
+   "done_when": [
+    "python -c \"import json,sys;sys.exit(0 if 'passes' in json.load(open('build/layouts/test.json')) else 1)\"",
+    "python -c \"import sys;sys.exit(0 if 'layout_choice.py' in open('docs/findings/setup.md',encoding='utf-8').read() else 1)\"",
+    "python -c \"import sys,glob;sys.exit(0 if glob.glob('build/mainline/dj-search-games*.json') else 1)\""
+   ],
+   "finished": "2026-12-22T18:53:47Z"
+  },
+  {
+   "id": "FIELD-mixed-opponents",
+   "date": "2026-12-23",
+   "source": "user 2026-12-23 about 01:07 local: 'It can be merged into the local home directory; DeepJunqi's model is tested as a hybrid entry for the win rate of the latest local models'",
+   "kind": "rule",
+   "status": "done",
+   "due": "2026-12-29",
+   "note": "Reading (told to the user): DeepJunqi's models are mixed-in opponents that measure the win rate of our newest local model; no second training branch from gen18118, and no permission to start training. Every new local model gets a line in build/mainline/field.json against gen18118 and gen11916, at least 300 deals with teams swapped.",
+   "done_when": [
+    "python -c \"import json,sys;f=json.load(open('build/mainline/field.json'))['field'];sys.exit(0 if all(f[k]['pairs']>=300 for k in ('gen18118','gen11916')) else 1)\""
+   ],
+   "finished": "2026-12-22T16:11:17Z"
+  },
+  {
+   "id": "LAYOUT-library-matching",
+   "date": "2026-12-23",
+   "source": "user 2026-12-23, verbatim, relayed by a copy of this conversation (session 四暗棋高手控场策略与算法劣势根源探讨): 我们提到布局跟你执行的意思有所不同，你找下你执行的意思，为何会出现偏差，我讲的是扩张布局库以及进行局中匹配度训练，采用的这些布局是我们一万多布局中的其中一种 | user 2026-12-23, after \"once a few pieces line up, the rest can all be deduced\": \"The main thing is that the player's responses to moves can be checked against my own expectations, and I can adjust dynamically. First explain my tasks as clearly and in as much detail as possible, and see whether there is any misunderstanding; then I can adjust before getting to work.\" | user 2026-12-23, correcting my example (a threatened piece runs into a camp = engineer): \"These explanations are incorrect. In real play, bombs are relatively valuable and serve as a deterrent to the player. Most people want to trade a minor piece for a bomb rather than have a major piece run into it. Sappers are relatively precious because you need them to clear landmines before capturing the flag, or in certain situations you need sappers to break a blocking piece, run into a bomb, or double-fly into the enemy flag, and so on.\" | user 2026-12-23: a major piece charges in because its owner did not see the bomb, \"Or because it believes charging in yields a high payoff, or because it has no choice and needs a piece to break the deadlock.\" Double fly: \"Refers to two allied pieces both flying their flags, or both getting down to the opponent's flag, mainly relying on the move-count gap that arises because only one can be handled per turn, and possibly securing a win.\"",
+   "kind": "todo",
+   "status": "pending",
+   "due": "2026-12-29",
+   "note": "User request of the same day, relayed by session junqi-lab-ae: match each seat against the library after every move, check against the real layout when the game is over, and use that for training. Reading, to be confirmed by the user: (1) layouts that we play and train on come from the library of 10,000+ real layouts, none invented; (2) enlarge that library with layouts of real games; (3) train recognising during a game which library layout the opponent plays, and use it as the guess. Until confirmed: build/nine/varied.sh is not run and the invented layouts of the night run (choice-1, choice-2, data/derived/n1223/layouts.json: 0 of 48 in the library) are not adopted. First measurement 2026-12-23 (build/review-1223/match-*.jsonl): opponent in the library: right kind 31% against 26% for belief v4, from ply 130 48% against 33%; not in the library 24% against 27%; one fifth of the time. Training target (2026-12-23, 523 decisions, found by junqi-lab-ae, checked here): when the matched boards are 70% right or better, the worth they give a move agrees with the true board at 0.71, but that is 53 decisions at median move 289, 37% of the decisions after move 130 in library games, 5% before, 0% before move 60, 0% for strangers. So score matching by how EARLY it is sure and on the pieces that can change the move, not by the average share of pieces right; store the match confidence with every decision; and test a weaker pull towards the network when the match is sure (only 0.007 of a possible 0.043 per decision was used there). User question the same day: why does a high match rate not raise the win rate, and what is recognising the layout for. EXPECTATION CHECK (reading, to be confirmed): for every library layout that still fits, predict how the opponent would answer our move, compare with the real answer, shift the weights; after the game check the expectations against the real layouts. Reactions are to be learned from real human games: using our network as the model of the opponent gave +0.003 +- 0.002 bits (no gain) on human games. Second possible reading: the user wants to compare our player's moves with his or her own expectations; covered by a page showing expected, actual and adjusted guess move by move. No work before the user has confirmed. So the expected reply is not a table reaction -> piece. It follows from what each piece is worth to its owner now and what it is needed for (engineers: mines left before the flag, blocking piece, bomb, double fly; bombs: deterrent, saved for big pieces; small pieces: offered to find or remove bombs), in the situation of the game; learned from real games, checked against the user's own judgement on fixed positions. One reaction can have several reasons, so each is weighed by the situation and none is taken as the only one; the reason also says something about the opponent (expected payoff: what he thinks we have; no choice: what he has run out of). Build order found 2026-12-23 (user question: why can a known, fixed layout not be deduced?): (1) exact elimination instead of guess_sampler's blurred match, a switch \"opponent is known to use the library\", stranger proven when nothing fits (tests/p3b/known_layouts.py); (2) the expectation check orders what is left between moves 60 and 130. Method chosen from the literature (user question 2026-12-23: is there an existing field or knowledge base for this?): Skat policy-based inference (arXiv 1905.10911): after exact elimination, weight every layout that still fits by how likely a PERSON holding it would have made each observed move, with a move model fine-tuned on our 657,011 human moves (true own layout as input), a floor against bluffs, scored on 74,930 unseen moves / 369 unseen games.",
+   "done_when": [
+    "python -c \"import json,sys;d=json.load(open('build/mainline/library-match.json'));sys.exit(0 if d['logloss_gain']>=2*d['logloss_se'] and d['score']-1.645*d['score_se']>=0.5 else 1)\""
+   ]
+  },
+  {
+   "id": "REVIEW-after-game",
+   "date": "2026-12-23",
+   "source": "user 2026-12-23: why can't we move the guesses to after the game ends? Executing them during the game takes too long. Compare the in-game guesses with the post-game review to see where the problem lies, then adjust to make it more efficient; discuss with Gemini how to solve the low efficiency and the missing correction; explain what I need to do; I can make adjustments before starting work",
+   "kind": "todo",
+   "status": "pending",
+   "due": "2026-12-29",
+   "note": "No work starts before the user has checked the plan. Diagnosis: build/review-1223 (review.py, wide.jsonl, match-*.jsonl); discussion with Gemini: build/consult/after-game-1223.",
+   "done_when": [
+    "python -c \"import json,sys;d=json.load(open('build/mainline/after-game.json'));sys.exit(0 if d['gain']-1.645*d['se']>0 and d['gen11916']>=0 else 1)\""
+   ]
+  },
+  {
+   "id": "ATTACK-double-fly",
+   "date": "2026-12-23",
+   "source": "user 2026-12-23: double fly = two allied pieces both reach the enemy flag; only one can be handled per turn; the gap in moves can secure a win",
+   "kind": "todo",
+   "status": "pending",
+   "due": "2026-12-31",
+   "note": "Gap found: raid.cpp / win_chain plan one attacker only, partner standing still. Build after the expectation check: two attackers (own and ally) against the best single answer per enemy turn. Not started; waits for the user's word like the rest of the plan. Priority lowered 2026-12-23: the network already creates and values double flies (expected +0.43 against +0.23 with one piece); it underrates them by 0.045 +- 0.025, not proven. What is missing is a sure calculation with two attackers.",
+   "done_when": [
+    "build/venv-rocm/Scripts/python.exe -W ignore -X utf8 tests/p3b/attack_player.py doublefly"
+   ]
   }
  ]
 }

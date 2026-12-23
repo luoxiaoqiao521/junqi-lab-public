@@ -5,12 +5,13 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+
+from fast_check import VCVARS as VC
 from audit_qq_archive import ROOT, INPUT, decode, initial_board, archived_move, local_records, public_records
 
 OUT = ROOT / "build/qq-evidence"
 EXE = OUT / "qq_no_move_probe.exe"
 RESULT = OUT / "native-timing.json"
-VC = Path(r"C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat")
 
 
 def compile_probe():

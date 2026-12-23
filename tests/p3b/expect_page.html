@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>预期核对 · 八个真实局面</title>
+<style>
+body{font:15px/1.5 "Microsoft YaHei",sans-serif;margin:0;background:#f5f3ee;color:#222}
+#w{display:flex;gap:16px;padding:12px;align-items:flex-start}#l{flex:0 0 700px}#r{flex:1;min-width:330px;max-width:560px}
+svg{background:#fffdf7;border:1px solid #cfc9bb;border-radius:6px;width:700px;height:700px}
+button,select{font:inherit;padding:3px 10px}.on{background:#24507a;color:#fff}#bar{margin:8px 0;display:flex;gap:6px;align-items:center}
+#sl{flex:1}#log{height:210px;overflow:auto;background:#fff;border:1px solid #cfc9bb;padding:6px;font-size:13px}#log b{color:#a33}
+#log div.cur{background:#ffeaa8}table{border-collapse:collapse;width:100%}td{padding:3px 4px;border-bottom:1px solid #ddd}
+#info{background:#fff;border:1px solid #cfc9bb;padding:8px;min-height:84px;font-size:14px}.t{cursor:pointer}details{margin:6px 0}
+</style>
+<div id="w"><div id="l"><div id="tabs"></div><svg id="b" viewBox="-0.8 -0.8 17.6 17.6"></svg>
+<div id="bar"><button id="p10">−10</button><button id="p1">上一手</button><input id="sl" type="range" min="0"><button id="n1">下一手</button><button id="n10">+10</button><button id="end">到当前</button></div></div>
+<div id="r"><details open><summary><b>说明（先看这里）</b></summary>
+你在<b>下方</b>，对家在上方，左右两家是敌人。这些都是<b>真人对局</b>，程序训练时没见过。<br>
+刚才你方走了一手（黄线），靠近了敌子 <b>A</b>。轮到下家应。<br>
+<b>①</b> 先选你认为 A 是什么、你预期他怎么应。<b>②</b> 再点“看结果”，对照棋手的预期、真实应手和修正后的猜测。<b>③</b> 和你的判断不一样的地方，写一句为什么。<br>
+四题棋手改得明显，另外四题几乎没看出来或改错，顺序打乱。做完点“复制答案”，粘贴回对话。左边可以一手一手回放。</details>
+<div id="info">点一枚棋子看它的经历。</div><h3 id="h" style="margin:8px 0 4px">你的预期</h3><div id="q"></div><div id="res"></div>
+<p><button id="copy">复制答案</button> <span id="done"></span></p><b>走棋记录</b>（点一行可跳到那一手）<div id="log"></div></div></div>
+<script>const D=__DATA__;
+const K=['工兵','排长','连长','营长','团长','旅长','师长','军长','司令','地雷','炸弹','军旗'],WHO=['我','下家（敌）','对家','上家（敌）'],COL=['#24507a','#b5452c','#3f7d4e','#8a5a00'];
+const REPLY=['A 吃我方这枚子','A 躲进行营','A 走开','别的子来吃','不理，走别处'];let open_=JSON.parse(localStorage.getItem('expect1223o')||'{}');
+const ROLE=['工兵','小子（排／连／营）','中子（团／旅）','大子（师／军／司）','地雷','炸弹','军旗'],SURE=['猜的','较有把握','很确定'];
+let P=0,T=0,sel=null,A=JSON.parse(localStorage.getItem('expect1223')||'{}');const $=x=>document.getElementById(x);
+const last=p=>open_[D.puzzles.indexOf(p)]?p.frames.length:p.ply;const xy=c=>[D.xy[c][0],16-D.xy[c][1]],row=c=>c<120?Math.floor(c%30/5)+1:0;
+function state(p,t){const m={};p.pieces.forEach(q=>m[q.i]=q.i);for(let k=0;k<t;k++){const f=p.frames[k];if(!f.p){if(f.w===undefined)m[f.u]=f.d;else{if(f.r[0])m[f.u]=f.d;else delete m[f.u];if(!f.r[1])delete m[f.w];}}(f.x||[]).forEach(i=>delete m[i]);}return m;}
+function known(p,q){if(q.k!==undefined)return K[q.k];const n=p.now[q.i];return T>=p.ply&&n&&n.sup.length===1?K[n.sup[0]]:null;}
+const by=(p,i)=>p.pieces.find(q=>q.i===i),place=c=>c>=120?'中央':`第${row(c)}排`;
+function name(p,i){const q=by(p,i),a=p.ask.indexOf(i);return WHO[q.o]+(q.k!==undefined?K[q.k]:a>=0?' '+'ABCDEFGH'[a]:`${place(i)}的子`);}
+function text(p,k){const f=p.frames[k];if(f.p)return`${k+1}. ${WHO[f.a]} 跳过`;let s=`${k+1}. ${name(p,f.u)}`;if(f.w===undefined)s+=' 走子';else s+=` <b>碰</b> ${name(p,f.w)}：`+(f.r[0]?'攻方活，对方亡':f.r[1]?'攻方亡，对方活':'同归于尽');if(f.x)s+=`（${WHO[by(p,f.x[0]).o]}出局）`;return s;}
+function draw(){const p=D.puzzles[P],m=state(p,T),f=T?p.frames[T-1]:null;let s='';
+const ln=(e,w,c)=>e.forEach(([a,b])=>{const u=xy(a),v=xy(b);s+=`<line x1="${u[0]}" y1="${u[1]}" x2="${v[0]}" y2="${v[1]}" stroke="${c}" stroke-width="${w}"/>`});ln(D.road,.04,'#b9b2a0');ln(D.rail,.13,'#8b8577');
+D.xy.forEach((_,c)=>{const[x,y]=xy(c),t=D.terrain[c];s+=t===D.camp?`<circle cx="${x}" cy="${y}" r=".4" fill="#e4efd9" stroke="#8aa36f" stroke-width=".04"/>`:`<rect x="${x-.42}" y="${y-.29}" width=".84" height=".58" rx=".08" fill="${t===D.hq?'#eadcf2':'#efeadd'}" stroke="#b9b2a0" stroke-width=".03"/>`});
+if(f&&!f.p){const[a,b]=xy(f.s),[c,d]=xy(f.d);s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#e0a100" stroke-width=".16" opacity=".65"/>`}
+p.pieces.forEach(q=>{const c=m[q.i];if(c===undefined)return;const[x,y]=xy(c),a=p.ask.indexOf(q.i),k=known(p,q);s+=`<g class="t" data-i="${q.i}"><rect x="${x-.44}" y="${y-.31}" width=".88" height=".62" rx=".1" fill="${COL[q.o]}" stroke="${a>=0?'#ffd000':sel===q.i?'#000':'#fff'}" stroke-width="${a>=0||sel===q.i?.1:.03}"/><text x="${x}" y="${y+.14}" text-anchor="middle" font-size=".38" font-weight="bold" fill="#fff">${k||(a>=0?'ABCDEFGH'[a]:'?')}</text></g>`});
+$('b').innerHTML=s;$('sl').max=last(p);$('sl').value=T;
+$('tabs').innerHTML=D.puzzles.map((_,i)=>`<button class="${i===P?'on':''}" data-p="${i}">${i+1}${full(i)?'✓':''}</button>`).join(' ')+` <span>第 ${T} / ${last(p)} 手</span>`;
+[...$('log').children].forEach((e,i)=>e.className=i===T-1?'cur':'');const cur=$('log').children[T-1];if(cur)$('log').scrollTop=cur.offsetTop-$('log').offsetTop-80;
+$('done').textContent=`已完成 ${D.puzzles.filter((_,i)=>full(i)).length} / ${D.puzzles.length} 题`;info();}
+const full=i=>!!open_[i];
+function info(){if(sel===null){return}const p=D.puzzles[P],q=by(p,sel);let mv=0,w=[];p.frames.slice(0,T).forEach((f,k)=>{if(f.u===sel)mv++;if(f.w!==undefined&&(f.u===sel||f.w===sel))w.push(text(p,k))});const n=p.now[sel];
+$('info').innerHTML=`<b>${name(p,sel)}</b>：从${place(sel)}出发，到第 ${T} 手走过 ${mv} 手。`+(w.length?'<br>'+w.join('<br>'):'<br>没有打过仗。')+(n?`<br>按规则还可能是（当前局面）：${n.sup.map(k=>K[k]).join('、')}`:'');}
+function load(){const p=D.puzzles[P];T=last(p);sel=null;$('info').textContent='点一枚棋子看它的经历。';$('log').innerHTML=p.frames.slice(0,last(p)).map((_,k)=>`<div class="t" data-k="${k+1}">${text(p,k)}</div>`).join('');
+const v=A[P]||{};$('q').innerHTML=`<p>A 是：<select data-f="k"><option value="">请选择</option>${K.map((r,k)=>`<option value="${k}" ${v.k===String(k)?'selected':''}>${r}</option>`).join('')}</select>　他会：<select data-f="r"><option value="">请选择</option>${REPLY.map((r,k)=>`<option value="${k}" ${v.r===String(k)?'selected':''}>${r}</option>`).join('')}</select></p><button id="see">看结果</button>`;result();draw();}
+const pc=x=>Math.round(100*x)+'%';
+function result(){const p=D.puzzles[P],b=$('res');if(!open_[P]){b.innerHTML='';return}
+const ks=Object.keys(p.reply).map(Number).sort((x,y)=>p.before[y]-p.before[x]).slice(0,5);
+b.innerHTML=`<p>还有 <b>${p.left}</b> 套布局对得上。棋手的预期：</p><table><tr><td>如果 A 是</td><td>原来认为</td>${REPLY.map(r=>`<td>${r}</td>`).join('')}<td>正好走出真实这一手</td></tr>`+ks.map(k=>`<tr${k===p.truth?' style="background:#e4efd9"':''}><td><b>${K[k]}</b></td><td>${pc(p.before[k])}</td>${p.reply[k].map((x,i)=>`<td${i===p.answer?' style="background:#ffeaa8;font-weight:bold"':''}>${pc(x)}</td>`).join('')}<td><b>${p.move[k]<.01?(100*p.move[k]).toFixed(1)+'%':pc(p.move[k])}</b></td></tr>`).join('')+`</table>
+<p>真实应手：<b>${REPLY[p.answer]}</b>（黄色一栏，左边已走出这一手）。最右一列最重要：他动的是哪枚子、走到哪里，也会说明整套布局，不只看 A 的反应</p><p>修正后的猜测：${ks.map(k=>`${K[k]} ${pc(p.before[k])} → <b>${pc(p.after[k])}</b>`).join('　')}</p>
+<p>A 其实是：<b style="color:#a33">${K[p.truth]}</b>。棋手这次${p.after[p.truth]>p.before[p.truth]+.005?'改对了方向':p.after[p.truth]<p.before[p.truth]-.005?'改错了方向':'几乎没变'}。</p>
+<p>和你的预期不同的地方（为什么）：<br><textarea data-f="t" rows="3" style="width:98%;font:inherit">${(A[P]||{}).t||''}</textarea></p>`;}
+const go=t=>{T=Math.max(0,Math.min(D.puzzles[P].ply,t));draw()};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-i]'),t=e.target.closest('[data-p]'),k=e.target.closest('[data-k]');if(g){sel=+g.dataset.i;draw()}else if(t){P=+t.dataset.p;load()}else if(k)go(+k.dataset.k)});
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;(A[P]=A[P]||{})[f]=e.target.value;localStorage.setItem('expect1223',JSON.stringify(A))});
+document.addEventListener('click',e=>{if(e.target.id!=='see')return;const v=A[P]||{};if(!v.k||!v.r){alert('先选你的两个预期，再看结果');return}open_[P]=1;localStorage.setItem('expect1223o',JSON.stringify(open_));T=D.puzzles[P].frames.length;const p=D.puzzles[P];$('log').innerHTML=p.frames.map((_,k)=>`<div class="t" data-k="${k+1}">${text(p,k)}</div>`).join('');result();draw()});
+$('sl').oninput=e=>go(+e.target.value);$('p1').onclick=()=>go(T-1);$('n1').onclick=()=>go(T+1);$('p10').onclick=()=>go(T-10);$('n10').onclick=()=>go(T+10);$('end').onclick=()=>go(1e9);
+$('copy').onclick=()=>{const s='预期核对 '+D.puzzles.map((p,i)=>{const v=A[i]||{};return (i+1)+': A='+(v.k?K[v.k]:'-')+' 应='+(v.r?REPLY[v.r]:'-')+(v.t?' 说明='+v.t.replace(/\s+/g,' '):'')}).join(' | ');navigator.clipboard.writeText(s).then(()=>$('done').textContent='已复制，粘贴到对话里即可',()=>prompt('请手动复制：',s))};
+load();</script></html>

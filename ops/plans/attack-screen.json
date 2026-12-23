@@ -1,0 +1,29 @@
+{
+ "id": "attack-screen",
+ "kind": "candidate",
+ "question": "Does djh1 win more games when one attack that both enemies cannot stop (raid.cpp, on 16 guessed boards) replaces the network's move? Decides whether the attack solver joins the player.",
+ "checkpoint": "build/djtrain/djh1/checkpoint_0014.pt",
+ "checkpoint_sha256": "4ccae030de044dfcaf9de7a3aee15bf8767a1b6cbabe45a2ab07843f3b9a7d0d",
+ "prior": "Mate and threat-space search in chess, shogi and Gomoku: follow only the attacker's moves and the replies that can stop it, so depth is cheap; DeepJunqi has no such search",
+ "reference": "none",
+ "reference_reason": "nothing published for four-dark",
+ "expected_effect": 0.045,
+ "expected_source": "1,070 own turns on unseen layouts: a switch at 1.5% of turns (about 1.4 per game), 12 of 16 switched moves really unstoppable against 1 of 16 for the network's own; a flag is worth about 0.1 to 0.3 of a game where the network would not take it soon anyway; guess 0.02 to 0.08",
+ "detectable_effect": 0.04,
+ "n": "200 deals of human-eval-clean layouts, each twice with the teams swapped, against djh1; SE at most 0.024, less because games without a switch are identical",
+ "change_rate": "1.5% of own turns, about 1.4 moves per game (measured on 1,070 turns, build/raid/switch.py)",
+ "pilot_rate": "41 s per game in three processes while the loss review shared the GPU",
+ "wall_hours": 1.5,
+ "stop_line": "none early; gate: score at least 1.645 SE above 0.5, then a direct match with gen18118; otherwise report and stop",
+ "seeds": [
+  134000,
+  134199
+ ],
+ "implements": "ATTACK-solver",
+ "started": "2026-12-22T14:37:40Z",
+ "design_sha256": "41c8a874520cffb9bbf1f70a1fa9cd2d65a95cf06b39f0c0c3fab1ac7d1fc90f",
+ "status": "closed",
+ "closed": "2026-12-22T15:42:34Z",
+ "observed_effect": "-0.043",
+ "note": "stopped at 81 of 200 deals for a clear loss; the plan said no early stop"
+}

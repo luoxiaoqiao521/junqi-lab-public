@@ -9,7 +9,7 @@ usage: python tools/publish_check.py [--repo PATH] [REF ...]   (default: this re
        python tools/publish_check.py --allow-private-source [REF ...]   (local self-check only)
        python tools/publish_check.py --refresh-denylist [ARCHIVE_ROOT]  (your own nicknames/accounts go in by hand)
 """
-import collections, os, re, shutil, subprocess, sys, tempfile
+import collections, hashlib, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,6 +23,21 @@ FORBIDDEN_PATHS = re.compile(
     r'|(^|/)(\.env|claude-login\.ps1|settings\.local\.json)$', re.I)
 PRIVATE_SOURCE = re.compile(r'^private(?:/|$)', re.I)
 WORD = re.compile(r'[A-Za-z0-9_]')
+CLEAN = ROOT / 'build/publish-clean.txt'  # line 1: key of the denylist and of this file; then IDs of blobs scanned without a hit
+
+
+def clean_blobs(terms):
+    """(key, IDs already found clean). A changed denylist or matcher changes the key, and everything is scanned again."""
+    key = hashlib.sha256('\0'.join(terms).encode() + Path(__file__).read_bytes()).hexdigest()
+    lines = CLEAN.read_text(encoding='ascii').split() if CLEAN.is_file() else []
+    return key, set(lines[1:]) if lines[:1] == [key] else set()
+
+
+def remember_clean(key, ids):
+    CLEAN.parent.mkdir(parents=True, exist_ok=True)
+    part = CLEAN.with_name(f'{CLEAN.name}.{os.getpid()}')
+    part.write_text('\n'.join([key, *sorted(ids)]) + '\n', encoding='ascii')
+    os.replace(part, CLEAN)  # an interrupted run leaves the old file, never half a one
 
 
 def denylist():
@@ -80,6 +95,8 @@ def find_terms(folder, terms):
             listing.write_text('\n'.join(terms), encoding='utf-8')
             out = subprocess.run([rg, '-F', '-l', '--no-ignore', '--hidden', '-a', '-f', str(listing), '.'],
                                  cwd=folder, capture_output=True)
+            if out.returncode not in (0, 1):  # 1 = no match; anything else means files were not read, which is not "clean"
+                raise SystemExit('PUBLISH CHECK FAILED: ripgrep could not scan: ' + out.stderr.decode('utf-8', 'replace')[:300])
             paths = [Path(folder) / line for line in out.stdout.decode('utf-8', 'surrogateescape').splitlines()]
     return _python_scan(folder, terms, paths)
 
@@ -115,7 +132,8 @@ def main():
     terms, hits = denylist(), {}
     if terms:
         with tempfile.TemporaryDirectory(prefix='publish-') as folder:
-            ids = list(objects)
+            key, clean = clean_blobs(terms)
+            ids = [oid for oid in objects if oid not in clean]
             for start in range(0, len(ids), 500):
                 batch = ids[start:start+500]
                 raw = git('cat-file', '--batch', data=('\n'.join(batch)+'\n').encode())
@@ -126,8 +144,10 @@ def main():
                     if kind == b'blob':
                         (Path(folder) / oid).write_bytes(raw[header_end+1:header_end+1+int(size)])
                     pos = header_end + 1 + int(size) + 1
-            for oid, counts in find_terms(folder, terms).items():
+            found = find_terms(folder, terms) if ids else {}
+            for oid, counts in found.items():
                 hits[objects[oid]] = hits.get(objects[oid], 0) + sum(counts.values())
+            remember_clean(key, clean | set(ids) - found.keys())
     emails = sorted({e for e in git('log', '--format=%ae%n%ce', *refs).decode().split() if e})
     print(f'scanned blobs={len(objects)} denylist_terms={len(terms)}'
           + ('' if terms else ' (WARNING: no local denylist; only path rules checked)'))

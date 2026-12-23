@@ -21,5 +21,9 @@
   79199
  ],
  "started": "2026-12-19T15:09:11Z",
- "design_sha256": "534ad9984ede9a0236846dad7f6e26c1f8db129a6c2e09d4662edad5d0400641"
+ "design_sha256": "534ad9984ede9a0236846dad7f6e26c1f8db129a6c2e09d4662edad5d0400641",
+ "status": "closed",
+ "closed": "2026-12-20T11:41:50Z",
+ "observed_effect": "-0.144",
+ "note": ""
 }

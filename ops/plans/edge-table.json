@@ -1,0 +1,24 @@
+{
+ "checkpoint": "build/djtrain/djh1/checkpoint_0014.pt",
+ "checkpoint_sha256": "4ccae030de044dfcaf9de7a3aee15bf8767a1b6cbabe45a2ab07843f3b9a7d0d",
+ "reference": "none",
+ "reference_reason": "share-of-truth worlds are our diagnostic",
+ "id": "edge-table",
+ "kind": "probe",
+ "question": "When does search on guessed boards pay? Table of 16 played-out guessed boards (from a pool of 48) x up to 3 candidates x 12 plies for about 30,000 positions; every decision rule is tested on it on games it was not fitted on (tests/p3b/edge_search.py). Primary rules, fixed before the run: stake (all positions) and early_end (one in three positions before ply 60: play-outs to the end on the 16 guessed boards, scored by 8 separate play-outs on the true board; tests the finding of loss_review.py on all games). Pass mark 2.24 SE because there are two. Decides whether and how a searching player goes into whole games (EDGE-selective-search). Order: first only the early positions (--early-only, seeds 154000+, about 900 positions, all played to the end), then the full table.",
+ "prior": "DeepJunqi upstream docs/four-dark-search.md: network alone against 8-ply search on belief boards, per 1000 decisions: -8.92 [-14.76, -3.25] in a sample they call hypothesis-forming, -2.84 [-8.40, +2.50] in the next one; inverse-variance mean about -6 +- 2",
+ "expected_effect": 0.006,
+ "expected_source": "upstream mean above; a rule that bets only with an edge should lose less where there is none",
+ "detectable_effect": 0.0045,
+ "n": "about 20,000 positions from about 350 games, about 900 of them early with play-outs to the end; stake: low-noise SE about 0.002, final result about 0.0035; early_end: SE about 0.008 on the -1..1 scale, expected 0.03 to 0.06 (loss_review: +0.064 on that scale, lost games only)",
+ "positive_control": "the judge finds a planted edge and bets nothing when there is none (selftest); in the run: the rule that reads the outcome must be clearly positive",
+ "scoring_baseline": "the network's own move at the same position, both played out by the network at all seats on the true board",
+ "pilot_rate": "none yet: one network call takes 50 s on the CPU of this build, so the first block on the GPU is the pilot; estimates 6 s per early position and 0.6 s per position of the full table",
+ "wall_hours": 5.0,
+ "stop_line": "none early; stops at the time limit",
+ "seeds": [
+  150000,
+  155999
+ ],
+ "implements": "EDGE-selective-search"
+}

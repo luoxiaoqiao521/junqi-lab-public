@@ -25,5 +25,9 @@
   78149
  ],
  "started": "2026-12-19T14:55:27Z",
- "design_sha256": "69cbdca5405a9be5d6b2c4a6858f5e4a13b5a43638b4747bcab7333063300a58"
+ "design_sha256": "69cbdca5405a9be5d6b2c4a6858f5e4a13b5a43638b4747bcab7333063300a58",
+ "status": "closed",
+ "closed": "2026-12-22T15:49:03Z",
+ "observed_effect": "not measured",
+ "note": "closed late, 28 of 300 games"
 }

@@ -2,7 +2,7 @@
 
 接手 30 秒：①下面"现在"一行＝正在做什么；②表格＝后续计划（按顺序，含预期效果、所需效果、预算）；③"提议"一节＝任何人的更好想法，主控每步审；④跑着什么看 `python tools/runq.py status`。
 
-**现在（2026-12-19 13:40Z，主干 junqi-lab-59）：冠军 HV14。GPU：djt1＝DeepJunqi 原版训练器（ROCm，计划 ops/plans/djt1.json），面板每 10 轮评一次；A5 搜索局面探针为负（规则采样世界下搜索改着更差），不做整局对局；下一项：H1 DJ adaptive_eval（12-22 到期）、布阵网络与人类布局（A3/H5）、QQ 对齐裁判与人谱（A2/A4）**
+**现在（2026-12-23 14:45 本机时间，主干 junqi-lab-7d）：显卡让给会话 junqi-lab-46（用户直接交办：独立队伍挑战，CHALLENGE-independent-team），它通知结束前主干不开显卡任务。③ 整局对决完成：同一搜索，布局匹配＋预期核对对信念 v4 0.9225±0.0177（181 胜 7 和 12 负；换暗子核对 20/20 相同）——但这是最有利的情形：布局全在库内且已知，对手模型就是对手自己的网络。下一步（等显卡）：④ 换错的对手模型（human.pt）与库外对手各 50 副，看能剩多少；⑤ 用户在 build/expect-page/index.html 核对预期，答案做成固定题；⑥ 库内布局排名选 200 套（待用户答复）；⑦ 对不上时试换一对子（待用户答复）；双飞 ATTACK-double-fly 排后。不采用库外生成的布局。正式冠军仍是 HV16（换冠军与推送要用户同意）。**
 
 ## 现行顺序（2026-12-19 起；旧 EV 表以下为历史，HV 线各项已暂停）
 
@@ -124,6 +124,8 @@
 ## 提议（任何会话、代理或人都可追加；主控每完成一步时审，采纳则编入上表，不采纳写原因）
 
 格式：`- 提议 <日期> <提议者>：<想法> | 预期效果（来源） | 所需效果 | 成本（分） | 处理：[pending] 待审／采纳→Bn／不采纳（原因）`（待审的行必须带 `[pending]`）
+- 提议 2026-12-21 junqi-lab-af（用户要求送主干审）：人类高手原则在算法里变不利扩张的根因与雪球路线（docs/REPORTS/expert-proxy-proposal.md；Gemini 两轮）：HV16 仍以 terminal_material 1.0 训练，子力优势项无基线、每本席决策打对折（现在吃师长、两手后丢司令仍记正）＋ quiet-draw opponent-pieces 罚分 → 先 A 优势审计（tests/p3b/adv_audit.py，GPU 约 5 分钟）→ 过门做 M（--terminal-material 0，冷却＋汤）→ 剥削者 E／联赛 L（CPU collect 已支持 --opponent，补贪心对手约 10 行）→ 信念门 B | 预期 M +5…+25 Elo、L +15…+35/代（推测，未校准） | ≥0.53 对 HV16 | A 0.1、M 约 6、E 约 5、L 约 12 GPU 小时 | 处理：[pending]
+- 提议 2026-12-20 junqi-lab-1d（用户要求送主干审）：影子模式＋棋子画像（docs/REPORTS/shadow-profile-proposal.md；含用户对 A5 推论的质疑与订正、网络为何不自行综合信息的根因分析、Gemini 独立方案对照）| 预期 +15…+30 Elo（Gemini 推测，未校准）| ≥0.53 对现冠军 | CPU 探针 P-a/P-b 约 1–2 小时，候选分叉 4–6 GPU 小时 | 处理：采纳（主干 junqi-lab-1d 2026-12-20，修订：按 Ataraxos 顺序；bomb-info 已示 v4 在我方对局上劣于规则先验，故先 B1 用 DJ belief_train 在 HV15 自对弈上续训信念（--initial v4，含跳过），门＝bomb_info IG>0 且验证 NLL 降；过门后再做 P-c 裁判校准与带信念 A5；策略内辅助头降为第二选择）
 
 - 提议 2026-12-16 用户：以终为始、倒推、牛顿迭代、函数性质分析用于解决人为设定的上限 | 流程 | — | — | 处理：采纳→所需效果列（由 +8 分倒推）与 P79 饱和曲线停止规则；TD 式倒推标签与配对／SPSA 求导留待 C0 有余量时用于教练旋钮
 - 提议 2026-12-16 用户（经分叉 f5ce4f）：约 600 局本机人谱还能学什么，以及用什么形式验证训练器已完全学会并带来突破 | 人谱 614 局（约 B0 的 3%）宜作测试集、少参数拟合 | — | — | 处理：采纳→①人谱线 B4 改为先查座位类型（人类／QQ AI，所有用途依赖它）；②切分：封存 200 局每代开一次（G2 与 B7 分布外测共用），开发 400 局供校准、差异图、布局先验共用，每次打开记账；③"掌握卡"写入训练循环（docs/PLAN_TRAINER_LOOP.md §3）；④规则证据（3,837 局按档案能复原、仅 334 局过我方裁判，跳过回合 879、和棋不符 99、他档退场 2,361）记为 B8：澄清 QQ 规则可能让可用人谱扩 5–10 倍；⑤其余（信念温度校准、差异图、人谱中局作起点、布局先验、人类应手模型、QQ AI 模仿锚）按座位类型结果再排
@@ -265,3 +267,7 @@ C4a 两档 768 局耗时 2,024.138 秒，约 2.636 秒／局。C2 的 1,032.583 
 | 高 | **新策略复盘兼容**：`web/app.js:37–38` 帧白名单拒绝 `flag-route-learned`，认证与信念策略局头显示"未知棋手"；先补一条原生新策略导出→加载断言 | 流程评审·新策略前端 |
 | 中 | **打包入口→真实浏览器**的定期确认（现有为 Node DOM 替身） | 流程评审·端到端 |
 | 中 | **每手解释用反事实**：同根比较实选与最佳替代的价值差（优势），不用着前着后差直接归因（EVAL_PLAN §4） | 流程评审·项目层面 |
+
+## 历史：2026-12-22 的“现在”行（已过期，只供查证）
+
+现在（2026-12-22 09:47Z，会话 f09af6 按用户授权连续执行）：第 2 代收尾；`tools/generation_next.py` 自动接续：用未见过的 686 个留出布局复核人类进攻支（首版进攻库混入 431 个测试布局），必要时撤回，再跑第 3 代：longreturn（回报 λ 0.8，对照 g1-selfplay）与 attack（longreturn＋按可见事实选的进攻开局，对照 longreturn），每支 900 万手。并行：信息价值双向检查（计划 info-value）。查看 `python tools/generation.py status` 与 build/generations/next.log；停止＝建 build/generations/stop；中断后 `python tools/generation_next.py` 续跑（第 3 代已开始则 `python tools/generation.py run --generations 1 --branches longreturn attack`）。方案见 build/consult/scout-attack-1222/synthesis.md。以下为 12-21 暂停时的记录：冠军 HV16（仅随机布局上强于 HV15；在留出人类布局上与 gen18118 持平 0.485）。GPU／CPU 空闲，无运行任务。续接起点（按序）：①djh1 人类布局续训——14 轮后对 HV16 0.586±0.023、对 gen18118 0.508（留出人类布局），从 build/djtrain/djh1/latest.pt 续（需新计划 djh2：tools/s16e.py 的参数，面板 --layouts human-eval.json），每段末对 HV16 与 gen18118 各 200 副人类布局；②晋升与面板改用留出人类布局（approved EVAL-human-layouts，12-22）——HV17 起确认集用 human-eval；③探针 A：build/advaudit/hv16.npz 已采集，只差 `python tests/p3b/adv_audit.py analyze build/advaudit/hv16.npz`（CPU 秒级），按其门决定 M（terminal_material 0，人类布局 A/B）；④剥削者 E：move_train --opponent-greedy 已并入 junqi-dj lab 14ab27e，命令见 junqi-lab-af 消息（docs/REPORTS/expert-proxy-proposal.md），门 ≥0.55 对 HV16（人类布局）；⑤信念线：真世界搜索 0.965、规则世界 0.525／450 → 瓶颈是世界／信念质量（B1 待门）。总结见 docs/decisions.md 2026-12-21 条目

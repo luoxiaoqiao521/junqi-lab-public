@@ -1,0 +1,37 @@
+{
+ "checked": "2026-12-22T13:32:10Z",
+ "branches": {
+  "codex/four-dark-counterclockwise": "2d9ccfc2c3ea54998708775f9e9287937e2fbefa",
+  "codex/four-dark-jql-direction": "9ee336bc1777437bf4fe2199c6f4e448d09a5ef3",
+  "codex/four-dark-length-limit": "068ac91a1820bff731496bc7183688463dcdc18f",
+  "codex/four-dark-obs256": "01214fb5daa329ce7a4238f00fa3f485914b1134",
+  "codex/four-dark-own-blockade": "c7a02eb6d9342b242dc46c73356239ec755382f3",
+  "codex/four-dark-pass": "c94736251d1091b4ab9e5f393fb4e72626a71945",
+  "codex/four-dark-pass-training": "a883f693e8f3fc0fd95339d9ccf2c3699d7a12c7",
+  "codex/four-dark-workbench-reporting": "48e380b6f47b6e79a68ba7b04b60dbae7e89e360",
+  "codex/two-dark-training-fixes": "8b0a92292c8749f2dede0a0c9bb427a13a0d1e50",
+  "dev": "cb0e21a90d42d400b22489d663ba672aacbd703c",
+  "docs/two-dark-v12-elo": "2bb3c54ca7e8e86e6a71936a3e3e32df04451b28",
+  "feat/four-dark-search-baseline": "564371b142d1573163a4811a6adafdce79aa8e6a",
+  "feat/replay-agreement": "9ce8b4801cdc64cabb276064ec63b9f7f06bbe36",
+  "feat/two-player-dark": "d61beedb30ab5385eb2c747ce759827944120591",
+  "feat/two-player-dark-training": "1d3363651c977d27eeb4ebb4839c65fd52393abb",
+  "main": "e7dddb578ffcaa294124cad9f26c544fe574a2a1",
+  "ty/add_elo": "3de664bf7de1f3e223de71aa70c13329ae111117",
+  "ty/fix1204": "0d0bea2a29b0f6fcc934a8b17bd61c17e8001fd3",
+  "ty/fix120402": "d5767518683c735e26fad3b89afbe886bbcbb9f4",
+  "ty/fix_engine": "85e8275578be58b47e508739e54b7a9f50187176",
+  "ty/fix_tt": "5397f988a7f2c89a29134395af1a211d16f43409",
+  "ty/refactor": "b199cee26c584deeaf55b9ef88c1f1a46eadc042",
+  "ty/to_rewards": "155d79bbacc9aa87c234995a0dfbdc2427880825",
+  "ty/unify_ui": "471ad616eaaa30e413560d09a2017b0ce632f04d"
+ },
+ "models": [
+  "junqi-belief-v2-best.pt",
+  "junqi-belief-v3-best.pt",
+  "junqi-belief-v4-best.pt",
+  "junqi-policy-gen11916-obs256.pt",
+  "junqi-policy-gen18118-obs256.pt"
+ ],
+ "hf_commit": "311dc9a3515ec3b90fb3997d272f920ae98b523c"
+}

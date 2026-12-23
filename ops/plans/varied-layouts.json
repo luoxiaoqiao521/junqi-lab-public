@@ -1,0 +1,29 @@
+{
+ "id": "varied-layouts",
+ "kind": "candidate",
+ "question": "How much of the layout gain remains if flag, marshal, army and bombs may not sit on the same square in too many of the 48 layouts, so that an opponent who meets the player again cannot know them?",
+ "checkpoint": "build/nine/run/checkpoint_0029.pt",
+ "checkpoint_sha256": "647b7676973ecb3824edb76390cc53a76bd9f020c2ecf7e2f89c410c2cf849eb",
+ "prior": "DeepJunqi trains its layout policy with an entropy term for the same reason; mixed strategies in games of hidden information",
+ "reference": "none",
+ "reference_reason": "no published layout set for this network",
+ "expected_effect": 0.13,
+ "expected_source": "gain over djh1 with yesterday's 48 layouts; the free set gained 0.181 +- 0.010, the games played so far value a varied set at 0.13 per layout against 0.18",
+ "detectable_effect": 0.02,
+ "n": "26,000 more games of layout search, then 900 deals per opponent, the same deals as the exam of the night run (never used to choose)",
+ "change_rate": "every game: our two layouts",
+ "pilot_rate": "20,480 games in 1,429 s; 900 deals x 3 opponents in about 8 min",
+ "wall_hours": 0.7,
+ "stop_line": "none early. Use the varied set in real play if it keeps at least half of the free set's gain on gen11916 and on the mean",
+ "seeds": [
+  215000,
+  215999
+ ],
+ "implements": "TRAIN-nine-hours",
+ "started": "2026-12-23T00:03:41Z",
+ "design_sha256": "0ffbec233dff625190f169680be85f834abe268248a93570d59127a45e46ab0e",
+ "status": "closed",
+ "closed": "2026-12-23T01:02:59Z",
+ "observed_effect": "0",
+ "note": ""
+}

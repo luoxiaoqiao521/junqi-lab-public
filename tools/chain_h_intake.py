@@ -9,8 +9,7 @@ from pathlib import Path
 import subprocess
 from time import perf_counter
 
-from audit_human_timing import sanitized_tape
-from audit_qq_archive import LIMIT, ROOT
+from audit_qq_archive import LIMIT, ROOT, SEAT_BLOCKS
 from c3_human_layout_prior import peak_memory, write_bytes
 from chain_h_formats import classify
 from chain_h_sources import sources
@@ -22,6 +21,18 @@ ENGINE = ROOT / "build/chain_h_archive.exe"
 RULES = ROOT / "config/ruleset.json"
 FIELDS = ("grade", "plies", "result", "draw_tail", "quiet_after_70", "contact_after_70",
           "reveals", "first", "ccw", "c3grade", "profile")
+
+
+def sanitized_tape(raw, events):
+    result = bytearray(412)
+    result[:10] = raw[:10]
+    result[26:28] = raw[26:28]
+    for block in SEAT_BLOCKS:
+        result[block-28] = raw[block-28]
+        result[block:block+30] = raw[block:block+30]
+    for event in events:
+        result.extend(event if event[0] == 95 else event[:5] + bytes(5))
+    return result.hex()
 
 
 @dataclass

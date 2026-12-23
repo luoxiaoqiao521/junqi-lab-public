@@ -1,0 +1,28 @@
+{
+ "id": "search-hv16",
+ "kind": "candidate",
+ "question": "Is HV16 + DeepJunqi search (rule-sampled worlds, DJ defaults worlds 8 / rollouts 64 / depth 8 / 8 candidates, searching only at uncertain attacks) stronger than HV16 greedy?",
+ "checkpoint": "data/derived/hv16/dj-soup-cool.pt",
+ "checkpoint_sha256": "55d39b36f793d91d348a22fd1cf31068cc8e0ab4a02596edfcb62ec5ce4f59f0",
+ "prior": "Ataraxos test-time search (moves by search over sampled worlds). s16c rule-world arm on HV15: 0.617 +- 0.043 over 64 pairs vs HV15 greedy; truth arm 0.965. A5 (HV14, position probe, every 12 plies) was negative.",
+ "reference": "none",
+ "reference_reason": "DJ SearchPolicy defaults (four-dark-search.md) with an uncertain-attack trigger (search_truth.py --worlds-mode rule)",
+ "expected_effect": 0.06,
+ "expected_source": "s16c rule arm 0.617 over 64 pairs, shrunk by half",
+ "detectable_effect": 0.04,
+ "n": "screen 200 pairs (se about 0.02), confirmation 450 pairs (se about 0.014)",
+ "pilot_rate": "s16c: about 0.4 min per pair on the GPU (one process)",
+ "wall_hours": 4.0,
+ "stop_line": "no confirmation if the screen is below 0.55",
+ "seeds": [
+  80300,
+  80949
+ ],
+ "change_rate": "s16c: searched at uncertain attacks; truth arm changed 1,297 of 4,740 searched moves",
+ "started": "2026-12-20T22:42:52Z",
+ "design_sha256": "dc46493413a9cddff642c6b4b8f6c4aaf59004d538fb64d3484144a0ff8ea0f6",
+ "status": "closed",
+ "closed": "2026-12-21T04:32:24Z",
+ "observed_effect": "0.025",
+ "note": ""
+}

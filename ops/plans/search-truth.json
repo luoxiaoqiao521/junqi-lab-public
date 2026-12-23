@@ -1,0 +1,29 @@
+{
+ "id": "search-truth",
+ "kind": "probe",
+ "question": "Can DeepJunqi's one-step search (depth 8, 8 candidates) convert perfect information into wins? HV15 searching in the TRUE world (searches only when a top-8 move has an uncertain combat result) vs HV15 greedy.",
+ "checkpoint": "data/derived/hv15/dj-checkpoint_0044.pt",
+ "checkpoint_sha256": "59654c5a3ae15ddedeffde54bc16db8722ab3876cb95b725445e5ecbb6c6d793",
+ "prior": "Ataraxos test-time search composes the move net with worlds sampled from a belief net; A5 (rule-sampled worlds) was negative. This is the positive control for the search consumer: worlds = truth. Script by junqi-lab-f8 (tests/p3b/search_truth.py), reviewed by trunk.",
+ "reference": "none",
+ "reference_reason": "diagnostic arm (truth worlds) of DJ SearchPolicy with its defaults except worlds=1 truth world and rollouts=max_candidates; not a deployable configuration",
+ "positive_control": "gap-s2b oracle ceilings: the same net given true identities through piece_support scores 0.962 (all enemy kinds); the probe asks whether search reaches a meaningful part of that",
+ "scoring_baseline": "HV15 greedy vs itself = 0.5 by seat symmetry on paired deals",
+ "expected_effect": 0.06,
+ "expected_source": "oracle ceiling +560 Elo via piece_support; search uses truth only at uncertain attacks, so a fraction; A5 negative with rule worlds",
+ "detectable_effect": 0.06,
+ "n": "up to 64 pairs (fitted to remaining s16b time after timing 2 pairs); pair se about 0.03-0.04",
+ "pilot_rate": "CPU smoke 1 pair x 60 plies about 300 s; GPU timed in-run on 2 pairs",
+ "wall_hours": 3.0,
+ "stop_line": "none early; gate: truth < 0.54 -> close DJ search as B1's consumer; >= 0.60 -> rule-world arm on the same seeds",
+ "seeds": [
+  79300,
+  79363
+ ],
+ "started": "2026-12-20T16:40:05Z",
+ "design_sha256": "535e2b490f72eadcb018ed29e0c57ba1715df0b5b2c120c665bc6486bd7f2a27",
+ "status": "closed",
+ "closed": "2026-12-21T04:32:24Z",
+ "observed_effect": "0.4648",
+ "note": ""
+}

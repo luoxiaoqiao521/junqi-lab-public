@@ -8,5 +8,15 @@
   "differences": 0,
   "control": 1408,
   "control_differences": 1408
+ },
+ "73fb14e53f4f29f5e3da367a3327bc5cfda95fd24f7cc30b0ad361fc5f8e0774": {
+  "stage": "iso_swap",
+  "model": "data/derived/hv14/policy-djw1-seg3-ema.pt",
+  "games": 12,
+  "swaps": 35,
+  "compared": 4180,
+  "differences": 0,
+  "control": 1408,
+  "control_differences": 1408
  }
 }

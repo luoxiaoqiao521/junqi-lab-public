@@ -69,5 +69,9 @@
  "lineage": "DJ18118 + ft(DJ move_train, gen18118 config, DJ rules with passes, 1 GPU)",
  "resolved_config": "build/djtrain/djt3-actual.json",
  "started": "2026-12-19T12:52:15Z",
- "design_sha256": "7ae07cdf47fdaaef3a9cd151d62d09f27d2e94838c7db8d50507b6c363fad711"
+ "design_sha256": "7ae07cdf47fdaaef3a9cd151d62d09f27d2e94838c7db8d50507b6c363fad711",
+ "status": "closed",
+ "closed": "2026-12-22T15:49:02Z",
+ "observed_effect": "not measured",
+ "note": "closed late"
 }

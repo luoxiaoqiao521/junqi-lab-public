@@ -1,0 +1,29 @@
+{
+ "checkpoint": "build/djtrain/djh1/checkpoint_0014.pt",
+ "checkpoint_sha256": "4ccae030de044dfcaf9de7a3aee15bf8767a1b6cbabe45a2ab07843f3b9a7d0d",
+ "id": "dj-search-games",
+ "kind": "candidate",
+ "question": "Does DeepJunqi's own search, with their settings and belief v4, make djh1 win more whole games against djh1 without search? Decides whether the player of DJ-design-first searches.",
+ "prior": "upstream docs/four-dark-search.md, 144 games on update 10908: no search 1500, rule boards 1551, belief v2 1610 Elo; replayed decisions about +6 +- 2 per 1000 for search",
+ "reference": "none",
+ "reference_reason": "upstream has no whole-game result for belief v4 on a fine-tuned network",
+ "expected_effect": 0.07,
+ "expected_source": "between +50 and +110 Elo upstream, small sample; shrunk by a third",
+ "detectable_effect": 0.06,
+ "n": "100 deals of human-eval.json, each twice with teams swapped; SE about 0.03",
+ "change_rate": "about a quarter of the decisions (upstream: 3,215 of 11,956 differ from the network)",
+ "pilot_rate": "mode pilot, 2 games, before the run; estimate 0.2 s per search merged, 116 searches per game",
+ "wall_hours": 1.6,
+ "stop_line": "none early; stops at the time limit, resumable",
+ "seeds": [
+  190000,
+  190999
+ ],
+ "implements": "DJ-design-first",
+ "started": "2026-12-22T16:49:37Z",
+ "design_sha256": "cba99aa4d227a6c279b7e1d280322d44d4cda0a791e420576dd0f24bd305f0c0",
+ "status": "closed",
+ "closed": "2026-12-22T18:49:31Z",
+ "observed_effect": "0.115",
+ "note": ""
+}

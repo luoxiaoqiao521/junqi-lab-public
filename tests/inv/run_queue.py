@@ -47,14 +47,16 @@ def verify_deadline(d, q, call, plan):
 
 def fixture(root, d):
     # Keep fixture runs independent of the checkout's real session clock.
+    subprocess.run(['git', 'init', '-q', str(d)], check=True)  # without the test's env, cpu_lock looks for its lock in the repository
     (d / 'tools').mkdir()
-    for name in ('runq.py', 'cpu_lock.py'):
+    for name in ('runq.py', 'cpu_lock.py', 'ev_rank.py'):
         shutil.copyfile(root / 'tools' / name, d / 'tools' / name)
     return [sys.executable, str(d / 'tools/runq.py')]
 
 
 def verify_detach(d, call, plan, q):
     """A detached queue keeps running without the caller and finishes."""
+    plan['ev_row'] = 'infra'  # a detached process does not inherit the environment
     plan['jobs'][:] = [dict(id='z', cmd=['python', '-c', 'print(7)'], out=str(d / 'z.out'), lines=1, threads=1)]
     q.write_text(json.dumps(plan))
     assert 'detached pid' in call('run', '--detach', str(q)).stdout

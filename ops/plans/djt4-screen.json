@@ -1,0 +1,27 @@
+{
+ "id": "djt4-screen",
+ "kind": "confirm",
+ "question": "After the djt4 overnight session (ends 2026-12-19 22:00Z), does its best-by-panel or latest checkpoint beat HV14 on fresh seeds (screen 200 pairs, then the locked 450-pair confirmation if the screen is >= 0.53)?",
+ "checkpoint": "build/djtrain/hv14-dj-pass.pt",
+ "checkpoint_sha256": "2dbea8373e1ca5f2b159ef736c2ae9aa80eef37b8ae3a1c1a90a982ea4360f5f",
+ "prior": "Promotion procedure as for HV14 (screen, then 450 locked pairs vs the champion on fresh seeds); DJ arena-style batched paired evaluation (tests/p3b/eval_dj.py --batch, checked game by game against the sequential path by junqi-lab-8c). Candidates come from djt4 (plan djt4); the opponent file is HV14 in DJ format with passes.",
+ "reference": "none",
+ "reference_reason": "evaluation of a candidate with our promotion procedure; no external configuration to copy",
+ "expected_effect": 0.04,
+ "expected_source": "conditional: a candidate is screened only if its 64-pair panel point vs HV14 is >= 0.52 (panel se about 0.04); shrinking a gated panel point of about 0.55-0.57 by half toward 0.5 gives about +0.04. Unconditionally djt4 expects about 0 (plan djt4: hold about 0.45-0.50 and gain slowly); then no screen is run",
+ "detectable_effect": 0.036,
+ "n": "screen 200 pairs per candidate (pair se about 0.018); confirmation 450 pairs (se about 0.013)",
+ "pilot_rate": "batched panel timing to be read from build/djtrain/djt4/curve.jsonl minutes; batch-1 panel: 64 pairs in 10-17 min shared with training",
+ "wall_hours": 2.5,
+ "stop_line": "no screen if djt4 did not end with 'session end' or no checkpoint has a panel point >= 0.52; no confirmation if the better screen is < 0.53; give up at 2026-12-20 02:00Z",
+ "seeds": [
+  73000,
+  73649
+ ],
+ "started": "2026-12-19T16:37:05Z",
+ "design_sha256": "6e647ec9222219741d35d61083224f62b05dd4911a469bf096636c4afd664add",
+ "status": "closed",
+ "closed": "2026-12-20T11:03:04Z",
+ "observed_effect": "0.0906",
+ "note": "first run errored on the ckpt44 screen (empty eval log at 00:19Z, cause unknown); resumed 2026-12-20 ~10:45Z"
+}

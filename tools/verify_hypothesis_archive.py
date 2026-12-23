@@ -7,7 +7,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
-from compare_qq_rules import VC
+from fast_check import VCVARS
 
 ROOT = Path(__file__).resolve().parents[1]
 COUNTS = (
@@ -23,7 +23,7 @@ def build(directory):
     sources = ("core/board.cpp", "core/layout.cpp", "core/rules.cpp", "core/state.cpp",
                "tests/hypothesis_archive.cpp")
     files = " ".join(f'"{ROOT.as_posix()}/{source}"' for source in sources)
-    command = (f'call "{VC}" >nul && cl /nologo /std:c++17 /EHsc /W4 /WX /O2 /MT /utf-8 '
+    command = (f'call "{VCVARS}" >nul && cl /nologo /std:c++17 /EHsc /W4 /WX /O2 /MT /utf-8 '
                f'{files} /Fe:hypothesis_archive.exe')
     subprocess.run(f'cmd.exe /d /s /c "{command}"', cwd=directory, check=True, timeout=90)
     return Path(directory) / "hypothesis_archive.exe"
@@ -54,43 +54,18 @@ def verify(executable, tapes):
     return run.stdout
 
 
-def verify_teacher(directory):
-    from export_early_deadline_teacher_pairs import parse, public_record
-    from measure_deadline_opening import RULES, build as build_teacher
-
-    start, count = 42991, 1
-    payload = " ".join(map(str, (start, count, *([0] * 10))))
-    build_teacher(Path(directory))
-    run = subprocess.run([Path(directory)/"deadline_opening.exe", RULES, "early-teacher-labels"],
-                         input=payload, cwd=ROOT, capture_output=True, text=True, timeout=75)
-    if run.returncode:
-        raise SystemExit(f"Native teacher preflight failed: {run.stderr.strip()}")
-    roots, teachers, branches, games = parse(run.stdout, start, count)
-    labels = sum(len(public_record(key, root, teachers[key], branches[key], start)["branches"])
-                 for key, root in roots.items())
-    evaluated = sum(values[-2] > 0 for values in teachers.values())
-    if not evaluated or not labels:
-        raise SystemExit("Teacher preflight did not simulate or export any labeled branches.")
-    print(f"PASS hypothesis teacher export games={games} roots={len(roots)} rollouts={evaluated} "
-          f"unscored={len(roots)-evaluated} labels={labels}")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sources", type=Path, nargs="*")
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--fixtures-only", action="store_true")
-    mode.add_argument("--preflight", action="store_true", help="also verify the actual teacher export")
+    parser.add_argument("--fixtures-only", action="store_true")
     args = parser.parse_args()
-    if args.fixtures_only or args.preflight:
+    if args.fixtures_only:
         if args.sources:
-            parser.error("fixture and preflight modes take no archive inputs")
+            parser.error("fixture mode takes no archive inputs")
         with TemporaryDirectory(prefix="junqi-hypothesis-") as directory:
             verify(build(directory), [])
             print("PASS hypothesis public reveal, rail turns, prior moves, control, isolation and rank inventory",
                   flush=True)
-            if args.preflight:
-                verify_teacher(directory)
         return
     if not args.sources:
         parser.error("provide local JGS inputs or --fixtures-only")

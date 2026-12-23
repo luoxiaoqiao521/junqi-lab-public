@@ -1,0 +1,30 @@
+{
+ "kind": "probe",
+ "checkpoint": "build/djtrain/djh1/checkpoint_0014.pt",
+ "checkpoint_sha256": "4ccae030de044dfcaf9de7a3aee15bf8767a1b6cbabe45a2ab07843f3b9a7d0d",
+ "prior": "DeepJunqi position probes and search defaults; Ataraxos: search needs a learned belief",
+ "reference": "none",
+ "reference_reason": "share-of-truth worlds are our diagnostic",
+ "scoring_baseline": "the network's own move, both played out by the network at all seats",
+ "stop_line": "none early; stops at the time limit",
+ "implements": "MAINLINE-guess-search",
+ "id": "curve-known",
+ "question": "When all four seats play layouts from our library, does search on guessed boards gain, above all from ply 130 on? Step 3b, asked by the user (which complete layout is the opponent using).",
+ "expected_effect": 0.07,
+ "expected_source": "known layouts: role right 87-94% from ply 130 (library_guess.py); true boards give +0.11 per position; about 35% chance to pass",
+ "detectable_effect": 0.06,
+ "n": "at least 400 positions, three arms; SE about 0.027",
+ "positive_control": "arm 1 (true board) at least 3 SE above 0",
+ "pilot_rate": "about 3.5 s of search per position for arms 0, guess, 1, plus playouts",
+ "wall_hours": 1.2,
+ "seeds": [
+  104000,
+  104249
+ ],
+ "started": "2026-12-22T12:35:44Z",
+ "design_sha256": "7ce2bbd1b7c3a5168c3767faeb61feaee6140cc1fdbaace44fd51c79d940f053",
+ "status": "closed",
+ "closed": "2026-12-22T13:53:22Z",
+ "observed_effect": "0.007",
+ "note": "fail; ended by a driver reset at 543 positions"
+}

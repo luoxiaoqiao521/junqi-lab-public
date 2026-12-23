@@ -1,0 +1,30 @@
+{
+ "id": "probe-payoff",
+ "kind": "probe",
+ "question": "On the same position, does the network's best small-piece probe score better than its best quiet move where it prefers the quiet move? Decides whether plans that probe and then branch are built.",
+ "checkpoint": "build/djtrain/djh1/checkpoint_0014.pt",
+ "checkpoint_sha256": "4ccae030de044dfcaf9de7a3aee15bf8767a1b6cbabe45a2ab07843f3b9a7d0d",
+ "prior": "DeepJunqi position probes (forced first move, network continuation to the real end); paired design by session deep-minsky, reviewed by f09af6",
+ "reference": "none",
+ "reference_reason": "offline diagnostic, nothing published to copy",
+ "expected_effect": 0.03,
+ "expected_source": "threshold that would change the decision, not a forecast; human data showed no sign of a gain (-0.021 +- 0.004, confounded by when players probe)",
+ "detectable_effect": 0.03,
+ "n": "1,000 deals, up to 8 probe pairs and 1 control pair each; SE about 0.010-0.015 on the prefers-quiet pairs (scale -1..1)",
+ "positive_control": "flag capture vs quiet move must be at least 2 SE above 0",
+ "scoring_baseline": "both arms are continued by the same network at all seats",
+ "pilot_rate": "estimate 11-25 min; not measured on the GPU",
+ "wall_hours": 0.5,
+ "stop_line": "none early; one pass",
+ "seeds": [
+  98000,
+  98999
+ ],
+ "implements": "PROBE-payoff",
+ "started": "2026-12-22T06:29:23Z",
+ "design_sha256": "8fa333fb62209bdffa4044996696cbdc1081e15517daacb7d2b6bfd21d56b587",
+ "note": "NO DECISION per rule",
+ "status": "closed",
+ "closed": "2026-12-22T07:42:21Z",
+ "observed_effect": "-0.0497"
+}

@@ -1,0 +1,30 @@
+{
+ "id": "loss-review",
+ "kind": "probe",
+ "question": "Do our lost games against gen18118 contain moves we could have improved, and is the cause judgement (visible with today's guesses) or hidden pieces? Decides the next candidate: move choice / attack solver, or guessing (MAINLINE-guess-search).",
+ "checkpoint": "build/djtrain/djh1/checkpoint_0014.pt",
+ "checkpoint_sha256": "4ccae030de044dfcaf9de7a3aee15bf8767a1b6cbabe45a2ab07843f3b9a7d0d",
+ "prior": "DeepJunqi scores changed moves by playing them out on the real board (docs/four-dark-search.md, net score per 1,000 decisions); here many play-outs per move and a second set of boards from our guesses",
+ "reference": "none",
+ "reference_reason": "diagnostic with the judge's truth; no published number for four-dark",
+ "expected_effect": 0.03,
+ "expected_source": "accuracy-curve: search on the true board gains +0.059 games per contact position; ordinary positions leave less, guess 0.02 to 0.04",
+ "detectable_effect": 0.015,
+ "n": "about 700 decisions of about 35 lost games, up to 4 moves each, 16 play-outs on the real board and 16 on guessed boards; SE about 0.007",
+ "positive_control": "hindsight (picked and scored on the real board, separate halves) at least 2 SE above 0, else NO DECISION",
+ "scoring_baseline": "the played move on the same half of the play-outs",
+ "pilot_rate": "20 decisions with 24 play-outs in about 150 s (seed 132900, not reused)",
+ "wall_hours": 1.1,
+ "stop_line": "none early; stops at the time limit of 60 minutes",
+ "seeds": [
+  132000,
+  132059
+ ],
+ "implements": "REVIEW-loss-causes",
+ "started": "2026-12-22T14:17:56Z",
+ "design_sha256": "f74bbe84be31989f5105cbb213b3456c95736a928d9b3463bed33ca5c006af2d",
+ "status": "closed",
+ "closed": "2026-12-22T15:20:50Z",
+ "observed_effect": "0.0172",
+ "note": ""
+}

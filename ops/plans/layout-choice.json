@@ -1,0 +1,29 @@
+{
+ "id": "layout-choice",
+ "kind": "candidate",
+ "question": "Does djh1 win more games when it plays layouts it wins with instead of random human layouts? Small-scale validation of DeepJunqi's idea of a layout policy for a frozen move network.",
+ "checkpoint": "build/djtrain/djh1/checkpoint_0014.pt",
+ "checkpoint_sha256": "4ccae030de044dfcaf9de7a3aee15bf8767a1b6cbabe45a2ab07843f3b9a7d0d",
+ "prior": "DeepJunqi setup_train: a layout policy trained for a frozen move network beat random layouts 64.3% (60.0 to 68.5) in an early version; our HV7: self-chosen layouts +123.9 Elo over HV5",
+ "reference": "none",
+ "reference_reason": "no published result for gen18118 with chosen human layouts",
+ "expected_effect": 0.06,
+ "expected_source": "HV7 gained 0.171 over HV5, against a weaker move player; human layouts are already good, so guess a third of that",
+ "detectable_effect": 0.03,
+ "n": "300 fresh deals per opponent, both sides, opponents on layouts of no library; the same deals with ordinary layouts; SE of the mean about 0.013",
+ "change_rate": "every game: our two layouts",
+ "pilot_rate": "1,024 games in 81 s",
+ "wall_hours": 0.7,
+ "stop_line": "none early; gate: mean gain at least 1.645 SE above 0 and gen11916, never used to choose, not below 0",
+ "seeds": [
+  170000,
+  180299
+ ],
+ "implements": "DJ-design-first",
+ "note": "",
+ "started": "2026-12-22T16:19:12Z",
+ "design_sha256": "0cfbcb5fcf61a632985a1c977689cbc6e12e423986a98eba3e93671c56fd8455",
+ "status": "closed",
+ "closed": "2026-12-22T16:47:26Z",
+ "observed_effect": "0.043"
+}

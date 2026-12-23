@@ -1,0 +1,30 @@
+{
+ "id": "tac-plan",
+ "kind": "probe",
+ "question": "When whole-plan search (6 own moves, 24 plies, belief-v4 worlds, noise margin) overrides djh1, does its line win more than the network line when both are played to the real end? Same positions: DeepJunqi 24-ply search with rule and with belief worlds.",
+ "checkpoint": "build/djtrain/djh1/checkpoint_0014.pt",
+ "checkpoint_sha256": "4ccae030de044dfcaf9de7a3aee15bf8767a1b6cbabe45a2ab07843f3b9a7d0d",
+ "prior": "DeepJunqi position probes (four-dark-search.md); plan proposals by policy sampling and open-loop scripts with a held-out verification half are ours",
+ "reference": "none",
+ "reference_reason": "no published configuration for plan-level search in four-dark",
+ "expected_effect": 0.12,
+ "expected_source": "guess; true-world search is about +0.4 per changed decision in the 29-position smoke test, guessed boards capture part of it",
+ "detectable_effect": 0.1,
+ "n": "about 900 positions in 60 minutes, about 250 overrides per arm, SE about 0.05 clustered by game",
+ "positive_control": "truth24: DeepJunqi search in the true world must be clearly positive",
+ "scoring_baseline": "every line is played out by the same network at all seats; favours the network's own line",
+ "pilot_rate": "29 positions in 111 s: rule24 0.47, belief24 0.84, plan24 1.84, truth24 0.19 s per position",
+ "wall_hours": 1.1,
+ "stop_line": "none early; a game match only if plan24 mean is above 2 SE and above belief24",
+ "seeds": [
+  95100,
+  95499
+ ],
+ "implements": "TACTICS-plan-search",
+ "started": "2026-12-22T03:55:09Z",
+ "design_sha256": "83dd7c0029ecca05662485054f344af51c13a2341bf12b0ec8f17c761a4aa176",
+ "status": "closed",
+ "closed": "2026-12-22T04:33:45Z",
+ "observed_effect": "-0.126",
+ "note": "stopped early for futility"
+}

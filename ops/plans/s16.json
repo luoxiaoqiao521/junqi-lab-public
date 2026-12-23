@@ -1,0 +1,92 @@
+{
+ "id": "s16",
+ "kind": "service",
+ "question": "16-hour session: does DeepJunqi's step shape (grad accumulation 4 = 2,048 per step, lr 3e-6) beat the djt4 control (minibatch 512, lr 1.25e-6) from the same fork point over 30 updates, and does continuing the winner yield a confirmed better champion than HV15?",
+ "checkpoint": "data/derived/hv15/dj-checkpoint_0044.pt",
+ "checkpoint_sha256": "59654c5a3ae15ddedeffde54bc16db8722ab3876cb95b725445e5ecbb6c6d793",
+ "prior": "DeepJunqi gen18118 config (8 GPUs x minibatch 2048, about 71 optimizer steps per update, lr 1e-5); ours on 1 GPU took about 285 steps of 512 per update at lr 1.25e-6 (approx_kl 0.003). Arm B restores the step shape per rank with 4-step accumulation (added to move_train, lab branch) and lr 3e-6 (Gemini review 2026-12-20; trunk agreed).",
+ "reference": "dj-gen18118-train",
+ "deviations": {
+  "minibatch": "512 (memory); arm B accumulates 4 to 2,048",
+  "lr": "arm A 1.25e-6 (djt4), arm B 3e-6",
+  "world_size": "1 GPU",
+  "fused_adam": "not on ROCm Windows",
+  "seed": "fresh",
+  "lr_end": "same as lr (constant), per arm",
+  "grad_accum": "arm B only: 4 (new option in move_train, lab branch)"
+ },
+ "expected_effect": "arm B: +10 to +20 Elo over arm A at equal updates (Gemini estimate, uncalibrated); continuation: further gain vs HV15 of about +20 to +40 Elo over about 60 updates (djt4 slope)",
+ "expected_source": "djt4 panel slope about +0.07 over 30 updates; KL 0.003 suggests room for larger steps",
+ "pilot_rate": "djt4: about 6.4 min per update alone (rollout 229 s, optimize 154 s)",
+ "wall_hours": "service",
+ "stop_line": "panel vs HV15 below 0.47 on two consecutive snapshots, or entropy above 2.0 or below 1.55, or training draw rate above 0.15 (mean of last 5 updates); enforced by tests/p3b/panel.py --plan s16",
+ "stop_rule": {
+  "opponent": "HV15",
+  "below": 0.47,
+  "consecutive": 2,
+  "entropy_above": 2.0,
+  "entropy_below": 1.55,
+  "draw_rate_above": 0.15
+ },
+ "panel_cadence": "each 2-update snapshot: HV15 128 pairs, HV13 (gen18118) 64 pairs, batched GPU (eval_dj --batch)",
+ "seeds": [
+  74000,
+  75499
+ ],
+ "args": {
+  "envs": 1536,
+  "width": 384,
+  "history_limit": 256,
+  "greedy_fraction": 0.0,
+  "imitation_updates": 0,
+  "teacher": "greedy",
+  "opponent": "greedy",
+  "opponent_pool": [],
+  "epochs": 1,
+  "lr": 1.25e-06,
+  "clip": 0.2,
+  "entropy": 0.004,
+  "damping": 0.005,
+  "damping_end": 0.005,
+  "damping_updates": 0,
+  "target_kl": 0.1,
+  "lr_end": 1.25e-06,
+  "lr_decay_updates": 0,
+  "setup_policy": "",
+  "architecture": "ataraxos",
+  "transformer_depth": 8,
+  "transformer_heads": 8,
+  "use_capture_counts": true,
+  "advantage_quantile": 0.75,
+  "random_setup_fraction": 0.0,
+  "precision": "bf16",
+  "cuda_judge_library": "",
+  "quiet_draw_penalty": 0.5,
+  "quiet_draw_collision_limit": 10,
+  "quiet_draw_penalty_basis": "opponent-pieces",
+  "max_plies": 800,
+  "length_penalty_start": 500,
+  "length_penalty": 0.4,
+  "terminal_material": 1.0,
+  "headquarters_material": 0.0,
+  "opening_plies": 20,
+  "opening_weight": 4.0,
+  "allow_pass": true
+ },
+ "arms": {
+  "A": {
+   "lr": 1.25e-06,
+   "grad_accum": 1
+  },
+  "B": {
+   "lr": 3e-06,
+   "grad_accum": 4
+  }
+ },
+ "started": "2026-12-20T12:17:25Z",
+ "design_sha256": "198f1a14e337ddb9690f628ba1287265a64059a83071ed9950a24199501786eb",
+ "status": "closed",
+ "closed": "2026-12-21T04:32:24Z",
+ "observed_effect": "0",
+ "note": ""
+}
